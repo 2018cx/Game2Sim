@@ -95,7 +95,7 @@ class Coverage:
     def step(self, dt, reached):
         """`reached` are the cells the tool reaches now with nothing in between. Returns the cells that just got done."""
         new = []
-        for cell in reached:
+        for cell in dict.fromkeys(reached):  # several rays on one cell count once
             if cell in self.left:
                 self.left[cell] -= dt
                 if self.left[cell] <= 1e-9:

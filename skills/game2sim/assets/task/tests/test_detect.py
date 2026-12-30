@@ -68,6 +68,7 @@ class Detectors(unittest.TestCase):
         self.assertEqual(wall.step(0.1, ["a", "b"]), [])
         self.assertEqual(wall.step(0.1, ["a", "not a cell"]), ["a"])
         self.assertEqual(wall.step(0.1, ["a"]), [], "no cell counts twice")
+        self.assertEqual(wall.step(0.1, ["c", "c"]), [], "two rays do not clean twice as fast")
         self.assertEqual(wall.share(), 0.25)
 
     def test_sight_ends_with_distance_angle_and_walls(self):

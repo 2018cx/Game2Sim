@@ -30,7 +30,7 @@ def run(plan, seed, rules_off=()):
     world, game = place.World(seed), Game(rules_off)
     start = {name: list(where) for name, where in world.parcels.items()}
     placed = {name: Held(start_s=STILL_S) for name in world.parcels}
-    moves = getattr(plans, plan)(world)
+    moves = (plan if callable(plan) else getattr(plans, plan))(world)  # the name of a plan, or a policy of your own
     while not game.over and game.seconds < LONGEST_S:
         next(moves, None)  # a finished plan does nothing more, and the clock runs on
         game.tick(place.STEP_S)

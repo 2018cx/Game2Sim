@@ -1,8 +1,8 @@
 # Credit and authorship
 
-We keep one paper and publish new versions of it in rounds. Every round uses the tasks and experiments that were ready at its cutoff.
+We keep one paper and publish new versions of it in rounds. Every round chooses from the tasks and experiments that were ready at its cutoff.
 
-We also keep a public list of task authors, maintainers, and reviewers, and we ask before we add a name. Cite each accepted task by its authors, title, repository path, and release commit. Being on the list and being an author of the paper are separate decisions.
+With the first accepted task we start a public list of task authors, maintainers, and reviewers in this repository, and we ask before we add a name. Cite each accepted task by its authors, title, repository path, and release commit. Being on the list and being an author of the paper are separate decisions.
 
 ## What counts
 
@@ -14,7 +14,7 @@ We also keep a public list of task authors, maintainers, and reviewers, and we a
 | Fix something small or suggest assets | Listed as a contributor or thanked in the acknowledgments |
 
 - A substantial intellectual contribution to an environment used in the paper, including task design and validation, qualifies for an authorship review.
-- There is no minimum number of tasks. One accepted task is enough for this review.
+- There is no minimum number of tasks. At each cutoff we decide for every merged task whether the paper uses it, and we give its authors the reason. One task that the paper uses is enough for this review.
 - Opening an issue, generating files, providing a demo, or merging a pull request alone does not guarantee authorship. A team describes the work of each person separately.
 
 ## How decisions are made

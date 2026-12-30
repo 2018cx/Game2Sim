@@ -2,7 +2,7 @@
 
 ## Record while playing, render later
 
-Write the full state to a file during every trial: all poses, all joints, camera angles, what is held, contacts, the score, each event, and the action in progress. 20 rows per second are enough, and 100 for slow motion. Write the file even when a trial crashes.
+Write the full state to a file during every trial: all poses, all joints, camera angles, what is held, contacts, the score, each event, and the action in progress. 20 rows per second are enough, and 100 for slow motion. Write the file even when a trial crashes. Keep these files in `recordings/` in the task folder. Git ignores that name, so they stay on your computer.
 
 You can then make videos and maps and find most faults from this file. You can choose the camera afterward, render on another machine, and repeat a picture without playing again.
 
@@ -13,7 +13,7 @@ A submission has two videos.
 | | What it shows |
 |---|---|
 | A win | One whole trial, from the kind of view that a player of the game has |
-| A loss | A trial that ends by the rule you test, with the moment at which it is decided |
+| A loss | A trial that ends by the rule you test, with the moment at which it is decided. For basic manipulation, show the shortcut and what it scores |
 
 - Take real trials from the table, and name the plan and the seed in the picture or the file name.
 - Show at least one accident if the task has any. A video without a mistake does not show that the rules work.
@@ -48,9 +48,9 @@ python SKILL/scripts/check_task.py tasks/<task-id>
 
 3. Search the folder for names of machines, paths, tokens, and mail addresses. The checker finds the common ones.
 4. Look at every picture and video once more. Paths and names also show up in window titles.
-5. Fill in the pull request template. Name the reviewer's fastest way to repeat one row of the table, with the time it takes and the hardware it needs.
+5. Fill in the pull request template. Name the reviewer's fastest way to repeat one trial, with the time it takes and the hardware it needs.
 
-Open it as a draft, and mark it as ready for review when the checker reports no problem. The two reviewers work with [REVIEW.md](https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md), so read it before they do.
+If it is not open yet, open it as a draft. Mark it as ready for review when the checker reports no problem. The two reviewers work with [REVIEW.md](https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md), so read it before they do.
 
 ## Done when
 

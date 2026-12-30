@@ -83,7 +83,9 @@ Take the most important one. Write the two plans as concrete sentences for this 
 - Every event goes into the trace together with the score after it. Give each loss a reason in words.
 - One test per row of `RULES.md`.
 
-Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
+Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, or the losing plan wins, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
+
+If no source gives the times, use your own for now, and play this again at the end of step 3 with the times you measured with the robot. If the plans need a map, write a small world of moving points in a file of its own, such as `env/flat.py`. Give the points the same skills as the robot, so that the same plans run on both. The scan of the layouts can use it too.
 
 ## Done when
 

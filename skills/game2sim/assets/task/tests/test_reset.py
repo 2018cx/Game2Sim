@@ -13,7 +13,7 @@ class Reset(unittest.TestCase):
 
         self.assertEqual(run("win", 0)["start"], run("win", 0)["start"])
 
-    # TODO let the level stand for a minute without a plan. Nothing may move, break, or score.
+    # TODO let the level stand for a minute with the plan `nothing`. Nothing may move, break, or score.
 
 
 if __name__ == "__main__":

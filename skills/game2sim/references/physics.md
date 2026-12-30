@@ -41,6 +41,8 @@ Some events have no physics: a recipe turns planks into a table, a broken block 
 - **Never let the commanded speed jump while something is in the hand.** Every movement starts from the current speed and brakes at a fixed limit, even between two parts of a route.
 - **Before the hand opens, compare its height with the expected one.** The hand may have stopped on an edge, or may never have moved down.
 - **Never fasten an object to the hand.** Friction holds it, or it falls.
+- **Couple the two fingers if you build the gripper yourself**, so that they only open and close together. With a motor for each finger and no coupling, both slide sideways with the object when the base starts to turn, 5 mm in the first 0.1 s in a test. In MuJoCo, one line couples them: `<equality><joint joint1="left" joint2="right" solref="0.005 1"/></equality>`. This fits joint axes that point in opposite directions. If both point the same way, add `polycoef="0 -1 0 0 0"`, or the fingers move side by side.
+- **In MuJoCo, make the contact of the finger pads stiffer.** Its contacts are soft, so a held object creeps outward while the base turns: 5 mm/s at 0.9 rad/s and 20 mm/s at 1.8 rad/s, 0.7 m from the axis. With the standard settings it also sinks by 5 mm/s in a hand that stands still. More friction or more force changes nothing. Set `<option timestep="0.002" cone="elliptic" impratio="10"/>`, and `solref="0.004 1" priority="1"` on the pads. That leaves 0.5 mm/s at 0.9 rad/s, and 0.1 mm/s of sinking. MuJoCo uses no `solref` shorter than two time steps, so with 5 ms it creeps more than twice as fast. Measured in MuJoCo 4.0.1 with a box of 0.5 kg.
 
 ## Tools and blows
 
@@ -55,12 +57,14 @@ Some events have no physics: a recipe turns planks into a table, a broken block 
 |---|---|
 | Tight assembly | 1/120 s with 192 position iterations, [Isaac Lab Factory](https://github.com/isaac-sim/IsaacLab/blob/v2.3.2/source/isaaclab_tasks/isaaclab_tasks/direct/factory/factory_env_cfg.py) |
 | Gripping, driving, pushing | 5 ms for physics and 10 ms for control† |
+| Gripping in MuJoCo | 2 ms for physics and 10 ms for control, with the contact settings above |
 
 Halve the step once and run the same trials. If the results change, the step was too long.
 
 ## Driving with a load
 
 - Plan with the arm and the load in their carrying pose, not only with the footprint of the base. Turn where there is room, then go straight into the narrow place.
+- Drive to a place to stand, and not to the object. For a path planner, an object on a table lies inside an obstacle, so it takes the nearest free point, and that can be behind the wall. In a garden with the table at the hedge, that point was behind the hedge in all 160 layouts, and the way to it was 14.7 m instead of 6.4 m. First pick a free place from which the hand reaches the object, then plan the way to it. The same holds for a character that fetches something.
 - Distinguish a blocked robot from one that lags behind its command. Slow down in corners first, then set the rule for being blocked.
 - When something pushed has to go through a door, compute the smallest gap along the planned path and compare it with the error you measured.
 
@@ -69,6 +73,9 @@ Halve the step once and run the same trials. If the results change, the step was
 - Everything that moves has a mass and is moved by a force. So it can be blocked, pushed, and caught.
 - Senses are geometry. Sight is a distance, an angle, and an unblocked line. Hearing is one radius for each class of noise.
 - Write a timetable or patrol as a function of time. The simulation and your winning plan can both call it.
+- What a character decides is a rule. Its state, such as working, chasing, or returning, and its numbers go into `env/rules.py`. What it does in each state goes into a file of its own, such as `env/gardener.py`. It uses the same skills as the robot, and `env/trial.py` tells it what it sees.
+- A character that takes something from the robot does it in three steps. It has been close enough for a moment, so a detector reports an event such as `taken back`. The rule then opens the hand of the robot and stops its base, for 1.5 s in a test. The object falls, and the character picks it up with its own hand and by friction, like the robot. To open the hand alone is not enough, because a robot that pushes the object holds nothing. Never put the object back by script. Let the character stop an arm's length away and keep its arm up. In one trial the object fell onto its arm and stayed there until the end.
+- Let the robot and the character each plan around the other, or they get stuck where their ways cross. Then say who goes first when there is room for one only. A character that always waits for a free place never gets its object back while the robot stands there.
 - Let an attacker strike when it has stopped getting closer, not only within a fixed distance. Otherwise a box in between keeps it away forever.
 - Every danger gives a warning that the robot can see or hear. The time from the warning to the strike must be longer than the time to look, think, and move. Write both in seconds. A script thinks in no time, and a large model may need 10 seconds or more.
 - If the clock runs while the robot thinks, give the level a place or a state in which it can stop without being punished.

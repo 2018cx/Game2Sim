@@ -2,9 +2,9 @@
 
 We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two.
 
-**How to claim.** Search the [open issues](https://github.com/primorLee/Game2Sim/issues) for the game first, because they show what is taken. Then use the **Claim** link of the game and describe the one part you want to build. The [contribution guide](CONTRIBUTING.md) says what happens next. Several teams can work on different parts of the same game.
+**How to claim.** Search the [open issues](https://github.com/primorLee/Game2Sim/issues) and the folders in [`tasks/`](tasks) for the game first. They show what is taken and what is done. Then use the **Claim** link of the game and describe the one part you want to build. The [contribution guide](CONTRIBUTING.md) says what happens next. Several teams can work on different parts of the same game.
 
-**Not on the list?** [Propose another game](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+). A part of a game qualifies when
+**If your game is not on the list,** [propose it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+). A part of a game qualifies when
 
 1. most of the work would be done by hand, such as taking, carrying, cutting, assembling, wiping, or climbing;
 2. how well it is done changes the outcome;
@@ -18,7 +18,7 @@ A slow player loses. Orders expire, ingredients spoil, or customers leave.
 
 | Game | A part to start with | Robot | ID | |
 |---|---|---|---|---|
-| Probably Stolen | Make and hand over the orders of one day at the counter | Wheeled, gripper | `probably-stolen` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Probably+Stolen%3A+) |
+| Probably Stolen | Check the goods that sellers bring, and hand buyers what they want | Wheeled, gripper | `probably-stolen` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Probably+Stolen%3A+) |
 | Cooking Simulator | Cook two orders side by side before their time runs out | Wheeled, gripper | `cooking-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Cooking+Simulator%3A+) |
 | Mole's World | Cook enough dishes before the restaurant opens | Wheeled, gripper | `moles-world` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Mole%27s+World%3A+) |
 | Shawarma Legend | Slice, fill, and wrap the orders of three customers before they leave | Wheeled, dexterous | `shawarma-legend` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Shawarma+Legend%3A+) |
@@ -29,7 +29,7 @@ A slow player loses. Orders expire, ingredients spoil, or customers leave.
 | Stardew Valley | Water and harvest one field before the day ends | Wheeled, gripper | `stardew-valley` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Stardew+Valley%3A+) |
 | Don't Starve Together | Gather wood and light a fire before night falls | Wheeled, gripper | `dont-starve-together` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Don%27t+Starve+Together%3A+) |
 | 7 Days to Die | Gather material and repair a wall before the horde of the seventh night | Wheeled, gripper | `7-days-to-die` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+7+Days+to+Die%3A+) |
-| QQ Farm | Harvest ripe crops before they wither or a friend takes them | Wheeled, gripper | `qq-farm` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+QQ+Farm%3A+) |
+| QQ Farm | Weed, water, and harvest a field before friends take the ripe crops | Wheeled, gripper | `qq-farm` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+QQ+Farm%3A+) |
 | Dying Light 2 | Climb across the rooftops to a safe place before the immunity runs out | Humanoid, gripper | `dying-light-2` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Dying+Light+2%3A+) |
 
 ## Thinking ahead
@@ -64,7 +64,7 @@ Another character watches, chases, competes, or undoes what the player has done.
 | Lethal Company | Bring scrap to the ship without being caught | Wheeled, gripper | `lethal-company` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Lethal+Company%3A+) |
 | Deep Rock Galactic | Dig out Aquarqs and carry them to the minehead | Wheeled, gripper | `deep-rock-galactic` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Deep+Rock+Galactic%3A+) |
 | Fall Guys | Bring eggs to your nest while others take them, as in Egg Scramble | Wheeled, gripper | `fall-guys` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Fall+Guys%3A+) |
-| Party Animals | Drag giant candy to the chute of your team, as in Lollipop Factory | Wheeled, gripper | `party-animals` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Party+Animals%3A+) |
+| Party Animals | Drag candy from the middle to your team's trapdoor, as in Lollipop Factory | Wheeled, gripper | `party-animals` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Party+Animals%3A+) |
 | Rust | Gather, craft, and lock a small base before others get in | Wheeled, gripper | `rust` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Rust%3A+) |
 | Project Zomboid | Take food out of a house without drawing zombies | Wheeled, gripper | `project-zomboid` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Project+Zomboid%3A+) |
 | DayZ | Search a few houses for food and tools without being noticed | Wheeled, gripper | `dayz` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+DayZ%3A+) |
@@ -118,5 +118,5 @@ These games test none of the seven abilities above. Working slowly is enough to 
 | Moon Sweepers | Sweep the dust from a patch of ground and deliver it | Wheeled, gripper | `moon-sweepers` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Moon+Sweepers%3A+) |
 | PowerWash Simulator | Wash one panel clean | Wheeled, gripper | `powerwash-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+PowerWash+Simulator%3A+), [starter idea](STARTER_IDEAS.md#wash-a-panel) |
 | House Flipper 2 | Clean and paint one room | Wheeled, gripper | `house-flipper-2` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+House+Flipper+2%3A+) |
-| Job Simulator | Do one job in the kitchen | Wheeled, gripper | `job-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Job+Simulator%3A+) |
+| Job Simulator | Cook what one customer orders, as the Gourmet Chef | Wheeled, gripper | `job-simulator` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Job+Simulator%3A+) |
 | Hay Day | Harvest a field, sow it again, and feed the animals | Wheeled, gripper | `hay-day` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Hay+Day%3A+) |

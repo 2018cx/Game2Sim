@@ -18,15 +18,15 @@ TODO: one paragraph. What the robot does, what makes it hard, and what a high sc
 - What the policy sees: TODO
 - What the policy controls: TODO, with units and rate
 - Start and seeds: TODO what a seed changes, and which seeds are for building, training, and testing
-- Your own policy: TODO how somebody connects another policy or an agent, what it gets in each step, and what it returns
+- Your own policy: TODO how somebody connects another policy or an agent, what it gets in each step, and what it returns. `run_trials.py tasks/@ID@ --try <its name>` plays a function of `policies/plans.py` and leaves the table alone
 - What is simplified: TODO everything the simulation leaves out or makes easier
 
 ## Run it
 
 ```bash
 TODO install
-TODO one reset, to see that it works
-python skills/game2sim/scripts/run_trials.py tasks/@ID@
+python skills/game2sim/scripts/run_trials.py tasks/@ID@ --try nothing  # one reset, to see that it works
+python skills/game2sim/scripts/run_trials.py tasks/@ID@ --replay
 python skills/game2sim/scripts/check_task.py tasks/@ID@
 ```
 
@@ -37,7 +37,7 @@ python skills/game2sim/scripts/check_task.py tasks/@ID@
 
 - Videos: TODO links to one trial that wins and one that loses
 - What was checked in the original game, and what only in simulation: TODO
-- Checks that do not apply, and why: TODO
+- Checks that do not pass or do not apply, and why: TODO
 
 ## Work record
 

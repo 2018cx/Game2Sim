@@ -26,7 +26,7 @@ Find out the following. Look in the request, the repository, and the computer fi
 4. Where long jobs may run, and what must not run on this computer.
 5. Whether the task goes into the Game2Sim repository. If it does, a maintainer has to confirm the proposal before you start step 3, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
-Then make the folder. Every `TODO` in it is something to fill in on the way.
+Then make the folder. `<game>` is the ID of the game in `catalog.csv`, such as `untitled-goose-game`, or a short name of your own if the game is not in it. Every `TODO` in the folder is something to fill in on the way.
 
 ```bash
 python SKILL/scripts/new_task.py <game>-<part> --into tasks
@@ -76,7 +76,7 @@ Read [references/robot.md](references/robot.md).
 - Measure what it can do before you design around it: reach, payload, grip width, speed, turning space.
 - Decide what it sees and what it controls. It gets what a player could see, and nothing else.
 
-**Done when** the robot can reach, hold, and carry every kind of object of the task in an empty scene. **Now stop and show the brief.** If the task goes into the repository, the brief is the proposal. The [form](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) asks for the same points, and the person posts it.
+**Done when** the robot can reach, hold, and carry every kind of object of the task in an empty scene. **Now stop and show the brief.** If the task goes into the repository, the brief is the proposal. The [form](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) asks for these points and for the seeds, the length of a round, the assets, the team, and a date for the first video. The person posts it.
 
 ### 3. Design the physical actions
 
@@ -118,6 +118,7 @@ Read [references/testing.md](references/testing.md), second part.
 - Let them share the same skills, such as drive, grip, and place. They differ in one decision.
 - Let the losing plan lose because of that decision, and never because it handles things worse.
 - For the shortcut, look for things the game does not allow but physics does: throwing, pushing along the floor, blocking a character, waiting forever.
+- Play the shortcut once with the rule that should stop it switched off. It has to work there, or check 3 proves nothing.
 
 **Done when** all three run to the end without help. Basic manipulation needs only a winning plan and a shortcut.
 
@@ -130,11 +131,11 @@ python SKILL/scripts/run_trials.py tasks/<task-id>
 python SKILL/scripts/check_task.py tasks/<task-id> --write
 ```
 
-After any change to the environment or to a plan, commit it and add `--again` to the first command. Without it, trials that are already in the table are kept.
+After any change to the environment or to a plan, commit it and add `--again` to the first command. Without it, trials that are already in the table are kept. If a run is cut off, start it again with the same command, and it goes on where it was.
 
 - **Check 1.** The winning plan completes every trial, and the losing plan none.
 - **Check 2.** With the tested rule switched off and the same seeds, the losing plan completes the trials it lost.
-- **Check 3.** The shortcut scores no more than the winning plan. If it ties, read its trace.
+- **Check 3.** The shortcut scores no more than the winning plan, and completes no trial by a forbidden action. If it ties, read its trace.
 
 When a check fails, read the trace of one failed trial before you change anything. Then go back to step 3 or 4. Report a check that still fails. **After the first pass, stop and show the results.**
 
@@ -145,9 +146,9 @@ When a check fails, read the trace of one failed trial before you change anythin
 Read [references/report.md](references/report.md).
 
 - Fill in `README.md`, `RULES.md`, and `ASSETS.md`. Say what is simplified and what was not tested.
-- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses.
+- Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut.
 - Run everything once more from a clean copy of the repository, with only the commands in the README.
-- Open a draft pull request. Run `check_task.py` until it reports no problem, and then mark it as ready for review.
+- If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Run `check_task.py` until it reports no problem, and then mark it as ready for review.
 
 **Done when** someone who has never seen the task can reset it and repeat one row of the table.
 
@@ -156,7 +157,7 @@ Read [references/report.md](references/report.md).
 Read [references/scaling.md](references/scaling.md). Start when the first level has passed step 7.
 
 - Scan a hundred layouts or more by program before you play any of them. Repair the generator when a layout has a problem, and do not drop the seed.
-- Play the winning plan on seeds that nobody used while building, and report every result.
+- Play the winning plan on seeds that nobody used while building, and report every result. Leave these seeds out of `task.json`, and they get a line of their own in the results table.
 - Add levels that are each hard in a way no other level is.
 - Keep the seeds for building, training, and testing apart.
 

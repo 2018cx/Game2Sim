@@ -21,7 +21,7 @@ A more capable robot gives a different task. If you take one, say why.
 
 ## Measure before you design
 
-Do this in an empty scene. The numbers decide the sizes, the weights, and the times of the level.
+Do this in an empty scene, and write the results into `NOTES.md`. The numbers decide the sizes, the weights, and the times of the level.
 
 | Measure | Compare with |
 |---|---|
@@ -63,7 +63,7 @@ Write down the units, the limits, and the rate. For a learned policy, this is us
 
 ## Done when
 
-- [ ] The table of measurements is filled in.
+- [ ] The table of measurements in `NOTES.md` is filled in.
 - [ ] The robot can reach, hold, and carry every kind of object in an empty scene.
 - [ ] What it sees and what it controls is written in `README.md`.
-- [ ] The one-page brief is ready. **Show it and wait for a yes.**
+- [ ] The one-page brief is ready and stands in `NOTES.md`. **Show it and wait for a yes.**

@@ -7,7 +7,7 @@ Build the scene twice. First from plain boxes, until the three checks pass. Then
 - **Build it from code.** Every random choice comes from the seed, so the same seed gives the same scene on every machine.
 - **Give the generator a small place to work in**, such as a grid of rooms with doorways, a shelf with slots, or a street with lots. Let it fail with a clear message when a layout does not fit, and try the next random draw.
 - **Place an object only where the robot can get it.** For each spot, look for a free place to stand from which the whole reach works, with the height of the object included.
-- **Check many scenes by program**, at the smallest and at the largest setting: every object can be reached, every passage is wide enough, nothing overlaps, and there is a way back from every place. Do this again whenever the generator changes, and compare a few old seeds with their old scenes.
+- **Check many scenes by program**, at the smallest and at the largest setting: every object can be reached, every passage is wide enough, nothing overlaps, and there is a way back from every place. Write these checks into `describe(seed)` in `env/trial.py`, and run `scripts/scan_layouts.py`, see [scaling.md](scaling.md). Do this again whenever the generator changes, and compare a few old seeds with their old scenes.
 - **Leave room for the arm.** A drawn-in arm still sticks out in front of the base. Doorways, aisles, and the space in front of a table have to fit the robot with its load.
 
 If a level needs one fixed layout, plan many and choose by measurement. See [scaling.md](scaling.md).

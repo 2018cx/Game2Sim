@@ -6,7 +6,7 @@ Both use an original scene and one wheeled robot with a gripper. The tests below
 
 Catalog entry: PowerWash Simulator, basic manipulation
 
-The robot holds a nozzle and cleans the visible face of a panel. Track the fraction of the surface that an unobstructed spray has reached. Choose and record a completion threshold before you run the trials. Demonstrate a sweep that succeeds. Then place a solid barrier in front of the panel and test whether a blocked spray still earns points. Report any area that was cleaned through the barrier, even when the final score does not change.
+The gripper holds a nozzle, and the robot cleans the visible face of a panel. A solid barrier stands in front of a part of the panel in every trial, because one seed has to give every plan the same start. Track the fraction of the surface that an unobstructed spray has reached, and choose a completion threshold before you run the trials. The winning plan drives around the barrier and reaches the whole face. The shortcut stays in front of the barrier and sprays straight at it, to test whether a blocked spray still earns points. Give every area that is cleaned through the barrier an event of its own, and list this event in `task.json` under `prohibited_events`. The table then shows it even when the final score does not change.
 
 Task ID: `powerwash-simulator-panel`. [Propose this task](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+PowerWash+Simulator%3A+wash+a+panel)
 

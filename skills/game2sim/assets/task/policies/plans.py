@@ -4,6 +4,11 @@ If a plan gets its own way of gripping or driving, a comparison no longer tests 
 """
 
 
+def nothing(robot):
+    """TODO Stands still until the level ends. Reviewers play it, and it shows other people how to connect a policy."""
+    raise NotImplementedError
+
+
 def win(robot):
     """TODO The plan that wins the original game."""
     raise NotImplementedError

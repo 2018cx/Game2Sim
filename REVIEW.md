@@ -7,22 +7,22 @@ Record two reviews against the same commit, and aim to start within two weeks af
 - Record the commit, simulator build, machine, dependencies, access to assets, and commands.
 - Start from a clean checkout and repeat the winning plan with only the documented commands.
 - Replay the seeds declared in `task.json`. Check the traces, including those of failed trials, against the results table.
-- Run one trial with a policy that does nothing, connected in the way the README describes for the policies of other people.
+- Run one trial with a policy that does nothing, connected in the way the README describes for the policies of other people. `run_trials.py --try nothing` does this in a folder made from the template.
 - Record the help you needed, your changes, and every number that differs. Confirm that the task needs no passwords or files that only its authors have.
 
 ## Review B · Measurement
 
 - Check the source of each rule and the reason for each change. Verify scoring, units, handling of timeouts, and termination.
-- Inspect the shortcut. If it ties with the winning plan, read its trace for a forbidden action.
+- Inspect the shortcut. If it ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
 - For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply.
 
 ## Decision
 
-Use **revise**, **accept**, or **defer**, with reasons and open limitations. Merge only after both reviews pass and the origin of every asset is documented. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
+Use **revise**, **accept**, or **defer**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. The claim stays theirs. Merge only after both reviews pass and the origin of every asset is documented. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
 
-**What each label means**
+**What each label means.** A maintainer puts these labels on the pull request.
 
 - **Simulation reproduced.** An independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
 - **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.

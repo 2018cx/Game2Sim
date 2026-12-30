@@ -5,14 +5,15 @@ title: "[Proposal] "
 labels: proposed
 ---
 
-<!-- Steps 1 and 2 of the Skill give you everything this form asks for. Short answers are fine. -->
+<!-- Steps 1 and 2 of the Skill give you most of what this form asks for. Write "not decided yet" where you do not know. Short answers are fine. -->
 
 ## Task
 
 - Game, with its catalog ID if it has one:
 - The one part you want to build:
 - Main ability it tests:
-- The decision that a level should tell apart, in one sentence:
+- The decision that a level should tell apart, in one sentence, or "none" for basic manipulation:
+- What makes it hard, and what you leave out of the game:
 - When it counts as success, as failure, and as a timeout:
 - How long one round takes, and what changes from seed to seed:
 

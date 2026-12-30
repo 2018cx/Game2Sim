@@ -3,14 +3,14 @@
 ## Task
 
 - Proposal: #
-- Task folder and commit tested:
+- Task folder, the commit to review, and the version that `results/trials.csv` names:
 - What changed since the last review:
 
 ## Run it
 
-- The fastest way to repeat one row of the results table, with the time it takes and the hardware it needs:
+- The fastest way to repeat one trial, such as `run_trials.py tasks/<task-id> --replay --only win --seeds 0`, with the time it takes and the hardware it needs:
 - Commands for the winning plan, the losing plan, the losing plan with the tested rule off, and the shortcut, as they apply:
-- Links to two videos, a win and a loss:
+- Links to two videos, a win and a loss (for basic manipulation, a win and the shortcut):
 - What was checked in the original game, and what is not verified yet:
 
 ## Checks

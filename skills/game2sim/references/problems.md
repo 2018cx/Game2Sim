@@ -10,6 +10,7 @@ Find the symptom, look at the likely causes in this order, and repair one thing 
 | The same failure at the same spot, with different random errors | This is a fault of the script and says nothing about the level. Read what the hand did there |
 | The losing plan wins too | The goal is too low, or the level has an easier way. Add up what can be had without the ability |
 | The losing plan still loses with the rule off | It drops things, gets blocked, or runs out of time. Its handling differs from the winning plan |
+| The shortcut fails, and you do not know why | Play it with the rule that should stop it switched off. If it still fails, the script is clumsy, and nobody knows yet whether the level can be cheated |
 | A win with nothing delivered | Success is decided before the last event. Decide it from what is left at the very end |
 | Harder levels show higher average scores | Points for parts of the goal. Show the wins next to the score |
 | Two runs with one seed differ | A random draw without the seed, a clock, threads, or physics on the GPU. Compare the two traces, and find the first line that differs |
@@ -19,7 +20,7 @@ Find the symptom, look at the likely causes in this order, and repair one thing 
 
 | Symptom | Look at |
 |---|---|
-| Objects slide out while driving | Jumps in the commanded speed, then friction of the finger pads, then the shape of the grip |
+| Objects slide out while driving | Jumps in the commanded speed, then friction of the finger pads, then the shape of the grip. In MuJoCo, first look for fingers that are not coupled and for soft contacts, see [physics.md](physics.md) |
 | Fingers sink into the object | Too much force. Raise the friction, not the force |
 | An object swings or tips when it is put down | It is held at a round or flared part. Give it two flat sides |
 | Objects break when they are put down | The hand opens above the surface. Go down until contact, a little below the computed height |
@@ -27,6 +28,8 @@ Find the symptom, look at the likely causes in this order, and repair one thing 
 | Many grasps are "not reachable" | A two-finger hand looks the same after half a turn. Take the angle that is closer to the current one |
 | The robot turns and hits the door frame | The path was planned for the base alone. Plan with the arm and the load |
 | The robot stops in free space | It lags behind its command in corners and takes this for an obstacle. Slow down in corners |
+| The robot or a character walks around the building to reach something | The goal lies inside furniture, and the nearest free point is behind the wall. Plan to a place to stand |
+| Two bodies stand in front of each other, and nothing happens | Neither plans around the other, or both wait for the other. Say who goes first |
 
 ## Contact and detectors
 

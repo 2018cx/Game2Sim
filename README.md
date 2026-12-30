@@ -26,7 +26,7 @@ Robot-use agents act in the physical world through a robot, as computer-use agen
 
 ## One procedure, many environments
 
-New games bring their own goals and rules. New levels bring new difficulties. New layouts come from a random seed, and these are some of them for one level of our first example. On the [project page](https://primorlee.github.io/Game2Sim/#long) you can also watch a run of 258 tool calls through the eyes of the robot.
+New games bring their own goals and rules. New levels bring new difficulties. New layouts come from a random seed, and these are some of them for one level of our first example. The [project page](https://primorlee.github.io/Game2Sim/) opens with a short film of five levels through the eyes of the robot. It also has [one whole run](https://primorlee.github.io/Game2Sim/#long), in which a script makes 258 tool calls.
 
 <p align="center">
   <a href="https://primorlee.github.io/Game2Sim/#scale"><img src="https://primorlee.github.io/Game2Sim/media/v4-wall.webp" width="100%" alt="Dozens of house plans seen from above, each with its own rooms and furniture"></a>
@@ -43,9 +43,9 @@ One game is built and two are next. The other 50 are waiting in the [catalog](CA
 1. **Claim.** Pick a game, or bring your own, and [propose the one part of it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) that you want to build. We aim to answer within a week.
 2. **Build.** The Skill leads you and your AI assistant from the rules of the game to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request. One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md).
-4. **Merge.** The task joins the repository with your names on it, and its authors are considered for the next version of the paper.
+4. **Merge.** The task joins the repository with your names on it. If the next version of the paper uses it, its authors are reviewed for co-authorship.
 
-The [contribution guide](CONTRIBUTING.md) goes through every step. New to this? Take one of the [two starter ideas](STARTER_IDEAS.md).
+The [contribution guide](CONTRIBUTING.md) goes through every step. If this is new to you, start with one of the [two starter ideas](STARTER_IDEAS.md).
 
 ## Use the Game2Sim Skill
 
@@ -56,11 +56,11 @@ git clone https://github.com/primorLee/Game2Sim.git
 cd Game2Sim
 ```
 
-Then say what you want to build:
+If you want to contribute a task, clone your own fork, as the [contribution guide](CONTRIBUTING.md) shows. Then say what you want to build:
 
 > Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**.
 
-It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. They cover the first four of the six steps in the paper, from the rules to the validation. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
+It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
 
 To use it in another project, copy the folder `skills/game2sim` to `.claude/skills/` for Claude Code or to `.agents/skills/` for Codex.
 
@@ -71,7 +71,7 @@ python skills/game2sim/scripts/run_trials.py examples/parcels-toy --replay
 python skills/game2sim/scripts/check_task.py examples/parcels-toy
 ```
 
-On Ubuntu, write `python3`.
+On Ubuntu and macOS, write `python3`.
 
 ## What is in the repository
 

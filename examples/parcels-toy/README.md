@@ -20,9 +20,9 @@ This folder shows what a finished task looks like, and it runs on any computer i
 ## Environment
 
 - Simulator: none. `env/world.py` moves a point, and Python 3.9 or later is all it needs
-- Robot: a point that moves at 1 m/s and takes 1 s to pick up or put down
+- Robot: a point that moves at 1 m/s and takes 2 s to pick up a parcel and 2 s to set it down
 - What a policy sees and controls: the plans read the true positions and set the next one
-- Your own policy: add a function to [policies/plans.py](policies/plans.py) and name it in `task.json`
+- Your own policy: add a function to [policies/plans.py](policies/plans.py) that takes the world and yields once per step, like `nothing`, which never moves. `python skills/game2sim/scripts/run_trials.py examples/parcels-toy --try nothing` plays it and leaves the results alone
 - Start and seeds: a seed places both parcels. Seeds 0 to 15 are reported, and 16 to 159 set the time limit
 - What is simplified: everything. A parcel cannot slip, tip, or break
 
