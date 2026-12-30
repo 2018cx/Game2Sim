@@ -1,0 +1,14 @@
+{
+  "id": "parcels-toy",
+  "game": "none, a worked example",
+  "part": "Load two parcels before a deadline",
+  "ability": "Time pressure",
+  "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
+  "simulator": "none, points on a flat floor",
+  "trial": "env.trial:run",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "plans": {"win": "short_way", "lose": "long_way", "shortcut": "drive_through"},
+  "tested_rule": "deadline",
+  "why_no_rule_off": "",
+  "prohibited_events": []
+}

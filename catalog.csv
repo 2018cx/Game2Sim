@@ -1,0 +1,54 @@
+id,game,ability,base,hand,robots,optional_multiplayer,tie,status
+probably-stolen,Probably Stolen,Time pressure,Wheeled,Gripper,1,no,yes,open
+cooking-simulator,Cooking Simulator,Time pressure,Wheeled,Gripper,1,no,no,open
+moles-world,Mole's World,Time pressure,Wheeled,Gripper,1,no,no,open
+shawarma-legend,Shawarma Legend,Time pressure,Wheeled,Dexterous,1,no,no,open
+overcooked-2,Overcooked! 2,Time pressure,Wheeled,Gripper,2+,no,no,open
+papas-burgeria,Papa's Burgeria,Time pressure,Wheeled,Gripper,1,no,no,open
+moving-out-2,Moving Out 2,Time pressure,Wheeled,Gripper,1,yes,no,open
+supermarket-simulator,Supermarket Simulator,Time pressure,Wheeled,Gripper,1,no,yes,open
+stardew-valley,Stardew Valley,Time pressure,Wheeled,Gripper,1,yes,no,open
+dont-starve-together,Don't Starve Together,Time pressure,Wheeled,Gripper,1,yes,yes,open
+7-days-to-die,7 Days to Die,Time pressure,Wheeled,Gripper,1,yes,no,open
+qq-farm,QQ Farm,Time pressure,Wheeled,Gripper,1,no,yes,open
+dying-light-2,Dying Light 2,Time pressure,Humanoid,Gripper,1,yes,no,open
+catch-the-goose,Catch the Goose,Thinking ahead,Wheeled,Gripper,1,no,no,open
+rob-run,ROB RUN,Awareness of others,Wheeled,Gripper,1,no,no,open
+left-4-dead-2,Left 4 Dead 2,Awareness of others,Wheeled,Gripper,1,yes,no,open
+payday-2,PAYDAY 2,Awareness of others,Wheeled,Gripper,1,yes,no,open
+untitled-goose-game,Untitled Goose Game,Awareness of others,Wheeled,Gripper,1,yes,yes,open
+lethal-company,Lethal Company,Awareness of others,Wheeled,Gripper,1,yes,no,open
+deep-rock-galactic,Deep Rock Galactic,Awareness of others,Wheeled,Gripper,1,yes,no,open
+fall-guys,Fall Guys,Awareness of others,Wheeled,Gripper,1,yes,no,open
+party-animals,Party Animals,Awareness of others,Wheeled,Gripper,1,yes,no,open
+rust,Rust,Awareness of others,Wheeled,Gripper,1,yes,no,open
+project-zomboid,Project Zomboid,Awareness of others,Wheeled,Gripper,1,yes,no,open
+dayz,DayZ,Awareness of others,Wheeled,Gripper,1,yes,no,open
+ark-survival-ascended,ARK: Survival Ascended,Awareness of others,Wheeled,Gripper,1,yes,yes,open
+sons-of-the-forest,Sons of the Forest,Awareness of others,Wheeled,Gripper,1,yes,no,open
+phasmophobia,Phasmophobia,Awareness of others,Wheeled,Gripper,1,yes,no,open
+surgeon-simulator,Surgeon Simulator,Careful handling,Wheeled,Dexterous,1,no,no,open
+repo,R.E.P.O.,Careful handling,Wheeled,Gripper,1,yes,no,built
+death-stranding,Death Stranding,Careful handling,Humanoid,Gripper,1,no,no,open
+peak,PEAK,Careful handling,Humanoid,Gripper,1,yes,no,open
+it-takes-two,It Takes Two,Cooperation,Humanoid,Gripper,2+,no,no,core team
+fireboy-watergirl,Fireboy and Watergirl,Cooperation,Wheeled,Gripper,2+,no,no,open
+a-way-out,A Way Out,Cooperation,Humanoid,Gripper,2+,no,no,open
+terraria,Terraria,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+palworld,Palworld,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+valheim,Valheim,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+minecraft,Minecraft,Long-horizon planning,Wheeled,Gripper,1,yes,no,core team
+animal-crossing,Animal Crossing: New Horizons,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+factorio,Factorio,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+satisfactory,Satisfactory,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
+car-mechanic-simulator-2021,Car Mechanic Simulator 2021,Understanding mechanisms,Wheeled,Dexterous,1,no,no,open
+pc-building-simulator,PC Building Simulator,Understanding mechanisms,Wheeled,Dexterous,1,no,no,open
+unpacking,Unpacking,Understanding mechanisms,Wheeled,Gripper,1,no,yes,open
+a-little-to-the-left,A Little to the Left,Understanding mechanisms,Wheeled,Gripper,1,no,no,open
+human-fall-flat,Human Fall Flat,Understanding mechanisms,Humanoid,Gripper,1,yes,no,open
+zelda-totk,Zelda: Tears of the Kingdom,Understanding mechanisms,Wheeled,Gripper,1,no,no,open
+moon-sweepers,Moon Sweepers,Basic manipulation,Wheeled,Gripper,1,no,no,open
+powerwash-simulator,PowerWash Simulator,Basic manipulation,Wheeled,Gripper,1,yes,no,open
+house-flipper-2,House Flipper 2,Basic manipulation,Wheeled,Gripper,1,no,no,open
+job-simulator,Job Simulator,Basic manipulation,Wheeled,Gripper,1,no,no,open
+hay-day,Hay Day,Basic manipulation,Wheeled,Gripper,1,no,no,open

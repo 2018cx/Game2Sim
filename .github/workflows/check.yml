@@ -1,0 +1,26 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scripts of the skill
+        run: python -m unittest discover tests
+      - name: Worked example and task folders
+        run: |
+          failed=0
+          for card in examples/*/task.json tasks/*/task.json; do
+            [ -e "$card" ] || continue
+            python skills/game2sim/scripts/check_task.py "$(dirname "$card")" || failed=1
+            echo
+          done
+          exit $failed

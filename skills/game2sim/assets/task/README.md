@@ -1,0 +1,47 @@
+# @GAME@: TODO title
+
+TODO: one paragraph. What the robot does, what makes it hard, and what a high score means.
+
+## Task
+
+- Task ID: `@ID@`
+- Proposal: TODO link to the issue
+- Contributors and roles: TODO
+- Ability: @ABILITY@
+- Decision being tested: TODO one sentence
+- Changes to the rules of the game: TODO, or see [RULES.md](RULES.md)
+
+## Environment
+
+- Simulator and version, hardware, dependencies: TODO
+- Robot: @BASE@ base, @HAND@, @ROBOTS@ in total. TODO model, and the reason if it differs from the catalog
+- What the policy sees: TODO
+- What the policy controls: TODO, with units and rate
+- Start and seeds: TODO what a seed changes
+- What is simplified: TODO every place where the simulation cuts a corner
+
+## Run it
+
+```bash
+TODO install
+TODO one reset, to see that it works
+python skills/game2sim/scripts/run_trials.py tasks/@ID@
+python skills/game2sim/scripts/check_task.py tasks/@ID@
+```
+
+## Results
+
+<!-- results -->
+<!-- /results -->
+
+- Demo, with a failure in it: TODO link
+- What was checked in the original game, and what only in simulation: TODO
+- Checks that do not apply, and why: TODO
+
+## Work record
+
+- Human hours: TODO
+- What an AI assistant did, and who verified it: TODO
+- Attempts that failed, and what fixed them: TODO
+- Help from the core team: TODO
+- Known limits: TODO

@@ -1,0 +1,60 @@
+# Step 8: Report and submission
+
+## Record while playing, film later
+
+Write the full state to a file during every trial: all poses, all joints, camera angles, what is held, contacts, the score, each event, and the action in progress. 20 rows per second are enough, and 100 for slow motion. Write the file also when a trial breaks down.
+
+Films, maps, and nearly every search for a fault then come from this file. You can choose the camera afterward, render on another machine, and repeat a picture without playing again.
+
+## The recordings
+
+A submission has two videos.
+
+| | What it shows |
+|---|---|
+| A win | One whole trial, from the kind of view that a player of the game has |
+| A loss | A trial that ends by the rule you test, with the moment at which it is decided |
+
+- Take real trials from the table, and name the plan and the seed in the picture or the file name.
+- Show at least one accident if the task has any. A video without a mistake does not show that the rules work.
+- Speed up the long ways. Go back to normal speed two seconds before anything that matters, and write the factor on the screen.
+- Try the whole chain on five seconds first: play, render, cut, label. Then start the long render.
+- Take a sheet of 24 pictures out of the finished file. Check every number on the screen against the table.
+- Say what is simulated and what is only drawn, such as sparks, smoke, or splinters.
+
+Put files over 10 MB on a video site or into a release, and link them.
+
+## The README
+
+The template asks for everything a reviewer needs. Write it for someone who has never seen the game.
+
+- Start with the task in three sentences: what the robot does, how it wins, and why it is hard.
+- Let the script fill in the results table. Never type a number that a file already has.
+- **Keep, change, leave out.** One table with every difference from the game and the reason.
+- **What is simplified.** List what cannot slip, tip, break, or spill, and what is only drawn. Name every ideal part, such as a base that cannot tip.
+- **What was not tested.** The usual ones are a comparison with the original game, a learned policy, and a real robot. One honest line each is enough.
+
+Do not write that a plan wins in the original game unless you played it there. Do not call a difficulty the same as in the game unless you compared it.
+
+## Before the pull request
+
+1. Clone the repository into a new folder, and follow your own README word by word.
+2. Run a replay of a few trials, then the checker with `--strict`:
+
+```bash
+python SKILL/scripts/run_trials.py tasks/<task-id> --replay --seeds 0-2
+python SKILL/scripts/check_task.py tasks/<task-id> --strict
+```
+
+3. Search the folder for names of machines, paths, tokens, and mail addresses. The checker finds the common ones.
+4. Look at every picture and video once more. Paths and names also show up in window titles.
+5. Fill in the pull request template. Name the reviewer's fastest way to repeat one row of the table, with the time it takes and the hardware it needs.
+
+Open it as a draft. The two reviewers work with [REVIEW.md](https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md), so read it before they do.
+
+## Done when
+
+- [ ] A person who has never seen the task can reset it and repeat one row of the table.
+- [ ] Every number in the README comes from a file in the folder.
+- [ ] The simplified parts and the untested claims are listed.
+- [ ] `check_task.py --strict` reports no problem.

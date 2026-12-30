@@ -1,0 +1,69 @@
+# Step 2: The robot
+
+## Take the simplest one that can do the work
+
+| Choice | Question | Answer |
+|---|---|---|
+| Base | Flatten every obstacle that a wheeled robot cannot pass. How much of the work is left? | Most of it: wheeled base. Little, because climbing, stepping over, or balancing is the work: humanoid |
+| Hand | Is a firm grip enough? | Yes: gripper. No, because something has to be turned in the hand, soft material pinched, or fingers used one by one: dexterous hand |
+| Number | Can one body get through? | Yes: one robot. No, whatever it does: several |
+
+A multiplayer version of the same game is another task with more robots. It tests cooperation only if one robot alone cannot finish.
+
+A more capable robot gives a different task. If you take one, say why.
+
+## Use a robot that exists
+
+- Start from a model with real limits for torque, speed, payload, and grip width. Compare them with the data sheet. Ready-made settings can be far too strong: in Isaac Lab 2.3.2 the arm joints of the Unitree G1 may use 300 Nm, while [Isaac Lab-Arena](https://github.com/isaac-sim/IsaacLab-Arena/tree/release/0.1.1) sets 25 Nm for the same robot.
+- A base that slides along two axes and turns, without rolling wheels, is a common simplification. It is fine if you say so and limit its force and speed.
+- Turn on contact between the robot and everything else, between the arm and its own body, between two arms, and between robots.
+- A humanoid that has to walk and work needs a controller for its legs. Test walking, standing under load, and the hardest arm movement before you design a level around it. Have a wheeled robot ready as the way back.
+
+## Measure before you design
+
+Do this in an empty scene. The numbers decide the sizes, the weights, and the times of the level.
+
+| Measure | Compare with |
+|---|---|
+| Grip: finger force × friction × number of fingers | Weight × 9.81, with a reserve of at least two for jerks and turns |
+| Push: force of the base | Force needed to roll or slide the heaviest object, measured |
+| Reach: at the floor, at table height, on the highest shelf | Where the objects lie, with the base standing where it can stand |
+| Grip width | The narrowest side of every object |
+| Width of the robot with its load, and the space it needs to turn | Every door and passage |
+| Speed, free and with a load | Distances of the level |
+| Time for one grasp, one placement, one blow, one door | The time factor of step 3, and the time limit |
+
+If something is too heavy to lift, it can often stay in the game as a different kind of work: push it on casters, roll it, tip it, or use a cart or a lever.
+
+## What the robot sees
+
+It gets what a player could see. The main camera takes the view of the game.
+
+| Give | Do not give |
+|---|---|
+| Pictures from its own cameras | Exact positions of objects |
+| Its own joints, speed, and position | Whether its grip holds, or what touches what |
+| What the screen of the game shows, such as clock, score, map, or health | Anything behind a wall |
+| The instruction of the level | The seed, the timetable of a character, or the way to solve it |
+
+- The clock runs while the policy thinks. If you stop it, say so next to the results.
+- Your own validation plans may read the true state. They show that the level can be won. Say in the report that they do.
+- Look through each camera at every angle of the head and with something in the hand. Parts of the robot often hide the work.
+- Fill the numbers in the instruction from the scene by code. A door width typed by hand will be wrong after the next change.
+
+## What the robot controls
+
+Write down the units, the limits, and the rate. For a learned policy, this is usually the movement of the base and the hand, or joint targets, some ten times per second. For a language model, offer a few actions that take time and can fail, such as driving to a point it picked in the picture or closing the gripper there. An action reports what a person would notice, and the model has to look for itself whether it worked.
+
+## Several robots
+
+- Keep the roles of the game. Give each robot its own role or tool, and forbid swapping them. Write down whether one policy drives all of them.
+- Let one robot try the level alone. Then let it try with the tools of both. The level is stronger if it still fails, because its body cannot be in two places or cannot apply the force.
+- Try a fast single robot. If it can start a machine and still run through, the time in between is too long.
+
+## Done when
+
+- [ ] The table of measurements is filled in.
+- [ ] The robot can reach, hold, and carry every kind of object in an empty scene.
+- [ ] What it sees and what it controls is written in `README.md`.
+- [ ] The one-page brief is ready. **Show it and wait for a yes.**

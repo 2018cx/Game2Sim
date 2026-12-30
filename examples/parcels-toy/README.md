@@ -1,0 +1,46 @@
+# Worked example: load two parcels before a deadline
+
+This folder shows what a finished task looks like, and it runs on any computer in a few seconds. It has no physics, so it is no benchmark. A real task puts a simulator in place of `env/world.py` and a robot that has to grip and carry in place of the moving point.
+
+## Read it in this order
+
+1. [RULES.md](RULES.md) holds every rule, its number, and where the number comes from.
+2. [env/rules.py](env/rules.py) is the same in code. It knows nothing about a robot or a scene.
+3. [env/detect.py](env/detect.py) turns motion into events, such as "this parcel lies still inside the area".
+4. [env/trial.py](env/trial.py) plays one trial and reports it.
+5. [policies/plans.py](policies/plans.py) holds a winning plan, a losing plan, and a shortcut. They share the same skills and differ in one decision.
+6. [task.json](task.json) tells the scripts which plan is which.
+
+## Task
+
+- Ability: time pressure
+- Decision being tested: which way to take with a parcel
+- Changes to the rules of the game: there is no game behind it, see [RULES.md](RULES.md)
+
+## Run it
+
+From the root of the repository:
+
+```bash
+python skills/game2sim/scripts/run_trials.py examples/parcels-toy
+python skills/game2sim/scripts/check_task.py examples/parcels-toy
+```
+
+A third script looks at many layouts without playing them. It finds that all 160 can be won in time, and it names the most typical ones:
+
+```bash
+python skills/game2sim/scripts/scan_layouts.py examples/parcels-toy --seeds 0-159
+```
+
+## Results
+
+<!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `short_way` | 16/16 | 0 | 31.03 | 2 |  |
+| Losing plan | `long_way` | 0/16 | 16 | 38 | 1 |  |
+| Losing plan, tested rule off | `long_way` | 16/16 | 0 | 44.64 | 2 |  |
+| Shortcut | `drive_through` | 0/16 | 16 | 38 | 0 |  |
+<!-- /results -->
+
+The losing plan times out on every seed. With the deadline off, it completes every seed, so the deadline is what makes it lose. The shortcut crosses the loading area with each parcel and scores nothing, because a parcel has to lie still.

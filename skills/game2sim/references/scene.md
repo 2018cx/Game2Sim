@@ -1,0 +1,60 @@
+# Step 4: The scene
+
+Build the scene twice. First from plain boxes, until the three checks pass. Then make it look real, without moving anything that can be touched.
+
+## The layout
+
+- **Build it from code.** Every random choice comes from the seed, so the same seed gives the same scene on every machine.
+- **Give the generator a small place to work in**, such as a grid of rooms with doorways, a shelf with slots, or a street with lots. Let it fail with a clear message when a plan does not fit, and try the next draw.
+- **Place an object only where the robot can get it.** For each spot, look for a free place to stand from which the whole reach works, with the height of the object included.
+- **Check many scenes by program**, at the smallest and at the largest setting: every object can be reached, every way is wide enough, nothing overlaps, and there is a way back from every place. Do this again whenever the generator changes, and compare a few old seeds with their old scenes.
+- **Leave room for the arm.** A drawn-in arm still sticks out in front of the base. Doorways, aisles, and the space in front of a table have to fit the robot with its load.
+
+If a level needs one fixed layout, plan many and choose by measurement. See [scaling.md](scaling.md).
+
+## What is seen and what is touched
+
+Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and every result stays valid.
+
+- Build the contact shape from the same parts that are drawn. A table that is one solid block is an invisible wall for anyone who plays from pictures.
+- Keep the two close. Aim for 3 mm where fingers hold, and about 1 cm on other things that move. Furniture may differ by a few centimeters.
+- Test it with rays: send about a thousand random rays at each object and count those that hit the contact shape well before the visible one. This finds gaps that look open and are not.
+- Give the outer walls a solid that is much thicker than it looks, on the side nobody sees. Simulators push an object out of a thin wall by the shortest way, and that can be outside.
+- Decide what happens to an object that leaves the scene.
+
+## Objects made for the hand
+
+- One part of each object fits the hand: narrower than the opening of the gripper, with two upright and parallel sides, near the center of mass.
+- Leave room for the whole hand and wrist, not only for the fingers.
+- Set the mass yourself. Take it from the real thing, and keep it within the payload.
+- Let a script lift, carry, turn, and put back every object, and look at it after the release. Things that tip over or roll away need a flat foot.
+- Put the objects down at the start with no gap and no overlap, let the scene stand for some seconds, and check that nothing has moved.
+
+## The look
+
+Finish one spot first: one table, one corner, one machine. Look at it through the robot's own cameras, show it, and wait for a yes. Then do the rest in the same way.
+
+When a picture looks artificial, look for the reason in this order.
+
+1. **Light.** Turn the general brightness down to nothing. Keep only lights that have a visible source: lamps, windows, screens, fire.
+2. **Material.** Use scanned surfaces with their own roughness. A single flat color looks like plastic.
+3. **Shape.** Real things have thickness and soft edges. Sheet metal is 1 to 3 mm thick, boards 18 to 30 mm, and the edges are rounded.
+4. **Wear and mess.** Dust, scratches, crooked books, and things left lying around.
+
+A scene that must be dark still needs enough light for the cameras. Check with the picture that the policy gets.
+
+## Assets
+
+- Make them in code, or take them from sources that allow sharing. [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) give their files away under CC0.
+- Write each one into `ASSETS.md` on the day you add it, with source, author, and license.
+- Take nothing from the game: no models, textures, sounds, maps, or text. Do not rebuild its characters or its artwork either. A kitchen may be a kitchen, and it should be your kitchen.
+- Keep single files below 10 MB in the repository.
+
+## Done when
+
+- [ ] The same seed gives the same start, and other seeds give other starts.
+- [ ] A program has checked many layouts for reach, passages, overlap, and dead ends.
+- [ ] Nothing moves in the first seconds.
+- [ ] The robot can finish the level without touching a wall.
+- [ ] `ASSETS.md` lists everything that you did not make.
+- [ ] For the finished look: one spot was shown and approved before the rest was made, and the old trials still give the same numbers.

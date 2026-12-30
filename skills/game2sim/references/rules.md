@@ -1,0 +1,94 @@
+# Step 1: Rules and goal
+
+## Choose the part
+
+A part of a game suits a robot when all three answers are yes.
+
+| Question | Yes | No |
+|---|---|---|
+| If a person did it for real, would most of the time go to work with the hands, such as taking, carrying, cutting, assembling, wiping, or climbing? | Cooking, mining, loading a van | Fighting, driving, aiming, giving orders, playing cards |
+| Does it matter how well the work is done? | A dropped plate has to be made again | Cards win the same way however they lie on the table |
+| Is it still the same game without combat and without things nobody can do in reality? An action with a real counterpart may be replaced by it. | Building by remote control becomes building with tools | A puzzle that needs portals |
+
+A whole game may fail while a part of it passes. A good part has its own outcome, comes back often, or has a progress measure that the game keeps. In Minecraft, the way from empty hands to an iron pickaxe ends with an advancement of the game.
+
+Choose a part that also fits these:
+
+- One round takes minutes, so many trials can run.
+- It needs more than picking up and putting down. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
+- It keeps what the game is known for. Write down what a fan would miss, and choose another part if that is the best thing about the game.
+
+List every mechanic of the game that touches the part. Mark each one as kept, changed, or left out, with the reason. Do this now, because a part that has lost its hard side is hard to repair later.
+
+## Find the rules
+
+Go through the sources in this order. Note the link, the version of the game, and the date.
+
+1. Play it and measure. Count frames of a recording, and use an object of known size as a ruler.
+2. Pages and data that the developer publishes.
+3. The wiki of the game.
+4. Guides and videos.
+
+- Check every number that decides the outcome against a second source.
+- If two sources disagree, write down both, which one you took, and why.
+- If there is no source, measure it from a video or mark it as your own choice.
+- Do not unpack files of the game. If a site blocks automated reading, ask the person to open the page.
+
+Rules that nobody writes down are easy to miss. Look for these:
+
+- What happens at the limits, such as the smallest loss that counts, the highest score, or two events at the same moment
+- Whether the clock runs while a menu is open. In Minecraft it does.
+- What goes back by itself, how fast, and what stays after a failure
+- A short time without danger at the start or after a hit
+- What changes with more players
+- Which view the player has. It becomes the main camera of the robot and of the films.
+
+## Write each rule as an event and a change
+
+| Game | When this happens | This changes | Number in the game |
+|---|---|---|---|
+| Minecraft | A block of stone breaks under a wooden pickaxe | One cobblestone drops | 1.15 s of mining |
+| Minecraft | The same block breaks by hand | Nothing drops | 7.5 s of mining |
+| Minecraft | Eight cobblestones lie in a ring on the 3 × 3 grid | They become a furnace | 8 |
+| It Takes Two | The hammer hits the yellow button | The platform swings over the gap, then goes back unless a nail holds it | In no guide, so measure it from a video |
+| R.E.P.O. | An item is hit harder than it can take | It loses a part of its value | Differs between items |
+
+The event must be something that physics can cause and a detector can see. "The player crafts a tool" is no event. "Three planks and two sticks lie in the right cells" is one.
+
+Keep three kinds of numbers apart in the last columns of `RULES.md`: **source**, **measured**, **own choice**. If you change a number, keep both values and the reason. Changing the form of a rule needs the person's agreement.
+
+## Name the ability
+
+Ask which mistake leaves the player worse off. An action that occurs in a game is not yet what the game tests. Overcooked has chopping, but a slow team loses its orders, so it tests time pressure.
+
+| Ability | What goes wrong when it is missing | Losing plan | Winning plan |
+|---|---|---|---|
+| Time pressure | Orders expire, food spoils, customers leave | Handle one order at a time | Interleave several orders |
+| Thinking ahead | No single move is wrong, but in the end no move is left | Take whatever is in sight | Plan a few moves, then take |
+| Careful handling | Things are dented, spilled, or dropped, and it costs | Take the shortest way, grab and go | Secure the grasp, use a cart |
+| Awareness of others | Someone watches, chases, competes, or undoes the work | Act as if nobody were there | Wait for an opening |
+| Cooperation | One body cannot get through, whatever it does | One robot alone | Two robots together |
+| Long-horizon planning | Later steps need a tool, a key, or a device first | Do everything by hand | Make tools first |
+| Understanding mechanisms | The game does not say how, and trying at random fails | Head for the exit, try things one by one | Work out the mechanism, then act |
+| Basic manipulation | None of these. Working slowly is enough | Not needed | Finish the work |
+
+Take the most important one. Write the two plans as concrete sentences for this level, such as "carry both parcels straight to the van" and "walk around the house with each parcel".
+
+## Write the rules as code
+
+`env/rules.py` holds a class `Game`. Events go in through `happen()`, time goes in through `tick()`, and the state comes out. It imports no simulator.
+
+- One table `NUMBERS` with the value in the game, the value here, the unit, and the origin.
+- One table `RULES` with the rules that can be switched off. The second check in step 7 needs this.
+- Every event goes into the trace together with the score after it. Give each loss a reason in words.
+- One test per row of `RULES.md`.
+
+Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
+
+## Done when
+
+- [ ] Every rule has a number, a unit, and an origin.
+- [ ] Scoring, start, end, other characters, and forbidden actions are written down.
+- [ ] The ability and both plans are written as sentences.
+- [ ] The tests of the rules pass, and both plans end as they do in the game.
+- [ ] You wrote down what you could not find out.
