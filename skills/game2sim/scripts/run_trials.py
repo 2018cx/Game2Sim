@@ -2,6 +2,7 @@
 
     python run_trials.py tasks/<task-id>                       all conditions, all seeds of task.json
     python run_trials.py tasks/<task-id> --only win --seeds 0-3
+    python run_trials.py tasks/<task-id> --again               after a change of the code: play everything again
     python run_trials.py tasks/<task-id> --replay --seeds 0-2  play again and compare with the table
     python run_trials.py tasks/<task-id> --part 2/8            one share of the work, for one of 8 machines
     python run_trials.py tasks/<task-id> --merge               put the shares together
@@ -18,8 +19,8 @@ It plays one trial and returns a dictionary:
     events           a list of dictionaries, each with "t" (seconds) and "event" (a name)
     notes            anything worth knowing, or leave it out
 
-Trials that are already in the table are skipped, so a run that was stopped can go on.
-Needs Python 3.9 and nothing else.
+Trials that are already in the table are skipped, so a run that was stopped can go on. Runs side by side
+need --part, because every trial rewrites the whole table. Needs Python 3.9 or later and nothing else.
 """
 
 import argparse
@@ -47,7 +48,10 @@ def numbers(text):
 
 def commit_of(folder):
     git = lambda *words: subprocess.run(["git", "-C", str(folder), *words], capture_output=True, text=True)
-    head = git("rev-parse", "--short", "HEAD")
+    try:
+        head = git("rev-parse", "--short", "HEAD")
+    except OSError:  # git is not installed, as in many containers
+        return "no-git"
     if head.returncode:
         return "no-git"
     # results change with every trial, so they do not count as a change of the code
@@ -56,7 +60,7 @@ def commit_of(folder):
 
 
 def play(run, task, job, commit):
-    """One trial. Returns its row and its trace. A trial that breaks down has no result, so it is played again later."""
+    """One trial. Returns its row and its trace. A trial that crashes has no result, so it is played again later."""
     condition, plan, off, seed, trial = job
     row = dict.fromkeys(trials.FIELDS, "")
     row.update(task_id=task["id"], commit=commit, simulator_build=task.get("simulator", ""),
@@ -91,7 +95,7 @@ def compare(folder, old, row, trace):
         for at in range(max(len(before), len(now))):
             pair = [lines[at] if at < len(lines) else "nothing" for lines in (before, now)]
             if pair[0] != pair[1]:
-                differ.append(f"the traces part at event {at + 1}: was {pair[0]}, is {pair[1]}")
+                differ.append(f"the traces differ from event {at + 1} on: was {pair[0]}, is {pair[1]}")
                 break
     return differ
 
@@ -114,7 +118,10 @@ def main():
     table = results / "trials.csv"
     if asked.merge:
         parts = sorted(results.glob("trials.part-*.csv"))
-        rows = {(r["condition"], *trials.key(r)): r for path in [table, *parts] for r in trials.read_rows(path)}
+        rows = {}
+        for path in [table, *parts]:
+            for row in trials.read_rows(path):
+                trials.add(rows, row)
         trials.write_rows(table, rows.values())
         for path in parts:
             path.unlink()
@@ -129,13 +136,16 @@ def main():
         wanted = {name: wanted[name] for name in asked.only.split(",")}
     seeds = asked.seeds if asked.seeds is not None else task["seeds"]
     todo = [(c, plan, off, s, t) for s in seeds for t in range(asked.repeats) for c, (plan, off) in wanted.items()]
-    finished = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table) if not trials.crashed(r)}
+    played = lambda r: not trials.crashed(r) and r["plan"] == trials.conditions_of(task).get(r["condition"], [None])[0]
+    finished = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table) if played(r)}
     place_of = lambda job: (job[0], job[3], job[4])
     if asked.part:
         share, _, shares = asked.part.partition("/")
+        if not (share.isdecimal() and shares.isdecimal() and 1 <= int(share) <= int(shares)):
+            sys.exit("--part counts from 1, for example 1/8 to 8/8.")
         todo = todo[int(share) - 1 :: int(shares)]
         table = results / f"trials.part-{share}-of-{shares}.csv"
-        finished.update({(r["condition"], *trials.key(r)): r for r in trials.read_rows(table) if not trials.crashed(r)})
+        finished.update({(r["condition"], *trials.key(r)): r for r in trials.read_rows(table) if played(r)})
     if asked.replay:
         todo = [job for job in todo if place_of(job) in finished]
     elif not asked.again:
@@ -146,6 +156,9 @@ def main():
     run = getattr(importlib.import_module(place), name)
     commit = commit_of(folder)
     print(f"{task['id']}: {len(todo)} trials to play, code {commit}")
+    older = sorted({r["commit"] for r in finished.values()} - {commit})
+    if older and not asked.again and not asked.replay:
+        print(f"note     trials from code {', '.join(older)} are kept. If anything changed since then, play them again with --again")
 
     if asked.replay:
         changed = 0
@@ -161,19 +174,27 @@ def main():
 
     broken = 0
     (results / "traces").mkdir(parents=True, exist_ok=True)
-    for job in todo:
-        row, trace = play(run, task, job, commit)
-        if row["trace_ref"]:
-            (folder / row["trace_ref"]).write_text(trace, encoding="utf-8", newline="\n")
-        rows = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table)}
-        rows[place_of(job)] = row
-        trials.write_rows(table, rows.values())
-        broken += trials.crashed(row)
-        outcome = "broke down" if trials.crashed(row) else ("completed" if trials.yes(row["completed"]) else "not completed")
-        print(f"  {job[0]:14} seed {job[3]:<4} {outcome:14} score {trials.score(row):g}", flush=True)
+    lock = table.with_suffix(".lock")  # every trial rewrites the whole table, so two runs on one table lose rows
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        sys.exit(f"Another run is writing {table.name}. Runs side by side need --part. If none is going on, delete {lock}.")
+    try:
+        for job in todo:
+            row, trace = play(run, task, job, commit)
+            if row["trace_ref"]:
+                (folder / row["trace_ref"]).write_bytes(trace.encode("utf-8"))
+            rows = {(r["condition"], *trials.key(r)): r for r in trials.read_rows(table)}
+            trials.add(rows, row)
+            trials.write_rows(table, rows.values())
+            broken += trials.crashed(row)
+            outcome = "crashed" if trials.crashed(row) else ("completed" if trials.yes(row["completed"]) else "not completed")
+            print(f"  {job[0]:14} seed {job[3]:<4} {outcome:14} score {trials.score(row):g}", flush=True)
+    finally:
+        lock.unlink()
     print("\n" + trials.summary(trials.read_rows(table)))
     if broken:
-        sys.exit(f"\n{broken} trials broke down. Fix the cause and start this again to play only those.")
+        sys.exit(f"\n{broken} trials crashed. Results that were in the table before are still there. Fix the cause and start this again with the same options.")
 
 
 if __name__ == "__main__":

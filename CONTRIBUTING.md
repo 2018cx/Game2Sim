@@ -1,35 +1,98 @@
-# Submit one task
+# Contribute a task
 
-The [Game2Sim Skill](skills/game2sim/SKILL.md) leads you and your AI assistant through everything below.
+A contribution is one part of a video game, rebuilt as a robot task that others can run and check. The [Game2Sim Skill](skills/game2sim/SKILL.md) leads you and your AI assistant through all of it.
 
-## 1. Claim one interaction
+| Step | What you do | What we do |
+|---|---|---|
+| [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal | Confirm the scope and label it `claimed`. We aim to answer within a week |
+| [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
+| [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
+| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | Two reviews. We aim to start them within two weeks |
+| [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and review your work for the paper |
 
-Check the [catalog](CATALOG.md) and the [open issues](https://github.com/primorLee/Game2Sim/issues). Then open an issue with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md). Propose one interaction that can be tested, the evidence for its original rule, the robot, and a way to fail.
+## Before you start
 
-An accepted scope covers one interaction. Other teams can propose different questions about the same game. A maintainer records the scope, the lead, the date, and the next milestone in the issue and labels it `claimed`. Wait for that before you invest in a full implementation. If a claimed issue has no update for two weeks, we ask the lead and then open it to others again.
+- **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card. Use the simulator you know, as long as a reviewer can install it for free.
+- **Training.** You do not have to train a policy. Scripted plans are enough.
+- **The game.** You have to know how it plays, from your own copy or from recordings.
+- **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
+- **Questions.** [Open an issue](https://github.com/primorLee/Game2Sim/issues/new). It does not have to be a proposal.
 
-## 2. Make a small task that runs
+## 1. Claim one part of a game
 
-Use a directory named `tasks/<task-id>/`. The ID is the catalog ID and the part you build, such as `powerwash-simulator-panel`. Include the files below, with working commands for your simulator. The script `skills/game2sim/scripts/new_task.py` creates all of them.
+Check the [catalog](CATALOG.md) and the [open issues](https://github.com/primorLee/Game2Sim/issues). Then do steps 1 and 2 of the Skill. They need no confirmation, and they end with a one-page brief: the part, its rules with sources, the robot, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
+
+A maintainer confirms the scope, records the lead and the next milestone in the issue, and labels it `claimed`. Go on with step 3 of the Skill after that.
+
+- A claim covers one part. Other teams can claim other parts of the same game.
+- If two teams propose the same part, the first complete proposal gets it.
+- Post a short update in the issue every two weeks. If none comes, we ask, and one week later the part is open again. Time in which you wait for us does not count.
+- Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, even if another team has claimed it.
+
+## 2. Build the task
+
+Fork the repository on GitHub. Then create a branch and the task folder. The ID is the catalog ID and the part you build:
+
+```bash
+git clone https://github.com/<your-name>/Game2Sim.git
+cd Game2Sim
+git switch -c powerwash-simulator-panel
+python skills/game2sim/scripts/new_task.py powerwash-simulator-panel
+```
+
+The script creates `tasks/powerwash-simulator-panel/` from a template. Every `TODO` in it is something to fill in.
 
 | File or folder | Contents |
 |---|---|
-| `README.md` | The completed [task card](skills/game2sim/assets/task/README.md), with the commands to install, reset, and evaluate |
+| `README.md` | The task on one page, with the commands to install, reset, and evaluate, and links to two videos, a win and a loss |
 | `RULES.md` | Every rule with its original number, its source, your number, and the reason for any change |
-| `env/` | Environment code, configuration, and pinned dependencies |
-| `policies/` | Demonstration scripts and the controls that apply |
-| `tests/` | Checks for reset, score, success, prohibited actions, and termination |
-| `results/` | Trial records, references to logs, and a link to a short demo |
 | `ASSETS.md` | Origin, license, changes, and download instructions for every asset |
+| `NOTES.md` | What is done, what is open, and what failed, for the next person or assistant |
+| `task.json` | The plans, the seeds, and the tested rule, read by the scripts |
+| `env/` | Environment code, configuration, and pinned dependencies |
+| `policies/` | The winning plan, the losing plan, and the shortcut |
+| `tests/` | Tests for the rules, the detectors, and the reset. GitHub has Python and nothing else, so a test that needs your simulator has to skip itself there, as in the template |
+| `results/` | `trials.csv` and the trace of every trial |
 
-Record one row per trial in `results/trials.csv`. State the units, and keep the score of the game apart from any benchmark score you add. Keep credentials, proprietary binaries, and private data out of the repository.
+State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and everything that comes from the files of the game.
 
-## 3. Validate
+An AI assistant can help with the code, the tests, and the documentation. You choose the question, give the reason for every change to the rules, and check the evidence. Record the hours people worked, what the assistant did, the attempts that failed, and any help from the core team.
 
-Reproduce a success and inspect an attempt at a shortcut. To compare two strategies, keep the robot controller and the initial conditions fixed and vary one decision. Then remove the tested rule and replay the same seeds, when that makes sense. For basic manipulation, explain why a comparison or a removal does not apply. A timeout must be told apart from a loss under the rules of the game.
+## 3. Check it
 
-An AI assistant can help with the implementation, the tests, and the documentation. The team must own the research question, justify every change to the rules, and check the evidence. Record the human hours, the steps that needed help, the attempts that failed, and any direct help from the core team.
+```bash
+python skills/game2sim/scripts/run_trials.py tasks/powerwash-simulator-panel
+python skills/game2sim/scripts/check_task.py tasks/powerwash-simulator-panel --write
+```
 
-## 4. Request a review
+The checker looks at the files, the trial table, and the three checks of the Skill. All plans use one robot controller and the same seeds.
 
-Open a draft pull request against `main` as soon as a reviewer can reset your environment, and link the proposal. Read the [review criteria](REVIEW.md). After any material change, record a new commit and rerun the checks it affects. Keep a small set of logs that can be inspected, and point to a fixed download for large files. Read the [authorship policy](AUTHORSHIP.md) before your task goes into a release.
+1. The winning plan completes every trial, and the losing plan none. The two differ in one decision.
+2. With the tested rule switched off, the losing plan completes the trials it lost.
+3. The shortcut scores no more than the winning plan.
+
+Basic manipulation has no losing plan, so say why check 2 does not apply. Record a timeout separately from a loss under the rules of the game. After a change to the environment or to a plan, commit it and play the trials again with `--again`.
+
+## 4. Open a pull request
+
+Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
+
+When `check_task.py` reports no problem, mark the pull request as ready for review. A check that does not pass is no obstacle if the README names it and gives the reason. Files over 10 MB go into a release or an archive, with a link.
+
+One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md) and answer **accept**, **revise**, or **defer**, with reasons.
+
+## 5. After the merge
+
+Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, and version. You stay the contact for it. If something breaks later, we open an issue and ask you first.
+
+A merged task is ready for an authorship review at the next cutoff. The [authorship policy](AUTHORSHIP.md) says what counts and how we decide.
+
+## Then grow it
+
+One level that passes is enough for a merge. We are after many long environments, so go on from there:
+
+- **New layouts.** Let a random seed lay out the scene. Scan a hundred layouts, and play the winning plan on seeds that nobody used while building.
+- **New levels.** Add levels that are each hard in a new way.
+- **Longer rounds.** Let early decisions change what can be reached later.
+
+The page on [scaling](skills/game2sim/references/scaling.md) shows how.

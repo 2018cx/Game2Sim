@@ -17,8 +17,9 @@ TODO: one paragraph. What the robot does, what makes it hard, and what a high sc
 - Robot: @BASE@ base, @HAND@, @ROBOTS@ in total. TODO model, and the reason if it differs from the catalog
 - What the policy sees: TODO
 - What the policy controls: TODO, with units and rate
-- Start and seeds: TODO what a seed changes
-- What is simplified: TODO every place where the simulation cuts a corner
+- Start and seeds: TODO what a seed changes, and which seeds are for building, training, and testing
+- Your own policy: TODO how somebody connects another policy or an agent, what it gets in each step, and what it returns
+- What is simplified: TODO everything the simulation leaves out or makes easier
 
 ## Run it
 
@@ -34,7 +35,7 @@ python skills/game2sim/scripts/check_task.py tasks/@ID@
 <!-- results -->
 <!-- /results -->
 
-- Demo, with a failure in it: TODO link
+- Videos: TODO links to one trial that wins and one that loses
 - What was checked in the original game, and what only in simulation: TODO
 - Checks that do not apply, and why: TODO
 

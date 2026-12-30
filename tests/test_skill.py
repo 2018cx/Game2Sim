@@ -71,7 +71,7 @@ class Scripts(unittest.TestCase):
         self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: raise RuntimeError('the arm is stuck')")
         code, said = self.play()
         self.assertNotEqual(code, 0)
-        self.assertIn("4 trials broke down", said)
+        self.assertIn("4 trials crashed", said)
         self.assertIn("the arm is stuck", self.table())
         code, said = self.check()
         self.assertNotEqual(code, 0)
@@ -124,8 +124,35 @@ class Scripts(unittest.TestCase):
         (self.toy / "film.bin").write_bytes(b"0" * 11_000_000)
         code, said = self.check()
         self.assertNotEqual(code, 0)
-        for what in ("a path on someone's computer", "an email address", "a network address", "table.glb is not listed", "film.bin has 11 MB"):
+        for what in ("a path on someone's computer", "an email address", "a network address", "table.glb is not listed", "film.bin is 11 MB"):
             self.assertIn(what, said)
+
+    def test_results_of_older_code_are_found(self):
+        git = lambda *words: subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *words], cwd=self.toy, capture_output=True, check=True)
+        git("init", "-q")
+        git("add", ".")
+        git("commit", "-q", "-m", "first version")
+        self.play()
+        code, said = self.check("--write")
+        self.assertEqual(code, 0, said)
+        self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
+        said = self.check()[1]
+        self.assertIn("the code has changed since the trials of version", said)
+        self.assertIn("--again", self.play()[1], "the runner says that it keeps old trials")
+        self.change(plans={"win": "long_way", "lose": "long_way", "shortcut": "drive_through"})
+        self.assertIn("another plan than task.json for win", self.check()[1])
+
+    def test_two_runs_do_not_write_one_table(self):
+        (self.toy / "results").mkdir()
+        (self.toy / "results" / "trials.lock").touch()
+        code, said = self.play()
+        self.assertNotEqual(code, 0)
+        self.assertIn("Runs side by side need --part", said)
+
+    def test_a_missing_section_is_found(self):
+        self.swap("RULES.md", "## Kept, changed, left out", "## Other things")
+        self.play()
+        self.assertIn("RULES.md has no section 'Kept, changed, left out'", self.check("--write")[1])
 
     def test_a_scan_says_how_long_a_win_takes(self):
         code, said = call("scan_layouts.py", self.toy, "--seeds", "0-39")
@@ -158,6 +185,14 @@ class Scripts(unittest.TestCase):
         self.assertNotIn("the tests fail", said)
         self.assertNotEqual(call("new_task.py", "powerwash-simulator-panel", "--into", into)[0], 0, "it must not overwrite a folder")
         self.assertNotEqual(call("new_task.py", "Power Wash", "--into", into)[0], 0)
+
+    def test_a_game_that_is_not_in_the_catalog_gets_a_folder_too(self):
+        into = Path(self.place.name) / "tasks"
+        code, said = call("new_task.py", "powerwash-panel", "--into", into)
+        self.assertEqual(code, 0, said)
+        self.assertIn("Did you mean powerwash-simulator?", said)
+        card = json.loads((into / "powerwash-panel" / "task.json").read_text(encoding="utf-8"))
+        self.assertTrue(card["game"].startswith("TODO"))
 
 
 if __name__ == "__main__":

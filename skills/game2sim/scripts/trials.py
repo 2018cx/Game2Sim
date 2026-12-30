@@ -2,6 +2,7 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 
 FIELDS = [
@@ -18,7 +19,7 @@ CONDITIONS = {
 
 
 def load_task(folder):
-    """The task card for machines, `task.json`."""
+    """The settings of a task, `task.json`."""
     return json.loads((Path(folder) / "task.json").read_text(encoding="utf-8"))
 
 
@@ -48,12 +49,15 @@ def read_rows(path):
 def write_rows(path, rows):
     order = {name: at for at, name in enumerate(CONDITIONS)}
     rows = sorted(rows, key=lambda r: (order.get(r["condition"], 99), int(r["seed"]), int(r["trial"])))
+    more = dict.fromkeys(name for row in rows for name in row if name not in FIELDS)  # columns that somebody added
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as file:
-        table = csv.DictWriter(file, FIELDS, lineterminator="\n")
+    new = path.with_name(path.name + ".new")  # the old table stays until the new one is complete
+    with new.open("w", encoding="utf-8", errors="backslashreplace", newline="") as file:
+        table = csv.DictWriter(file, [*FIELDS, *more], lineterminator="\n")
         table.writeheader()
         table.writerows(rows)
+    os.replace(new, path)
 
 
 def yes(value):
@@ -61,8 +65,15 @@ def yes(value):
 
 
 def crashed(row):
-    """A trial that broke down is neither a win nor a loss."""
+    """A trial that crashed is neither a win nor a loss."""
     return str(row["completed"]).strip() == ""
+
+
+def add(rows, row):
+    """Puts a row into a table kept by place. A trial that crashed has no result, so it replaces none."""
+    place = (row["condition"], *key(row))
+    if place not in rows or not crashed(row):
+        rows[place] = row
 
 
 def score(row):
@@ -116,7 +127,7 @@ def endings(folder, rows):
         path = Path(folder) / row["trace_ref"]
         lines = path.read_text(encoding="utf-8").split("\n") if row["trace_ref"] and path.is_file() else []
         last = [line for line in lines if line.strip()][-1:]
-        what = json.loads(last[0])["event"] if last else ("no event" if row["trace_ref"] else "broke down")
+        what = json.loads(last[0])["event"] if last else ("no event" if row["trace_ref"] else "crashed")
         counts = out.setdefault(row["condition"], {})
         counts[what] = counts.get(what, 0) + 1
     return out

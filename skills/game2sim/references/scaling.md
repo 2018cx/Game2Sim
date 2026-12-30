@@ -1,13 +1,13 @@
 # From one level to many environments
 
-Start this when one level has passed the three checks. A level that nobody can win stays useless however many copies you make.
+Start this when one level has passed the three checks.
 
 ## Three ways to get more
 
 | Add | What is new | What it shows about a policy | What it costs you |
 |---|---|---|---|
 | Seeds | The layout, the objects, the start | Whether it learned the task or one room | Little, once the generator works |
-| Levels | One difficulty that no level had before | Whether it copes with a new situation under the same rules | A new piece of scene, with its own tests |
+| Levels | One difficulty that no level had before. More rooms and more objects are not a new difficulty | Whether it copes with a new situation under the same rules | A new piece of scene, with its own tests |
 | Games | Goals, rules, and plans | Whether it copes with other rules | The eight steps again. Detectors, robot skills, and tools carry over |
 
 Go in this order. Keep the code of the robot, the detectors, and the scripts apart from the code of the level, so that the next level and the next game can use them.
@@ -16,7 +16,7 @@ Go in this order. Keep the code of the robot, the detectors, and the scripts apa
 
 - **It may change** which rooms or places there are and how they connect, which objects lie where, their weight and value, where the robot starts, when another character sets off, and the light and the surfaces.
 - **It never changes** a rule or the decision that is tested. If a number has to follow from the layout, such as a quota or a time limit, compute it with one formula for all seeds.
-- **Give the generator a version number.** Raise it when an old seed gives another scene than before, and write it next to every result.
+- **Give the generator a version number.** Raise it when an old seed gives a different scene than before, and write it next to every result.
 
 ## Scan first, play later
 
@@ -30,7 +30,7 @@ A layout can be planned without physics and without pictures, so a program can l
 python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 ```
 
-The script lists the problems with their seeds, shows how far each number spreads, finds seeds that give the same layout, and names the layouts closest to the middle.
+The script lists the problems with their seeds, shows how far each number spreads, finds seeds that give the same layout, and names the layouts closest to the median.
 
 Look for problems that would make a trial worthless:
 
@@ -43,7 +43,7 @@ Look for problems that would make a trial worthless:
 
 ## Choose layouts by measurement
 
-If the benchmark needs one layout per level, take the one closest to the middle of a hundred or more. Do not play a few and keep the one that a plan wins. In our first example we planned 160 houses for each level, described each by six numbers, and took the one closest to the median.
+If the benchmark needs one layout per level, take the one closest to the median of a hundred or more. Do not play a few and keep the one that a plan wins. In our first example, R.E.P.O., we generated 160 houses for each of the first five levels, described each by six numbers, and took one near the median. The other five levels are built by hand.
 
 ## Play a sample
 
@@ -52,7 +52,7 @@ If the benchmark needs one layout per level, take the one closest to the middle 
 - Know what a clean result means. After 16 wins in 16 trials, the plan may still fail one layout in six. After 60 wins in 60, one in twenty. Both hold with 95% confidence.
 - Measure the time of one trial and multiply before you start. Run without pictures, with one process per share, see `--part` in `run_trials.py`.
 
-In our first example a script played 38 further houses, once with the cart and once without it, and won all 76 trials.
+In our first example a script played 38 further houses, once with a cart and once without one, and won all 76 trials.
 
 ## Keep the seeds apart
 

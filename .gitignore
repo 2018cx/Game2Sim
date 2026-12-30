@@ -3,4 +3,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
-results/trials.part-*.csv
+trials.part-*.csv
+trials*.lock
+trials*.csv.new

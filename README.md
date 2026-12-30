@@ -22,11 +22,11 @@
   <a href="https://primorlee.github.io/Game2Sim/"><img src="https://primorlee.github.io/Game2Sim/card.jpg" width="100%" alt="Screenshots of video games on the left, a robot pushing a piano in a simulator on the right"></a>
 </p>
 
-Robot-use agents need long tasks in many different worlds, and video games already have them. Game2Sim turns one game after another into a simulation environment. The game sets the task, and a robot has to do the work in a physics simulator. We sort 53 games by the main skill they test, describe six steps from a game to a benchmark, and work through a first example with ten levels adapted from R.E.P.O.
+Robot-use agents act in the physical world through a robot, as computer-use agents act through a screen. They need long tasks in many different worlds, and video games already have them. Game2Sim turns one game after another into a simulation environment. The game sets the task, and a robot does the work. We sort 53 games by the main ability they test, describe one procedure for turning a game into a benchmark, and work through a first example with ten levels adapted from R.E.P.O.
 
-## One game gives many environments
+## One procedure, many environments
 
-Each game brings its own goals and rules, and its levels add new difficulties. A random seed then lays out a new house. These are some of the houses for the fifth level of R.E.P.O. On the [project page](https://primorlee.github.io/Game2Sim/#scale) you can look at 800 of them and follow a run of 258 tool calls from start to end.
+New games bring their own goals and rules. New levels bring new difficulties. New layouts come from a random seed, and these are some of them for one level of our first example. On the [project page](https://primorlee.github.io/Game2Sim/#long) you can also watch a run of 258 tool calls through the eyes of the robot.
 
 <p align="center">
   <a href="https://primorlee.github.io/Game2Sim/#scale"><img src="https://primorlee.github.io/Game2Sim/media/v4-wall.webp" width="100%" alt="Dozens of house plans seen from above, each with its own rooms and furniture"></a>
@@ -36,20 +36,20 @@ Each game brings its own goals and rules, and its levels add new difficulties. A
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers worldwide to contribute new embodied simulation benchmarks to Game2Sim. Contributors whose work makes a substantial contribution to the paper will be considered for co-authorship. The [authorship policy](AUTHORSHIP.md) says what counts and how we decide.
+We invite researchers and developers to build tasks for Game2Sim. A substantial contribution to the paper is reviewed for co-authorship. The [authorship policy](AUTHORSHIP.md) says what counts and how we decide.
 
 One game is built and two are next. The other 50 are waiting in the [catalog](CATALOG.md).
 
-1. **Claim.** Pick a game, or bring your own, and [propose the one part of it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) that you want to build.
-2. **Build.** Start once we confirm the scope. The Skill leads you and your AI assistant from the rules of the game to a tested task.
-3. **Review.** One reviewer reruns your code. Another checks what the task measures. Both follow the [review criteria](REVIEW.md).
+1. **Claim.** Pick a game, or bring your own, and [propose the one part of it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) that you want to build. We aim to answer within a week.
+2. **Build.** The Skill leads you and your AI assistant from the rules of the game to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
+3. **Review.** Open a pull request. One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md).
 4. **Merge.** The task joins the repository with your names on it, and its authors are considered for the next version of the paper.
 
-New to this? Take one of the [two starter ideas](STARTER_IDEAS.md).
+The [contribution guide](CONTRIBUTING.md) goes through every step. New to this? Take one of the [two starter ideas](STARTER_IDEAS.md).
 
 ## Use the Game2Sim Skill
 
-The Skill works with Claude Code, Codex, and other assistants that read `SKILL.md` files. It fits any game mechanic, any robot, and any physics simulator. Get the repository and start your assistant in it:
+The Skill works with Claude Code, Codex, and other assistants that read `SKILL.md` files. It is written for any game, any robot, and any physics simulator. Get the repository and start your assistant in it:
 
 ```bash
 git clone https://github.com/primorLee/Game2Sim.git
@@ -58,18 +58,20 @@ cd Game2Sim
 
 Then say what you want to build:
 
-> Use the Game2Sim skill to turn **the timed loading of parcels** in **Moving Out 2** into a robot task in **Isaac Lab**.
+> Use the Game2Sim Skill to turn **the timed loading of furniture** in **Moving Out 2** into a robot task in **Isaac Lab**.
 
-It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
+It takes you through eight steps: the rules, the robot, the physical actions, an original scene, the scoring, the plans that should win and lose, the tests, and the pull request. They cover the first four of the six steps in the paper, from the rules to the validation. It stops three times to ask you. Then it helps you grow one level into many, with new layouts from random seeds and new levels with their own difficulties.
 
 To use it in another project, copy the folder `skills/game2sim` to `.claude/skills/` for Claude Code or to `.agents/skills/` for Codex.
 
-You can see what a finished folder looks like without any simulator. The [worked example](examples/parcels-toy) runs in seconds with Python alone:
+The [worked example](examples/parcels-toy) shows a finished task folder. It needs no simulator and runs in seconds with Python alone:
 
 ```bash
-python skills/game2sim/scripts/run_trials.py examples/parcels-toy --again
+python skills/game2sim/scripts/run_trials.py examples/parcels-toy --replay
 python skills/game2sim/scripts/check_task.py examples/parcels-toy
 ```
+
+On Ubuntu, write `python3`.
 
 ## What is in the repository
 
@@ -78,12 +80,12 @@ python skills/game2sim/scripts/check_task.py examples/parcels-toy
 | [`skills/game2sim/`](skills/game2sim) | The Skill, with its reference pages, scripts, and the template of a task folder |
 | [`tasks/`](tasks) | Accepted tasks. The first ones are on their way |
 | [`examples/parcels-toy/`](examples/parcels-toy) | A small worked example without a simulator |
-| [`CATALOG.md`](CATALOG.md) | 53 games, the ability each one tests, the robot we suggest, and who is working on it |
+| [`CATALOG.md`](CATALOG.md) | 53 games, with the ability each one tests, a part to start with, and the robot we suggest |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | From the claim to the pull request |
 | [`AUTHORSHIP.md`](AUTHORSHIP.md) | Credit and authorship |
 | [`REVIEW.md`](REVIEW.md) | What the two reviewers check |
 
-The code of the ten R.E.P.O. levels is not in the repository yet. It will go into `examples/repo/`.
+The code of the ten R.E.P.O. levels is not in the repository yet. It will go into `examples/repo/`. So far only scripts have played these levels, and their three checks are still to come.
 
 ## Citation
 
