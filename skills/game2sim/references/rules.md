@@ -7,18 +7,18 @@ A part of a game suits a robot when all three answers are yes.
 | Question | Yes | No |
 |---|---|---|
 | If a person did it for real, would most of the time go to work with the hands, such as taking, carrying, cutting, assembling, wiping, or climbing? | Cooking, mining, loading a van | Fighting, driving, aiming, giving orders, playing cards |
-| Does it matter how well the work is done? | A dropped plate has to be made again | Cards win the same way however they lie on the table |
+| Does it matter how well the work is done? | A dropped dish has to be cooked again | Cards win the same way however they lie on the table |
 | Is it still the same game without combat and without things nobody can do in reality? An action with a real counterpart may be replaced by it. | Building by remote control becomes building with tools | A puzzle that needs portals |
 
 A whole game may fail while a part of it passes. A good part has its own outcome, comes back often, or has a progress measure that the game keeps. In Minecraft, the way from empty hands to an iron pickaxe ends with an advancement of the game.
 
 Choose a part that also fits these:
 
-- One round takes minutes, so many trials can run.
+- One round takes minutes, so many trials can run, and early choices change what can be reached later.
 - It needs more than picking up and putting down. Look for tools, doors, levers, pouring, wiping, pushing, or holding something for a partner.
 - It keeps what the game is known for. Write down what a fan would miss, and choose another part if that is the best thing about the game.
 
-List every mechanic of the game that touches the part. Mark each one as kept, changed, or left out, with the reason. Do this now, because a part that has lost its hard side is hard to repair later.
+List every mechanic of the game that touches the part. Mark each one as kept, changed, or left out, with the reason. Put the list into `RULES.md`. Do this now, because a part that has lost what made it hard is difficult to fix later.
 
 ## Find the rules
 
@@ -37,11 +37,11 @@ Go through the sources in this order. Note the link, the version of the game, an
 Rules that nobody writes down are easy to miss. Look for these:
 
 - What happens at the limits, such as the smallest loss that counts, the highest score, or two events at the same moment
-- Whether the clock runs while a menu is open. In Minecraft it does.
-- What goes back by itself, how fast, and what stays after a failure
+- Whether the clock runs while a menu is open. In Minecraft it runs while the inventory or a crafting table is open, and stops in the pause menu of a world for one player.
+- What resets by itself and how fast, and what stays after a failure
 - A short time without danger at the start or after a hit
 - What changes with more players
-- Which view the player has. It becomes the main camera of the robot and of the films.
+- Which view the player has. It becomes the main camera of the robot and of the videos.
 
 ## Write each rule as an event and a change
 
@@ -50,16 +50,16 @@ Rules that nobody writes down are easy to miss. Look for these:
 | Minecraft | A block of stone breaks under a wooden pickaxe | One cobblestone drops | 1.15 s of mining |
 | Minecraft | The same block breaks by hand | Nothing drops | 7.5 s of mining |
 | Minecraft | Eight cobblestones lie in a ring on the 3 × 3 grid | They become a furnace | 8 |
-| It Takes Two | The hammer hits the yellow button | The platform swings over the gap, then goes back unless a nail holds it | In no guide, so measure it from a video |
+| It Takes Two | The hammer hits the yellow button | The platform swings over the gap, then goes back unless a nail holds it | No guide we found gives the time, so measure it from a video |
 | R.E.P.O. | An item is hit harder than it can take | It loses a part of its value | Differs between items |
 
-The event must be something that physics can cause and a detector can see. "The player crafts a tool" is no event. "Three planks and two sticks lie in the right cells" is one.
+The event must be something that physics can cause and a detector can see. "The player crafts a tool" is not an event. "Three planks and two sticks lie in the right cells" is one.
 
-Keep three kinds of numbers apart in the last columns of `RULES.md`: **source**, **measured**, **own choice**. If you change a number, keep both values and the reason. Changing the form of a rule needs the person's agreement.
+In the Source column of `RULES.md`, mark each number as **source**, **measured**, or **own choice**. If you change a number, keep both values and the reason. Ask the person before you change what a rule does.
 
 ## Name the ability
 
-Ask which mistake leaves the player worse off. An action that occurs in a game is not yet what the game tests. Overcooked has chopping, but a slow team loses its orders, so it tests time pressure.
+Ask which mistake leaves the player worse off. An action that occurs in a game is not always what the game tests. Overcooked has chopping, but a slow team loses its orders, so it tests time pressure.
 
 | Ability | What goes wrong when it is missing | Losing plan | Winning plan |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Ask which mistake leaves the player worse off. An action that occurs in a game i
 | Thinking ahead | No single move is wrong, but in the end no move is left | Take whatever is in sight | Plan a few moves, then take |
 | Careful handling | Things are dented, spilled, or dropped, and it costs | Take the shortest way, grab and go | Secure the grasp, use a cart |
 | Awareness of others | Someone watches, chases, competes, or undoes the work | Act as if nobody were there | Wait for an opening |
-| Cooperation | One body cannot get through, whatever it does | One robot alone | Two robots together |
+| Cooperation | One body cannot get through, whatever it does | Both go for the goal, and nobody holds or waits for the other | Two robots that help each other through |
 | Long-horizon planning | Later steps need a tool, a key, or a device first | Do everything by hand | Make tools first |
 | Understanding mechanisms | The game does not say how, and trying at random fails | Head for the exit, try things one by one | Work out the mechanism, then act |
 | Basic manipulation | None of these. Working slowly is enough | Not needed | Finish the work |
@@ -83,7 +83,9 @@ Take the most important one. Write the two plans as concrete sentences for this 
 - Every event goes into the trace together with the score after it. Give each loss a reason in words.
 - One test per row of `RULES.md`.
 
-Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
+Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, or the losing plan wins, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
+
+If no source gives the times, use your own for now, and play this again at the end of step 3 with the times you measured with the robot. If the plans need a map, write a small world of moving points in a file of its own, such as `env/flat.py`. Give the points the same skills as the robot, so that the same plans run on both. The scan of the layouts can use it too.
 
 ## Done when
 

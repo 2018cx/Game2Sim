@@ -1,30 +1,39 @@
 ---
 name: Propose a task
-about: Claim one part of a game, or propose a new one
+about: Claim one part of a game, or propose a new game
 title: "[Proposal] "
 labels: proposed
 ---
 
+<!-- Steps 1 and 2 of the Skill give you most of what this form asks for. Write "not decided yet" where you do not know. Short answers are fine. -->
+
 ## Task
 
-- Catalog ID, or a new game
-- The mechanic, and the evidence for its original rule
-- Primary ability, robot, and number of robots
-- One sentence that describes the decision being tested
-- When it counts as success, failure, and timeout
-- Existing issues you checked, and what makes this task different
+- Game, with its catalog ID if it has one:
+- The one part you want to build:
+- Main ability it tests:
+- The decision that a level should tell apart, in one sentence, or "none" for basic manipulation:
+- What makes it hard, and what you leave out of the game:
+- When it counts as success, as failure, and as a timeout:
+- How long one round takes, and what changes from seed to seed:
+
+## Rules and robot
+
+- The most important rules, with a source for each:
+- Robot, and number of robots:
+- Simulator and version, and the computer you have:
 
 ## Test plan
 
-- The demonstration you expect to succeed
-- The strategy it is compared with, and the rule that can be switched off, if they apply
-- A shortcut the robot might exploit
-- Assets you will make or may share, and where they come from
-- Simulator and version, hardware you need, and the date of the first demo
+- The winning plan:
+- The losing plan, and the rule that can be switched off, if they apply:
+- A shortcut you will try:
+- Assets you will make or reuse, with their sources and licenses:
 
 ## Team
 
-- Public handles, and who does what
-- Help you need from maintainers or other contributors
+- GitHub names, and who does what:
+- Date of the first video:
+- Help you need from us or from others:
 
-Please keep email addresses, consent forms, and personal contact details out of public issues.
+Please keep email addresses and other contact details out of public issues.

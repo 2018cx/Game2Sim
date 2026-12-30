@@ -5,6 +5,7 @@
 
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -15,10 +16,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "game2sim" / "scripts"
 TOY = ROOT / "examples" / "parcels-toy"
+sys.path.insert(0, str(SCRIPTS))
+
+import run_trials  # noqa: E402
+import trials  # noqa: E402
 
 
 def call(script, *words, cwd=ROOT):
-    done = subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+    # Python writes its cache on most computers, so it does here too
+    env = {name: value for name, value in os.environ.items() if name != "PYTHONDONTWRITEBYTECODE"}
+    done = subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8")
     return done.returncode, done.stdout + done.stderr
 
 
@@ -46,6 +53,9 @@ class Scripts(unittest.TestCase):
     def check(self, *words):
         return call("check_task.py", self.toy, "--no-tests", *words)
 
+    def git(self, *words):
+        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *words], cwd=self.toy, capture_output=True, check=True)
+
     def table(self):
         return (self.toy / "results" / "trials.csv").read_text(encoding="utf-8")
 
@@ -71,7 +81,7 @@ class Scripts(unittest.TestCase):
         self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: raise RuntimeError('the arm is stuck')")
         code, said = self.play()
         self.assertNotEqual(code, 0)
-        self.assertIn("4 trials broke down", said)
+        self.assertIn("4 trials crashed", said)
         self.assertIn("the arm is stuck", self.table())
         code, said = self.check()
         self.assertNotEqual(code, 0)
@@ -101,14 +111,119 @@ class Scripts(unittest.TestCase):
         self.play()
         self.assertIn("the same seed gives different starts", self.check()[1])
 
+    def test_a_folder_without_a_losing_plan_tests_or_traces_is_not_ready(self):
+        self.change(plans={"win": "short_way", "shortcut": "short_way"}, tested_rule=None)
+        self.play("--only", "win")
+        shutil.rmtree(self.toy / "results" / "traces")
+        shutil.rmtree(self.toy / "tests")
+        (self.toy / "tests").mkdir()
+        code, said = call("check_task.py", self.toy, "--write")
+        self.assertNotEqual(code, 0)
+        for what in ("names no plan for lose", "names one plan twice", "names no tested_rule", "3 traces are missing", "tests/ holds no file"):
+            self.assertIn(what, said)
+
+    def test_seeds_that_change_nothing_are_found(self):
+        self.swap("env/trial.py", "place.World(seed)", "place.World(0)")
+        self.play()
+        self.assertIn("every seed gives the same start", self.check("--write")[1])
+
+    def test_new_seeds_get_a_line_of_their_own_and_stay_out_of_the_checks(self):
+        self.play()
+        self.play("--only", "win", "--seeds", "100-103")
+        code, said = self.check("--write")
+        self.assertEqual(code, 0, said)
+        self.assertIn("| Winning plan | `short_way` | 3/3 |", said)
+        self.assertIn("| Winning plan, new seeds | `short_way` | 4/4 |", said)
+        self.assertEqual(said.count("PASS"), 3, said)
+        self.swap("env/rules.py", '"time_limit": (None, 38.0', '"time_limit": (None, 31.0')
+        self.assertIn("16 trials to play", self.play("--again")[1], "the new seeds are played again too")
+        self.assertRegex(self.check()[1], r"the winning plan fails on new seeds \d+")
+
+    def test_old_results_are_found_when_git_no_longer_knows_their_commit(self):
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.play()
+        self.check("--write")
+        self.git("add", ".")
+        self.git("commit", "-q", "--amend", "-m", "one commit with everything, as after a squash merge")
+        self.assertEqual(self.check()[0], 0)
+        self.change(prohibited_events=["placed"])
+        self.assertIn("the code has changed since the trials", self.check()[1])
+
+    def test_results_of_code_that_nobody_committed_are_followed_too(self):
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.swap("env/rules.py", '"time_limit": (None, 38.0', '"time_limit": (None, 39.0')
+        self.play()
+        self.assertIn("-changed", self.table())
+        self.check("--write")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "the version that was played")
+        self.assertEqual(self.check()[0], 0, "the code is the same, so the results count")
+        self.swap("env/rules.py", '"time_limit": (None, 39.0', '"time_limit": (None, 31.0')
+        self.assertIn("the code has changed since the trials", self.check()[1])
+
+    def test_a_filled_in_page_is_no_new_code(self):
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.swap("README.md", "## Results", "## What came out")
+        (self.toy / "NOTES.md").write_text("# Notes", encoding="utf-8")
+        self.play()
+        self.assertNotIn("-changed", self.table())
+        self.assertIn("nothing was played, because the table holds these trials already", self.play("--again")[1])
+
+    def test_an_old_share_does_not_replace_new_results(self):
+        for share in ("1/2", "2/2"):
+            self.play("--part", share)
+        self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
+        self.play()
+        new = self.table()
+        self.play("--merge")
+        self.assertEqual(self.table(), new)
+
+    def test_a_second_run_with_again_goes_on(self):
+        self.play("--repeats", "2")
+        self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
+        self.assertIn("8 trials to play", self.play("--again", "--seeds", "1")[1])
+        self.assertIn("16 trials to play", self.play("--again")[1])
+        self.assertNotIn("the code has changed", self.check()[1])
+
+    def test_any_plan_can_be_tried_without_a_trace_in_the_table(self):
+        code, said = self.play("--try", "nothing")
+        self.assertEqual(code, 0, said)
+        self.assertRegex(said, r"nothing +seed 0 +not completed +score 0, 38.0 s, last event: time is up")
+        self.assertRegex(self.play("--try", "long_way", "--off", "deadline", "--seeds", "100-101")[1], r"seed 101 +completed")
+        self.assertIn("no such rule", self.play("--try", "long_way", "--off", "dedline")[1])
+        self.assertFalse((self.toy / "results").exists())
+
+    def test_a_forbidden_way_to_the_full_score_fails_the_third_check(self):
+        row = lambda condition, **more: {**dict.fromkeys(trials.FIELDS, ""), "condition": condition, "seed": "0", "trial": "0", "completed": "1", "source_score": "1", **more}
+        third = lambda **more: trials.checks({"plans": {"win": "sweep", "shortcut": "spray"}}, [row("win"), row("shortcut", **more)])[2]
+        self.assertTrue(third()[1])
+        self.assertIn("it ties on seeds 0", third()[2][0])
+        self.assertFalse(third(prohibited_action="cleaned through the barrier")[1])
+        self.assertFalse(third(source_score="nan")[1])
+        self.assertTrue(third(prohibited_action="cleaned through the barrier", completed="0", source_score="0")[1], "it was tried and earned nothing")
+
+    def test_numbers_of_a_simulator_in_an_event_are_no_crash(self):
+        self.swap("env/trial.py", "LONGEST_S = 600.0", "class Number:\n    def tolist(self):\n        return 1.5\n\n\nLONGEST_S = 600.0")
+        self.swap("env/trial.py", "parcel=name)", "parcel=name, speed=Number())")
+        code, said = self.play("--only", "win", "--seeds", "0")
+        self.assertEqual(code, 0, said)
+        self.assertIn('"speed": 1.5', (self.toy / "results" / "traces" / "win-0-0.jsonl").read_text(encoding="utf-8"))
+
     def test_a_forbidden_action_is_found(self):
         self.change(prohibited_events=["placed"])
         self.play()
         said = self.check()[1]
         self.assertIn("the winning plan uses a prohibited action", said)
+        self.assertIn("prohibited action in lose_rule_off: placed, seeds 0, 1, 2", said)
 
     def test_basic_manipulation_needs_no_losing_plan(self):
-        self.change(plans={"win": "short_way", "shortcut": "drive_through"}, tested_rule=None, why_no_rule_off="working slowly is enough")
+        self.change(ability="Basic manipulation", plans={"win": "short_way", "shortcut": "drive_through"}, tested_rule=None, why_no_rule_off="working slowly is enough")
         self.play()
         code, said = self.check("--write")
         self.assertEqual(code, 0, said)
@@ -124,8 +239,73 @@ class Scripts(unittest.TestCase):
         (self.toy / "film.bin").write_bytes(b"0" * 11_000_000)
         code, said = self.check()
         self.assertNotEqual(code, 0)
-        for what in ("a path on someone's computer", "an email address", "a network address", "table.glb is not listed", "film.bin has 11 MB"):
+        for what in ("a path on someone's computer", "an email address", "a network address", "table.glb is not listed", "film.bin is 11 MB"):
             self.assertIn(what, said)
+
+    def test_every_file_that_somebody_made_has_to_be_listed(self):
+        self.play()
+        self.check("--write")
+        for name in ("env/robot/meshes/arm.stl", "env/robot/skin.webp", "env/song.mp3"):
+            (self.toy / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.toy / name).write_bytes(b"\0")
+        with (self.toy / "ASSETS.md").open("a", encoding="utf-8") as page:
+            page.write("\nBuilt by `python env/build.py`.\n\n| File or folder | What it is |\n|---|---|\n| `env/robot/` | The arm |\n")
+        said = self.check()[1]
+        self.assertIn("env/song.mp3 is not listed", said)
+        self.assertNotIn("arm.stl", said)
+        self.assertNotIn("skin.webp", said)
+
+    def test_versions_and_code_are_nothing_private(self):
+        self.play()
+        self.check("--write")
+        (self.toy / "notes.md").write_text("Isaac Sim 4.2.0.2, isaacsim-rl>=4.2.0.2, R@self.offset, git@github.com:you/Game2Sim.git", encoding="utf-8")
+        (self.toy / "recordings").mkdir()
+        (self.toy / "recordings" / "win-0.npz").write_bytes(b"\0" * 11_000_000)
+        code, said = self.check()
+        self.assertEqual(code, 0, said)
+        (self.toy / "run.log").write_text('WANDB_' + 'API_KEY = "0123456789"', encoding="utf-8")
+        self.assertIn("run.log:1 seems to hold a password", self.check()[1])
+
+    def test_the_tests_of_a_folder_are_counted(self):
+        self.play()
+        call("check_task.py", self.toy, "--write")
+        (self.toy / "tests" / "test_reset.py").write_text("import unittest\n\n\n@unittest.skip('needs a simulator')\nclass Reset(unittest.TestCase):\n    def test_reset(self):\n        pass\n", encoding="utf-8")
+        code, said = call("check_task.py", self.toy)
+        self.assertEqual(code, 0, said)
+        self.assertRegex(said, r"tests    Ran \d+ tests in [\d.]+s, OK \(skipped=1\)")
+        self.assertIn("some tests were skipped", said)
+
+    def test_results_of_older_code_are_found(self):
+        self.git("init", "-q")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.play()
+        code, said = self.check("--write")
+        self.assertEqual(code, 0, said)
+        self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
+        said = self.check()[1]
+        self.assertIn("the code has changed since the trials of version", said)
+        self.assertIn("--again", self.play()[1], "the runner says that it keeps old trials")
+        self.change(plans={"win": "long_way", "lose": "long_way", "shortcut": "drive_through"})
+        self.assertIn("another plan than task.json for win", self.check()[1])
+
+    def test_two_runs_do_not_write_one_table(self):
+        (self.toy / "results").mkdir()
+        lock = run_trials.hold(self.toy / "results" / "trials.lock")
+        code, said = self.play()
+        lock.close()
+        self.assertNotEqual(code, 0)
+        self.assertIn("Runs side by side need --part", said)
+        self.assertEqual(self.play()[0], 0, "a lock that nobody holds, as after a crash, is in nobody's way")
+
+    def test_a_missing_section_is_found(self):
+        self.swap("RULES.md", "## Scoring, start, and end", "## Scoring, Start and End")
+        self.swap("RULES.md", "## Kept, changed, left out", "## Other things")
+        self.swap("README.md", "The losing plan times out on every seed.", "- Videos: none yet\n\nThe losing plan times out on every seed.")
+        self.play()
+        said = self.check("--write")[1]
+        self.assertIn("RULES.md has no section 'Kept, changed, left out'\n", said)
+        self.assertIn("README.md links no videos", said)
 
     def test_a_scan_says_how_long_a_win_takes(self):
         code, said = call("scan_layouts.py", self.toy, "--seeds", "0-39")
@@ -156,8 +336,20 @@ class Scripts(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("open TODO", said)
         self.assertNotIn("the tests fail", said)
+        for name in ("README.md", "RULES.md", "policies/plans.py", "task.json"):  # working slowly is enough, so nothing asks for a losing plan
+            self.assertNotRegex((into / "powerwash-simulator-panel" / name).read_text(encoding="utf-8"), r"(?i)\blos(e|es|ing)\b(?! by)", name)
         self.assertNotEqual(call("new_task.py", "powerwash-simulator-panel", "--into", into)[0], 0, "it must not overwrite a folder")
         self.assertNotEqual(call("new_task.py", "Power Wash", "--into", into)[0], 0)
+
+    def test_a_game_that_is_not_in_the_catalog_gets_a_folder_too(self):
+        into = Path(self.place.name) / "tasks"
+        code, said = call("new_task.py", "powerwash-panel", "--into", into)
+        self.assertEqual(code, 0, said)
+        self.assertIn("Did you mean powerwash-simulator?", said)
+        self.assertIn("Did you mean catch-the-goose or untitled-goose-game?", call("new_task.py", "goose-game-picnic", "--into", into)[1])
+        self.assertNotIn("Did you mean", call("new_task.py", "my-game-crane", "--into", into)[1])
+        card = json.loads((into / "powerwash-panel" / "task.json").read_text(encoding="utf-8"))
+        self.assertTrue(card["game"].startswith("TODO"))
 
 
 if __name__ == "__main__":

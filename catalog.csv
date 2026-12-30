@@ -1,54 +1,54 @@
-id,game,ability,base,hand,robots,optional_multiplayer,tie,status
-probably-stolen,Probably Stolen,Time pressure,Wheeled,Gripper,1,no,yes,open
-cooking-simulator,Cooking Simulator,Time pressure,Wheeled,Gripper,1,no,no,open
-moles-world,Mole's World,Time pressure,Wheeled,Gripper,1,no,no,open
-shawarma-legend,Shawarma Legend,Time pressure,Wheeled,Dexterous,1,no,no,open
-overcooked-2,Overcooked! 2,Time pressure,Wheeled,Gripper,2+,no,no,open
-papas-burgeria,Papa's Burgeria,Time pressure,Wheeled,Gripper,1,no,no,open
-moving-out-2,Moving Out 2,Time pressure,Wheeled,Gripper,1,yes,no,open
-supermarket-simulator,Supermarket Simulator,Time pressure,Wheeled,Gripper,1,no,yes,open
-stardew-valley,Stardew Valley,Time pressure,Wheeled,Gripper,1,yes,no,open
-dont-starve-together,Don't Starve Together,Time pressure,Wheeled,Gripper,1,yes,yes,open
-7-days-to-die,7 Days to Die,Time pressure,Wheeled,Gripper,1,yes,no,open
-qq-farm,QQ Farm,Time pressure,Wheeled,Gripper,1,no,yes,open
-dying-light-2,Dying Light 2,Time pressure,Humanoid,Gripper,1,yes,no,open
-catch-the-goose,Catch the Goose,Thinking ahead,Wheeled,Gripper,1,no,no,open
-rob-run,ROB RUN,Awareness of others,Wheeled,Gripper,1,no,no,open
-left-4-dead-2,Left 4 Dead 2,Awareness of others,Wheeled,Gripper,1,yes,no,open
-payday-2,PAYDAY 2,Awareness of others,Wheeled,Gripper,1,yes,no,open
-untitled-goose-game,Untitled Goose Game,Awareness of others,Wheeled,Gripper,1,yes,yes,open
-lethal-company,Lethal Company,Awareness of others,Wheeled,Gripper,1,yes,no,open
-deep-rock-galactic,Deep Rock Galactic,Awareness of others,Wheeled,Gripper,1,yes,no,open
-fall-guys,Fall Guys,Awareness of others,Wheeled,Gripper,1,yes,no,open
-party-animals,Party Animals,Awareness of others,Wheeled,Gripper,1,yes,no,open
-rust,Rust,Awareness of others,Wheeled,Gripper,1,yes,no,open
-project-zomboid,Project Zomboid,Awareness of others,Wheeled,Gripper,1,yes,no,open
-dayz,DayZ,Awareness of others,Wheeled,Gripper,1,yes,no,open
-ark-survival-ascended,ARK: Survival Ascended,Awareness of others,Wheeled,Gripper,1,yes,yes,open
-sons-of-the-forest,Sons of the Forest,Awareness of others,Wheeled,Gripper,1,yes,no,open
-phasmophobia,Phasmophobia,Awareness of others,Wheeled,Gripper,1,yes,no,open
-surgeon-simulator,Surgeon Simulator,Careful handling,Wheeled,Dexterous,1,no,no,open
-repo,R.E.P.O.,Careful handling,Wheeled,Gripper,1,yes,no,built
-death-stranding,Death Stranding,Careful handling,Humanoid,Gripper,1,no,no,open
-peak,PEAK,Careful handling,Humanoid,Gripper,1,yes,no,open
-it-takes-two,It Takes Two,Cooperation,Humanoid,Gripper,2+,no,no,core team
-fireboy-watergirl,Fireboy and Watergirl,Cooperation,Wheeled,Gripper,2+,no,no,open
-a-way-out,A Way Out,Cooperation,Humanoid,Gripper,2+,no,no,open
-terraria,Terraria,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-palworld,Palworld,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-valheim,Valheim,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-minecraft,Minecraft,Long-horizon planning,Wheeled,Gripper,1,yes,no,core team
-animal-crossing,Animal Crossing: New Horizons,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-factorio,Factorio,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-satisfactory,Satisfactory,Long-horizon planning,Wheeled,Gripper,1,yes,no,open
-car-mechanic-simulator-2021,Car Mechanic Simulator 2021,Understanding mechanisms,Wheeled,Dexterous,1,no,no,open
-pc-building-simulator,PC Building Simulator,Understanding mechanisms,Wheeled,Dexterous,1,no,no,open
-unpacking,Unpacking,Understanding mechanisms,Wheeled,Gripper,1,no,yes,open
-a-little-to-the-left,A Little to the Left,Understanding mechanisms,Wheeled,Gripper,1,no,no,open
-human-fall-flat,Human Fall Flat,Understanding mechanisms,Humanoid,Gripper,1,yes,no,open
-zelda-totk,Zelda: Tears of the Kingdom,Understanding mechanisms,Wheeled,Gripper,1,no,no,open
-moon-sweepers,Moon Sweepers,Basic manipulation,Wheeled,Gripper,1,no,no,open
-powerwash-simulator,PowerWash Simulator,Basic manipulation,Wheeled,Gripper,1,yes,no,open
-house-flipper-2,House Flipper 2,Basic manipulation,Wheeled,Gripper,1,no,no,open
-job-simulator,Job Simulator,Basic manipulation,Wheeled,Gripper,1,no,no,open
-hay-day,Hay Day,Basic manipulation,Wheeled,Gripper,1,no,no,open
+id,game,ability,part,base,hand,robots,optional_multiplayer,tie,status
+probably-stolen,Probably Stolen,Time pressure,"Check the goods that sellers bring, and hand buyers what they want",Wheeled,Gripper,1,no,yes,open
+cooking-simulator,Cooking Simulator,Time pressure,Cook two orders side by side before their time runs out,Wheeled,Gripper,1,no,no,open
+moles-world,Mole's World,Time pressure,Cook enough dishes before the restaurant opens,Wheeled,Gripper,1,no,no,open
+shawarma-legend,Shawarma Legend,Time pressure,"Slice, fill, and wrap the orders of three customers before they leave",Wheeled,Dexterous,1,no,no,open
+overcooked-2,Overcooked! 2,Time pressure,Serve the orders of one level with two robots,Wheeled,Gripper,2+,no,no,open
+papas-burgeria,Papa's Burgeria,Time pressure,Grill and stack the burgers of several tickets at once,Wheeled,Gripper,1,no,no,open
+moving-out-2,Moving Out 2,Time pressure,Load three pieces of furniture before the time is up,Wheeled,Gripper,1,yes,no,open
+supermarket-simulator,Supermarket Simulator,Time pressure,Keep the shelves filled while customers wait at the checkout,Wheeled,Gripper,1,yes,yes,open
+stardew-valley,Stardew Valley,Time pressure,Water and harvest one field before the day ends,Wheeled,Gripper,1,yes,no,open
+dont-starve-together,Don't Starve Together,Time pressure,Gather wood and light a fire before night falls,Wheeled,Gripper,1,yes,yes,open
+7-days-to-die,7 Days to Die,Time pressure,Gather material and repair a wall before the horde of the seventh night,Wheeled,Gripper,1,yes,no,open
+qq-farm,QQ Farm,Time pressure,"Weed, water, and harvest a field before friends take the ripe crops",Wheeled,Gripper,1,no,yes,open
+dying-light-2,Dying Light 2,Time pressure,Climb across the rooftops to a safe place before the immunity runs out,Humanoid,Gripper,1,yes,no,open
+catch-the-goose,Catch the Goose,Thinking ahead,Pick three of a kind out of a heap without filling the tray,Wheeled,Gripper,1,no,no,open
+rob-run,ROB RUN,Awareness of others,Carry goods through streets that the police watch,Wheeled,Gripper,1,yes,no,open
+left-4-dead-2,Left 4 Dead 2,Awareness of others,"Collect gas cans and fill the generator, as in the Scavenge mode",Wheeled,Gripper,1,yes,no,open
+payday-2,PAYDAY 2,Awareness of others,Carry the loot bags out past guards and cameras,Wheeled,Gripper,1,yes,no,open
+untitled-goose-game,Untitled Goose Game,Awareness of others,Bring the things for the picnic together while the gardener is around,Wheeled,Gripper,1,yes,yes,open
+lethal-company,Lethal Company,Awareness of others,Bring scrap to the ship without being caught,Wheeled,Gripper,1,yes,no,open
+deep-rock-galactic,Deep Rock Galactic,Awareness of others,Dig out Aquarqs and carry them to the minehead,Wheeled,Gripper,1,yes,no,open
+fall-guys,Fall Guys,Awareness of others,"Bring eggs to your nest while others take them, as in Egg Scramble",Wheeled,Gripper,1,yes,no,open
+party-animals,Party Animals,Awareness of others,"Drag candy from the middle to your team's trapdoor, as in Lollipop Factory",Wheeled,Gripper,1,yes,no,open
+rust,Rust,Awareness of others,"Gather, craft, and lock a small base before others get in",Wheeled,Gripper,1,yes,no,open
+project-zomboid,Project Zomboid,Awareness of others,Take food out of a house without drawing zombies,Wheeled,Gripper,1,yes,no,open
+dayz,DayZ,Awareness of others,Search a few houses for food and tools without being noticed,Wheeled,Gripper,1,yes,no,open
+ark-survival-ascended,ARK: Survival Ascended,Awareness of others,Gather material and build a shelter while dinosaurs roam around,Wheeled,Gripper,1,yes,yes,open
+sons-of-the-forest,Sons of the Forest,Awareness of others,Fell trees and build a shelter while cannibals come close,Wheeled,Gripper,1,yes,no,open
+phasmophobia,Phasmophobia,Awareness of others,"Place the instruments, read them, and name the ghost",Wheeled,Gripper,1,yes,no,open
+surgeon-simulator,Surgeon Simulator,Careful handling,Replace one organ before the patient loses too much blood,Wheeled,Dexterous,1,no,no,open
+repo,R.E.P.O.,Careful handling,Carry fragile valuables to the extraction point,Wheeled,Gripper,1,yes,no,built
+death-stranding,Death Stranding,Careful handling,Carry a tall stack of cargo over rough ground without a fall,Humanoid,Gripper,1,no,no,open
+peak,PEAK,Careful handling,"Climb one rock face, where every injury leaves less stamina",Humanoid,Gripper,1,yes,no,open
+it-takes-two,It Takes Two,Cooperation,Any other place where one player holds something for the other,Humanoid,Gripper,2+,no,no,core team
+fireboy-watergirl,Fireboy and Watergirl,Cooperation,One stands on a button so that the other gets through the gate,Wheeled,Gripper,2+,no,no,open
+a-way-out,A Way Out,Cooperation,Climb a shaft back to back,Humanoid,Gripper,2+,no,no,open
+terraria,Terraria,Long-horizon planning,From the first wood to a furnace and iron tools,Wheeled,Gripper,1,yes,no,open
+palworld,Palworld,Long-horizon planning,From bare hands to a workbench and the first tools,Wheeled,Gripper,1,yes,no,open
+valheim,Valheim,Long-horizon planning,From bare hands to an axe and a workbench under a roof,Wheeled,Gripper,1,yes,no,open
+minecraft,Minecraft,Long-horizon planning,From empty hands to a small shelter with a door before the first night,Wheeled,Gripper,1,yes,no,core team
+animal-crossing,Animal Crossing: New Horizons,Long-horizon planning,"From branches and stones to an axe, wood, and a piece of furniture",Wheeled,Gripper,1,yes,no,open
+factorio,Factorio,Long-horizon planning,"From ore to plates, gears, and the first belt",Wheeled,Gripper,1,yes,no,open
+satisfactory,Satisfactory,Long-horizon planning,From ore to the first machine that makes iron plates by itself,Wheeled,Gripper,1,yes,no,open
+car-mechanic-simulator-2021,Car Mechanic Simulator 2021,Understanding mechanisms,"Find the worn part, take it out in the right order, and fit a new one",Wheeled,Dexterous,1,no,no,open
+pc-building-simulator,PC Building Simulator,Understanding mechanisms,Find the faulty part of a computer and replace it,Wheeled,Dexterous,1,no,no,open
+unpacking,Unpacking,Understanding mechanisms,Unpack the boxes of one room and find the place for each thing,Wheeled,Gripper,1,no,yes,open
+a-little-to-the-left,A Little to the Left,Understanding mechanisms,Find out how the things in one drawer want to be sorted,Wheeled,Gripper,1,no,no,open
+human-fall-flat,Human Fall Flat,Understanding mechanisms,"Find out how one door opens, and get through",Humanoid,Gripper,1,yes,no,open
+zelda-totk,Zelda: Tears of the Kingdom,Understanding mechanisms,Put a bridge or a vehicle together from parts that lie around,Wheeled,Gripper,1,no,no,open
+moon-sweepers,Moon Sweepers,Basic manipulation,Sweep the dust from a patch of ground and deliver it,Wheeled,Gripper,1,yes,no,open
+powerwash-simulator,PowerWash Simulator,Basic manipulation,Wash one panel clean,Wheeled,Gripper,1,yes,no,open
+house-flipper-2,House Flipper 2,Basic manipulation,Clean and paint one room,Wheeled,Gripper,1,yes,no,open
+job-simulator,Job Simulator,Basic manipulation,"Cook what one customer orders, as the Gourmet Chef",Wheeled,Gripper,1,no,no,open
+hay-day,Hay Day,Basic manipulation,"Harvest a field, sow it again, and feed the animals",Wheeled,Gripper,1,no,no,open

@@ -10,7 +10,7 @@ without pictures, and returns a dictionary:
     layout      everything the seed decided, to find seeds that give the same layout, or leave it out
 
 Every seed becomes one row of results/layouts.csv. A layout with a problem makes the script end with an error.
-Needs Python 3.9 and nothing else.
+Needs Python 3.9 or later and nothing else.
 """
 
 import argparse

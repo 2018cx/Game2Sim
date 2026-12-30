@@ -1,11 +1,14 @@
 """What the other scripts share: the trial table, its summary, and the three checks."""
 
 import csv
+import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 
 FIELDS = [
-    "task_id", "commit", "simulator_build", "condition", "plan", "seed", "trial", "start",
+    "task_id", "commit", "code", "simulator_build", "condition", "plan", "seed", "trial", "start",
     "completed", "timed_out", "seconds", "source_score", "benchmark_score",
     "prohibited_action", "trace_ref", "notes",
 ]
@@ -18,8 +21,25 @@ CONDITIONS = {
 
 
 def load_task(folder):
-    """The task card for machines, `task.json`."""
+    """The settings of a task, `task.json`."""
     return json.loads((Path(folder) / "task.json").read_text(encoding="utf-8"))
+
+
+def code_of(folder, task):
+    """A hash of everything that decides how a trial runs. Unlike a commit, it survives a rebase and a squash merge."""
+    folder = Path(folder)
+    try:  # the files that git would take, so that downloaded assets do not count
+        told = subprocess.run(["git", "-C", str(folder), "ls-files", "-coz", "--exclude-standard", "--", "env", "policies"], capture_output=True)
+        names = {name for name in told.stdout.decode("utf-8").split("\0") if name}
+    except OSError:  # git is not installed, as in many containers
+        names = set()
+    names = names or {p.relative_to(folder).as_posix() for top in ("env", "policies") for p in (folder / top).rglob("*")}
+    settings = [task.get(name) for name in ("trial", "simulator", "tested_rule", "prohibited_events")]
+    said = hashlib.sha256(json.dumps(settings).encode())
+    for name in sorted(names):
+        if (folder / name).is_file() and "__pycache__" not in name:
+            said.update(name.encode() + (folder / name).read_bytes().replace(b"\r\n", b"\n"))
+    return said.hexdigest()[:10]
 
 
 def conditions_of(task):
@@ -48,12 +68,15 @@ def read_rows(path):
 def write_rows(path, rows):
     order = {name: at for at, name in enumerate(CONDITIONS)}
     rows = sorted(rows, key=lambda r: (order.get(r["condition"], 99), int(r["seed"]), int(r["trial"])))
+    more = dict.fromkeys(name for row in rows for name in row if name not in FIELDS)  # columns that somebody added
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8", newline="") as file:
-        table = csv.DictWriter(file, FIELDS, lineterminator="\n")
+    new = path.with_name(path.name + ".new")  # the old table stays until the new one is complete
+    with new.open("w", encoding="utf-8", errors="backslashreplace", newline="") as file:
+        table = csv.DictWriter(file, [*FIELDS, *more], lineterminator="\n")
         table.writeheader()
         table.writerows(rows)
+    os.replace(new, path)
 
 
 def yes(value):
@@ -61,8 +84,15 @@ def yes(value):
 
 
 def crashed(row):
-    """A trial that broke down is neither a win nor a loss."""
+    """A trial that crashed is neither a win nor a loss."""
     return str(row["completed"]).strip() == ""
+
+
+def add(rows, row):
+    """Puts a row into a table kept by place. A trial that crashed has no result, so it replaces none."""
+    place = (row["condition"], *key(row))
+    if place not in rows or not crashed(row):
+        rows[place] = row
 
 
 def score(row):
@@ -82,29 +112,36 @@ def by_condition(rows):
     return groups
 
 
+def split(task, rows):
+    """The trials on the seeds of task.json, which the checks use, and those on other seeds, such as new layouts."""
+    listed = [row for row in rows if int(row["seed"]) in task["seeds"]]
+    return listed, [row for row in rows if int(row["seed"]) not in task["seeds"]]
+
+
 def mean(values):
     values = list(values)
     return sum(values) / len(values) if values else None
 
 
-def summary(rows):
-    """One line per condition, in Markdown."""
+def summary(task, rows):
+    """One line per condition, in Markdown. New seeds get lines of their own."""
     show = lambda value: "" if value is None else f"{value:.2f}".rstrip("0").rstrip(".")
     lines = [
         "| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |",
         "|---|---|---|---|---|---|---|",
     ]
-    groups = by_condition(rows)
-    for name, title in CONDITIONS.items():
-        group = [row for row in groups.get(name, []) if not crashed(row)]
-        if not group:
-            continue
-        number = lambda field: mean(float(row[field]) for row in group if str(row[field]).strip())
-        lines.append(
-            f"| {title} | `{group[0]['plan']}` | {sum(yes(r['completed']) for r in group)}/{len(group)} "
-            f"| {sum(yes(r['timed_out']) for r in group)} | {show(number('seconds'))} "
-            f"| {show(number('source_score'))} | {show(number('benchmark_score'))} |"
-        )
+    for part, where in zip(split(task, rows), ("", ", new seeds")):
+        groups = by_condition(part)
+        for name, title in CONDITIONS.items():
+            group = [row for row in groups.get(name, []) if not crashed(row)]
+            if not group:
+                continue
+            number = lambda field: mean(float(row[field]) for row in group if str(row[field]).strip())
+            lines.append(
+                f"| {title}{where} | `{group[0]['plan']}` | {sum(yes(r['completed']) for r in group)}/{len(group)} "
+                f"| {sum(yes(r['timed_out']) for r in group)} | {show(number('seconds'))} "
+                f"| {show(number('source_score'))} | {show(number('benchmark_score'))} |"
+            )
     return "\n".join(lines)
 
 
@@ -116,7 +153,7 @@ def endings(folder, rows):
         path = Path(folder) / row["trace_ref"]
         lines = path.read_text(encoding="utf-8").split("\n") if row["trace_ref"] and path.is_file() else []
         last = [line for line in lines if line.strip()][-1:]
-        what = json.loads(last[0])["event"] if last else ("no event" if row["trace_ref"] else "broke down")
+        what = json.loads(last[0])["event"] if last else ("no event" if row["trace_ref"] else "crashed")
         counts = out.setdefault(row["condition"], {})
         counts[what] = counts.get(what, 0) + 1
     return out
@@ -163,19 +200,23 @@ def checks(task, rows):
 
     title = "The shortcut scores no more than the winning plan"
     best = {key(row): score(row) for row in win}
-    higher = [row for row in short if key(row) in best and score(row) > best[key(row)]]
+    higher = [row for row in short if key(row) in best and not score(row) <= best[key(row)]]  # finds "nan" too
     ties = [row for row in short if key(row) in best and score(row) == best[key(row)]]
-    remarks = [] if short and win else ["trials are missing"]
+    cheated = [row for row in short if row["prohibited_action"] and yes(row["completed"])]
+    remarks = [] if short and {key(row) for row in short} <= set(best) else ["trials are missing"]
     if higher:
         remarks.append(f"it scores more on seeds {seeds(higher)}")
-    passed = not remarks
-    if ties:
-        remarks.append(f"it ties on seeds {seeds(ties)}, so read those traces for something the game forbids")
-    broken = sorted({row["prohibited_action"] for row in win + lose + off + short if row["prohibited_action"]})
-    if broken:
-        remarks.append("prohibited actions seen: " + ", ".join(broken))
+    if cheated:  # nobody can beat a full score, so a forbidden way to it would only show as a tie
+        remarks.append(f"it completes seeds {seeds(cheated)} by a prohibited action")
     if any(row["prohibited_action"] and yes(row["completed"]) for row in win):
-        passed = False
         remarks.append("the winning plan uses a prohibited action")
+    passed = not remarks
+    if ties and not cheated:
+        remarks.append(f"it ties on seeds {seeds(ties)}, so read those traces for something the game forbids")
+    found = {}
+    for row in win + lose + off + short:
+        if row["prohibited_action"]:
+            found.setdefault((row["prohibited_action"], row["condition"]), []).append(row)
+    remarks += [f"prohibited action in {condition}: {what}, seeds {seeds(group)}" for (what, condition), group in found.items()]
     out.append((title, passed, remarks))
     return out

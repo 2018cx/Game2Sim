@@ -12,6 +12,11 @@ def carry_all(world, way):
         yield from world.set_down()
 
 
+def nothing(world):
+    """Stands still until the time is up. It shows how to connect a policy of your own."""
+    return iter(())
+
+
 def short_way(world):
     """Wins: straight to the loading area."""
     return carry_all(world, [LOADING])

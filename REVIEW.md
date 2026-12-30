@@ -1,30 +1,32 @@
 # Review a task
 
-Record two reviews against the same commit. A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
+Record two reviews against the same commit, and aim to start within two weeks after the pull request is marked as ready. A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
 
 ## Review A · Reproduction
 
 - Record the commit, simulator build, machine, dependencies, access to assets, and commands.
-- Reset from a clean checkout and reproduce the positive demonstration without undocumented changes.
-- Replay the seeds that were declared in advance. Check the raw logs, including failures, against the summary.
-- Record assistance, changes, and mismatches. Confirm that another run can be made without local secrets or inaccessible paths.
+- Start from a clean checkout and repeat the winning plan with only the documented commands.
+- Replay the seeds declared in `task.json`. Check the traces, including those of failed trials, against the results table.
+- Run one trial with a policy that does nothing, connected in the way the README describes for the policies of other people. `run_trials.py --try nothing` does this in a folder made from the template.
+- Record the help you needed, your changes, and every number that differs. Confirm that the task needs no passwords or files that only its authors have.
 
 ## Review B · Measurement
 
-- Check the evidence for the source rule and identify the changes made in simulation. Verify scoring, units, handling of timeouts, and termination.
-- Inspect an attempt at a shortcut. A tied score can still hide a forbidden bypass, so read the event trace.
-- For paired strategies, keep the low-level skills fixed while one decision changes. Remove the target rule and replay the losing strategy with the same seeds. When rules cannot be separated, test the components on their own.
-- For basic manipulation, require a success and a shortcut check. Record why the paired check and the removal do not apply.
+- Check the source of each rule and the reason for each change. Verify scoring, units, handling of timeouts, and termination.
+- Inspect the shortcut. If it ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
+- Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
+- If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
+- For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply.
 
 ## Decision
 
-Use **revise**, **accept**, or **defer**, with reasons and open limitations. Merge only after both reviews pass and the origin of every asset is documented. Disagreements go to a maintainer without a conflict. Test again whatever a change affects.
+Use **revise**, **accept**, or **defer**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. The claim stays theirs. Merge only after both reviews pass and the origin of every asset is documented. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
 
-**What each label means**
+**What each label means.** A maintainer puts these labels on the pull request.
 
-- **Simulation reproduced.** An independent reviewer could repeat the reported simulation results. Report which checks ran, including negative results.
-- **Matched strategy evidence.** This is a separate claim. Document comparable plans and outcomes in the original game and in simulation, with the controls held fixed. Under the strict criterion of the paper, the positive plan wins every trial and the comparison wins none. Report the result with the rule removed where it applies, and inspect prohibited shortcuts. If evidence is missing or inconsistent, describe the gap.
-- **Included in the paper.** This is decided at the cutoff of a round, from the evidence for each claim. A merge into the repository alone establishes no result about the original game.
+- **Simulation reproduced.** An independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
+- **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.
+- **Included in the paper.** This is decided at the cutoff of a round, from the evidence for each claim.
 
 ## Paste into the pull request
 
@@ -32,8 +34,8 @@ Use **revise**, **accept**, or **defer**, with reasons and open limitations. Mer
 Reviewer and role
 Commit and machine
 Commands, seeds, and observed results
-Differences from the submitted report
-Evidence supported and limitations
+Differences from the results in the README
+What the evidence supports, and limitations
 Requested fixes
 Decision
 ```

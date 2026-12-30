@@ -10,6 +10,12 @@ Write each rule as an event and what it changes. One row per rule. Mark where ea
 |---|---|---|---|---|---|---|
 | `TODO` | | | | | | |
 
+## Kept, changed, left out
+
+| Mechanic of the game | Kept, changed, or left out | Reason |
+|---|---|---|
+| TODO | | |
+
 ## Scoring, start, and end
 
 - Score of the game: TODO, with its unit
