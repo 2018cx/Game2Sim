@@ -81,7 +81,7 @@ Take the most important one. Write the two plans as concrete sentences for this 
 - One table `NUMBERS` with the value in the game, the value here, the unit, and the origin.
 - One table `RULES` with the rules that can be switched off. The second check in step 7 needs this.
 - Every event goes into the trace together with the score after it. Give each loss a reason in words.
-- One test per row of `RULES.md`.
+- One test per row of `RULES.md`, in `tests/test_rules.py`. Run the tests with `python -m unittest` in the task folder.
 
 Then play both plans by the rules alone, with ideal movements and the times of the game. If the winning plan loses here, or the losing plan wins, a rule or a number is wrong. Fix it now, while nothing else can be the cause.
 

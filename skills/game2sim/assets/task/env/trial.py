@@ -12,7 +12,7 @@ def describe(seed):
     """The layout in numbers, without playing it. scan_layouts.py calls this for many seeds, see references/scaling.md.
 
     TODO Plan the layout as run() does. Return a few numbers that say how large or how hard it is, and what is wrong with it.
-    Delete this function if you do not scan layouts yet.
+    Step 4 of the Skill needs this. Delete the function only if no seed changes the layout.
     """
     raise NotImplementedError("see references/scaling.md of the skill")
     return {"objects": 0, "way_m": 0.0, "problems": [], "layout": None}

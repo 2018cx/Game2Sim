@@ -52,7 +52,7 @@ python skills/game2sim/scripts/scan_layouts.py examples/parcels-toy --seeds 0-15
 | Shortcut | `drive_through` | 0/16 | 16 | 38 | 0 |  |
 <!-- /results -->
 
-The losing plan times out on every seed. With the deadline off, it completes every seed, so the deadline is what makes it lose. The shortcut crosses the loading area with each parcel and scores nothing, because a parcel has to lie still.
+The losing plan times out on every seed. With the deadline off, it completes every seed, so the deadline is what makes it lose. The shortcut crosses the loading area with each parcel and scores nothing, because a parcel has to lie still. To show that the script is not just clumsy, we changed this rule for a test: a carried parcel counted as soon as it was inside the area, and it kept its point when it left. The shortcut then completed all 16 seeds before the deadline.
 
 ## Work record
 

@@ -40,8 +40,8 @@ We invite researchers and developers to build tasks for Game2Sim. **If your task
 
 One game is built and two are next. The other 50 are waiting in the [catalog](CATALOG.md).
 
-1. **Claim.** Pick a game, or bring your own, and [propose the one part of it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) that you want to build. We aim to answer within a week.
-2. **Build.** The Skill leads you and your AI assistant from the rules of the game to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
+1. **Claim.** Pick a game, or bring your own. Write down the rules of one part of it and choose the robot, which are the first two steps of the [Skill](skills/game2sim/SKILL.md). Then [propose this part](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md). We aim to answer within a week.
+2. **Build.** The other steps of the Skill lead you and your AI assistant to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request. One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md).
 4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper on arXiv.
 

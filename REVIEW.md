@@ -13,7 +13,7 @@ Record two reviews against the same commit, and aim to start within two weeks af
 ## Review B · Measurement
 
 - Check the source of each rule and the reason for each change. Verify scoring, units, handling of timeouts, and termination.
-- Inspect the shortcut. If it ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
+- Inspect the shortcut. Check that `prohibited_events` in `task.json` lists everything that `RULES.md` forbids, because the checker looks for nothing else. If the shortcut ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
 - For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply.

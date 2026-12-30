@@ -2,7 +2,7 @@
 
 We sorted 53 games by the main ability they test. Each entry suggests a part to start with and the simplest robot that we expect to be able to do the work. You can choose another part of the same game. One entry, R.E.P.O., has been built, and the core team is working on parts of Minecraft and It Takes Two.
 
-**How to claim.** Search the [open issues](https://github.com/primorLee/Game2Sim/issues) and the folders in [`tasks/`](tasks) for the game first. They show what is taken and what is done. Then use the **Claim** link of the game and describe the one part you want to build. The [contribution guide](CONTRIBUTING.md) says what happens next. Several teams can work on different parts of the same game.
+**How to claim.** Search the [open issues](https://github.com/primorLee/Game2Sim/issues) and the folders in [`tasks/`](tasks) for the game first. They show what is taken and what is done. The [contribution guide](CONTRIBUTING.md) then takes you through the first two steps of the [Skill](skills/game2sim/SKILL.md), which give you the rules and the robot for your proposal. The **Claim** link of the game opens the form. Several teams can work on different parts of the same game.
 
 **If your game is not on the list,** [propose it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+). A part of a game qualifies when
 

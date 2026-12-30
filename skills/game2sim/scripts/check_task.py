@@ -33,21 +33,40 @@ PRIVATE = {
 }
 
 
-def look_at_files(folder, problems, remarks):
+def look_at_git(folder, known, problems):
+    """GitHub sees what is committed, and nothing else."""
+    for name in [*NEEDED, "results/traces"]:
+        files = [p.relative_to(folder).as_posix() for p in [folder / name, *(folder / name).rglob("*")] if p.is_file()]
+        files = [file for file in files if trials.decides(file)]
+        if files and not known & set(files):
+            problems.append(f"git ignores {name}, so a pull request would lack it. In this folder, `git check-ignore -v {files[0]}` shows the rule. "
+                            "Put the same rule with ! in front, such as !env/, into a .gitignore here")
+    for name in sorted(known):
+        if (folder / name).is_dir() and not (folder / name).is_symlink():
+            problems.append(f"{name} is a git repository of its own, so a pull request would hold only its name. Copy the files you need, or let git ignore it and say in ASSETS.md how to get it")
+    loose = trials.not_committed(folder)
+    if loose:
+        problems.append(f"not committed, so GitHub would check other code than this: {trials.few(loose)}")
+
+
+def look_at_files(folder, known, problems):
     files = [p for p in folder.rglob("*") if p.is_file() and not SKIP & set(p.relative_to(folder).parts)]
+    ignored = {p for p in files if known and p.relative_to(folder).as_posix() not in known}  # such as downloaded assets
     assets = (folder / "ASSETS.md").read_text(encoding="utf-8") if (folder / "ASSETS.md").exists() else ""
     cells = [line.split("|")[1] for line in assets.splitlines() if line.startswith("|")]  # the column "File or folder"
     listed = {entry.strip(" `*/") for cell in cells for entry in cell.split(",")} - {""}
-    total = sum(path.stat().st_size for path in files) / 1e6
+    total = sum(path.stat().st_size for path in files if path not in ignored) / 1e6
     if total > ALL_MB:
         problems.append(f"the files add up to {total:.0f} MB. Keep recordings in recordings/, which git ignores")
     for path in files:
         name, size = path.relative_to(folder).as_posix(), path.stat().st_size / 1e6
-        if size > BIG_MB:
-            problems.append(f"{name} is {size:.0f} MB. Put it in a release or an archive and link it")
         if path.suffix.lower() in MEDIA and not any(f"/{entry}/" in f"/{name}/" for entry in listed):
             problems.append(f"{name} is not listed in ASSETS.md. Name it or its folder in the first column of the table")
-        if size < BIG_MB and b"\0" not in path.read_bytes()[:2000]:  # a text file
+        if path in ignored:  # it never gets into a pull request
+            continue
+        if size > BIG_MB:
+            problems.append(f"{name} is {size:.0f} MB. Put it in a release or an archive and link it")
+        if 0 < size < BIG_MB and b"\0" not in path.read_bytes()[:2000]:  # a text file. Windows lets nobody read the empty .lock of a run
             text = path.read_text(encoding="utf-8", errors="replace")
             for what, pattern in PRIVATE.items():
                 found = re.search(pattern, text)
@@ -63,12 +82,13 @@ def look_at_pages(folder, problems):
     words = lambda title: [word for word in re.findall(r"\w+", title.lower()) if word != "and"]
     for name, wanted in SECTIONS.items():
         if (folder / name).exists():
-            lines = (folder / name).read_text(encoding="utf-8").splitlines()
-            there = [words(line) for line in lines if line.startswith("#")]
+            text = (folder / name).read_text(encoding="utf-8")
+            there = [words(line) for line in text.splitlines() if line.startswith("#")]
             missing = [title for title in wanted if words(title) not in there]
             if missing:
                 problems.append(f"{name} has no section {', '.join(repr(title) for title in missing)}")
-            if any(line.startswith("- Videos:") and "](" not in line and "http" not in line and "TODO" not in line for line in lines):
+            videos = re.search(r"(?m)^- Videos:.*(?:\n+[ \t]+.*)*", text)  # the links can also stand on lines of their own below
+            if videos and not re.search(r"\]\(|http|TODO", videos.group()):
                 problems.append(f"{name} links no videos")
 
 
@@ -91,11 +111,16 @@ def look_at_rows(folder, task, rows, problems, remarks):
     other = sorted({r["condition"] for r in rows if r["plan"] != wanted[r["condition"]][0]})
     if other:
         problems.append(f"the table holds another plan than task.json for {', '.join(other)}. Play the trials again")
-    code = trials.code_of(folder, task)
-    old = sorted({r["commit"] for r in rows if r.get("code") != code and r["commit"] != "no-git"})
+    shares = [path.name for path in sorted((folder / "results").glob("trials.part-*.csv"))]
+    if shares:
+        problems.append(f"not in the table yet: {trials.few(shares)}. Put them in with run_trials.py --merge, and check again")
+    code, here = trials.code_of(folder, task), trials.commit_of(folder)
+    # without git the hash covers all files, also those that git would ignore, so it can differ from one made with git
+    old = sorted({r["commit"] for r in rows if r.get("code") != code and (r["commit"] != "no-git" or not here)})
     if old:
-        problems.append(f"the code has changed since the trials of version {', '.join(old)}. Play them again with run_trials.py --again")
-    if any(r.get("code") != code and r["commit"] == "no-git" for r in rows):
+        problems.append(f"the code has changed since the trials of version {', '.join(old)}. Play them again with run_trials.py --again"
+                        + (". If you changed nothing, commit the files that they used" if any(name.endswith("-changed") for name in old) else ""))
+    if here and any(r.get("code") != code and r["commit"] == "no-git" for r in rows):
         remarks.append("some trials ran where git is missing, with other files than this folder holds. Play them again, or say why in README.md")
     lost = [r["trace_ref"] for r in rows if r["trace_ref"] and not (folder / r["trace_ref"]).is_file()]
     if lost:
@@ -103,6 +128,8 @@ def look_at_rows(folder, task, rows, problems, remarks):
     broken = [f"{r['condition']} {r['seed']}" for r in rows if trials.crashed(r)]
     if broken:
         problems.append("trials crashed and need another run: " + ", ".join(broken))
+    if len({bool(str(r["benchmark_score"]).strip()) for r in rows if not trials.crashed(r)}) == 2:
+        remarks.append("some trials have no benchmark_score. The third check compares those by the score of the game, and the mean leaves them out. Return it for every trial")
     listed, new = trials.split(task, rows)
     groups = trials.by_condition(listed)
     due = {(seed, trial) for seed in task["seeds"] for trial in range(1 + max((int(r["trial"]) for r in listed), default=0))}
@@ -133,14 +160,16 @@ def main():
     parser.add_argument("--strict", action="store_true", help="a check that does not pass is an error too")
     parser.add_argument("--no-tests", action="store_true", help="do not run the tests of the task")
     asked = parser.parse_args()
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    trials.write_any_letter()
     folder, problems, remarks = asked.task.resolve(), [], []
     if not folder.is_dir():
         sys.exit(f"{asked.task} is not a folder")
 
     problems += [f"{name} is missing" for name in NEEDED if not (folder / name).exists()]
-    look_at_files(folder, problems, remarks)
+    known = set(trials.taken(folder, "."))  # empty without git, and in a folder that git ignores as a whole
+    if known:
+        look_at_git(folder, known, problems)
+    look_at_files(folder, known, problems)
     look_at_pages(folder, problems)
     verdicts, rows, summary = [], trials.read_rows(folder / "results" / "trials.csv"), ""
     if (folder / "task.json").exists():
@@ -172,7 +201,7 @@ def main():
     if not list((folder / "tests").glob("test*.py")):
         problems.append("tests/ holds no file test_*.py")
     elif not asked.no_tests:
-        tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=folder, capture_output=True, text=True)
+        tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-t", "."], cwd=folder, capture_output=True, text=True, errors="replace")
         told = ", ".join(line for line in tests.stderr.splitlines() if line.startswith(("Ran ", "OK", "FAILED", "NO TESTS"))) or "they did not finish"
         if "skipped=" in told:
             remarks.append("some tests were skipped, which is right only where the simulator is missing")
