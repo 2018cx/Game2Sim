@@ -14,7 +14,7 @@ If a level needs one fixed layout, plan many and choose by measurement. See [sca
 
 ## What is seen and what is touched
 
-Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and every result stays valid.
+Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and the trials give the same numbers. The checker cannot tell a new look from new physics, because it counts every file in `env/` as code. So finish the look first, and then play all trials once more with `--again`.
 
 - Build the contact shape from the same parts that are drawn. A table that is one solid block is an invisible wall for a policy that sees only pictures.
 - Keep the two close. Aim for 3 mm where fingers hold, and about 1 cm on other things that move. Furniture may differ by a few centimeters.
@@ -48,7 +48,7 @@ A scene that must be dark still needs enough light for the cameras. Check with t
 - Make them in code, or take them from sources that allow sharing. [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) give their files away under CC0.
 - Write each one into `ASSETS.md` on the day you add it, with source, author, and license.
 - Take nothing from the game: no models, textures, sounds, maps, or text. Do not rebuild its characters or its artwork either. You may build a kitchen, but design it yourself.
-- Keep single files below 10 MB in the repository.
+- Keep single files below 10 MB in the repository. List larger ones in `ASSETS.md` with a command that downloads them into a folder of their own, and name this folder in a `.gitignore` in the task folder. The checker then counts neither their size nor their contents.
 
 ## Done when
 
@@ -57,4 +57,4 @@ A scene that must be dark still needs enough light for the cameras. Check with t
 - [ ] Nothing moves in the first seconds.
 - [ ] The robot can drive to every place it needs without touching a wall.
 - [ ] `ASSETS.md` lists everything that the code in the folder does not build.
-- [ ] For the finished look: one spot was shown and approved before the rest was made, and the old trials still give the same numbers.
+- [ ] For the finished look: one spot was shown and approved before the rest was made, `--replay` gave the old numbers on a few seeds, and then all trials were played once more with `--again`.

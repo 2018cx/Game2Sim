@@ -96,7 +96,7 @@ Read [references/scene.md](references/scene.md).
 
 - Lay the scene out in plain boxes from code, with every random choice driven by the seed.
 - Check that everything can be reached, that every passage is wide enough, and that nothing moves at the start.
-- Make it look real only after step 7 has passed. Keep what is seen apart from what is touched, so the look can change and the results stay.
+- Make it look real only after step 7 has passed. Keep what is seen apart from what is touched, so the look can change and the results stay. Then play the trials once more with `--again`, because the checker counts the look as code.
 - Build your own assets, or use ones whose license allows sharing. Use nothing from the game.
 
 **Done when** the same seed gives the same start, and the robot can drive to every place it needs without touching a wall.
@@ -125,7 +125,7 @@ Read [references/testing.md](references/testing.md), second part.
 
 ### 7. Test and report
 
-Read [references/testing.md](references/testing.md), third part.
+Read [references/testing.md](references/testing.md), third part. Run `check_task.py` once before the trials, clear what it finds in `task.json`, `env/`, and `policies/`, and commit. A later change in `env/` or `policies/` makes all trials old, even a changed comment.
 
 ```bash
 python SKILL/scripts/run_trials.py tasks/<task-id>
@@ -136,7 +136,7 @@ After any change to the environment or to a plan, commit it and add `--again` to
 
 - **Check 1.** The winning plan completes every trial, and the losing plan none.
 - **Check 2.** With the tested rule switched off and the same seeds, the losing plan completes the trials it lost.
-- **Check 3.** The shortcut scores no more than the winning plan, and completes no trial by a forbidden action. If it ties, read its trace.
+- **Check 3.** The shortcut scores no more than the winning plan, and completes no trial by an event that `task.json` lists under `prohibited_events`. If it ties, read its trace.
 
 When a check fails, read the trace of one failed trial before you change anything. Then go back to step 3 or 4. Report a check that still fails. **After the first pass, stop and show the results.**
 
@@ -185,7 +185,7 @@ python SKILL/scripts/scan_layouts.py tasks/<task-id> --seeds 0-159
 | [references/robot.md](references/robot.md) | Base, hand, number of robots, what to measure, what it sees |
 | [references/physics.md](references/physics.md) | Actions, events, gripping, tools, time steps, fitting the numbers |
 | [references/scene.md](references/scene.md) | Layout, seeds, assets, light, what is seen and what is touched |
-| [references/testing.md](references/testing.md) | Scores, plans, the three checks, choosing levels, many trials |
+| [references/testing.md](references/testing.md) | Scores, plans, the three checks, tests on GitHub, seeds, many trials |
 | [references/report.md](references/report.md) | Videos, the README, the pull request |
 | [references/scaling.md](references/scaling.md) | More layouts from seeds, more levels, how to scan and sample them |
 | [references/problems.md](references/problems.md) | What goes wrong most often, by symptom |

@@ -42,7 +42,7 @@ def load_task(folder):
 
 
 def git(folder, *words):
-    """The names that a git command prints with -z. None where git is missing, or where it does not know the folder."""
+    """The names that a git command prints with -z. The list is empty where git is missing or does not know the folder."""
     try:
         told = subprocess.run(["git", "-C", str(folder), *words], capture_output=True)
     except OSError:  # git is not installed, as in many containers
@@ -66,7 +66,7 @@ def decides(name):
 
 
 def commit_of(folder):
-    """The last commit. None where git is missing or does not know the folder, and before the first commit."""
+    """The last commit. The text is empty where git is missing or does not know the folder, and before the first commit."""
     return "".join(git(folder, "rev-parse", "--short", "HEAD")).strip()
 
 

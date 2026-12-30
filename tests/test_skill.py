@@ -181,13 +181,13 @@ class Scripts(unittest.TestCase):
         self.git("init", "-q")
         (self.toy / ".gitignore").write_text("__pycache__/\nenv/\ndownloads/\n", encoding="utf-8")
         (self.toy / "downloads").mkdir()
-        (self.toy / "downloads" / "kitchen.bin").write_bytes(b"0" * 11_000_000)
+        (self.toy / "downloads" / "scene.bin").write_bytes(b"0" * 11_000_000)
         self.git("add", ".")
         self.git("commit", "-q", "-m", "first version")
         self.play()
         said = self.check("--write")[1]
         self.assertIn("git ignores env, so a pull request would lack it", said)
-        self.assertNotIn("kitchen.bin", said, "it never gets into a pull request")
+        self.assertNotIn("scene.bin", said, "it never gets into a pull request")
         self.swap("env/rules.py", '"time_limit": (None, 38.0', '"time_limit": (None, 31.0')
         self.assertIn("the code has changed since the trials", self.check()[1])
         (self.toy / ".gitignore").write_text("__pycache__/\ndownloads/\n", encoding="utf-8")
@@ -270,7 +270,7 @@ class Scripts(unittest.TestCase):
         self.assertRegex(said, r"nothing +seed 0 +not completed +score 0, 38.0 s, last event: time is up")
         self.assertRegex(self.play("--try", "long_way", "--off", "deadline", "--seeds", "100-101")[1], r"seed 101 +completed")
         self.assertIn("no such rule", self.play("--try", "long_way", "--off", "dedline")[1])
-        self.assertIn("--off needs --try", self.play("--only", "lose", "--off", "deadline")[1])
+        self.assertIn("--off needs --try", self.play("--only", "lose", "--off", "deadline")[1], "the rule would stay on")
         self.assertFalse((self.toy / "results").exists())
 
     def test_a_forbidden_way_to_the_full_score_fails_the_third_check(self):
@@ -330,6 +330,23 @@ class Scripts(unittest.TestCase):
         self.assertIn("env/song.mp3 is not listed", said)
         self.assertNotIn("arm.stl", said)
         self.assertNotIn("skin.webp", said)
+
+    def test_downloads_that_git_ignores_are_listed_and_do_not_count(self):
+        self.git("init", "-q")
+        (self.toy / ".gitignore").write_text("env/downloads/\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.play()
+        self.check("--write")
+        (self.toy / "env" / "downloads").mkdir()
+        (self.toy / "env" / "downloads" / "house.usd").write_bytes(b"\0" * 11_000_000)
+        self.assertIn("env/downloads/house.usd is not listed", self.check()[1], "a reader has to know where it comes from")
+        with (self.toy / "ASSETS.md").open("a", encoding="utf-8") as page:
+            page.write("\n| File or folder | What it is |\n|---|---|\n| `env/downloads/` | The house |\n")
+        code, said = self.check()
+        self.assertEqual(code, 0, said)
+        (self.toy / ".gitignore").unlink()
+        self.assertIn("house.usd is 11 MB", self.check()[1])
 
     def test_versions_and_code_are_nothing_private(self):
         self.play()

@@ -8,7 +8,7 @@
 - If the game allows endless attempts, set a goal and a deadline, and use the same goal when you compare with the game.
 - Compute the goal from what the level holds, so that it moves when the level changes.
 - Check that the goal cannot be reached without the thing you test. Add up everything that can be had without it. The sum must stay below the goal.
-- If the game has a time limit, scale it by the factor from step 3. Set a limit of your own last: run both plans without a limit on seeds that you will not report, and put the limit between the slowest win and the fastest loss. Play them with `run_trials.py tasks/<task-id> --try <plan> --off <rule> --seeds 100-115`, which writes nothing into the table.
+- If the game has a time limit, scale it by the factor from step 3. Set a limit of your own last: run both plans without a limit on seeds that you will not report, and put the limit between the slowest win and the fastest loss. Play them with `run_trials.py tasks/<task-id> --try <plan> --off <rule> --seeds 20-35`, which writes nothing into the table. From then on, these seeds count as seeds for building, see [scaling.md](scaling.md#keep-the-seeds-apart).
 - Give every loss a reason in words, in the trace.
 
 `run(plan, seed, rules_off)` in `env/trial.py` plays one trial from the seed alone. The same plan, seed, and code must give the same trial. Use one random generator per purpose, so that a plan that draws a random number does not move the furniture. If the simulator does not repeat exactly, run several trials per seed with `--repeats` and say so. Return the start as plain numbers rounded to 1 mm, because a simulator on a GPU does not repeat the last digits.
@@ -41,18 +41,20 @@ The plans may know where everything is. They show that a level can be won, not t
 
 ## Step 7: The three checks
 
+Run `check_task.py` once before the trials. It says that they are missing and which files are not committed, and it also finds open `TODO`s, private paths, and assets that nobody listed. Clear what it finds in `task.json`, `env/`, and `policies/`, and commit. The checker counts every file in `env/` and `policies/` as code, so a later change there makes all trials old, even a changed comment.
+
 ```bash
 python SKILL/scripts/run_trials.py tasks/<task-id>
 python SKILL/scripts/check_task.py tasks/<task-id> --write
 ```
 
-Start both scripts with the Python that has your simulator. For Isaac Lab, write `./isaaclab.sh -p` in place of `python`. With another Python the runner cannot import the simulator, and the checker skips every test that needs it.
+Start both scripts with the Python that has your simulator. For Isaac Lab, write the path of its own script in place of `python`, such as `../IsaacLab/isaaclab.sh -p`. With another Python the runner cannot import the simulator, and the checker skips every test that needs it.
 
 | Check | Passes when | If it fails |
 |---|---|---|
 | 1. Compare the plans | The winning plan completes every trial, and the losing plan none | The winning plan fails: look at grasps, times, and blocked paths. The losing plan completes: the level is too easy, or it does not test this decision |
 | 2. Switch the tested rule off, same seeds | The losing plan completes the trials it lost | It lost for another reason. Read the trace of one trial |
-| 3. Try the shortcut | It scores no more than the winning plan, and completes no trial by an event listed in `prohibited_events` | Close the way in the scene, in the detector, or in the list of forbidden actions, and run all plans again |
+| 3. Try the shortcut | It scores no more than the winning plan, and completes no trial by an event listed in `prohibited_events` | Close the way in the scene or in the detector, or write a rule that ends the level when it happens. Then run all plans again. An entry in `prohibited_events` finds the action and does not stop it |
 
 - After any change to the environment or to a plan, commit it and play the trials again with `--again`. Without it, trials that are already in the table are kept. If a run is cut off, start it again with the same command, and it goes on where it was.
 - Basic manipulation needs check 1 with the winning plan only, and check 3. In `task.json`, take `lose` out of `plans`, set `tested_rule` to `null`, and write the reason into `why_no_rule_off`.

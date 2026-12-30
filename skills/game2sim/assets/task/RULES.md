@@ -31,7 +31,7 @@ TODO: how far they sense, how fast they move, and when they change what they do.
 
 ## What the player cannot do
 
-TODO: things that stay forbidden for the robot, although physics would allow them.
+TODO: things that stay forbidden for the robot, although physics would allow them. Let a detector report each one as an event, and list this event in `task.json` under `prohibited_events`. Check 3 looks only for the events in this list.
 
 ## Plans
 

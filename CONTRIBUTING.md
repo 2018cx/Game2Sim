@@ -36,7 +36,7 @@ Do steps 1 and 2 of the Skill in this folder. They need no confirmation, and the
 A maintainer confirms the scope, records the lead and the next milestone in the issue, and labels it `claimed`. Go on with step 3 of the Skill after that.
 
 - A claim covers one part. Other teams can claim other parts of the same game.
-- If two teams propose the same part, the first complete proposal gets it.
+- If two teams propose the same part, the first proposal with a complete brief gets it.
 - Post a short update in the issue every two weeks. If none comes, we ask, and one week later the part is open again. Time in which you wait for us does not count.
 - Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal and even if another team has claimed it. To get your version merged, propose it first, like any other part.
 
@@ -50,9 +50,9 @@ Go on in the same folder with step 3 of the Skill.
 | `RULES.md` | Every rule with its original number, its source, your number, and the reason for any change |
 | `ASSETS.md` | Origin, license, changes, and download instructions for every asset |
 | `NOTES.md` | What is done, what is open, and what failed, for the next person or assistant |
-| `task.json` | The plans, the seeds, and the tested rule, read by the scripts |
+| `task.json` | The plans, the seeds, the rule you test, and the forbidden events, read by the scripts |
 | `env/` | Environment code, configuration, and pinned dependencies |
-| `policies/` | The winning plan, the losing plan, and the shortcut |
+| `policies/` | The winning plan, the losing plan, and the shortcut, which tries to get the score without the work |
 | `tests/` | Tests for the rules, the detectors, and the reset. GitHub has Python 3.9 and 3.13 and nothing else, so a test that needs your simulator has to skip itself there, as in the template. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
 | `results/` | `trials.csv` and the trace of every trial |
 
@@ -62,7 +62,13 @@ An AI assistant can help with the code, the tests, and the documentation. You ch
 
 ## 3. Check it
 
-Commit your work first, because every row of the trial table names the version of the code that played it.
+Check the files before you play the trials, and clear what the checker finds in `task.json`, `env/`, and `policies/`. It also says that the trials are missing and that files are not committed, which is right at this point.
+
+```bash
+python skills/game2sim/scripts/check_task.py tasks/powerwash-simulator-panel
+```
+
+Commit your work, and then play the trials. Every row of the trial table names the version of the code that played it, and a later change in `env/` or `policies/` makes all rows old, even a changed comment.
 
 ```bash
 python skills/game2sim/scripts/run_trials.py tasks/powerwash-simulator-panel
@@ -72,10 +78,10 @@ python skills/game2sim/scripts/check_task.py tasks/powerwash-simulator-panel --w
 The checker looks at the files, the trial table, and the three checks of the Skill. All plans use one robot controller and the same seeds.
 
 1. The winning plan completes every trial, and the losing plan none. The two differ in one decision.
-2. With the tested rule switched off, the losing plan completes the trials it lost.
-3. The shortcut scores no more than the winning plan, and it completes no trial by an action that the game forbids.
+2. With the tested rule switched off, the losing plan completes the trials it lost. The tested rule is the one that makes it lose, such as a deadline.
+3. The shortcut scores no more than the winning plan, and it completes no trial by an action that the game forbids. The checker knows these actions from `prohibited_events` in `task.json`.
 
-Basic manipulation has no losing plan, so say why check 2 does not apply. Record a timeout separately from a loss under the rules of the game. After a change to the environment or to a plan, commit it and play the trials again with `--again`.
+Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule_off`, why check 2 does not apply. Record a timeout separately from a loss under the rules of the game. After a change to the environment or to a plan, commit it and play the trials again with `--again`.
 
 ## 4. Open a pull request
 

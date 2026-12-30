@@ -26,7 +26,7 @@ TODO: one paragraph. What the robot does, what makes it hard, and what a high sc
 
 ```bash
 TODO install
-python skills/game2sim/scripts/run_trials.py tasks/@ID@ --try nothing  # one reset, to see that it works
+python skills/game2sim/scripts/run_trials.py tasks/@ID@ --try nothing  # one round in which nobody acts, to see that it works
 python skills/game2sim/scripts/run_trials.py tasks/@ID@ --replay
 python skills/game2sim/scripts/check_task.py tasks/@ID@
 ```
