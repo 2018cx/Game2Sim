@@ -15,8 +15,6 @@ jobs:
         python-version: ["3.9", "3.13"]
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0  # the checker compares the code with the version that the trials name
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
