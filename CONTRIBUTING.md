@@ -8,7 +8,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 | [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
 | [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
 | [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | Two reviews. We aim to start them within two weeks |
-| [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and review your work for the paper |
+| [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and add you to the authors of the paper |
 
 ## Before you start
 
@@ -83,13 +83,15 @@ Open a draft pull request from your fork to `main` as soon as your environment c
 
 When `check_task.py` reports no problem, mark the pull request as ready for review. A check that does not pass is no obstacle if the README names it and gives the reason. Files over 10 MB go into a release or an archive, with a link.
 
+The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
+
 One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md) and answer **accept**, **revise**, or **defer**, with reasons.
 
 ## 5. After the merge
 
 Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, repository path, and release commit. You stay the contact for it. If something breaks later, we open an issue and ask you first.
 
-At the next cutoff we decide whether the paper uses your task. If it does, your work is reviewed for co-authorship. The [authorship policy](AUTHORSHIP.md) says what counts and how we decide.
+With the merge, up to three people per task become co-authors of the paper. Before the next version goes to arXiv, we send you the text, and you confirm your name, your affiliation, and what you did. The [authorship policy](AUTHORSHIP.md) has the details.
 
 ## Then grow it
 

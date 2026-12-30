@@ -1,29 +1,42 @@
 # Credit and authorship
 
-We keep one paper and publish new versions of it in rounds. Every round chooses from the tasks and experiments that were ready at its cutoff.
+**If your task is accepted, you are a co-author of the paper.** One task is enough.
 
-With the first accepted task we start a public list of task authors, maintainers, and reviewers in this repository, and we ask before we add a name. Cite each accepted task by its authors, title, repository path, and release commit. Being on the list and being an author of the paper are separate decisions.
+Accepted means that the task passed both [reviews](REVIEW.md) and was merged into this repository. Game2Sim has one paper, and we publish new versions of it on arXiv in rounds. You join the authors of the next version and stay on the list for every version after it.
 
-## What counts
-
-| What you do | How it is credited |
+| What you do | What you get |
 |---|---|
-| Build the conversion framework or core tools that other tasks rely on | Reviewed for co-authorship, as a core contributor |
-| Build a task that a version of the paper uses | Reviewed for co-authorship |
-| Run large experiments, analyze results, or write the paper | Reviewed for co-authorship |
-| Fix something small or suggest assets | Listed as a contributor or thanked in the acknowledgments |
+| Build a task that is accepted | Co-author, up to three people per task |
+| Build three accepted tasks, or the framework, the Skill, or a tool that other tasks rely on | Co-author, marked as a core contributor |
+| Run experiments for the paper, analyze them, or write a part of it | Co-author. Agree on the work with us before you start |
+| Lead a group whose task is accepted, and help revise the paper | Co-author, at the end of the list |
+| Fix something small, report a problem, or suggest assets | Thanked in the acknowledgments |
 
-- A substantial intellectual contribution to an environment used in the paper, including task design and validation, qualifies for an authorship review.
-- There is no minimum number of tasks. At each cutoff we decide for every merged task whether the paper uses it, and we give its authors the reason. One task that the paper uses is enough for this review.
-- Opening an issue, generating files, providing a demo, or merging a pull request alone does not guarantee authorship. A team describes the work of each person separately.
+- **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
+- **AI assistants** are welcome, but they cannot be authors. Say what they did, and name the person who checked it.
+- **A task that turns out to be copied or made up** is removed, and the credit for it goes with it.
 
-## How decisions are made
+## Order of the authors
 
-1. For each round, we announce the scope of the paper, the submission cutoff, the review window, and the release tag in the [pinned issue](https://github.com/primorLee/Game2Sim/issues/1). We aim to announce the cutoff at least four weeks ahead, and the criteria stay fixed for the round. No cutoff has been set for the first round yet.
-2. We record who designed the task, wrote the plans and the code, ran the evaluations, and reviewed the results. Disclose AI assistance and name the person who verified the outputs.
-3. At the cutoff, two maintainers review contributions against the evidence that the manuscript uses. An independent reviewer steps in if either has a conflict of interest. We send provisional decisions and reasons privately and allow one week for corrections or appeals.
-4. We invite qualifying contributors to write or critically revise the paper, check its claims, and approve the final text and author list. Each author must accept responsibility for their work and cooperate on questions of accuracy. We obtain explicit agreement from every author before uploading a version.
-5. Equal contribution and core contributor marks follow documented work. The author order is agreed before submission, and individual roles are recorded in the contribution statement. We follow the policy of any target venue on changes to the author list.
-6. A contribution that comes after the cutoff is credited in the repository right away and is reviewed for authorship in the next round that uses it. Earlier versions remain unchanged.
+1. Wenzhen Li and Haojian Huang, who lead the project, as equal first authors
+2. Core contributors
+3. Everybody else, by the number of accepted tasks and then by family name
+4. Leaders of groups
 
-Send concerns privately to a maintainer with no conflict of interest. Contact details are on the [profile of Wenzhen Li](https://github.com/primorLee). If credit is disputed, the affected material waits until the dispute is resolved. We never publish contact details or private review notes.
+The paper says what each author did.
+
+## Before a version goes to arXiv
+
+We send the text to every author. You confirm your name, your affiliation, and what you did, correct what is wrong, and agree to the upload. arXiv requires the consent of all authors, so nobody is listed without it. If we cannot reach you within two weeks, that version goes out without your name, and you join the next one.
+
+## Rounds
+
+We announce the cutoff of each round in the [pinned issue](https://github.com/primorLee/Game2Sim/issues/1), at least four weeks ahead if we can. Tasks accepted before the cutoff are in that version of the paper, and later ones are in the next. No cutoff has been set yet.
+
+If we ever change this page, the change applies only to tasks that are proposed after it.
+
+## Questions and disputes
+
+Write to a maintainer in private. Contact details are on the [profile of Wenzhen Li](https://github.com/primorLee). If people disagree about the credit for a task, somebody who is not involved decides, and the task waits until then.
+
+Cite an accepted task by its authors, title, path, and release commit.
