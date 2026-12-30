@@ -54,8 +54,8 @@ def commit_of(folder):
         return "no-git"
     if head.returncode:
         return "no-git"
-    # results change with every trial, so they do not count as a change of the code
-    changed = git("status", "--porcelain", "--", ".", ":(exclude)results").stdout.strip()
+    # results change with every trial, and Python writes its cache, so neither counts as a change of the code
+    changed = git("status", "--porcelain", "--", ".", ":(exclude)results", ":(exclude,glob)**/__pycache__/**").stdout.strip()
     return head.stdout.strip() + ("-changed" if changed else "")
 
 

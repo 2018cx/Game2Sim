@@ -5,6 +5,7 @@
 
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,7 +19,9 @@ TOY = ROOT / "examples" / "parcels-toy"
 
 
 def call(script, *words, cwd=ROOT):
-    done = subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], cwd=cwd, capture_output=True, text=True, encoding="utf-8")
+    # Python writes its cache on most computers, so it does here too
+    env = {name: value for name, value in os.environ.items() if name != "PYTHONDONTWRITEBYTECODE"}
+    done = subprocess.run([sys.executable, str(SCRIPTS / script), *map(str, words)], cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8")
     return done.returncode, done.stdout + done.stderr
 
 
