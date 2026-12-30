@@ -20,7 +20,9 @@ Record two reviews against the same commit, and aim to start within two weeks af
 
 ## Decision
 
-Use **revise**, **accept**, or **defer**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. The claim stays theirs. Merge only after both reviews pass and the origin of every asset is documented. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
+Use **accept**, **revise**, **defer**, or **decline**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. The claim stays theirs. Decline a task that still fails a review after two rounds of changes. The part is then open to others.
+
+Merge only after both reviews pass and the origin of every asset is documented. A review can pass although one of the three checks does not, if the reviewer accepts the reason that the README gives. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
 
 **What each label means.** A maintainer puts these labels on the pull request.
 
