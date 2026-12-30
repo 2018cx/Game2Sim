@@ -26,7 +26,7 @@ Use **revise**, **accept**, or **defer**, with reasons and open limitations. Def
 
 - **Simulation reproduced.** An independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
 - **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.
-- **Included in the paper.** This is decided at the cutoff of a round, from the evidence for each claim.
+- **Accepted.** Both reviews passed, and the task is merged. This makes its authors co-authors of the paper, so check before the merge that the README names them, three at most, and says what each one did.
 
 ## Paste into the pull request
 

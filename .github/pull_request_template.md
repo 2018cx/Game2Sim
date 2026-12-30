@@ -18,7 +18,8 @@
 - [ ] `python skills/game2sim/scripts/check_task.py tasks/<task-id>` reports no problem, and the README explains every check that does not pass.
 - [ ] I documented the robot, what it sees and controls, and every rule I changed or added.
 - [ ] I listed where each asset comes from and what its license allows.
-- [ ] I reported the role of each contributor and verified any work done with AI.
+- [ ] The README names the authors of the task, three at most, and says what each one did. I verified any work done with AI.
+- [ ] Everybody named there agrees to publish this work under the [Apache License 2.0](https://github.com/primorLee/Game2Sim/blob/main/LICENSE).
 - [ ] I included failures and runs that did not repeat.
 - [ ] I left out passwords, private contact details, and files of the original game.
 

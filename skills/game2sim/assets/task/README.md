@@ -6,7 +6,8 @@ TODO: one paragraph. What the robot does, what makes it hard, and what a high sc
 
 - Task ID: `@ID@`
 - Proposal: TODO link to the issue
-- Contributors and roles: TODO
+- Authors, three at most, and what each one did: TODO
+- Others who helped: TODO
 - Ability: @ABILITY@
 - Decision being tested: TODO one sentence
 - Changes to the rules of the game: TODO, or see [RULES.md](RULES.md)

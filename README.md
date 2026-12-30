@@ -36,14 +36,14 @@ New games bring their own goals and rules. New levels bring new difficulties. Ne
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers to build tasks for Game2Sim. A substantial contribution to the paper is reviewed for co-authorship. The [authorship policy](AUTHORSHIP.md) says what counts and how we decide.
+We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** The [authorship policy](AUTHORSHIP.md) has the details.
 
 One game is built and two are next. The other 50 are waiting in the [catalog](CATALOG.md).
 
 1. **Claim.** Pick a game, or bring your own, and [propose the one part of it](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md) that you want to build. We aim to answer within a week.
 2. **Build.** The Skill leads you and your AI assistant from the rules of the game to a tested task. A laptop is enough for many simulators, and you do not have to train a policy.
 3. **Review.** Open a pull request. One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md).
-4. **Merge.** The task joins the repository with your names on it. If the next version of the paper uses it, its authors are reviewed for co-authorship.
+4. **Merge.** The task joins the repository with your names on it, and you join the authors of the next version of the paper on arXiv.
 
 The [contribution guide](CONTRIBUTING.md) goes through every step. If this is new to you, start with one of the [two starter ideas](STARTER_IDEAS.md).
 
@@ -87,6 +87,12 @@ On Ubuntu and macOS, write `python3`.
 
 The code of the ten R.E.P.O. levels is not in the repository yet. It will go into `examples/repo/`. So far only scripts have played these levels, and their three checks are still to come.
 
+## License
+
+Everything in this repository is released under the [Apache License 2.0](LICENSE). Assets with other terms are listed in the `ASSETS.md` of their task.
+
+Game images and icons belong to their rights holders and are shown to identify the games. Game2Sim is not affiliated with them. Tasks in this repository use original scenes and contain no files of the games.
+
 ## Citation
 
 ```bibtex
@@ -99,5 +105,3 @@ The code of the ten R.E.P.O. levels is not in the repository yet. It will go int
   url    = {https://primorlee.github.io/Game2Sim/}
 }
 ```
-
-Game images and icons belong to their rights holders and are shown to identify the games. Game2Sim is not affiliated with them. Tasks in this repository use original scenes and contain no files of the games.
