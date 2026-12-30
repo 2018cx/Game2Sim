@@ -2,17 +2,18 @@
 
 **If your task is accepted, you are a co-author of the paper.** One task is enough.
 
-Accepted means that the task passed both [reviews](REVIEW.md) and was merged into this repository. Game2Sim has one paper, and we publish new versions of it on arXiv in rounds. You join the authors of the next version and stay on the list for every version after it.
+Accepted means that the task passed both [reviews](REVIEW.md) and was merged into this repository. Game2Sim has one paper, and we publish new versions of it on arXiv in rounds. You join the authors of the next version and stay on the list for every later version that you agree to.
 
 | What you do | What you get |
 |---|---|
 | Build a task that is accepted | Co-author, up to three people per task |
 | Build three accepted tasks, or the framework, the Skill, or a tool that other tasks rely on | Co-author, marked as a core contributor |
 | Run experiments for the paper, analyze them, or write a part of it | Co-author. Agree on the work with us before you start |
-| Lead a group whose task is accepted, and help revise the paper | Co-author, at the end of the list |
+| Lead a group whose task is accepted, and help revise the paper | Co-author, at the end of the list, as one of the three people of that task |
 | Fix something small, report a problem, or suggest assets | Thanked in the acknowledgments |
 
-- **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
+- **The three people per task** are those who designed it, built it, or tested it, or who led the group behind it. The README of the task names them and says what each one did. It also names everybody else who helped.
+- **One proposal counts as one task**, however many levels grow out of it, and the limit of three people covers all of them.
 - **AI assistants** are welcome, but they cannot be authors. Say what they did, and name the person who checked it.
 - **A task that turns out to be copied or made up** is removed, and the credit for it goes with it.
 
@@ -27,7 +28,9 @@ The paper says what each author did.
 
 ## Before a version goes to arXiv
 
-We send the text to every author. You confirm your name, your affiliation, and what you did, correct what is wrong, and agree to the upload. arXiv requires the consent of all authors, so nobody is listed without it. If we cannot reach you within two weeks, that version goes out without your name, and you join the next one.
+After the merge, send [Wenzhen Li](https://github.com/primorLee) the name, affiliation, and email address of every author in private. We send the text to these addresses before each version.
+
+You confirm your name, your affiliation, and what you did, correct what is wrong, and agree to the upload. arXiv requires the consent of all authors, so nobody is listed without it. If you have not agreed within two weeks, that version goes out without your name, and you can join the next one.
 
 ## Rounds
 

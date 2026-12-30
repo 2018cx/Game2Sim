@@ -81,24 +81,24 @@ Basic manipulation has no losing plan, so say why check 2 does not apply. Record
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
-When `check_task.py` reports no problem, mark the pull request as ready for review. A check that does not pass is no obstacle if the README names it and gives the reason. Files over 10 MB go into a release or an archive, with a link.
+When `check_task.py` reports no problem, mark the pull request as ready for review. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into a release or an archive, with a link.
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 
-One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md) and answer **accept**, **revise**, or **defer**, with reasons.
+One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md) and answer **accept**, **revise**, **defer**, or **decline**, with reasons.
 
 ## 5. After the merge
 
 Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, repository path, and release commit. You stay the contact for it. If something breaks later, we open an issue and ask you first.
 
-With the merge, up to three people per task become co-authors of the paper. Before the next version goes to arXiv, we send you the text, and you confirm your name, your affiliation, and what you did. The [authorship policy](AUTHORSHIP.md) has the details.
+With the merge, up to three people per task become co-authors of the paper. Send [Wenzhen Li](https://github.com/primorLee) the name, affiliation, and email address of each of them in private. Before the next version goes to arXiv, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the details.
 
 ## Then grow it
 
-One level that passes is enough for a merge. We want many long environments, so go on from there:
+One accepted level is enough for a merge. We want many long environments, so go on from there:
 
 - **New layouts.** Let a random seed lay out the scene. Scan a hundred layouts, and play the winning plan on seeds that nobody used while building.
-- **New levels.** Add levels that are each hard in a new way. Each one gets its own task folder. For a new level of your own task, a note in its issue is enough, and you need no new proposal.
+- **New levels.** Add levels that are each hard in a new way. Each one gets its own task folder. For a new level of your own task, a note in its issue is enough. It needs no new proposal, and it counts as part of the same task.
 - **Longer rounds.** Let early decisions change what can be reached later.
 
 The page on [scaling](skills/game2sim/references/scaling.md) shows how.
