@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+# many people ignore env/ on their whole computer, and here it holds the code of a task
+!/tasks/*/env/
 .DS_Store
 recordings/
 trials.part-*.csv

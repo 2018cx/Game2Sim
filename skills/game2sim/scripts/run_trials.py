@@ -27,11 +27,10 @@ Needs Python 3.9 or later and nothing else.
 """
 
 import argparse
-import hashlib
 import importlib
 import json
 import os
-import subprocess
+import re
 import sys
 import traceback
 from pathlib import Path
@@ -46,21 +45,11 @@ def numbers(text):
     out = []
     for piece in text.split(","):
         first, _, last = piece.partition("-")
-        out += range(int(first), int(last or first) + 1)
+        seeds = range(int(first), int(last or first) + 1)
+        if not seeds:
+            raise ValueError(f"{piece} counts down")
+        out += seeds
     return out
-
-
-def commit_of(folder):
-    git = lambda *words: subprocess.run(["git", "-C", str(folder), *words], capture_output=True, text=True)
-    try:
-        head = git("rev-parse", "--short", "HEAD")
-    except OSError:  # git is not installed, as in many containers
-        return "no-git"
-    if head.returncode:
-        return "no-git"
-    # only these decide how a trial runs, so an open change in README.md or in results does not count
-    changed = git("status", "--porcelain", "--", "env", "policies", "task.json", ":(exclude,glob)**/__pycache__/**").stdout.strip()
-    return head.stdout.strip() + ("-changed" if changed else "")
 
 
 def play(run, task, job, version):
@@ -73,19 +62,19 @@ def play(run, task, job, version):
         told = run(plan, seed, off)
         events, start = told.get("events", []), told.get("start")
         forbidden = [e["event"] for e in events if e["event"] in task.get("prohibited_events", [])]
-        plain = lambda value: value.tolist() if hasattr(value, "tolist") else str(value)  # numbers of numpy and torch
-        trace = "".join(json.dumps(e, default=plain) + "\n" for e in events)
-        said = json.dumps(start, sort_keys=True, default=plain).encode()
+        trace = "".join(json.dumps(e, default=trials.plain) + "\n" for e in events)
+        bare = lambda value: value.item() if hasattr(value, "item") else value  # one number of numpy or torch, also in an array
         row.update(
-            start="" if start is None else hashlib.sha256(said).hexdigest()[:10],
+            start="" if start is None else trials.digest(start),
             completed=int(bool(told["completed"])), timed_out=int(bool(told["timed_out"])),
-            seconds=round(told["seconds"], 3), source_score=round(told["source_score"], 6),
-            benchmark_score="" if told.get("benchmark_score") is None else round(told["benchmark_score"], 6),
+            seconds=round(bare(told["seconds"]), 3),
+            source_score=round(bare(told["source_score"]), 6),
+            benchmark_score="" if told.get("benchmark_score") is None else round(bare(told["benchmark_score"]), 6),
             prohibited_action=forbidden[0] if forbidden else "",
-            trace_ref=f"results/traces/{condition}-{seed}-{trial}.jsonl", notes=told.get("notes", ""),
+            trace_ref=f"results/traces/{condition}-{seed}-{trial}.jsonl", notes=told.get("notes") or "",
         )
         return {name: str(value) for name, value in row.items()}, trace
-    except Exception as wrong:
+    except (Exception, SystemExit) as wrong:  # a simulator or a parser of the command line may want to end the process
         traceback.print_exc()
         row["notes"] = f"error: {type(wrong).__name__}: {wrong}"
         return {name: str(value) for name, value in row.items()}, ""
@@ -117,7 +106,8 @@ def hold(path):
 
 def compare(folder, old, row, trace):
     """What differs between a recorded trial and the same trial played again."""
-    differ = [f"{name} was {old[name] or 'empty'}, is {row[name] or 'empty'}" for name in SAME if old[name] != row[name]]
+    number = lambda value: float(value) if re.fullmatch(r"-?\d+(\.\d*)?", value) else value  # a spreadsheet writes 38 for 38.0
+    differ = [f"{name} was {old[name] or 'empty'}, is {row[name] or 'empty'}" for name in SAME if number(old[name]) != number(row[name])]
     path = folder / old["trace_ref"]
     if path.is_file():
         before, now = path.read_text(encoding="utf-8").splitlines(), trace.splitlines()
@@ -142,12 +132,17 @@ def main():
     parser.add_argument("--part", help="K/N runs one of N shares")
     parser.add_argument("--merge", action="store_true", help="put the shares together and stop")
     asked = parser.parse_args()
+    if asked.off and not asked.tried:
+        parser.error("--off needs --try. The runs for the table switch the tested rule off by themselves, as the condition lose_rule_off")
 
+    del sys.argv[1:]  # a scene with a parser of its own, as in the examples of Isaac Lab, would stumble over them
+    trials.write_any_letter()
     folder = asked.task.resolve()
     task = trials.load_task(folder)
     results = folder / "results"
     table = results / "trials.csv"
-    version = {"commit": commit_of(folder), "code": trials.code_of(folder, task)}
+    loose = trials.not_committed(folder)
+    version = {"commit": (trials.commit_of(folder) or "no-git") + ("-changed" if loose else ""), "code": trials.code_of(folder, task)}
     current = lambda row: row.get("code") == version["code"]
     if asked.merge:
         parts = sorted(results.glob("trials.part-*.csv"))
@@ -200,6 +195,11 @@ def main():
         todo = [job for job in todo if place_of(job) not in finished or asked.again and not current(finished[place_of(job)])]
 
     print(f"{task['id']}: {len(todo)} trials to play, code {version['commit']}")
+    if loose and todo and not asked.replay:
+        print(f"note     not committed: {trials.few(loose)}. Commit it, or let git ignore it, before you play the trials you report")
+    shares = [path.name for path in sorted(results.glob("trials.part-*.csv"))]
+    if shares and not asked.part and not asked.replay:
+        print(f"note     not in the table yet: {trials.few(shares)}. Put them in with --merge first, or their trials are played twice")
     older = sorted({r["commit"] for r in finished.values() if not current(r)})
     if older and not asked.again and not asked.replay:
         print(f"note     trials from code {', '.join(older)} are kept, and the code has changed since. Play them again with --again")

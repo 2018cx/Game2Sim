@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from pathlib import Path
 
@@ -171,13 +172,85 @@ class Scripts(unittest.TestCase):
         self.git("commit", "-q", "-m", "first version")
         self.swap("README.md", "## Results", "## What came out")
         (self.toy / "NOTES.md").write_text("# Notes", encoding="utf-8")
+        (self.toy / "env" / ".rules.py.swp").write_bytes(b"an editor has the file open")
         self.play()
         self.assertNotIn("-changed", self.table())
         self.assertIn("nothing was played, because the table holds these trials already", self.play("--again")[1])
 
+    def test_code_that_a_pull_request_would_lack_is_found(self):
+        self.git("init", "-q")
+        (self.toy / ".gitignore").write_text("__pycache__/\nenv/\ndownloads/\n", encoding="utf-8")
+        (self.toy / "downloads").mkdir()
+        (self.toy / "downloads" / "kitchen.bin").write_bytes(b"0" * 11_000_000)
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "first version")
+        self.play()
+        said = self.check("--write")[1]
+        self.assertIn("git ignores env, so a pull request would lack it", said)
+        self.assertNotIn("kitchen.bin", said, "it never gets into a pull request")
+        self.swap("env/rules.py", '"time_limit": (None, 38.0', '"time_limit": (None, 31.0')
+        self.assertIn("the code has changed since the trials", self.check()[1])
+        (self.toy / ".gitignore").write_text("__pycache__/\ndownloads/\n", encoding="utf-8")
+        self.assertIn("not committed, so GitHub would check other code than this: env/", self.check()[1])
+        (self.toy / "env" / "models").mkdir()
+        (self.toy / "env" / "models" / "arm.xml").write_text("<mujoco/>", encoding="utf-8")
+        self.git("-C", "env/models", "init", "-q")
+        self.assertIn("env/models/ is a git repository of its own", self.check()[1])
+
+    def test_results_of_older_code_are_found_without_git_too(self):
+        self.play("--only", "win")
+        self.swap("env/rules.py", '"time_limit": (None, 38.0', '"time_limit": (None, 31.0')
+        self.assertIn("the code has changed since the trials of version no-git", self.check()[1])
+
+    def test_a_simulator_that_ends_the_process_is_a_crash(self):
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: raise SystemExit")
+        code, said = self.play("--only", "win")
+        self.assertNotEqual(code, 0)
+        self.assertIn("1 trials crashed", said)
+        self.assertRegex(said, "seed 2 +completed")
+
+    def test_files_that_other_programs_saved_are_read(self):
+        self.play()
+        self.assertIn(",38.0,", self.table())
+        table, card = self.toy / "results" / "trials.csv", self.toy / "task.json"
+        card.write_text("\ufeff" + card.read_text(encoding="utf-8"), encoding="utf-8")  # as some editors do
+        table.write_text("\ufeff" + self.table().replace(",38.0,", ",38,") + "," * 16 + "\n", encoding="utf-8")  # as a spreadsheet does
+        code, said = self.play("--replay")
+        self.assertEqual(code, 0, said)
+        table.write_text(self.table().replace(",", ";"), encoding="utf-8")
+        self.assertIn("trials.csv has no column", self.check()[1])
+
+    @unittest.skipUnless(os.name == "nt", "only Windows refuses to replace a file that is open")
+    def test_a_table_that_is_open_in_a_spreadsheet_costs_no_trial(self):
+        table = self.toy / "trials.csv"
+        rows = [{**dict.fromkeys(trials.FIELDS, ""), "condition": "win", "seed": "0", "trial": "0"}]
+        trials.write_rows(table, rows)
+        spreadsheet = table.open()
+        threading.Timer(0.3, spreadsheet.close).start()
+        trials.write_rows(table, rows * 2)
+        self.assertEqual(len(trials.read_rows(table)), 2)
+
+    def test_what_is_the_same_gets_the_same_number(self):
+        class Grid:  # numpy shortens the text of a large array
+            def __init__(self, last):
+                self.last = last
+
+            def tolist(self):
+                return [0, self.last]
+
+            def __str__(self):
+                return "[0 ... 0]"
+
+        self.assertEqual(trials.digest([0.0, 0.05]), trials.digest([-0.0, 0.05]))
+        self.assertNotEqual(trials.digest([0.05]), trials.digest([-0.05]))
+        self.assertNotEqual(trials.digest(Grid(1)), trials.digest(Grid(2)))
+        self.assertRaises(TypeError, trials.digest, {"world": object()})
+        self.assertEqual(trials.mean([0.1] * 10), 0.1, "sum() gives another number before Python 3.12")
+
     def test_an_old_share_does_not_replace_new_results(self):
         for share in ("1/2", "2/2"):
             self.play("--part", share)
+        self.assertIn("Put them in with run_trials.py --merge", self.check()[1])
         self.swap("policies/plans.py", "return carry_all(world, [LOADING])", "return carry_all(world, [CORNER, LOADING])")
         self.play()
         new = self.table()
@@ -197,6 +270,7 @@ class Scripts(unittest.TestCase):
         self.assertRegex(said, r"nothing +seed 0 +not completed +score 0, 38.0 s, last event: time is up")
         self.assertRegex(self.play("--try", "long_way", "--off", "deadline", "--seeds", "100-101")[1], r"seed 101 +completed")
         self.assertIn("no such rule", self.play("--try", "long_way", "--off", "dedline")[1])
+        self.assertIn("--off needs --try", self.play("--only", "lose", "--off", "deadline")[1])
         self.assertFalse((self.toy / "results").exists())
 
     def test_a_forbidden_way_to_the_full_score_fails_the_third_check(self):
@@ -207,6 +281,8 @@ class Scripts(unittest.TestCase):
         self.assertFalse(third(prohibited_action="cleaned through the barrier")[1])
         self.assertFalse(third(source_score="nan")[1])
         self.assertTrue(third(prohibited_action="cleaned through the barrier", completed="0", source_score="0")[1], "it was tried and earned nothing")
+        partly = [row("win", source_score="2", benchmark_score="0.47"), row("shortcut", completed="0")]
+        self.assertTrue(trials.checks({"plans": {"win": "sweep", "shortcut": "spray"}}, partly)[2][1], "two different measures say nothing about each other")
 
     def test_numbers_of_a_simulator_in_an_event_are_no_crash(self):
         self.swap("env/trial.py", "LONGEST_S = 600.0", "class Number:\n    def tolist(self):\n        return 1.5\n\n\nLONGEST_S = 600.0")
@@ -269,7 +345,7 @@ class Scripts(unittest.TestCase):
     def test_the_tests_of_a_folder_are_counted(self):
         self.play()
         call("check_task.py", self.toy, "--write")
-        (self.toy / "tests" / "test_reset.py").write_text("import unittest\n\n\n@unittest.skip('needs a simulator')\nclass Reset(unittest.TestCase):\n    def test_reset(self):\n        pass\n", encoding="utf-8")
+        (self.toy / "tests" / "test_reset.py").write_text("import sys\nimport unittest\n\nsys.stderr.buffer.write(b'\\x81')\n\n\n@unittest.skip('needs a simulator')\nclass Reset(unittest.TestCase):\n    def test_reset(self):\n        pass\n", encoding="utf-8")
         code, said = call("check_task.py", self.toy)
         self.assertEqual(code, 0, said)
         self.assertRegex(said, r"tests    Ran \d+ tests in [\d.]+s, OK \(skipped=1\)")
@@ -293,6 +369,7 @@ class Scripts(unittest.TestCase):
         (self.toy / "results").mkdir()
         lock = run_trials.hold(self.toy / "results" / "trials.lock")
         code, said = self.play()
+        self.assertNotIn("Traceback", self.check()[1], "a check while a run goes on")
         lock.close()
         self.assertNotEqual(code, 0)
         self.assertIn("Runs side by side need --part", said)
@@ -306,6 +383,8 @@ class Scripts(unittest.TestCase):
         said = self.check("--write")[1]
         self.assertIn("RULES.md has no section 'Kept, changed, left out'\n", said)
         self.assertIn("README.md links no videos", said)
+        self.swap("README.md", "- Videos: none yet", "- Videos:\n  - [a win](https://example.com/win)")
+        self.assertNotIn("links no videos", self.check()[1])
 
     def test_a_scan_says_how_long_a_win_takes(self):
         code, said = call("scan_layouts.py", self.toy, "--seeds", "0-39")

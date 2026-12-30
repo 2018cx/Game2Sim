@@ -3,8 +3,12 @@
 import csv
 import hashlib
 import json
+import math
 import os
+import re
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 FIELDS = [
@@ -20,26 +24,88 @@ CONDITIONS = {
 }
 
 
+def write_any_letter():
+    """Names of events and problems can hold letters that the code page of Windows lacks, and a print would break down."""
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+
 def load_task(folder):
     """The settings of a task, `task.json`."""
-    return json.loads((Path(folder) / "task.json").read_text(encoding="utf-8"))
+    path = Path(folder) / "task.json"
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))  # some editors on Windows put a mark in front
+    except OSError:
+        sys.exit(f"{path} is missing. Name the folder of a task, such as tasks/powerwash-simulator-panel.")
+    except ValueError as wrong:
+        sys.exit(f"{path} is not valid JSON: {wrong}")
+
+
+def git(folder, *words):
+    """The names that a git command prints with -z. None where git is missing, or where it does not know the folder."""
+    try:
+        told = subprocess.run(["git", "-C", str(folder), *words], capture_output=True)
+    except OSError:  # git is not installed, as in many containers
+        return []
+    return [name for name in told.stdout.decode("utf-8", "replace").split("\0") if name]
+
+
+def taken(folder, *places):
+    """The files that git has or would take. It leaves out what it ignores, such as downloaded assets."""
+    return git(folder, "ls-files", "-coz", "--exclude-standard", "--", *places)
+
+
+def few(names):
+    """The first names of a list, for a message."""
+    return ", ".join(names[:3]) + (f", and {len(names) - 3} more" if len(names) > 3 else "")
+
+
+def decides(name):
+    """Whether a file can change how a trial runs. Python's cache and what editors leave behind cannot."""
+    return not re.search(r"(^|/)(__pycache__/|[.#])|~$", name)
+
+
+def commit_of(folder):
+    """The last commit. None where git is missing or does not know the folder, and before the first commit."""
+    return "".join(git(folder, "rev-parse", "--short", "HEAD")).strip()
+
+
+def not_committed(folder):
+    """The files that decide how a trial runs, and that the last commit does not hold as they are now."""
+    if not commit_of(folder):
+        return []
+    where = ("--", "env", "policies", "task.json")
+    changed = git(folder, "-c", "core.fileMode=false", "diff", "-z", "--name-only", "--relative", "HEAD", *where)
+    return [name for name in changed + git(folder, "ls-files", "-oz", "--exclude-standard", *where) if decides(name)]
 
 
 def code_of(folder, task):
     """A hash of everything that decides how a trial runs. Unlike a commit, it survives a rebase and a squash merge."""
     folder = Path(folder)
-    try:  # the files that git would take, so that downloaded assets do not count
-        told = subprocess.run(["git", "-C", str(folder), "ls-files", "-coz", "--exclude-standard", "--", "env", "policies"], capture_output=True)
-        names = {name for name in told.stdout.decode("utf-8").split("\0") if name}
-    except OSError:  # git is not installed, as in many containers
-        names = set()
-    names = names or {p.relative_to(folder).as_posix() for top in ("env", "policies") for p in (folder / top).rglob("*")}
     settings = [task.get(name) for name in ("trial", "simulator", "tested_rule", "prohibited_events")]
     said = hashlib.sha256(json.dumps(settings).encode())
-    for name in sorted(names):
-        if (folder / name).is_file() and "__pycache__" not in name:
-            said.update(name.encode() + (folder / name).read_bytes().replace(b"\r\n", b"\n"))
+    names = [name for name in taken(folder, "env", "policies") if (folder / name).is_file()]
+    for top in ("env", "policies"):
+        if not any(name.startswith(top + "/") for name in names):  # no git, or git ignores the whole folder, as many .gitignore files do with env/
+            names += [p.relative_to(folder).as_posix() for p in (folder / top).rglob("*") if p.is_file()]
+    for name in sorted({name for name in names if decides(name)}):
+        said.update(name.encode() + (folder / name).read_bytes().replace(b"\r\n", b"\n"))
     return said.hexdigest()[:10]
+
+
+def plain(value):
+    """What json cannot write by itself: numbers and arrays of numpy and torch, and sets, whose order changes from run to run."""
+    if hasattr(value, "tolist"):
+        return value.tolist()
+    return sorted(value, key=str) if isinstance(value, (set, frozenset)) else str(value)
+
+
+def digest(what):
+    """A short hash of a start or of a layout."""
+    said = json.dumps(what, sort_keys=True, default=plain)
+    if re.search(r" at 0x[0-9a-fA-F]+>", said):
+        raise TypeError("a start or a layout holds an object, whose text differs from run to run. Return its numbers and names instead")
+    return hashlib.sha256(re.sub(r"-0\.0\b", "0.0", said).encode()).hexdigest()[:10]  # rounding turns -0.0001 into -0.0, which is the same place
 
 
 def conditions_of(task):
@@ -61,8 +127,12 @@ def read_rows(path):
     path = Path(path)
     if not path.exists():
         return []
-    with path.open(encoding="utf-8-sig", newline="") as file:
-        return list(csv.DictReader(file))
+    with path.open(encoding="utf-8-sig", errors="replace", newline="") as file:
+        rows = [row for row in csv.DictReader(file, restval="") if any(row.values())]  # a spreadsheet can leave empty lines
+    lost = [name for name in FIELDS if rows and name not in rows[0] and name not in ("code", "start")]
+    if lost:
+        sys.exit(f"{path} has no column {few(lost)}. A spreadsheet may have saved it with semicolons. Save it with commas, or take the last version from git.")
+    return rows
 
 
 def write_rows(path, rows):
@@ -76,11 +146,26 @@ def write_rows(path, rows):
         table = csv.DictWriter(file, [*FIELDS, *more], lineterminator="\n")
         table.writeheader()
         table.writerows(rows)
-    os.replace(new, path)
+    replace(new, path)
+
+
+def replace(new, path):
+    """On Windows nobody can replace a table that is open in a spreadsheet. The trial that was just played must not be lost, so this waits."""
+    tries = 0
+    while True:
+        try:
+            return os.replace(new, path)
+        except PermissionError:
+            if os.name != "nt" or (path.exists() and not os.access(path, os.W_OK)):
+                raise
+            tries += 1
+            if tries == 10:
+                print(f"note     {path.name} is open in another program. Close it there, and this goes on", flush=True)
+            time.sleep(0.1 if tries < 10 else 2)
 
 
 def yes(value):
-    return str(value).strip().lower() in ("1", "true", "yes")
+    return str(value).strip().lower() in ("1", "1.0", "true", "yes")
 
 
 def crashed(row):
@@ -99,6 +184,12 @@ def score(row):
     """The benchmark score if the task has one, otherwise the score of the game."""
     value = str(row.get("benchmark_score") or "").strip() or str(row.get("source_score") or "").strip()
     return float(value) if value else 0.0
+
+
+def scores(row, other):
+    """The scores of two trials by the same measure: the benchmark score if both have one, otherwise the score of the game."""
+    both = all(str(r.get("benchmark_score") or "").strip() for r in (row, other))
+    return [score(r if both else {**r, "benchmark_score": ""}) for r in (row, other)]
 
 
 def key(row):
@@ -120,7 +211,7 @@ def split(task, rows):
 
 def mean(values):
     values = list(values)
-    return sum(values) / len(values) if values else None
+    return math.fsum(values) / len(values) if values else None  # sum() rounds differently since Python 3.12
 
 
 def summary(task, rows):
@@ -199,9 +290,10 @@ def checks(task, rows):
         out.append((title, not remarks, remarks))
 
     title = "The shortcut scores no more than the winning plan"
-    best = {key(row): score(row) for row in win}
-    higher = [row for row in short if key(row) in best and not score(row) <= best[key(row)]]  # finds "nan" too
-    ties = [row for row in short if key(row) in best and score(row) == best[key(row)]]
+    best = {key(row): row for row in win}
+    pairs = [(row, *scores(row, best[key(row)])) for row in short if key(row) in best]
+    higher = [row for row, its, won in pairs if not its <= won]  # finds "nan" too
+    ties = [row for row, its, won in pairs if its == won]
     cheated = [row for row in short if row["prohibited_action"] and yes(row["completed"])]
     remarks = [] if short and {key(row) for row in short} <= set(best) else ["trials are missing"]
     if higher:

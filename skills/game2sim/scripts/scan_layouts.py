@@ -16,7 +16,6 @@ Needs Python 3.9 or later and nothing else.
 import argparse
 import csv
 import importlib
-import json
 import statistics
 import sys
 import time
@@ -31,7 +30,7 @@ def by_distance(rows, names):
     far = dict.fromkeys((row["seed"] for row in rows), 0.0)
     for name in names:
         middle = statistics.median(row[name] for row in rows)
-        spread = statistics.mean(abs(row[name] - middle) for row in rows)
+        spread = statistics.fmean(abs(row[name] - middle) for row in rows)  # mean() cuts whole numbers of numpy down
         if spread:
             for row in rows:
                 far[row["seed"]] += abs(row[name] - middle) / spread
@@ -44,6 +43,8 @@ def main():
     parser.add_argument("--seeds", type=numbers, default=numbers("0-159"), help="for example 0-499 (default: 0-159)")
     asked = parser.parse_args()
 
+    del sys.argv[1:]  # as in run_trials.py
+    trials.write_any_letter()
     folder = asked.task.resolve()
     task = trials.load_task(folder)
     sys.path.insert(0, str(folder))
@@ -53,10 +54,14 @@ def main():
 
     began, rows, same = time.perf_counter(), [], {}
     for seed in asked.seeds:
-        told = dict(place.describe(seed))
+        try:
+            told = dict(place.describe(seed))
+        except Exception:
+            print(f"problem  describe({seed}) breaks down:", flush=True)
+            raise
         problems, layout = told.pop("problems", []), told.pop("layout", None)
         if layout is not None:
-            same.setdefault(json.dumps(layout, sort_keys=True, default=str), []).append(seed)
+            same.setdefault(trials.digest(layout), []).append(seed)
         rows.append({"seed": seed, **told, "problems": "; ".join(problems)})
     seconds = time.perf_counter() - began
 
