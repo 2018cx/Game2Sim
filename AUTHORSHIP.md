@@ -9,10 +9,10 @@ Accepted means that the task passed both [reviews](REVIEW.md) and was merged int
 | Build a task that is accepted | Co-author, up to three people per task |
 | Build three accepted tasks, or the framework, the Skill, or a tool that other tasks rely on | Co-author, marked as a core contributor |
 | Run experiments for the paper, analyze them, or write a part of it | Co-author. Agree on the work with us before you start |
-| Lead a group whose task is accepted, and help revise the paper | Co-author, at the end of the list, as one of the three people of that task |
 | Fix something small, report a problem, or suggest assets | Thanked in the acknowledgments |
 
-- **The three people per task** are those who designed it, built it, or tested it, or who led the group behind it. The README of the task names them and says what each one did. It also names everybody else who helped.
+- **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
+- **If two teams build the same part,** the one that [finishes it first](CONTRIBUTING.md#1-claim-one-part-of-a-game) gets it.
 - **One proposal counts as one task**, however many levels grow out of it, and the limit of three people covers all of them.
 - **AI assistants** are welcome, but they cannot be authors. Say what they did, and name the person who checked it.
 - **A task that turns out to be copied or made up** is removed, and the credit for it goes with it.
@@ -22,7 +22,6 @@ Accepted means that the task passed both [reviews](REVIEW.md) and was merged int
 1. Wenzhen Li and Haojian Huang, who lead the project, as equal first authors
 2. Core contributors
 3. Everybody else, by the number of accepted tasks and then by family name
-4. Leaders of groups
 
 The paper says what each author did.
 

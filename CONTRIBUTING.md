@@ -4,7 +4,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 
 | Step | What you do | What we do |
 |---|---|---|
-| [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal | Confirm the scope and label it `claimed`. We aim to answer within a week |
+| [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal, so that others see what you build | Say whether the part fits. We aim to answer within a week |
 | [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
 | [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
 | [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | Two reviews. We aim to start them within two weeks |
@@ -16,7 +16,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
 - **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
-- **Questions.** [Open an issue](https://github.com/primorLee/Game2Sim/issues/new). It does not have to be a proposal. For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
+- **Questions.** Ask in the [discussions](https://github.com/primorLee/Game2Sim/discussions). For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 
 ## 1. Claim one part of a game
 
@@ -31,14 +31,15 @@ python skills/game2sim/scripts/new_task.py powerwash-simulator-panel
 
 The script creates `tasks/powerwash-simulator-panel/` from a template. Every `TODO` in it is something to fill in.
 
-Do steps 1 and 2 of the Skill in this folder. They need no confirmation, and they end with a one-page brief: the part, its rules with sources, the robot, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
+Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: the part, its rules with sources, the robot, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
 
-A maintainer confirms the scope, records the lead and the next milestone in the issue, and labels it `claimed`. Go on with step 3 of the Skill after that.
+We tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
 
-- A claim covers one part. Other teams can claim other parts of the same game.
-- If two teams propose the same part, the first proposal with a complete brief gets it.
-- Post a short update in the issue every two weeks. If none comes, we ask, and one week later the part is open again. Time in which you wait for us does not count.
-- Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal and even if another team has claimed it. To get your version merged, propose it first, like any other part.
+- **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
+- Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem. We review the one that got there first. If we decline it, the next one is up.
+- If another team is faster, turn yours into another part of the game or into a level that is hard in a new way. It then counts as a task of your own.
+- If you stop, say so in the issue.
+- Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal. To get it merged, propose it like any other part.
 
 ## 2. Build the task
 
@@ -107,7 +108,7 @@ Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
-When `check_task.py` reports no problem, mark the pull request as ready for review. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
+When `check_task.py` reports no problem, mark the pull request as ready for review. This is the moment that counts if another team builds the same part. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 

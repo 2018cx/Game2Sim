@@ -25,7 +25,7 @@ Find out the following. Look in the request, the repository, and the computer fi
 2. The simulator and its version. Take what is installed if nobody has a preference.
 3. The robot, if one is given. Otherwise step 2 finds it.
 4. Where long jobs may run, and what must not run on this computer.
-5. Whether the task goes into the Game2Sim repository. If it does, a maintainer has to confirm the proposal before you start step 3, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
+5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
 Then make the folder. `<game>` is the ID of the game in `catalog.csv`, such as `untitled-goose-game`, or a short name of your own if the game is not in it. Every `TODO` in the folder is something to fill in on the way.
 
