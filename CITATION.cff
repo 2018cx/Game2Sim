@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: If you use Game2Sim in your work, please cite the technical report.
+title: "Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents"
+authors:
+  - family-names: Li
+    given-names: Wenzhen
+    affiliation: University of Macau
+  - family-names: Huang
+    given-names: Haojian
+    affiliation: The Hong Kong University of Science and Technology (Guangzhou) and The University of Hong Kong
+url: https://primorlee.github.io/Game2Sim/
+repository-code: https://github.com/primorLee/Game2Sim
+license: Apache-2.0
+preferred-citation:
+  type: generic
+  title: "Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents"
+  authors:
+    - family-names: Li
+      given-names: Wenzhen
+    - family-names: Huang
+      given-names: Haojian
+  year: 2026
+  month: 12
+  notes: Technical report
+  url: https://primorlee.github.io/Game2Sim/

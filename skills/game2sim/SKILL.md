@@ -25,7 +25,7 @@ Find out the following. Look in the request, the repository, and the computer fi
 2. The simulator and its version. Take what is installed if nobody has a preference.
 3. The robot, if one is given. Otherwise step 2 finds it.
 4. Where long jobs may run, and what must not run on this computer.
-5. Whether the task goes into the Game2Sim repository. If it does, a maintainer has to confirm the proposal before you start step 3, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
+5. Whether the task goes into the Game2Sim repository. If it does, post a proposal before you start step 3, so that others see what you build, see [CONTRIBUTING](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md).
 
 Then make the folder. `<game>` is the ID of the game in `catalog.csv`, such as `untitled-goose-game`, or a short name of your own if the game is not in it. Every `TODO` in the folder is something to fill in on the way.
 
@@ -106,7 +106,7 @@ Read [references/scene.md](references/scene.md).
 Read [references/testing.md](references/testing.md), first part.
 
 - Keep the score of the game. Add a second score only if the first is too coarse, and report both.
-- Report completion on its own. Record a loss by the rules separately from a timeout that you added.
+- Report completion on its own. Set `timed_out` whenever a clock ends the trial, and let the last event say whether the game has this clock or you added it.
 - If the game has a time limit, scale it by the factor from step 3. Set a limit of your own last, from measured times on seeds that you will not report: longer than the winning plan needs, shorter than the losing plan needs.
 
 **Done when** `env/trial.py` plays one trial from a seed and returns completion, timeout, time, score, start, and events.
