@@ -4,6 +4,10 @@ Record two reviews against the same commit, and aim to start within two weeks af
 
 ## Review A · Reproduction
 
+**GitHub does most of this by itself.** Once a pull request is ready, the job **Replay** sets up the simulator on a new computer and plays every trial again. The first pull request of a new contributor waits until a maintainer clicks **Approve workflows to run**. Read the changed files before you click, and the page of the job afterwards.
+
+If `on_github` in `task.json` is `null`, a reviewer plays the trials:
+
 - Record the commit, simulator build, machine, dependencies, access to assets, and commands.
 - Start from a clean checkout and repeat the winning plan with only the documented commands. The command that downloads the assets has to work without an account and to name a fixed version.
 - Replay the seeds declared in `task.json`. Check the traces, including those of failed trials, against the results table.
@@ -26,7 +30,7 @@ Merge only after both reviews pass and the origin of every asset is documented. 
 
 **What each label means.** A maintainer puts these labels on the pull request.
 
-- **Simulation reproduced.** An independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
+- **Simulation reproduced.** GitHub or an independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
 - **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.
 - **Accepted.** Both reviews passed, and the task is merged. This makes its authors co-authors of the paper, so check before the merge that the README names them, three at most, and says what each one did.
 

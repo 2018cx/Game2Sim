@@ -7,7 +7,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 | [1. Claim](#1-claim-one-part-of-a-game) | Open a proposal, so that others see what you build | Say whether the part fits. We aim to answer within a week |
 | [2. Build](#2-build-the-task) | Build the task folder with the Skill | Answer questions in the issue |
 | [3. Check](#3-check-it) | Run the three checks | The same script runs on GitHub for every pull request |
-| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | Two reviews. We aim to start them within two weeks |
+| [4. Pull request](#4-open-a-pull-request) | Open a draft early, and mark it ready when the checker finds no problem | GitHub plays your trials again, and a reviewer checks what the task measures. We aim to start within two weeks |
 | [5. Merge](#5-after-the-merge) | Agree to the final version | Merge, credit you by name, and add you to the authors of the paper |
 
 ## Before you start
@@ -51,10 +51,10 @@ Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-stat
 | `RULES.md` | Every rule with its original number, its source, your number, and the reason for any change |
 | `ASSETS.md` | Origin, license, changes, and download instructions for every asset |
 | `NOTES.md` | What is done, what is open, and what failed, for the next person or assistant |
-| `task.json` | The plans, the seeds, the rule you test, and the forbidden events, read by the scripts |
+| `task.json` | The plans, the seeds, the rule you test, the forbidden events, and how GitHub sets up your simulator, read by the scripts |
 | `env/` | Environment code, configuration, and pinned dependencies |
 | `policies/` | The winning plan, the losing plan, the shortcut, which tries to get the score without the work, and `nothing`, which stands still. Other people add their own policy here as a function, so the README says what it gets and what it returns |
-| `tests/` | Tests for the rules, the detectors, and the reset. GitHub has Python 3.9 and 3.13 and nothing else, so a test that needs your simulator has to skip itself there, as in the template. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
+| `tests/` | Tests for the rules, the detectors, and the reset. The check on GitHub has Python 3.9 and 3.13 and nothing else, so a test that needs your simulator has to skip itself there, as in the template. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
 | `results/` | `trials.csv` and the trace of every trial |
 
 State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and the files of the game, such as its models, pictures, sounds, and code. Numbers of its rules are welcome when `RULES.md` says where they come from.
@@ -112,7 +112,12 @@ When `check_task.py` reports no problem, mark the pull request as ready for revi
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 
-One reviewer reruns your code, and another checks what the task measures. Both follow the [review criteria](REVIEW.md) and answer **accept**, **revise**, **defer**, or **decline**, with reasons.
+Two reviews follow, and the [review criteria](REVIEW.md) say what they look at:
+
+- **Do the trials repeat?** GitHub sets up your simulator on a new computer, plays every trial again, and compares how each one ends with your table. `on_github` in `task.json` [says how](skills/game2sim/references/testing.md#tests-on-github). If your simulator needs a graphics card, write `null` there, and a reviewer plays the trials.
+- **Does the task measure what it should?** A reviewer checks the rules, their sources, and the shortcut.
+
+The answer is **accept**, **revise**, **defer**, or **decline**, with reasons.
 
 ## 5. After the merge
 
