@@ -108,7 +108,7 @@ Game images and icons belong to their rights holders and are shown to identify t
 
 ```bibtex
 @misc{game2sim2026,
-  title  = {Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents},
+  title  = {{Game2Sim}: Scaling Long-Horizon Environments for Robot-Use Agents},
   author = {{Game2Sim Team}},
   year   = {2026},
   month  = dec,

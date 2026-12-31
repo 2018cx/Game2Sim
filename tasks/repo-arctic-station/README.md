@@ -26,7 +26,7 @@ This folder is the first full task in the repository, and it follows the same [g
 
 - Task ID: `repo-arctic-station`
 - Proposal: none. The core team built this level before the proposal form existed
-- Authors: the Game2Sim core team, contact [@primorLee](https://github.com/primorLee). In your own task, name up to three people here and say what each one did, see [AUTHORSHIP.md](../../AUTHORSHIP.md)
+- Authors: the Game2Sim core team, see [Contact](../../README.md#contact). In your own task, name up to three people here and say what each one did, see [AUTHORSHIP.md](../../AUTHORSHIP.md)
 - Others who helped: nobody outside of the team
 - Ability: awareness of others. The [catalog](../../CATALOG.md) lists R.E.P.O. under careful handling, which most of its levels test. In this one the golem decides
 - Decision being tested: what to do about the golem. The winning plan waits until it looks away, stays out of its sight, and hides when it has been noticed. The losing plan ignores it

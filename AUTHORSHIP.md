@@ -24,7 +24,7 @@ Accepted means that the task passed both [reviews](REVIEW.md) and was merged int
 3. Everybody else, by the number of accepted tasks and then by family name
 4. Leaders of groups
 
-The paper says what each author did.
+The paper will name every author, the two leads included, and say what each one did.
 
 ## Before a version goes to arXiv
 
