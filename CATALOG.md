@@ -78,7 +78,7 @@ One body cannot get through, whatever it does.
 
 | Game | A part to start with | Robot | ID | |
 |---|---|---|---|---|
-| It Takes Two | The core team builds the start of The Depths. Open: any other place where one player holds something for the other | Two or more, humanoid, gripper | `it-takes-two` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+It+Takes+Two%3A+) |
+| It Takes Two | Any place where one player holds something for the other. The core team is building the start of The Depths | Two or more, humanoid, gripper | `it-takes-two` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+It+Takes+Two%3A+) |
 | Fireboy and Watergirl | One stands on a button so that the other gets through the gate | Two or more, wheeled, gripper | `fireboy-watergirl` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Fireboy+and+Watergirl%3A+) |
 | A Way Out | Climb a shaft back to back | Two or more, humanoid, gripper | `a-way-out` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+A+Way+Out%3A+) |
 
@@ -91,7 +91,7 @@ Later steps cannot be done without first making a tool, a key, or a device.
 | Terraria | From the first wood to a furnace and iron tools | Wheeled, gripper | `terraria` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Terraria%3A+) |
 | Palworld | From bare hands to a workbench and the first tools | Wheeled, gripper | `palworld` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Palworld%3A+) |
 | Valheim | From bare hands to an axe and a workbench under a roof | Wheeled, gripper | `valheim` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Valheim%3A+) |
-| Minecraft | The core team builds the way to an iron pickaxe. Open: from empty hands to a small shelter with a door before the first night | Wheeled, gripper | `minecraft` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Minecraft%3A+) |
+| Minecraft | From empty hands to a small shelter with a door before the first night. The core team is building the way to an iron pickaxe | Wheeled, gripper | `minecraft` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Minecraft%3A+) |
 | Animal Crossing: New Horizons | From branches and stones to an axe, wood, and a piece of furniture | Wheeled, gripper | `animal-crossing` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Animal+Crossing%3A+New+Horizons%3A+) |
 | Factorio | From ore to plates, gears, and the first belt | Wheeled, gripper | `factorio` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Factorio%3A+) |
 | Satisfactory | From ore to the first machine that makes iron plates by itself | Wheeled, gripper | `satisfactory` | [Claim](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md&title=%5BProposal%5D+Satisfactory%3A+) |

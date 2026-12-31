@@ -106,7 +106,7 @@ Read [references/scene.md](references/scene.md).
 Read [references/testing.md](references/testing.md), first part.
 
 - Keep the score of the game. Add a second score only if the first is too coarse, and report both.
-- Report completion on its own. Record a loss by the rules separately from a timeout that you added.
+- Report completion on its own. Set `timed_out` whenever a clock ends the trial, and let the last event say whether the game has this clock or you added it.
 - If the game has a time limit, scale it by the factor from step 3. Set a limit of your own last, from measured times on seeds that you will not report: longer than the winning plan needs, shorter than the losing plan needs.
 
 **Done when** `env/trial.py` plays one trial from a seed and returns completion, timeout, time, score, start, and events.

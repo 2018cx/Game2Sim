@@ -12,7 +12,7 @@ Accepted means that the task passed both [reviews](REVIEW.md) and was merged int
 | Fix something small, report a problem, or suggest assets | Thanked in the acknowledgments |
 
 - **The three people per task** are those who designed it, built it, or tested it. The README of the task names them and says what each one did. It also names everybody else who helped.
-- **If two teams build the same part,** the one that [finishes it first](CONTRIBUTING.md#1-claim-one-part-of-a-game) gets it.
+- **If two teams build the same part,** the one that [finishes it first](CONTRIBUTING.md#1-claim-one-part-of-a-game) gets it. The other one can turn its work into another part or into a level that is hard in a new way, and that counts as a task of its own.
 - **One proposal counts as one task**, however many levels grow out of it, and the limit of three people covers all of them.
 - **AI assistants** are welcome, but they cannot be authors. Say what they did, and name the person who checked it.
 - **A task that turns out to be copied or made up** is removed, and the credit for it goes with it.

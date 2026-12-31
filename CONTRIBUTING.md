@@ -36,8 +36,9 @@ Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: th
 We tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
 
 - **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
-- Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem. We review the one that got there first. If we decline it, the next one is up.
+- Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem. We review the one that got there first. It keeps its place while its team makes the changes we ask for, for up to four weeks per round. If we defer or decline it, the next one is up.
 - If another team is faster, turn yours into another part of the game or into a level that is hard in a new way. It then counts as a task of your own.
+- If your task is finished already, post the proposal and open the pull request at the same time.
 - If you stop, say so in the issue.
 - Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal. To get it merged, propose it like any other part.
 
@@ -53,7 +54,7 @@ Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-stat
 | `NOTES.md` | What is done, what is open, and what failed, for the next person or assistant |
 | `task.json` | The plans, the seeds, the rule you test, and the forbidden events, read by the scripts |
 | `env/` | Environment code, configuration, and pinned dependencies |
-| `policies/` | The winning plan, the losing plan, and the shortcut, which tries to get the score without the work |
+| `policies/` | The winning plan, the losing plan, the shortcut, which tries to get the score without the work, and `nothing`, which stands still. Other people add their own policy here as a function, so the README says what it gets and what it returns |
 | `tests/` | Tests for the rules, the detectors, and the reset. GitHub has Python 3.9 and 3.13 and nothing else, so a test that needs your simulator has to skip itself there, as in the template. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
 | `results/` | `trials.csv` and the trace of every trial |
 
@@ -102,7 +103,7 @@ The checker looks at the files, the trial table, and the three checks of the Ski
 2. With the tested rule switched off, the losing plan completes the trials it lost. The tested rule is the one that makes it lose, such as a deadline.
 3. The shortcut scores no more than the winning plan, and it completes no trial by an action that the game forbids. The checker knows these actions from `prohibited_events` in `task.json`.
 
-Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule_off`, why check 2 does not apply. Record a timeout separately from a loss under the rules of the game. After a change to the environment or to a plan, commit it and play the trials again with `--again`.
+Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule_off`, why check 2 does not apply. Set `timed_out` whenever a clock ends the trial, and let the last event say which clock it was. After a change to the environment or to a plan, commit it and play the trials again with `--again`.
 
 ## 4. Open a pull request
 

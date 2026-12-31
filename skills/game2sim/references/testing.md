@@ -2,7 +2,7 @@
 
 ## Step 5: The score and the end
 
-- Keep the score of the game as `source_score`. If it is too coarse to compare policies, add a `benchmark_score` of your own and report both.
+- Keep the score of the game as `source_score`. If it is too coarse to compare policies, or if less is better in the game, add a `benchmark_score` from 0 to 100, where 100 is best, and report both.
 - Report completion next to the average score. Points for parts of the goal can make a hard level look easy.
 - Keep these apart: completed, lost by the rules, out of time by a rule of the game, out of time by a limit you added.
 - If the game allows endless attempts, set a goal and a deadline, and use the same goal when you compare with the game.
@@ -13,7 +13,7 @@
 
 `run(plan, seed, rules_off)` in `env/trial.py` plays one trial from the seed alone. The same plan, seed, and code must give the same trial. Use one random generator per purpose, so that a plan that draws a random number does not move the furniture. If the simulator does not repeat exactly, run several trials per seed with `--repeats` and say so. Return the start as plain numbers rounded to 1 mm, because a simulator on a GPU does not repeat the last digits.
 
-Other people have to be able to connect a policy of their own, and a reviewer tries it with one that does nothing. So let `plan` be the name of a function in `policies/plans.py` or a function itself, and hand it what the robot may see, as you decided in step 2. `run_trials.py --try <name>` plays any function of that file and leaves the table alone. Say in the README how to add one.
+Other people have to be able to connect a policy of their own, and a reviewer tries it with one that does nothing. So let `plan` be the name of a function in `policies/plans.py`, and hand it the running task. Say in the README which parts of it a policy may read, as you decided in step 2, and which parts only your own plans use. `run_trials.py --try <name>` plays any function of that file and leaves the table alone. Say in the README how to add one.
 
 Before any plan exists, run two short tests:
 

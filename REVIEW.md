@@ -20,7 +20,7 @@ Record two reviews against the same commit, and aim to start within two weeks af
 
 ## Decision
 
-Use **accept**, **revise**, **defer**, or **decline**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. Decline a task that still fails a review after two rounds of changes. If several pull requests build the same part, review the one that was ready first, and go on to the next one when you defer or decline it.
+Use **accept**, **revise**, **defer**, or **decline**, with reasons and open limitations. Defer means that the task has to wait for something its authors cannot fix now, such as a license that is still open. Decline a task that still fails a review after two rounds of changes. If several pull requests build the same part, review the one that was [finished first](CONTRIBUTING.md#1-claim-one-part-of-a-game). It keeps its place while its authors make changes, for up to four weeks per round. Go on to the next one when you defer or decline it.
 
 Merge only after both reviews pass and the origin of every asset is documented. A review can pass although one of the three checks does not, if the reviewer accepts the reason that the README gives. Use a merge commit, so that the version named in the results stays in the history. Disagreements go to a maintainer with no conflict of interest. Test again whatever a change affects.
 
