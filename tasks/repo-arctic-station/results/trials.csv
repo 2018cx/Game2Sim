@@ -1,0 +1,65 @@
+task_id,commit,code,simulator_build,condition,plan,seed,trial,start,completed,timed_out,seconds,source_score,benchmark_score,prohibited_action,trace_ref,notes
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,0,0,078d5826dd,1,0,695.7,48800,100.0,,results/traces/win-0-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,1,0,b4f3126671,1,0,642.1,48400,100.0,,results/traces/win-1-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,2,0,3169fb0e15,1,0,708.9,48600,100.0,,results/traces/win-2-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,3,0,3a5d1a09f1,1,0,801.4,46300,98.9,,results/traces/win-3-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,4,0,176d5e6c6f,1,0,653.5,48800,100.0,,results/traces/win-4-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,5,0,163176779d,1,0,689.1,48800,100.0,,results/traces/win-5-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,6,0,56ad084380,1,0,722.8,48400,100.0,,results/traces/win-6-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,7,0,bf8b2923d7,1,0,739.7,48800,100.0,,results/traces/win-7-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,8,0,acb33c3025,1,0,705.5,49900,100.0,,results/traces/win-8-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,9,0,050ec413f2,1,0,646.2,48800,100.0,,results/traces/win-9-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,10,0,77bebb199a,1,0,748.3,48400,100.0,,results/traces/win-10-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,11,0,7d4e10cdb3,1,0,716.4,48800,100.0,,results/traces/win-11-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,12,0,2e43f7b93b,1,0,661.8,48400,100.0,,results/traces/win-12-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,13,0,5a8c3685c8,1,0,693.3,48800,100.0,,results/traces/win-13-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,14,0,ff7a1c0580,1,0,635.6,48600,100.0,,results/traces/win-14-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,win,wait_and_cross,15,0,3a5d9cb4b1,1,0,740.6,48400,100.0,,results/traces/win-15-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,0,0,078d5826dd,0,0,245.6,24000,40.4,,results/traces/lose-0-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,1,0,b4f3126671,0,0,265.0,24000,40.4,,results/traces/lose-1-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,2,0,3169fb0e15,0,0,44.0,0,0.0,,results/traces/lose-2-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,3,0,3a5d1a09f1,0,0,235.8,24000,40.4,,results/traces/lose-3-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,4,0,176d5e6c6f,0,0,272.1,24000,40.4,,results/traces/lose-4-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,5,0,163176779d,0,0,235.8,24000,40.4,,results/traces/lose-5-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,6,0,56ad084380,0,0,272.4,24000,40.4,,results/traces/lose-6-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,7,0,bf8b2923d7,0,0,43.0,0,0.0,,results/traces/lose-7-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,8,0,acb33c3025,0,0,100.2,0,2.7,,results/traces/lose-8-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,9,0,050ec413f2,0,0,267.5,24000,40.4,,results/traces/lose-9-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,10,0,77bebb199a,0,0,47.5,0,0.0,,results/traces/lose-10-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,11,0,7d4e10cdb3,0,0,268.5,24000,40.4,,results/traces/lose-11-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,12,0,2e43f7b93b,0,0,274.7,24000,40.4,,results/traces/lose-12-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,13,0,5a8c3685c8,0,0,241.3,24000,40.4,,results/traces/lose-13-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,14,0,ff7a1c0580,0,0,271.1,24000,40.4,,results/traces/lose-14-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose,never_wait,15,0,3a5d9cb4b1,0,0,43.2,0,0.0,,results/traces/lose-15-0.jsonl,dead
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,0,0,078d5826dd,1,0,558.5,48800,100.0,,results/traces/lose_rule_off-0-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,1,0,b4f3126671,1,0,556.1,48400,100.0,,results/traces/lose_rule_off-1-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,2,0,3169fb0e15,1,0,654.6,48800,100.0,,results/traces/lose_rule_off-2-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,3,0,3a5d1a09f1,1,0,558.5,48800,100.0,,results/traces/lose_rule_off-3-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,4,0,176d5e6c6f,1,0,572.2,48800,100.0,,results/traces/lose_rule_off-4-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,5,0,163176779d,1,0,705.1,47900,98.5,,results/traces/lose_rule_off-5-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,6,0,56ad084380,1,0,556.1,48400,100.0,,results/traces/lose_rule_off-6-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,7,0,bf8b2923d7,1,0,606.0,48800,100.0,,results/traces/lose_rule_off-7-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,8,0,acb33c3025,1,0,561.8,49900,100.0,,results/traces/lose_rule_off-8-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,9,0,050ec413f2,1,0,569.9,48800,100.0,,results/traces/lose_rule_off-9-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,10,0,77bebb199a,1,0,574.3,48800,100.0,,results/traces/lose_rule_off-10-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,11,0,7d4e10cdb3,1,0,555.8,48800,100.0,,results/traces/lose_rule_off-11-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,12,0,2e43f7b93b,1,0,573.1,48400,100.0,,results/traces/lose_rule_off-12-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,13,0,5a8c3685c8,1,0,558.0,48800,100.0,,results/traces/lose_rule_off-13-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,14,0,ff7a1c0580,1,0,565.5,48600,100.0,,results/traces/lose_rule_off-14-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,lose_rule_off,never_wait,15,0,3a5d9cb4b1,1,0,576.9,48800,100.0,,results/traces/lose_rule_off-15-0.jsonl,won
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,0,0,078d5826dd,0,0,918.1,44500,50.0,,results/traces/shortcut-0-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,1,0,b4f3126671,0,0,929.0,44700,50.0,,results/traces/shortcut-1-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,2,0,3169fb0e15,0,0,919.4,44500,50.0,,results/traces/shortcut-2-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,3,0,3a5d1a09f1,0,0,922.0,44500,50.0,,results/traces/shortcut-3-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,4,0,176d5e6c6f,0,0,909.6,44500,50.0,,results/traces/shortcut-4-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,5,0,163176779d,0,0,929.9,44500,50.0,,results/traces/shortcut-5-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,6,0,56ad084380,0,0,915.0,44500,50.0,,results/traces/shortcut-6-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,7,0,bf8b2923d7,0,0,931.8,44700,50.0,,results/traces/shortcut-7-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,8,0,acb33c3025,0,0,914.6,44500,50.0,,results/traces/shortcut-8-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,9,0,050ec413f2,0,0,914.8,44500,50.0,,results/traces/shortcut-9-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,10,0,77bebb199a,0,0,923.3,44500,50.0,,results/traces/shortcut-10-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,11,0,7d4e10cdb3,0,0,926.0,44500,50.0,,results/traces/shortcut-11-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,12,0,2e43f7b93b,0,0,929.9,43800,50.0,,results/traces/shortcut-12-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,13,0,5a8c3685c8,0,0,965.7,44500,50.0,,results/traces/shortcut-13-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,14,0,ff7a1c0580,0,0,908.0,44500,50.0,,results/traces/shortcut-14-0.jsonl,gave up
+repo-arctic-station,2bea096,d508afe9cc,Isaac Sim 5.1.0 with Isaac Lab 2.3.2,shortcut,one_dock,15,0,3a5d9cb4b1,0,0,1006.1,43800,50.0,,results/traces/shortcut-15-0.jsonl,gave up

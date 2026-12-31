@@ -1,0 +1,17 @@
+{"t": 179.49, "event": "active", "note": "0"}
+{"t": 181.01, "event": "closing", "note": "0"}
+{"t": 184.02, "event": "delivered", "thing": "cryo pod 9", "dollars": 24000.0}
+{"t": 348.59, "event": "behind", "note": "golem"}
+{"t": 388.69, "event": "behind", "note": "golem"}
+{"t": 475.39, "event": "behind", "note": "golem"}
+{"t": 560.09, "event": "behind", "note": "golem"}
+{"t": 663.8, "event": "active", "note": "1"}
+{"t": 665.32, "event": "closing", "note": "1"}
+{"t": 668.33, "event": "delivered", "thing": "fire extinguisher 0", "dollars": 3600.0}
+{"t": 668.33, "event": "delivered", "thing": "gas bottle 6", "dollars": 3600.0}
+{"t": 668.33, "event": "delivered", "thing": "coffee cup 18", "dollars": 2500.0}
+{"t": 668.33, "event": "delivered", "thing": "3D printer 21", "dollars": 7400.0}
+{"t": 668.33, "event": "delivered", "thing": "sample 22", "dollars": 2900.0}
+{"t": 668.33, "event": "delivered", "thing": "gas bottle 24", "dollars": 4400.0}
+{"t": 668.33, "event": "dark"}
+{"t": 722.81, "event": "won", "note": "won"}

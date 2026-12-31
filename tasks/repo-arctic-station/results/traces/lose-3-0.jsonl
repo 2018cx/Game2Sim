@@ -1,0 +1,19 @@
+{"t": 50.59, "event": "chases", "note": "golem"}
+{"t": 79.31, "event": "searches", "note": "golem"}
+{"t": 85.38, "event": "roams", "note": "golem"}
+{"t": 176.68, "event": "active", "note": "0"}
+{"t": 178.2, "event": "closing", "note": "0"}
+{"t": 181.21, "event": "delivered", "thing": "cryo pod 9", "dollars": 24000.0}
+{"t": 211.08, "event": "chases", "note": "golem"}
+{"t": 220.9, "event": "strikes", "note": "golem"}
+{"t": 222.01, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 222.01, "event": "rests", "note": "golem"}
+{"t": 225.52, "event": "chases", "note": "golem"}
+{"t": 228.15, "event": "strikes", "note": "golem"}
+{"t": 229.26, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 229.26, "event": "rests", "note": "golem"}
+{"t": 232.77, "event": "chases", "note": "golem"}
+{"t": 234.74, "event": "strikes", "note": "golem"}
+{"t": 235.85, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 235.85, "event": "lost", "note": "dead"}
+{"t": 235.85, "event": "rests", "note": "golem"}

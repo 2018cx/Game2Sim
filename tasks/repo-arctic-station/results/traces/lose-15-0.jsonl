@@ -1,0 +1,13 @@
+{"t": 20.34, "event": "chases", "note": "golem"}
+{"t": 32.5, "event": "strikes", "note": "golem"}
+{"t": 33.61, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 33.61, "event": "rests", "note": "golem"}
+{"t": 37.12, "event": "chases", "note": "golem"}
+{"t": 37.42, "event": "strikes", "note": "golem"}
+{"t": 38.53, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 38.53, "event": "rests", "note": "golem"}
+{"t": 42.04, "event": "chases", "note": "golem"}
+{"t": 42.05, "event": "strikes", "note": "golem"}
+{"t": 43.16, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 43.16, "event": "lost", "note": "dead"}
+{"t": 43.16, "event": "rests", "note": "golem"}

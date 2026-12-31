@@ -1,0 +1,14 @@
+{"t": 21.48, "event": "chases", "note": "golem"}
+{"t": 33.66, "event": "strikes", "note": "golem"}
+{"t": 34.77, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 34.77, "event": "rests", "note": "golem"}
+{"t": 38.28, "event": "chases", "note": "golem"}
+{"t": 38.29, "event": "strikes", "note": "golem"}
+{"t": 39.4, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 39.4, "event": "rests", "note": "golem"}
+{"t": 39.82, "event": "bump", "thing": "fire extinguisher 0", "dollars": 36.5, "note": "light"}
+{"t": 42.91, "event": "chases", "note": "golem"}
+{"t": 42.92, "event": "strikes", "note": "golem"}
+{"t": 44.03, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 44.03, "event": "lost", "note": "dead"}
+{"t": 44.03, "event": "rests", "note": "golem"}

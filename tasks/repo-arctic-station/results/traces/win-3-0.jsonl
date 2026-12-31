@@ -1,0 +1,33 @@
+{"t": 61.82, "event": "chases", "note": "golem"}
+{"t": 71.93, "event": "searches", "note": "golem"}
+{"t": 77.01, "event": "chases", "note": "golem"}
+{"t": 79.73, "event": "strikes", "note": "golem"}
+{"t": 80.83, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 80.83, "event": "rests", "note": "golem"}
+{"t": 81.44, "event": "bump", "thing": "fire extinguisher 0", "dollars": 330.4, "note": "heavy"}
+{"t": 81.82, "event": "bump", "thing": "fire extinguisher 0", "dollars": 177.4, "note": "medium"}
+{"t": 84.33, "event": "chases", "note": "golem"}
+{"t": 84.34, "event": "strikes", "note": "golem"}
+{"t": 85.44, "event": "hurt", "health": 35.0, "note": "golem"}
+{"t": 85.44, "event": "rests", "note": "golem"}
+{"t": 88.94, "event": "chases", "note": "golem"}
+{"t": 112.5, "event": "searches", "note": "golem"}
+{"t": 113.54, "event": "chases", "note": "golem"}
+{"t": 129.17, "event": "searches", "note": "golem"}
+{"t": 142.84, "event": "roams", "note": "golem"}
+{"t": 146.99, "event": "behind", "note": "golem"}
+{"t": 255.99, "event": "active", "note": "0"}
+{"t": 257.51, "event": "closing", "note": "0"}
+{"t": 260.52, "event": "delivered", "thing": "cryo pod 9", "dollars": 24000.0}
+{"t": 427.39, "event": "behind", "note": "golem"}
+{"t": 467.49, "event": "behind", "note": "golem"}
+{"t": 554.99, "event": "behind", "note": "golem"}
+{"t": 742.34, "event": "active", "note": "1"}
+{"t": 743.86, "event": "closing", "note": "1"}
+{"t": 746.87, "event": "delivered", "thing": "gas bottle 6", "dollars": 3600.0}
+{"t": 746.87, "event": "delivered", "thing": "gas bottle 17", "dollars": 4000.0}
+{"t": 746.87, "event": "delivered", "thing": "3D printer 21", "dollars": 7400.0}
+{"t": 746.87, "event": "delivered", "thing": "sample 22", "dollars": 2900.0}
+{"t": 746.87, "event": "delivered", "thing": "gas bottle 24", "dollars": 4400.0}
+{"t": 746.87, "event": "dark"}
+{"t": 801.39, "event": "won", "note": "won"}
