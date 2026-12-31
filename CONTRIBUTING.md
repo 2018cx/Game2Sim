@@ -12,7 +12,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 
 ## Before you start
 
-- **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card. Use the simulator you know, as long as a reviewer can install it for free.
+- **Computer.** A laptop is enough for MuJoCo and other simulators that run on the CPU. Isaac Lab needs an NVIDIA RTX graphics card to take pictures, and trials without pictures can run on the CPU, as those of [`repo-arctic-station`](tasks/repo-arctic-station) do. Use the simulator you know, as long as a reviewer can install it for free.
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
 - **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
@@ -42,7 +42,7 @@ A maintainer confirms the scope, records the lead and the next milestone in the 
 
 ## 2. Build the task
 
-Go on in the same folder with step 3 of the Skill.
+Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-station`](tasks/repo-arctic-station) shows where this leads: every file below, filled in.
 
 | File or folder | Contents |
 |---|---|
@@ -56,7 +56,7 @@ Go on in the same folder with step 3 of the Skill.
 | `tests/` | Tests for the rules, the detectors, and the reset. GitHub has Python 3.9 and 3.13 and nothing else, so a test that needs your simulator has to skip itself there, as in the template. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
 | `results/` | `trials.csv` and the trace of every trial |
 
-State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and everything that comes from the files of the game.
+State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and the files of the game, such as its models, pictures, sounds, and code. Numbers of its rules are welcome when `RULES.md` says where they come from.
 
 ### Large files
 
@@ -76,7 +76,7 @@ The last command names this version `v1`. Write the download command with this n
 hf download <your-name>/powerwash-simulator-panel --repo-type dataset --revision v1 --local-dir tasks/powerwash-simulator-panel/downloads
 ```
 
-If you change the files later, upload them again and name them `v2`, so that `v1` stays as it was. List `downloads/` in the table of `ASSETS.md` with its sources and licenses, and name the license on the page of the dataset too. Another archive is fine as well, if everybody can download a fixed version from it without an account.
+Your README can link a single video, such as `https://huggingface.co/datasets/<your-name>/powerwash-simulator-panel/resolve/v1/win.mp4`. If you change the files later, upload them again and name them `v2`, so that `v1` stays as it was. List `downloads/` in the table of `ASSETS.md` with its sources and licenses, and name the license on the page of the dataset too. Another archive is fine as well, if everybody can download a fixed version from it without an account.
 
 An AI assistant can help with the code, the tests, and the documentation. You choose the question, give the reason for every change to the rules, and check the evidence. Record the hours people worked, what the assistant did, the attempts that failed, and any help from the core team.
 
