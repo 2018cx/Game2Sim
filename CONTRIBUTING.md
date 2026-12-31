@@ -36,9 +36,8 @@ Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: th
 We tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
 
 - **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
-- Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem. We review the one that got there first. It keeps its place while its team makes the changes we ask for, for up to four weeks per round. If we defer or decline it, the next one is up.
+- Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem.
 - If another team is faster, turn yours into another part of the game or into a level that is hard in a new way. It then counts as a task of your own.
-- If your task is finished already, post the proposal and open the pull request at the same time.
 - If you stop, say so in the issue.
 - Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal. To get it merged, propose it like any other part.
 
