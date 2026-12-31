@@ -6,6 +6,7 @@ venv/
 !/tasks/*/env/
 .DS_Store
 recordings/
+downloads/
 trials.part-*.csv
 trials*.lock
 trials*.csv.new

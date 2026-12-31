@@ -58,6 +58,26 @@ Go on in the same folder with step 3 of the Skill.
 
 State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and everything that comes from the files of the game.
 
+### Large files
+
+Files below 10 MB go into the task folder, up to 50 MB in all. Larger ones, such as models, textures, scenes, and videos, go into a public dataset on [Hugging Face](https://huggingface.co/join) under your own account. Put them into `downloads/` in the task folder, which git ignores here, and upload this folder:
+
+```bash
+pip install -U huggingface_hub
+hf auth login
+hf repos create powerwash-simulator-panel --repo-type dataset
+hf upload <your-name>/powerwash-simulator-panel tasks/powerwash-simulator-panel/downloads . --repo-type dataset
+hf repos tag create <your-name>/powerwash-simulator-panel v1 --repo-type dataset
+```
+
+The last command names this version `v1`. Write the download command with this name into `ASSETS.md`:
+
+```bash
+hf download <your-name>/powerwash-simulator-panel --repo-type dataset --revision v1 --local-dir tasks/powerwash-simulator-panel/downloads
+```
+
+If you change the files later, upload them again and name them `v2`, so that `v1` stays as it was. List `downloads/` in the table of `ASSETS.md` with its sources and licenses, and name the license on the page of the dataset too. Another archive is fine as well, if everybody can download a fixed version from it without an account.
+
 An AI assistant can help with the code, the tests, and the documentation. You choose the question, give the reason for every change to the rules, and check the evidence. Record the hours people worked, what the assistant did, the attempts that failed, and any help from the core team.
 
 ## 3. Check it
@@ -87,7 +107,7 @@ Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
-When `check_task.py` reports no problem, mark the pull request as ready for review. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into a release or an archive, with a link.
+When `check_task.py` reports no problem, mark the pull request as ready for review. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 

@@ -48,7 +48,7 @@ A scene that must be dark still needs enough light for the cameras. Check with t
 - Make them in code, or take them from sources that allow sharing. [Poly Haven](https://polyhaven.com/license) and [ambientCG](https://docs.ambientcg.com/license/) give their files away under CC0.
 - Write each one into `ASSETS.md` on the day you add it, with source, author, and license.
 - Take nothing from the game: no models, textures, sounds, maps, or text. Do not rebuild its characters or its artwork either. You may build a kitchen, but design it yourself.
-- Keep single files below 10 MB in the repository. List larger ones in `ASSETS.md` with a command that downloads them into a folder of their own, and name this folder in a `.gitignore` in the task folder. The checker then counts neither their size nor their contents.
+- Keep single files below 10 MB in the repository. Larger ones go into a public dataset, as the [contribution guide](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#large-files) shows. List them in `ASSETS.md` with a command that downloads a fixed version into `downloads/` in the task folder. The Game2Sim repository ignores this folder. In another project, name it in a `.gitignore`. The checker then counts neither the size nor the contents of these files.
 
 ## Done when
 
