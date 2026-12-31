@@ -10,5 +10,6 @@
   "plans": {"win": "win", "lose": "lose", "shortcut": "shortcut"},
   "tested_rule": "TODO name of the rule in env/rules.py that makes the losing plan lose",
   "why_no_rule_off": "",
-  "prohibited_events": []
+  "prohibited_events": [],
+  "on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
 }

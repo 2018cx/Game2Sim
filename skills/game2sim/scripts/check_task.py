@@ -92,7 +92,11 @@ def look_at_pages(folder, problems):
                 problems.append(f"{name} links no videos")
 
 
-def look_at_plans(task, problems):
+def look_at_plans(task, problems, remarks):
+    if "on_github" not in task:
+        remarks.append("task.json has no on_github, so a reviewer has to play the trials again by hand")
+    elif trials.on_github(task)[1]:
+        problems.append(trials.on_github(task)[1])
     plans = task.get("plans", {})
     needed = ["win", "shortcut"] if task.get("ability") == "Basic manipulation" else ["win", "lose", "shortcut"]
     missing = [name for name in needed if not plans.get(name)]
@@ -176,7 +180,7 @@ def main():
         task = trials.load_task(folder)
         if task.get("id") != folder.name:
             problems.append(f"task.json says {task.get('id')!r}, and the folder is called {folder.name!r}")
-        look_at_plans(task, problems)
+        look_at_plans(task, problems, remarks)
         rows = [r for r in rows if r["condition"] in trials.conditions_of(task)]  # rows of a plan that was taken out say nothing
         look_at_rows(folder, task, rows, problems, remarks)
         summary = trials.summary(task, rows)
