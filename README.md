@@ -1,17 +1,8 @@
 <h2 align="center">Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents</h2>
 
 <p align="center">
-  Wenzhen Li<sup>1,*</sup> · Haojian Huang<sup>2,3,*</sup>
-</p>
-
-<p align="center">
-  <sup>1</sup>University of Macau · <sup>2</sup>The Hong Kong University of Science and Technology (Guangzhou) · <sup>3</sup>The University of Hong Kong
-  <br>
-  <sup>*</sup>Equal contribution
-</p>
-
-<p align="center">
   <a href="https://primorlee.github.io/Game2Sim/"><b>Project Page</b></a> ·
+  <a href="https://primorlee.github.io/Game2Sim/#watch"><b>Film</b></a> ·
   <a href="skills/game2sim/SKILL.md"><b>Skill</b></a> ·
   <a href="CATALOG.md"><b>53 Games</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contribute</b></a> ·
@@ -102,7 +93,10 @@ So far only scripts have played our ten R.E.P.O. levels. The arctic station is o
 ## Contact
 
 - **Questions about a game, a task, or the Skill:** [open an issue](https://github.com/primorLee/Game2Sim/issues/new). Others can read the answer too.
-- **Authorship and other private matters:** write to [Wenzhen Li](https://github.com/primorLee). The profile shows an email address when you are signed in to GitHub.
+- **Authorship and other private matters:** write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
+- **WeChat:** scan this code to add us.
+
+<img src="https://primorlee.github.io/Game2Sim/media/wechat.png" width="200" alt="WeChat code. Scan it to add us as a friend">
 
 ## License
 
@@ -113,9 +107,9 @@ Game images and icons belong to their rights holders and are shown to identify t
 ## Citation
 
 ```bibtex
-@misc{li2026game2sim,
+@misc{game2sim2026,
   title  = {Game2Sim: Scaling Long-Horizon Environments for Robot-Use Agents},
-  author = {Li, Wenzhen and Huang, Haojian},
+  author = {{Game2Sim Team}},
   year   = {2026},
   month  = dec,
   note   = {Technical report},

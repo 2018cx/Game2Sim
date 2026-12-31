@@ -19,7 +19,7 @@ Accepted means that the task passed both [reviews](REVIEW.md) and was merged int
 
 ## Order of the authors
 
-1. Wenzhen Li and Haojian Huang, who lead the project, as equal first authors
+1. The two people who lead the project, as equal first authors
 2. Core contributors
 3. Everybody else, by the number of accepted tasks and then by family name
 4. Leaders of groups
@@ -28,7 +28,7 @@ The paper says what each author did.
 
 ## Before a version goes to arXiv
 
-After the merge, send [Wenzhen Li](https://github.com/primorLee) the name, affiliation, and email address of every author in private. We send the text to these addresses before each version.
+After the merge, send the name, affiliation, and email address of every author to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). We send the text to these addresses before each version.
 
 You confirm your name, your affiliation, and what you did, correct what is wrong, and agree to the upload. arXiv requires the consent of all authors, so nobody is listed without it. If you have not agreed within two weeks, that version goes out without your name, and you can join the next one.
 
@@ -40,6 +40,6 @@ If we ever change this page, the change applies only to tasks that are proposed 
 
 ## Questions and disputes
 
-Write to a maintainer in private. Contact details are on the [profile of Wenzhen Li](https://github.com/primorLee). If people disagree about the credit for a task, somebody who is not involved decides, and the task waits until then.
+Write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). If people disagree about the credit for a task, somebody who is not involved decides, and the task waits until then.
 
 Cite an accepted task by its authors, title, path, and release commit.

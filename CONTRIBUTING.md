@@ -16,7 +16,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 - **Training.** You do not have to train a policy. Scripted plans are enough.
 - **The game.** You have to know how it plays, from your own copy or from recordings.
 - **An assistant.** The Skill is written for Claude Code, Codex, and similar tools. You can also follow its pages by hand.
-- **Questions.** [Open an issue](https://github.com/primorLee/Game2Sim/issues/new). It does not have to be a proposal.
+- **Questions.** [Open an issue](https://github.com/primorLee/Game2Sim/issues/new). It does not have to be a proposal. For private matters, write to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com).
 
 ## 1. Claim one part of a game
 
@@ -117,7 +117,7 @@ One reviewer reruns your code, and another checks what the task measures. Both f
 
 Your task has its own folder in [`tasks/`](tasks) with your names on it, and people cite it with its authors, title, repository path, and release commit. You stay the contact for it. If something breaks later, we open an issue and ask you first.
 
-With the merge, up to three people per task become co-authors of the paper. Send [Wenzhen Li](https://github.com/primorLee) the name, affiliation, and email address of each of them in private. Before the next version goes to arXiv, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the details.
+With the merge, up to three people per task become co-authors of the paper. Send the name, affiliation, and email address of each of them to [lwz2077950009@outlook.com](mailto:lwz2077950009@outlook.com). Before the next version goes to arXiv, we send the text to these addresses, and every author confirms it. The [authorship policy](AUTHORSHIP.md) has the details.
 
 ## Then grow it
 
