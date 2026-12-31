@@ -5,7 +5,7 @@ Record two reviews against the same commit, and aim to start within two weeks af
 ## Review A · Reproduction
 
 - Record the commit, simulator build, machine, dependencies, access to assets, and commands.
-- Start from a clean checkout and repeat the winning plan with only the documented commands.
+- Start from a clean checkout and repeat the winning plan with only the documented commands. The command that downloads the assets has to work without an account and to name a fixed version.
 - Replay the seeds declared in `task.json`. Check the traces, including those of failed trials, against the results table.
 - Run one trial with a policy that does nothing, connected in the way the README describes for the policies of other people. `run_trials.py --try nothing` does this in a folder made from the template.
 - Record the help you needed, your changes, and every number that differs. Confirm that the task needs no passwords or files that only its authors have.

@@ -57,7 +57,7 @@ def look_at_files(folder, known, problems):
     listed = {entry.strip(" `*/") for cell in cells for entry in cell.split(",")} - {""}
     total = sum(path.stat().st_size for path in files if path not in ignored) / 1e6
     if total > ALL_MB:
-        problems.append(f"the files add up to {total:.0f} MB. Keep recordings in recordings/, which git ignores")
+        problems.append(f"the files add up to {total:.0f} MB. Keep recordings in recordings/, which git ignores, and put large assets into a public dataset")
     for path in files:
         name, size = path.relative_to(folder).as_posix(), path.stat().st_size / 1e6
         if path.suffix.lower() in MEDIA and not any(f"/{entry}/" in f"/{name}/" for entry in listed):
@@ -65,7 +65,7 @@ def look_at_files(folder, known, problems):
         if path in ignored:  # it never gets into a pull request
             continue
         if size > BIG_MB:
-            problems.append(f"{name} is {size:.0f} MB. Put it in a release or an archive and link it")
+            problems.append(f"{name} is {size:.0f} MB. Put it into a public dataset, and write into ASSETS.md how to download it")
         if 0 < size < BIG_MB and b"\0" not in path.read_bytes()[:2000]:  # a text file. Windows lets nobody read the empty .lock of a run
             text = path.read_text(encoding="utf-8", errors="replace")
             for what, pattern in PRIVATE.items():

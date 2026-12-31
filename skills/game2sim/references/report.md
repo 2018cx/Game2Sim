@@ -22,7 +22,7 @@ A submission has two videos.
 - Export 24 frames from the finished video and look at them side by side. Check every number on the screen against the table.
 - Say what is simulated and what is only drawn, such as sparks, smoke, or splinters.
 
-Put files over 10 MB on a video site or into a release, and link them.
+Put files over 10 MB on a video site or into the dataset with your assets, and link them.
 
 ## The README
 

@@ -47,12 +47,24 @@ One game is built and two are next. The other 50 are waiting in the [catalog](CA
 
 The [contribution guide](CONTRIBUTING.md) goes through every step. If this is new to you, start with one of the [two starter ideas](STARTER_IDEAS.md).
 
+## Where your level goes
+
+Every level lives in this repository, in a folder of its own under [`tasks/`](tasks). GitHub refuses files over 100 MB, so large files go into a public dataset on Hugging Face, and the folder says how to download them.
+
+| What | Where |
+|---|---|
+| Code, level settings, rules, plans, tests, and results | `tasks/<task-id>/`, in a pull request |
+| 3D models, textures, scenes, and robot files | The same folder, as long as each file is below 10 MB. Larger ones go into your dataset |
+| Videos | Your dataset or a video site, with links in the README of the task |
+
+The guide has [the commands for large files](CONTRIBUTING.md#large-files).
+
 ## Use the Game2Sim Skill
 
 The Skill works with Claude Code, Codex, and other assistants that read `SKILL.md` files. It is written for any game, any robot, and any physics simulator. Get the repository and start your assistant in it:
 
 ```bash
-git clone https://github.com/primorLee/Game2Sim.git
+git clone --single-branch https://github.com/primorLee/Game2Sim.git
 cd Game2Sim
 ```
 
@@ -86,6 +98,11 @@ On Ubuntu and macOS, write `python3`.
 | [`REVIEW.md`](REVIEW.md) | What the two reviewers check |
 
 The code of the ten R.E.P.O. levels is not in the repository yet. It will go into `examples/repo/`. So far only scripts have played these levels, and their three checks are still to come.
+
+## Contact
+
+- **Questions about a game, a task, or the Skill:** [open an issue](https://github.com/primorLee/Game2Sim/issues/new). Others can read the answer too.
+- **Authorship and other private matters:** write to [Wenzhen Li](https://github.com/primorLee). The profile shows an email address when you are signed in to GitHub.
 
 ## License
 

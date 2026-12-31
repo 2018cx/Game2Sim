@@ -6,4 +6,4 @@ Everything in the scene that was not made by code in this folder, and every pict
 |---|---|---|---|---|---|
 | TODO | | | | | |
 
-**How to get them.** TODO: the command that downloads or builds the assets, or "nothing to download".
+**How to get them.** TODO: the command that downloads or builds the assets, or "nothing to download". A download names a fixed version, such as `hf download <your-name>/@ID@ --repo-type dataset --revision v1 --local-dir tasks/@ID@/downloads`.
