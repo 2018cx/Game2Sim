@@ -108,6 +108,17 @@ def digest(what):
     return hashlib.sha256(re.sub(r"-0\.0\b", "0.0", said).encode()).hexdigest()[:10]  # rounding turns -0.0001 into -0.0, which is the same place
 
 
+def on_github(task):
+    """How GitHub sets up the simulator to play the trials again, or None, and what is wrong with this entry."""
+    how = task.get("on_github")
+    if how is None:
+        return None, ""
+    right = isinstance(how, dict) and isinstance(how.get("python"), str) and re.fullmatch(r"3\.(9|[1-9]\d)", how["python"])
+    if right and isinstance(how.get("setup"), list) and all(isinstance(line, str) for line in how["setup"]):
+        return how, ""
+    return None, 'on_github in task.json needs "python", "3.9" or later, and "setup", a list of commands. Write null if your simulator cannot run on GitHub'
+
+
 def conditions_of(task):
     """The conditions this task needs, each with its plan and the rules that are off."""
     plans, rule = task.get("plans", {}), task.get("tested_rule")

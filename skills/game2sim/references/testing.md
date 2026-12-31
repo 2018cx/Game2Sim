@@ -76,11 +76,26 @@ Record positions, joints, contacts, and events of every trial, so you can do thi
 
 ### Tests on GitHub
 
-GitHub has Python 3.9 and 3.13 and nothing else. A test that needs the simulator has to skip itself there, as in `tests/test_reset.py` of the template. Everything else has to work without it: the rules, the detectors, the plans played by the rules alone, and `describe()`. So import the simulator inside `run()`, or in a file that only `run()` imports, and not at the top of `env/trial.py`. To see what GitHub will see, run this in the task folder. `-S` hides every installed package:
+GitHub does two things with a pull request.
+
+**It checks the folder.** This job has Python 3.9 and 3.13 and nothing else. A test that needs the simulator has to skip itself there, as in `tests/test_reset.py` of the template. Everything else has to work without it: the rules, the detectors, the plans played by the rules alone, and `describe()`. So import the simulator inside `run()`, or in a file that only `run()` imports, and not at the top of `env/trial.py`. To see what this job will see, run this in the task folder. `-S` hides every installed package:
 
 ```bash
 python -S -m unittest discover -s tests -t .
 ```
+
+**It plays the trials again,** once the pull request is ready for review. A new computer installs your simulator, plays one round in which nobody acts, and then plays every trial of the table. It has Ubuntu 24.04, 4 cores, 16 GB of memory, 14 GB of disk, and no graphics card. `on_github` in `task.json` says how to set it up:
+
+```json
+"on_github": {"python": "3.12", "setup": ["pip install -r env/requirements.txt"]}
+```
+
+- `setup` lists the commands, and each one starts in the task folder. They can also download your assets.
+- Write `null` if your simulator needs a graphics card or more space, as Isaac Lab does. A reviewer then plays the trials again by hand.
+- Every trial has to end as it did in the table. Other numbers are listed and are no fault, because physics may not repeat to the last digit on another processor. `run_trials.py tasks/<task-id> --replay --endings` compares in the same way on any computer.
+- If a trial ends in another way, look for a random number without a seed, a file that is not committed, or a grasp that only just holds.
+- The job plays 4 trials at a time and stops after 5 hours.
+- To try it before the review, open **Actions** in your fork, choose **Replay**, and start it with your branch and your task folder.
 
 ### Seeds
 
@@ -106,5 +121,6 @@ Finish one level first. The page [scaling.md](scaling.md) covers many layouts, m
 - [ ] The three checks pass, or the README says which one does not and why.
 - [ ] The trials end for the reasons they should.
 - [ ] `--replay` gives the same numbers, or the README says how much they differ.
+- [ ] `on_github` in `task.json` says how to set the simulator up on a new computer, or holds `null`.
 - [ ] You tried several shortcuts, and wrote down which ones.
 - [ ] The results table and a short video are ready. **Show them and wait for a yes.**

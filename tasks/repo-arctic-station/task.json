@@ -10,5 +10,6 @@
   "plans": {"win": "wait_and_cross", "lose": "never_wait", "shortcut": "one_dock"},
   "tested_rule": "golem_notices",
   "why_no_rule_off": "",
-  "prohibited_events": ["through_a_wall"]
+  "prohibited_events": ["through_a_wall"],
+  "on_github": null
 }

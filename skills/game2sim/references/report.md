@@ -46,9 +46,10 @@ python SKILL/scripts/run_trials.py tasks/<task-id> --replay --seeds 0-2
 python SKILL/scripts/check_task.py tasks/<task-id>
 ```
 
-3. Search the folder for names of machines, paths, tokens, and mail addresses. The checker finds the common ones.
-4. Look at every picture and video once more. Paths and names also show up in window titles.
-5. Fill in the pull request template. Name the reviewer's fastest way to repeat one trial, with the time it takes and the hardware it needs.
+3. Try the commands under `on_github` in `task.json` in a new environment, because GitHub plays all trials again with them, see [testing.md](testing.md#tests-on-github).
+4. Search the folder for names of machines, paths, tokens, and mail addresses. The checker finds the common ones.
+5. Look at every picture and video once more. Paths and names also show up in window titles.
+6. Fill in the pull request template. Name the reviewer's fastest way to repeat one trial, with the time it takes and the hardware it needs.
 
 If it is not open yet, open it as a draft. Mark it as ready for review when the checker reports no problem. The two reviewers work with [REVIEW.md](https://github.com/primorLee/Game2Sim/blob/main/REVIEW.md), so read it before they do.
 

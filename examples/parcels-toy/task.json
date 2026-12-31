@@ -10,5 +10,6 @@
   "plans": {"win": "short_way", "lose": "long_way", "shortcut": "drive_through"},
   "tested_rule": "deadline",
   "why_no_rule_off": "",
-  "prohibited_events": []
+  "prohibited_events": [],
+  "on_github": {"python": "3.13", "setup": []}
 }

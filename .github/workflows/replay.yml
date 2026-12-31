@@ -1,0 +1,55 @@
+# Plays the trials of a task again once its pull request is ready for review, see .github/replay.py.
+# The code comes from people we do not know. So it runs on a new computer that holds no passwords, and it can only read.
+name: Replay
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["tasks/**", "examples/**", "skills/game2sim/scripts/**", ".github/**"]
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: The folder of a task, such as tasks/powerwash-simulator-panel
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: replay-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  find:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.find.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: find
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: python3 .github/replay.py find
+  play:
+    needs: find
+    if: needs.find.outputs.jobs != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.find.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Play the trials again
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: |
+          grep -m 1 "model name" /proc/cpuinfo
+          python .github/replay.py play

@@ -4,6 +4,7 @@
     python run_trials.py tasks/<task-id> --only win --seeds 0-3
     python run_trials.py tasks/<task-id> --again               after a change of the code: play the trials of older code again
     python run_trials.py tasks/<task-id> --replay --seeds 0-2  play again and compare with the table
+    python run_trials.py tasks/<task-id> --replay --endings    the same on another computer: numbers may differ, endings may not
     python run_trials.py tasks/<task-id> --try nothing         play any function of policies/plans.py and write nothing
     python run_trials.py tasks/<task-id> --part 2/8            one share of the work, for one of 8 machines
     python run_trials.py tasks/<task-id> --merge               put the shares together
@@ -38,6 +39,7 @@ from pathlib import Path
 import trials
 
 SAME = ["start", "completed", "timed_out", "seconds", "source_score", "benchmark_score", "prohibited_action"]
+ENDING = ["completed", "timed_out", "prohibited_action"]
 
 
 def numbers(text):
@@ -104,10 +106,17 @@ def hold(path):
     return file
 
 
+def other(names, old, row):
+    """The columns that differ between two rows."""
+    number = lambda value: float(value) if re.fullmatch(r"-?\d+(\.\d*)?", value) else value  # a spreadsheet writes 38 for 38.0
+    return [name for name in names if number(old[name]) != number(row[name])]
+
+
 def compare(folder, old, row, trace):
     """What differs between a recorded trial and the same trial played again."""
-    number = lambda value: float(value) if re.fullmatch(r"-?\d+(\.\d*)?", value) else value  # a spreadsheet writes 38 for 38.0
-    differ = [f"{name} was {old[name] or 'empty'}, is {row[name] or 'empty'}" for name in SAME if number(old[name]) != number(row[name])]
+    if trials.crashed(row):
+        return [f"crashed, {row['notes']}"]
+    differ = [f"{name} was {old[name] or 'empty'}, is {row[name] or 'empty'}" for name in other(SAME, old, row)]
     path = folder / old["trace_ref"]
     if path.is_file():
         before, now = path.read_text(encoding="utf-8").splitlines(), trace.splitlines()
@@ -127,6 +136,7 @@ def main():
     parser.add_argument("--repeats", type=int, help="trials per seed, for simulators that do not repeat exactly (default: as many as in the table, or 1)")
     parser.add_argument("--again", action="store_true", help="play trials again whose code has changed since")
     parser.add_argument("--replay", action="store_true", help="play trials of the table again, compare, and write nothing")
+    parser.add_argument("--endings", action="store_true", help="with --replay: other numbers are no fault as long as a trial ends the same way, because physics may not repeat to the last digit on another processor")
     parser.add_argument("--try", dest="tried", metavar="PLAN", help="play any plan on --seeds (default: the first one), print how it ended, and write nothing")
     parser.add_argument("--off", metavar="RULE", help="with --try: switch this rule off")
     parser.add_argument("--part", help="K/N runs one of N shares")
@@ -134,6 +144,8 @@ def main():
     asked = parser.parse_args()
     if asked.off and not asked.tried:
         parser.error("--off needs --try. The runs for the table switch the tested rule off by themselves, as the condition lose_rule_off")
+    if asked.endings and not asked.replay:
+        parser.error("--endings needs --replay")
 
     del sys.argv[1:]  # a scene with a parser of its own, as in the examples of Isaac Lab, would stumble over them
     trials.write_any_letter()
@@ -207,15 +219,19 @@ def main():
         print("note     nothing was played, because the table holds these trials already. --replay repeats them and compares")
 
     if asked.replay:
-        changed = 0
+        changed = ended = 0
         for job in todo:
             row, trace = play(run, task, job, version)
             differ = compare(folder, finished[place_of(job)], row, trace)
             changed += bool(differ)
+            ended += bool(other(ENDING, finished[place_of(job)], row))
             print(f"  {job[0]:14} seed {job[3]:<4} " + ("\n" + " " * 27).join(differ or ["the same"]), flush=True)
-        if changed or not todo:
-            sys.exit(f"\n{changed} of {len(todo)} trials differ." if todo else "\nThe table holds none of these trials.")
-        print(f"\nAll {len(todo)} trials came out the same.")
+        if not todo:
+            sys.exit("\nThe table holds none of these trials.")
+        told = f"\n{changed} of {len(todo)} trials differ, and {ended or 'none'} of them ended in another way."
+        if ended or changed and not asked.endings:
+            sys.exit(told)
+        print(told if changed else f"\nAll {len(todo)} trials came out the same.")
         return
 
     broken = 0

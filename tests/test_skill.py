@@ -54,8 +54,18 @@ class Scripts(unittest.TestCase):
     def check(self, *words):
         return call("check_task.py", self.toy, "--no-tests", *words)
 
-    def git(self, *words):
-        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *words], cwd=self.toy, capture_output=True, check=True)
+    def git(self, *words, cwd=None):
+        subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@example.com", *words], cwd=cwd or self.toy, capture_output=True, check=True)
+
+    def github(self, job, folder="", repo=ROOT):
+        """Runs .github/replay.py as GitHub does. Returns the exit code, what the next job gets, the page of the run, and the log."""
+        files = {name: Path(self.place.name) / name for name in ("GITHUB_OUTPUT", "GITHUB_STEP_SUMMARY")}
+        for file in files.values():
+            file.write_text("", encoding="utf-8")
+        env = {**os.environ, **{name: str(file) for name, file in files.items()}, "FOLDER": str(folder)}
+        done = subprocess.run([sys.executable, str(repo / ".github" / "replay.py"), job], env=env, capture_output=True, text=True, encoding="utf-8")
+        following, page = (file.read_text(encoding="utf-8") for file in files.values())
+        return done.returncode, following, page, done.stdout + done.stderr
 
     def table(self):
         return (self.toy / "results" / "trials.csv").read_text(encoding="utf-8")
@@ -263,6 +273,133 @@ class Scripts(unittest.TestCase):
         self.assertIn("8 trials to play", self.play("--again", "--seeds", "1")[1])
         self.assertIn("16 trials to play", self.play("--again")[1])
         self.assertNotIn("the code has changed", self.check()[1])
+
+    def test_on_another_computer_the_numbers_may_differ_and_the_endings_may_not(self):
+        self.play()
+        table, before = self.toy / "results" / "trials.csv", self.table()
+        table.write_text(before.replace(",38.0,", ",37.9,"), encoding="utf-8")
+        self.assertNotEqual(self.play("--replay")[0], 0)
+        code, said = self.play("--replay", "--endings")
+        self.assertEqual(code, 0, said)
+        self.assertIn("6 of 12 trials differ, and none of them ended in another way", said)
+        self.assertIn("seconds was 37.9, is 38.0", said)
+        self.assertIn("--endings needs --replay", self.play("--endings")[1])
+        rows = trials.read_rows(table)
+        rows[0]["completed"] = "0"
+        trials.write_rows(table, rows)
+        code, said = self.play("--replay", "--endings", "--only", "win")
+        self.assertNotEqual(code, 0)
+        self.assertIn("1 of 3 trials differ, and 1 of them ended in another way", said)
+        table.write_text(before, encoding="utf-8")
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: raise RuntimeError('the arm is stuck')")
+        said = self.play("--replay", "--endings", "--only", "win")[1]
+        self.assertIn("seed 1    crashed, error: RuntimeError: the arm is stuck", said)
+        self.assertIn("1 of 3 trials differ, and 1 of them ended in another way", said)
+
+    def test_a_task_says_how_github_sets_it_up(self):
+        self.play()
+        self.check("--write")
+        self.assertNotIn("on_github", self.check()[1])
+        self.change(on_github=None)
+        self.assertNotIn("on_github", self.check()[1])
+        for wrong in ({"python": 3.12, "setup": []}, {"python": "3.8", "setup": []}, {"python": "3.12", "setup": "pip install mujoco"}, {"python": "3.12"}, "3.12"):
+            self.change(on_github=wrong)
+            code, said = self.check()
+            self.assertNotEqual(code, 0, wrong)
+            self.assertIn('problem  on_github in task.json needs "python"', said, wrong)
+        card = json.loads((self.toy / "task.json").read_text(encoding="utf-8"))
+        del card["on_github"]
+        (self.toy / "task.json").write_text(json.dumps(card), encoding="utf-8")
+        code, said = self.check()
+        self.assertEqual(code, 0, said)
+        self.assertIn("note     task.json has no on_github", said)
+
+    def test_github_plays_a_task_again(self):
+        self.play()
+        code, _, page, log = self.github("play", self.toy)
+        self.assertEqual(code, 0, log)
+        self.assertIn("**All 12 trials ended as in the table.** Every number is the same.", page)
+        self.assertIn("- A policy that does nothing: not completed, score 0, 38.0 s, last event: time is up", page)
+        rows = trials.read_rows(self.toy / "results" / "trials.csv")
+        rows[1]["seconds"] = "1.5"
+        trials.write_rows(self.toy / "results" / "trials.csv", rows)
+        code, _, page, log = self.github("play", self.toy)
+        self.assertEqual(code, 0, log)
+        self.assertIn("**All 12 trials ended as in the table.** 1 gave other numbers", page)
+        self.assertRegex(page, r"<details><summary>What differs</summary>\n\n```\n  win +seed 1 +seconds was 1.5, is ")
+        rows[2]["completed"] = "0"
+        trials.write_rows(self.toy / "results" / "trials.csv", rows)
+        code, _, page, log = self.github("play", self.toy)
+        self.assertNotEqual(code, 0)
+        self.assertIn("**1 of 12 trials ended in another way than in the table.**", page)
+        self.assertIn("\n::error::1 of 12 trials ended in another way", log, "people who are not signed in see only this")
+        self.assertRegex(page, r"  win +seed 2 +completed was 0, is 1\n")
+        self.assertNotIn("ended as in the table", page)
+
+    def test_github_says_what_went_wrong(self):
+        self.play("--only", "win")
+        self.swap("policies/plans.py", "    return iter(())", "    return iter(1)")
+        self.swap("env/world.py", "def __init__(self, seed):", "def __init__(self, seed):\n        if seed == 1: import os; os._exit(9)")
+        code, _, page, log = self.github("play", self.toy)
+        self.assertNotEqual(code, 0)
+        self.assertIn("**The first round crashed: `TypeError: 'int' object is not iterable`.", page)
+        self.assertIn("**win seed 1 broke off. The log says why.**", page)
+        self.assertIn("--only win --seeds 1: ended with exit code 9", log)
+        self.assertIn("**2 trials ended as in the table.**", page, "the others are played all the same")
+        self.swap("policies/plans.py", "    return iter(1)", "    world.parcels = dict.fromkeys(world.parcels, LOADING)\n    return iter(())")
+        self.assertIn("**A policy that does nothing completes the level.**", self.github("play", self.toy)[2])
+        shutil.rmtree(self.toy / "results")
+        self.assertIn("**results/trials.csv holds no trial of the plans in task.json.**", self.github("play", self.toy)[2])
+        self.swap("env/trial.py", "import math\n", "import math\nimport a_simulator_that_nobody_installed\n")
+        code, _, page, log = self.github("play", self.toy)
+        self.assertNotEqual(code, 0)
+        self.assertIn("**The environment does not start: `ModuleNotFoundError: No module named 'a_simulator_that_nobody_installed'`**", page)
+
+    @unittest.skipUnless(os.name == "posix", "GitHub runs the setup with bash")
+    def test_github_sets_the_simulator_up_in_the_folder_of_the_task(self):
+        self.play()
+        self.change(on_github={"python": "3.12", "setup": ["echo ready > made-by-setup", "test -f task.json && ls nowhere | cat", "echo too far > not-reached"]})
+        code, _, page, log = self.github("play", self.toy)
+        self.assertNotEqual(code, 0)
+        self.assertIn("**The setup stopped at `test -f task.json && ls nowhere | cat`. The log says why.**", page)
+        self.assertTrue((self.toy / "made-by-setup").is_file())
+        self.assertFalse((self.toy / "not-reached").exists())
+        self.change(on_github=None)
+        self.assertIn("task.json is empty, so GitHub cannot play this task", self.github("play", self.toy)[3])
+
+    def test_github_finds_the_tasks_that_a_pull_request_changes(self):
+        repo = Path(self.place.name) / "repo"
+        for part in (".github", "skills/game2sim/scripts"):
+            shutil.copytree(ROOT / part, repo / part, ignore=shutil.ignore_patterns("__pycache__"))
+        ready = {"python": "3.12", "setup": []}
+        for name, how in {"tasks/gives-a-file": ready, "tasks/new-code": ready, "tasks/new-page": ready, "tasks/taken-out": ready, "tasks/by-hand": None, "tasks/wrong": {"python": "3"}, "examples/parcels-toy": ready}.items():
+            (repo / name / "env").mkdir(parents=True)
+            (repo / name / "task.json").write_text(json.dumps({"on_github": how}), encoding="utf-8")
+            for file in ("env/trial.py", "README.md"):
+                (repo / name / file).write_text("first", encoding="utf-8")
+        (repo / "tasks/gives-a-file/env/arm.py").write_text("LENGTH_M = 0.8\n" * 20, encoding="utf-8")
+        (repo / ".gitignore").write_text("__pycache__/\n", encoding="utf-8")
+        self.git("init", "-q", cwd=repo)
+        self.git("add", ".", cwd=repo)
+        self.git("commit", "-q", "-m", "before", cwd=repo)
+        self.assertIn("fetch-depth: 2", self.github("find", repo=repo)[3])
+        for name in ("new-code/env/trial.py", "by-hand/env/trial.py", "wrong/env/trial.py", "new-page/README.md"):
+            (repo / "tasks" / name).write_text("second", encoding="utf-8")
+        (repo / "tasks/gives-a-file/env/arm.py").rename(repo / "tasks/new-code/env/arm.py")
+        shutil.rmtree(repo / "tasks" / "taken-out")
+        self.git("add", ".", cwd=repo)
+        self.git("commit", "-q", "-m", "the pull request", cwd=repo)
+        code, following, page, log = self.github("find", repo=repo)
+        self.assertEqual(code, 0, log)
+        self.assertEqual(json.loads(following.partition("jobs=")[2]), [{"folder": f"tasks/{name}", "python": "3.12"} for name in ("gives-a-file", "new-code")])
+        self.assertIn("- `tasks/by-hand`: `on_github` in task.json is empty, so a reviewer plays the trials again by hand.", page)
+        self.assertIn('- `tasks/wrong`: on_github in task.json needs "python"', page)
+        script = repo / "skills/game2sim/scripts/trials.py"
+        script.write_text(script.read_text(encoding="utf-8") + "# a new line\n", encoding="utf-8")
+        self.git("commit", "-q", "-a", "-m", "another way to play", cwd=repo)
+        self.assertIn('[{"folder": "examples/parcels-toy", "python": "3.12"}]', self.github("find", repo=repo)[1])
+        self.assertIn('[{"folder": "tasks/new-page", "python": "3.12"}]', self.github("find", "tasks/new-page/", repo=repo)[1])
+        self.assertIn("is not the folder of a task", self.github("find", "tasks/taken-out", repo=repo)[3])
 
     def test_any_plan_can_be_tried_without_a_trace_in_the_table(self):
         code, said = self.play("--try", "nothing")

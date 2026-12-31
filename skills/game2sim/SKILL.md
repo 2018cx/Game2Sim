@@ -149,6 +149,7 @@ Read [references/report.md](references/report.md).
 - Fill in `README.md`, `RULES.md`, and `ASSETS.md`. Say what is simplified and what was not tested.
 - Make two videos: one whole trial that wins, from the view the game has, and one trial that loses. Basic manipulation has no losing plan, so its second video shows the shortcut.
 - Run everything once more from a clean copy of the repository, with only the commands in the README.
+- Say in `task.json`, under `on_github`, how to set the simulator up on a new computer. GitHub plays every trial again there when the pull request is ready. Write `null` if the simulator needs a graphics card.
 - If no pull request is open yet, open a draft. It may open as soon as step 4 is done. Run `check_task.py` until it reports no problem, and then mark it as ready for review.
 
 **Done when** someone who has never seen the task can reset it and repeat one row of the table.

@@ -1,4 +1,4 @@
-"""The environment itself. GitHub has Python and nothing else, so these tests skip themselves there."""
+"""The environment itself. The check on GitHub has no simulator, so these tests skip themselves there."""
 
 import unittest
 from importlib.util import find_spec
