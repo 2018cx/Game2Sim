@@ -49,7 +49,7 @@ The [contribution guide](CONTRIBUTING.md) goes through every step. If this is ne
 
 ## Where your level goes
 
-Every level lives in this repository, in a folder of its own under [`tasks/`](tasks). GitHub refuses files over 100 MB, so large files go into a public dataset on Hugging Face, and the folder says how to download them.
+Every level lives in this repository, in a folder of its own under [`tasks/`](tasks). [`repo-arctic-station`](tasks/repo-arctic-station) shows what a finished one looks like: its rules with their sources, the code for Isaac Lab, 64 trials, and [two](https://primorlee.github.io/Game2Sim/film/arctic-win.mp4) [films](https://primorlee.github.io/Game2Sim/film/arctic-lose.mp4). GitHub refuses files over 100 MB, so large files go into a public dataset on Hugging Face, and the folder says how to download them.
 
 | What | Where |
 |---|---|
@@ -76,7 +76,7 @@ It takes you through eight steps: the rules, the robot, the physical actions, an
 
 To use it in another project, copy the folder `skills/game2sim` to `.claude/skills/` for Claude Code or to `.agents/skills/` for Codex.
 
-The [worked example](examples/parcels-toy) shows a finished task folder. It needs no simulator and runs in seconds with Python alone:
+The [small example](examples/parcels-toy) needs no simulator and runs in seconds with Python alone:
 
 ```bash
 python skills/game2sim/scripts/run_trials.py examples/parcels-toy --replay
@@ -90,14 +90,14 @@ On Ubuntu and macOS, write `python3`.
 | | |
 |---|---|
 | [`skills/game2sim/`](skills/game2sim) | The Skill, with its reference pages, scripts, and the template of a task folder |
-| [`tasks/`](tasks) | Accepted tasks. The first ones are on their way |
+| [`tasks/`](tasks) | Accepted tasks. The first one is an [arctic station from R.E.P.O.](tasks/repo-arctic-station) |
 | [`examples/parcels-toy/`](examples/parcels-toy) | A small worked example without a simulator |
 | [`CATALOG.md`](CATALOG.md) | 53 games, with the ability each one tests, a part to start with, and the robot we suggest |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | From the claim to the pull request |
 | [`AUTHORSHIP.md`](AUTHORSHIP.md) | Credit and authorship |
 | [`REVIEW.md`](REVIEW.md) | What the two reviewers check |
 
-The code of the ten R.E.P.O. levels is not in the repository yet. It will go into `examples/repo/`. So far only scripts have played these levels, and their three checks are still to come.
+So far only scripts have played our ten R.E.P.O. levels. The arctic station is one of them. The other nine will follow as tasks of their own.
 
 ## Contact
 
