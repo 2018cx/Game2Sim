@@ -1,0 +1,5459 @@
+{
+ "surfaces": {
+  "asphalt_snow": {
+   "diffuse": "textures/asphalt_snow/Diffuse.jpg",
+   "normal": "textures/asphalt_snow/nor_gl.jpg",
+   "arm": "textures/asphalt_snow/arm.jpg",
+   "colour": "7a7579",
+   "rough": 0.87,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "bark_brown_02": {
+   "diffuse": "textures/bark_brown_02/Diffuse.jpg",
+   "normal": "textures/bark_brown_02/nor_gl.jpg",
+   "arm": "textures/bark_brown_02/arm.jpg",
+   "colour": "625845",
+   "rough": 0.903,
+   "metal": 0.002,
+   "wide": [
+    1,
+    1
+   ],
+   "grain": "v"
+  },
+  "blue_metal_plate": {
+   "diffuse": "textures/blue_metal_plate/Diffuse.jpg",
+   "normal": "textures/blue_metal_plate/nor_gl.jpg",
+   "arm": "textures/blue_metal_plate/arm.jpg",
+   "colour": "2a3f4d",
+   "rough": 0.285,
+   "metal": 0.001,
+   "wide": [
+    2.5,
+    2.5
+   ]
+  },
+  "blue_painted_planks": {
+   "diffuse": "textures/blue_painted_planks/Diffuse.jpg",
+   "normal": "textures/blue_painted_planks/nor_gl.jpg",
+   "arm": "textures/blue_painted_planks/arm.jpg",
+   "colour": "58686a",
+   "rough": 0.528,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ],
+   "grain": "u"
+  },
+  "box_profile_metal_sheet": {
+   "diffuse": "textures/box_profile_metal_sheet/Diffuse.jpg",
+   "normal": "textures/box_profile_metal_sheet/nor_gl.jpg",
+   "arm": "textures/box_profile_metal_sheet/arm.jpg",
+   "colour": "6a2617",
+   "rough": 0.446,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ],
+   "grain": "v"
+  },
+  "brown_leather": {
+   "diffuse": "textures/brown_leather/Diffuse.jpg",
+   "normal": "textures/brown_leather/nor_gl.jpg",
+   "arm": "textures/brown_leather/arm.jpg",
+   "colour": "512d10",
+   "rough": 0.662,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ],
+   "grain": "v"
+  },
+  "brushed_concrete": {
+   "diffuse": "textures/brushed_concrete/Diffuse.jpg",
+   "normal": "textures/brushed_concrete/nor_gl.jpg",
+   "arm": "textures/brushed_concrete/arm.jpg",
+   "colour": "6b6358",
+   "rough": 0.784,
+   "metal": 0.001,
+   "wide": [
+    2.5,
+    2.5
+   ]
+  },
+  "caban": {
+   "diffuse": "textures/caban/Diffuse.jpg",
+   "normal": "textures/caban/nor_gl.jpg",
+   "arm": "textures/caban/arm.jpg",
+   "colour": "ce6604",
+   "rough": 0.811,
+   "metal": 0.033,
+   "wide": [
+    0.274,
+    0.273
+   ]
+  },
+  "ceiling_interior": {
+   "diffuse": "textures/ceiling_interior/Diffuse.jpg",
+   "normal": "textures/ceiling_interior/nor_gl.jpg",
+   "arm": "textures/ceiling_interior/arm.jpg",
+   "colour": "7c6f65",
+   "rough": 0.762,
+   "metal": 0,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "concrete_floor_02": {
+   "diffuse": "textures/concrete_floor_02/Diffuse.jpg",
+   "normal": "textures/concrete_floor_02/nor_gl.jpg",
+   "arm": "textures/concrete_floor_02/arm.jpg",
+   "colour": "796f5c",
+   "rough": 0.517,
+   "metal": 0.002,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "concrete_floor_worn_001": {
+   "diffuse": "textures/concrete_floor_worn_001/Diffuse.jpg",
+   "normal": "textures/concrete_floor_worn_001/nor_gl.jpg",
+   "arm": "textures/concrete_floor_worn_001/arm.jpg",
+   "colour": "565754",
+   "rough": 0.541,
+   "metal": 0.001,
+   "wide": [
+    3,
+    3
+   ]
+  },
+  "concrete_wall_008": {
+   "diffuse": "textures/concrete_wall_008/Diffuse.jpg",
+   "normal": "textures/concrete_wall_008/nor_gl.jpg",
+   "arm": "textures/concrete_wall_008/arm.jpg",
+   "colour": "8d8670",
+   "rough": 0.737,
+   "metal": 0.001,
+   "wide": [
+    2.71,
+    2.71
+   ]
+  },
+  "container_side": {
+   "diffuse": "textures/container_side/Diffuse.jpg",
+   "normal": "textures/container_side/nor_gl.jpg",
+   "arm": "textures/container_side/arm.jpg",
+   "colour": "5d8951",
+   "rough": 0.666,
+   "metal": 0.001,
+   "wide": [
+    1.94,
+    1.94
+   ],
+   "grain": "v"
+  },
+  "coral_gravel": {
+   "diffuse": "textures/coral_gravel/Diffuse.jpg",
+   "normal": "textures/coral_gravel/nor_gl.jpg",
+   "arm": "textures/coral_gravel/arm.jpg",
+   "colour": "8f7159",
+   "rough": 0.764,
+   "metal": 0.002,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "corrugated_iron": {
+   "diffuse": "textures/corrugated_iron/Diffuse.jpg",
+   "normal": "textures/corrugated_iron/nor_gl.jpg",
+   "arm": "textures/corrugated_iron/arm.jpg",
+   "colour": "aab3af",
+   "rough": 0.703,
+   "metal": 0.989,
+   "wide": [
+    1.12,
+    1.12
+   ]
+  },
+  "corrugated_iron_02": {
+   "diffuse": "textures/corrugated_iron_02/Diffuse.jpg",
+   "normal": "textures/corrugated_iron_02/nor_gl.jpg",
+   "arm": "textures/corrugated_iron_02/arm.jpg",
+   "colour": "595851",
+   "rough": 0.522,
+   "metal": 0.199,
+   "wide": [
+    2.7,
+    2.7
+   ],
+   "grain": "v"
+  },
+  "curly_teddy_natural": {
+   "diffuse": "textures/curly_teddy_natural/Diffuse.jpg",
+   "normal": "textures/curly_teddy_natural/nor_gl.jpg",
+   "arm": "textures/curly_teddy_natural/arm.jpg",
+   "colour": "e9d3bc",
+   "rough": 0.702,
+   "metal": 0,
+   "wide": [
+    0.336,
+    0.331
+   ],
+   "grain": "u"
+  },
+  "dirt": {
+   "diffuse": "textures/dirt/Diffuse.jpg",
+   "normal": "textures/dirt/nor_gl.jpg",
+   "arm": "textures/dirt/arm.jpg",
+   "colour": "63523e",
+   "rough": 0.944,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "fabric_leather_01": {
+   "diffuse": "textures/fabric_leather_01/Diffuse.jpg",
+   "normal": "textures/fabric_leather_01/nor_gl.jpg",
+   "arm": "textures/fabric_leather_01/arm.jpg",
+   "colour": "7e543c",
+   "rough": 0.644,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "garage_floor": {
+   "diffuse": "textures/garage_floor/Diffuse.jpg",
+   "normal": "textures/garage_floor/nor_gl.jpg",
+   "arm": "textures/garage_floor/arm.jpg",
+   "colour": "7c6d57",
+   "rough": 0.636,
+   "metal": 0.001,
+   "wide": [
+    1.886,
+    1.886
+   ]
+  },
+  "gingham_check": {
+   "diffuse": "textures/gingham_check/Diffuse.jpg",
+   "normal": "textures/gingham_check/nor_gl.jpg",
+   "arm": "textures/gingham_check/arm.jpg",
+   "colour": "909c93",
+   "rough": 0.648,
+   "metal": 0.16,
+   "wide": [
+    0.284,
+    0.297
+   ]
+  },
+  "green_metal_rust": {
+   "diffuse": "textures/green_metal_rust/Diffuse.jpg",
+   "normal": "textures/green_metal_rust/nor_gl.jpg",
+   "arm": "textures/green_metal_rust/arm.jpg",
+   "colour": "3f4d34",
+   "rough": 0.504,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "grey_plaster": {
+   "diffuse": "textures/grey_plaster/Diffuse.jpg",
+   "normal": "textures/grey_plaster/nor_gl.jpg",
+   "arm": "textures/grey_plaster/arm.jpg",
+   "colour": "8d8776",
+   "rough": 0.769,
+   "metal": 0.002,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "hessian_230": {
+   "diffuse": "textures/hessian_230/Diffuse.jpg",
+   "normal": "textures/hessian_230/nor_gl.jpg",
+   "arm": "textures/hessian_230/arm.jpg",
+   "colour": "8c7859",
+   "rough": 0.584,
+   "metal": 0.248,
+   "wide": [
+    0.269,
+    0.267
+   ]
+  },
+  "leather_white": {
+   "diffuse": "textures/leather_white/Diffuse.jpg",
+   "normal": "textures/leather_white/nor_gl.jpg",
+   "arm": "textures/leather_white/arm.jpg",
+   "colour": "959280",
+   "rough": 0.617,
+   "metal": 0.001,
+   "wide": [
+    0.3,
+    0.3
+   ]
+  },
+  "lichen_rock": {
+   "diffuse": "textures/lichen_rock/Diffuse.jpg",
+   "normal": "textures/lichen_rock/nor_gl.jpg",
+   "arm": "textures/lichen_rock/arm.jpg",
+   "colour": "463d32",
+   "rough": 0.801,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "linoleum_brown": {
+   "diffuse": "textures/linoleum_brown/Diffuse.jpg",
+   "normal": "textures/linoleum_brown/nor_gl.jpg",
+   "arm": "textures/linoleum_brown/arm.jpg",
+   "colour": "997b59",
+   "rough": 0.649,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "metal_plate_02": {
+   "diffuse": "textures/metal_plate_02/Diffuse.jpg",
+   "normal": "textures/metal_plate_02/nor_gl.jpg",
+   "arm": "textures/metal_plate_02/arm.jpg",
+   "colour": "54493e",
+   "rough": 0.659,
+   "metal": 0.913,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "oak_veneer_01": {
+   "diffuse": "textures/oak_veneer_01/Diffuse.jpg",
+   "normal": "textures/oak_veneer_01/nor_gl.jpg",
+   "arm": "textures/oak_veneer_01/arm.jpg",
+   "colour": "a17e58",
+   "rough": 0.531,
+   "metal": 0.001,
+   "wide": [
+    1.83,
+    1.83
+   ],
+   "grain": "v"
+  },
+  "old_wood_floor": {
+   "diffuse": "textures/old_wood_floor/Diffuse.jpg",
+   "normal": "textures/old_wood_floor/nor_gl.jpg",
+   "arm": "textures/old_wood_floor/arm.jpg",
+   "colour": "57493e",
+   "rough": 0.814,
+   "metal": 0.001,
+   "wide": [
+    3,
+    3
+   ],
+   "grain": "u"
+  },
+  "oriented_strand_board": {
+   "diffuse": "textures/oriented_strand_board/Diffuse.jpg",
+   "normal": "textures/oriented_strand_board/nor_gl.jpg",
+   "arm": "textures/oriented_strand_board/arm.jpg",
+   "colour": "bc9872",
+   "rough": 0.582,
+   "metal": 0.001,
+   "wide": [
+    2.51,
+    2.51
+   ]
+  },
+  "painted_metal_shutter": {
+   "diffuse": "textures/painted_metal_shutter/Diffuse.jpg",
+   "normal": "textures/painted_metal_shutter/nor_gl.jpg",
+   "arm": "textures/painted_metal_shutter/arm.jpg",
+   "colour": "808486",
+   "rough": 0.633,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ],
+   "grain": "u"
+  },
+  "painted_plaster_wall": {
+   "diffuse": "textures/painted_plaster_wall/Diffuse.jpg",
+   "normal": "textures/painted_plaster_wall/nor_gl.jpg",
+   "arm": "textures/painted_plaster_wall/arm.jpg",
+   "colour": "aba3a0",
+   "rough": 0.919,
+   "metal": 0,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "plywood": {
+   "diffuse": "textures/plywood/Diffuse.jpg",
+   "normal": "textures/plywood/nor_gl.jpg",
+   "arm": "textures/plywood/arm.jpg",
+   "colour": "7e6141",
+   "rough": 0.749,
+   "metal": 0.001,
+   "wide": [
+    0.5,
+    0.5
+   ],
+   "grain": "u"
+  },
+  "polystyrene": {
+   "diffuse": "textures/polystyrene/Diffuse.jpg",
+   "normal": "textures/polystyrene/nor_gl.jpg",
+   "arm": "textures/polystyrene/arm.jpg",
+   "colour": "dbdede",
+   "rough": 0.482,
+   "metal": 0.001,
+   "wide": [
+    1.5,
+    1.5
+   ]
+  },
+  "rock_surface": {
+   "diffuse": "textures/rock_surface/Diffuse.jpg",
+   "normal": "textures/rock_surface/nor_gl.jpg",
+   "arm": "textures/rock_surface/arm.jpg",
+   "colour": "6f6051",
+   "rough": 0.842,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "rough_linen": {
+   "diffuse": "textures/rough_linen/Diffuse.jpg",
+   "normal": "textures/rough_linen/nor_gl.jpg",
+   "arm": "textures/rough_linen/arm.jpg",
+   "colour": "91abcd",
+   "rough": 0.66,
+   "metal": 0.005,
+   "wide": [
+    0.271,
+    0.271
+   ]
+  },
+  "rough_wood": {
+   "diffuse": "textures/rough_wood/Diffuse.jpg",
+   "normal": "textures/rough_wood/nor_gl.jpg",
+   "arm": "textures/rough_wood/arm.jpg",
+   "colour": "6c6359",
+   "rough": 0.51,
+   "metal": 0.002,
+   "wide": [
+    0.5,
+    0.5
+   ],
+   "grain": "v"
+  },
+  "rubber_tiles": {
+   "diffuse": "textures/rubber_tiles/Diffuse.jpg",
+   "normal": "textures/rubber_tiles/nor_gl.jpg",
+   "arm": "textures/rubber_tiles/arm.jpg",
+   "colour": "202125",
+   "rough": 0.75,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "rust_coarse_01": {
+   "diffuse": "textures/rust_coarse_01/Diffuse.jpg",
+   "normal": "textures/rust_coarse_01/nor_gl.jpg",
+   "arm": "textures/rust_coarse_01/arm.jpg",
+   "colour": "643b20",
+   "rough": 0.777,
+   "metal": 0.001,
+   "wide": [
+    2.2,
+    2.2
+   ]
+  },
+  "rusty_metal_02": {
+   "diffuse": "textures/rusty_metal_02/Diffuse.jpg",
+   "normal": "textures/rusty_metal_02/nor_gl.jpg",
+   "arm": "textures/rusty_metal_02/arm.jpg",
+   "colour": "ac9266",
+   "rough": 0.423,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "rusty_painted_metal": {
+   "diffuse": "textures/rusty_painted_metal/Diffuse.jpg",
+   "normal": "textures/rusty_painted_metal/nor_gl.jpg",
+   "arm": "textures/rusty_painted_metal/arm.jpg",
+   "colour": "703d2d",
+   "rough": 0.822,
+   "metal": 0.001,
+   "wide": [
+    2.2,
+    2.2
+   ],
+   "grain": "v"
+  },
+  "snow_02": {
+   "diffuse": "textures/snow_02/Diffuse.jpg",
+   "normal": "textures/snow_02/nor_gl.jpg",
+   "arm": "textures/snow_02/arm.jpg",
+   "colour": "a6a5a8",
+   "rough": 0.802,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "weathered_pvc_tank": {
+   "diffuse": "textures/weathered_pvc_tank/Diffuse.jpg",
+   "normal": "textures/weathered_pvc_tank/nor_gl.jpg",
+   "arm": "textures/weathered_pvc_tank/arm.jpg",
+   "colour": "c9c0b3",
+   "rough": 0.901,
+   "metal": 0.001,
+   "wide": [
+    0.985,
+    0.985
+   ]
+  },
+  "white_planks_clean": {
+   "diffuse": "textures/white_planks_clean/Diffuse.jpg",
+   "normal": "textures/white_planks_clean/nor_gl.jpg",
+   "arm": "textures/white_planks_clean/arm.jpg",
+   "colour": "b5a79d",
+   "rough": 0.524,
+   "metal": 0.001,
+   "wide": [
+    1.8,
+    1.8
+   ],
+   "grain": "v"
+  },
+  "wood_peeling_paint_weathered": {
+   "diffuse": "textures/wood_peeling_paint_weathered/Diffuse.jpg",
+   "normal": "textures/wood_peeling_paint_weathered/nor_gl.jpg",
+   "arm": "textures/wood_peeling_paint_weathered/arm.jpg",
+   "colour": "4b443a",
+   "rough": 0.839,
+   "metal": 0.001,
+   "wide": [
+    0.762,
+    0.762
+   ],
+   "grain": "u"
+  },
+  "wood_table_worn": {
+   "diffuse": "textures/wood_table_worn/Diffuse.jpg",
+   "normal": "textures/wood_table_worn/nor_gl.jpg",
+   "arm": "textures/wood_table_worn/arm.jpg",
+   "colour": "533015",
+   "rough": 0.724,
+   "metal": 0.001,
+   "wide": [
+    0.55,
+    0.55
+   ],
+   "grain": "u"
+  },
+  "wool_boucle": {
+   "diffuse": "textures/wool_boucle/Diffuse.jpg",
+   "normal": "textures/wool_boucle/nor_gl.jpg",
+   "arm": "textures/wool_boucle/arm.jpg",
+   "colour": "82786c",
+   "rough": 0.657,
+   "metal": 0.153,
+   "wide": [
+    0.315,
+    0.39
+   ]
+  },
+  "worn_corrugated_iron": {
+   "diffuse": "textures/worn_corrugated_iron/Diffuse.jpg",
+   "normal": "textures/worn_corrugated_iron/nor_gl.jpg",
+   "arm": "textures/worn_corrugated_iron/arm.jpg",
+   "colour": "797775",
+   "rough": 0.617,
+   "metal": 0.001,
+   "wide": [
+    1.8,
+    1.8
+   ],
+   "grain": "v"
+  },
+  "Cardboard004": {
+   "diffuse": "more/Cardboard004/Color.jpg",
+   "normal": "more/Cardboard004/NormalGL.jpg",
+   "arm": "more/Cardboard004/arm.jpg",
+   "colour": "b98f4d",
+   "rough": 0.635,
+   "metal": 0.002,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "CorrugatedSteel005": {
+   "diffuse": "more/CorrugatedSteel005/Color.jpg",
+   "normal": "more/CorrugatedSteel005/NormalGL.jpg",
+   "arm": "more/CorrugatedSteel005/arm.jpg",
+   "colour": "9a9b9e",
+   "rough": 0.407,
+   "metal": 0.978,
+   "wide": [
+    1.6,
+    1.6
+   ]
+  },
+  "DiamondPlate009": {
+   "diffuse": "more/DiamondPlate009/Color.jpg",
+   "normal": "more/DiamondPlate009/NormalGL.jpg",
+   "arm": "more/DiamondPlate009/arm.jpg",
+   "colour": "6f6456",
+   "rough": 0.556,
+   "metal": 0.029,
+   "wide": [
+    0.8,
+    0.8
+   ]
+  },
+  "Fabric022": {
+   "diffuse": "more/Fabric022/Color.jpg",
+   "normal": "more/Fabric022/NormalGL.jpg",
+   "arm": "more/Fabric022/arm.jpg",
+   "colour": "253545",
+   "rough": 0.737,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ],
+   "grain": "u"
+  },
+  "Fabric028": {
+   "diffuse": "more/Fabric028/Color.jpg",
+   "normal": "more/Fabric028/NormalGL.jpg",
+   "arm": "more/Fabric028/arm.jpg",
+   "colour": "74705f",
+   "rough": 0.679,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ],
+   "grain": "u"
+  },
+  "Fingerprints002": {
+   "diffuse": "more/Fingerprints002/Color.jpg",
+   "normal": "more/Fingerprints002/NormalGL.jpg",
+   "arm": "more/Fingerprints002/arm.jpg",
+   "colour": "2c2e2b",
+   "rough": 0.163,
+   "metal": 0.002,
+   "wide": [
+    0.25,
+    0.25
+   ]
+  },
+  "Ice001": {
+   "diffuse": "more/Ice001/Color.jpg",
+   "normal": "more/Ice001/NormalGL.jpg",
+   "arm": "more/Ice001/arm.jpg",
+   "colour": "869190",
+   "rough": 0.272,
+   "metal": 0.001,
+   "wide": [
+    1.5,
+    1.5
+   ]
+  },
+  "Ice004": {
+   "diffuse": "more/Ice004/Color.jpg",
+   "normal": "more/Ice004/NormalGL.jpg",
+   "arm": "more/Ice004/arm.jpg",
+   "colour": "879694",
+   "rough": 0.288,
+   "metal": 0.001,
+   "wide": [
+    1.5,
+    1.5
+   ]
+  },
+  "Leather026": {
+   "diffuse": "more/Leather026/Color.jpg",
+   "normal": "more/Leather026/NormalGL.jpg",
+   "arm": "more/Leather026/arm.jpg",
+   "colour": "1a1819",
+   "rough": 0.371,
+   "metal": 0.002,
+   "wide": [
+    0.35,
+    0.35
+   ]
+  },
+  "Marble012": {
+   "diffuse": "more/Marble012/Color.jpg",
+   "normal": "more/Marble012/NormalGL.jpg",
+   "arm": "more/Marble012/arm.jpg",
+   "colour": "adaeb7",
+   "rough": 0.066,
+   "metal": 0.001,
+   "wide": [
+    1.6,
+    1.6
+   ]
+  },
+  "Marble016": {
+   "diffuse": "more/Marble016/Color.jpg",
+   "normal": "more/Marble016/NormalGL.jpg",
+   "arm": "more/Marble016/arm.jpg",
+   "colour": "3f4040",
+   "rough": 0.114,
+   "metal": 0.001,
+   "wide": [
+    1.6,
+    1.6
+   ]
+  },
+  "Metal007": {
+   "diffuse": "more/Metal007/Color.jpg",
+   "normal": "more/Metal007/NormalGL.jpg",
+   "arm": "more/Metal007/arm.jpg",
+   "colour": "c59851",
+   "rough": 0.159,
+   "metal": 0.998,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal009": {
+   "diffuse": "more/Metal009/Color.jpg",
+   "normal": "more/Metal009/NormalGL.jpg",
+   "arm": "more/Metal009/arm.jpg",
+   "colour": "929598",
+   "rough": 0.47,
+   "metal": 0.998,
+   "wide": [
+    0.5,
+    0.5
+   ],
+   "grain": "u"
+  },
+  "Metal012": {
+   "diffuse": "more/Metal012/Color.jpg",
+   "normal": "more/Metal012/NormalGL.jpg",
+   "arm": "more/Metal012/arm.jpg",
+   "colour": "d6dde5",
+   "rough": 0.088,
+   "metal": 0.999,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal028": {
+   "diffuse": "more/Metal028/Color.jpg",
+   "normal": "more/Metal028/NormalGL.jpg",
+   "arm": "more/Metal028/arm.jpg",
+   "colour": "1d2120",
+   "rough": 0.298,
+   "metal": 0.998,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal035": {
+   "diffuse": "more/Metal035/Color.jpg",
+   "normal": "more/Metal035/NormalGL.jpg",
+   "arm": "more/Metal035/arm.jpg",
+   "colour": "ae713a",
+   "rough": 0.253,
+   "metal": 1,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal038": {
+   "diffuse": "more/Metal038/Color.jpg",
+   "normal": "more/Metal038/NormalGL.jpg",
+   "arm": "more/Metal038/arm.jpg",
+   "colour": "606162",
+   "rough": 0.366,
+   "metal": 0.994,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal042A": {
+   "diffuse": "more/Metal042A/Color.jpg",
+   "normal": "more/Metal042A/NormalGL.jpg",
+   "arm": "more/Metal042A/arm.jpg",
+   "colour": "f3d691",
+   "rough": 0.118,
+   "metal": 1,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal048C": {
+   "diffuse": "more/Metal048C/Color.jpg",
+   "normal": "more/Metal048C/NormalGL.jpg",
+   "arm": "more/Metal048C/arm.jpg",
+   "colour": "f9df99",
+   "rough": 0.281,
+   "metal": 0.99,
+   "wide": [
+    0.5,
+    0.5
+   ],
+   "grain": "v"
+  },
+  "Metal049A": {
+   "diffuse": "more/Metal049A/Color.jpg",
+   "normal": "more/Metal049A/NormalGL.jpg",
+   "arm": "more/Metal049A/arm.jpg",
+   "colour": "fcfbf6",
+   "rough": 0.035,
+   "metal": 0.999,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Metal063": {
+   "diffuse": "more/Metal063/Color.jpg",
+   "normal": "more/Metal063/NormalGL.jpg",
+   "arm": "more/Metal063/arm.jpg",
+   "colour": "6f6e6b",
+   "rough": 0.133,
+   "metal": 0.963,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "PaintedMetal001": {
+   "diffuse": "more/PaintedMetal001/Color.jpg",
+   "normal": "more/PaintedMetal001/NormalGL.jpg",
+   "arm": "more/PaintedMetal001/arm.jpg",
+   "colour": "efb447",
+   "rough": 0.223,
+   "metal": 0.084,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "PaintedMetal004": {
+   "diffuse": "more/PaintedMetal004/Color.jpg",
+   "normal": "more/PaintedMetal004/NormalGL.jpg",
+   "arm": "more/PaintedMetal004/arm.jpg",
+   "colour": "f74847",
+   "rough": 0.154,
+   "metal": 0.094,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "PaintedMetal009": {
+   "diffuse": "more/PaintedMetal009/Color.jpg",
+   "normal": "more/PaintedMetal009/NormalGL.jpg",
+   "arm": "more/PaintedMetal009/arm.jpg",
+   "colour": "9c8b45",
+   "rough": 0.576,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "Paper001": {
+   "diffuse": "more/Paper001/Color.jpg",
+   "normal": "more/Paper001/NormalGL.jpg",
+   "arm": "more/Paper001/arm.jpg",
+   "colour": "f4f3f2",
+   "rough": 0.631,
+   "metal": 0.007,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Paper003": {
+   "diffuse": "more/Paper003/Color.jpg",
+   "normal": "more/Paper003/NormalGL.jpg",
+   "arm": "more/Paper003/arm.jpg",
+   "colour": "dfdfdf",
+   "rough": 0.641,
+   "metal": 0.001,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Paper005": {
+   "diffuse": "more/Paper005/Color.jpg",
+   "normal": "more/Paper005/NormalGL.jpg",
+   "arm": "more/Paper005/arm.jpg",
+   "colour": "c9a779",
+   "rough": 0.469,
+   "metal": 0.003,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Plastic006": {
+   "diffuse": "more/Plastic006/Color.jpg",
+   "normal": "more/Plastic006/NormalGL.jpg",
+   "arm": "more/Plastic006/arm.jpg",
+   "colour": "07080a",
+   "rough": 0.249,
+   "metal": 0.001,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Plastic010": {
+   "diffuse": "more/Plastic010/Color.jpg",
+   "normal": "more/Plastic010/NormalGL.jpg",
+   "arm": "more/Plastic010/arm.jpg",
+   "colour": "a3a6ab",
+   "rough": 0.364,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Plastic012A": {
+   "diffuse": "more/Plastic012A/Color.jpg",
+   "normal": "more/Plastic012A/NormalGL.jpg",
+   "arm": "more/Plastic012A/arm.jpg",
+   "colour": "2c2b29",
+   "rough": 0.395,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Plastic018A": {
+   "diffuse": "more/Plastic018A/Color.jpg",
+   "normal": "more/Plastic018A/NormalGL.jpg",
+   "arm": "more/Plastic018A/arm.jpg",
+   "colour": "7e7e7e",
+   "rough": 0.427,
+   "metal": 0.002,
+   "wide": [
+    0.4,
+    0.4
+   ]
+  },
+  "Rope003": {
+   "diffuse": "more/Rope003/Color.jpg",
+   "normal": "more/Rope003/NormalGL.jpg",
+   "arm": "more/Rope003/arm.jpg",
+   "colour": "342f17",
+   "rough": 0.649,
+   "metal": 0.005,
+   "wide": [
+    0.12,
+    0.12
+   ],
+   "grain": "u"
+  },
+  "Scratches003": {
+   "diffuse": "more/Scratches003/Color.jpg",
+   "normal": "more/Scratches003/NormalGL.jpg",
+   "colour": "0a0a0a",
+   "rough": 0.6,
+   "metal": 0,
+   "wide": [
+    0.5,
+    0.5
+   ]
+  },
+  "Snow006": {
+   "diffuse": "more/Snow006/Color.jpg",
+   "normal": "more/Snow006/NormalGL.jpg",
+   "arm": "more/Snow006/arm.jpg",
+   "colour": "c8c9ca",
+   "rough": 0.51,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "Snow010A": {
+   "diffuse": "more/Snow010A/Color.jpg",
+   "normal": "more/Snow010A/NormalGL.jpg",
+   "arm": "more/Snow010A/arm.jpg",
+   "colour": "deeefc",
+   "rough": 0.712,
+   "metal": 0.001,
+   "wide": [
+    2,
+    2
+   ]
+  },
+  "SurfaceImperfections003": {
+   "diffuse": "more/SurfaceImperfections003/Color.jpg",
+   "normal": "more/SurfaceImperfections003/NormalGL.jpg",
+   "colour": "252525",
+   "rough": 0.6,
+   "metal": 0,
+   "wide": [
+    0.6,
+    0.6
+   ],
+   "grain": "v"
+  },
+  "SurfaceImperfections013": {
+   "diffuse": "more/SurfaceImperfections013/Color.jpg",
+   "normal": "more/SurfaceImperfections013/NormalGL.jpg",
+   "colour": "242524",
+   "rough": 0.6,
+   "metal": 0,
+   "wide": [
+    0.6,
+    0.6
+   ]
+  },
+  "Travertine009": {
+   "diffuse": "more/Travertine009/Color.jpg",
+   "normal": "more/Travertine009/NormalGL.jpg",
+   "arm": "more/Travertine009/arm.jpg",
+   "colour": "dfcbac",
+   "rough": 0.037,
+   "metal": 0,
+   "wide": [
+    1.6,
+    1.6
+   ],
+   "grain": "u"
+  },
+  "Wallpaper001A": {
+   "diffuse": "more/Wallpaper001A/Color.jpg",
+   "normal": "more/Wallpaper001A/NormalGL.jpg",
+   "arm": "more/Wallpaper001A/arm.jpg",
+   "colour": "e0e1dc",
+   "rough": 0.656,
+   "metal": 0.001,
+   "wide": [
+    0.9,
+    0.9
+   ]
+  },
+  "Wallpaper001B": {
+   "diffuse": "more/Wallpaper001B/Color.jpg",
+   "normal": "more/Wallpaper001B/NormalGL.jpg",
+   "arm": "more/Wallpaper001B/arm.jpg",
+   "colour": "dfe0db",
+   "rough": 0.66,
+   "metal": 0.002,
+   "wide": [
+    0.9,
+    0.9
+   ]
+  },
+  "Wallpaper001C": {
+   "diffuse": "more/Wallpaper001C/Color.jpg",
+   "normal": "more/Wallpaper001C/NormalGL.jpg",
+   "arm": "more/Wallpaper001C/arm.jpg",
+   "colour": "ddded9",
+   "rough": 0.663,
+   "metal": 0.001,
+   "wide": [
+    0.9,
+    0.9
+   ],
+   "grain": "v"
+  },
+  "Wallpaper002C": {
+   "diffuse": "more/Wallpaper002C/Color.jpg",
+   "normal": "more/Wallpaper002C/NormalGL.jpg",
+   "arm": "more/Wallpaper002C/arm.jpg",
+   "colour": "b5b4aa",
+   "rough": 0.62,
+   "metal": 0.001,
+   "wide": [
+    0.9,
+    0.9
+   ]
+  },
+  "worn_metal_red": {
+   "diffuse": "made/worn_metal_red/Diffuse.jpg",
+   "normal": "more/PaintedMetal009/NormalGL.jpg",
+   "arm": "more/PaintedMetal009/arm.jpg",
+   "colour": "803121",
+   "rough": 0.576,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "worn_metal_brick": {
+   "diffuse": "made/worn_metal_brick/Diffuse.jpg",
+   "normal": "more/PaintedMetal009/NormalGL.jpg",
+   "arm": "more/PaintedMetal009/arm.jpg",
+   "colour": "743824",
+   "rough": 0.576,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "worn_metal_cream": {
+   "diffuse": "made/worn_metal_cream/Diffuse.jpg",
+   "normal": "more/PaintedMetal009/NormalGL.jpg",
+   "arm": "more/PaintedMetal009/arm.jpg",
+   "colour": "b1a18b",
+   "rough": 0.576,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "worn_metal_grey": {
+   "diffuse": "made/worn_metal_grey/Diffuse.jpg",
+   "normal": "more/PaintedMetal009/NormalGL.jpg",
+   "arm": "more/PaintedMetal009/arm.jpg",
+   "colour": "766c69",
+   "rough": 0.576,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "used_metal_yellow": {
+   "diffuse": "made/used_metal_yellow/Diffuse.jpg",
+   "normal": "textures/rusty_metal_02/nor_gl.jpg",
+   "arm": "textures/rusty_metal_02/arm.jpg",
+   "colour": "bd8f38",
+   "rough": 0.423,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "used_metal_orange": {
+   "diffuse": "made/used_metal_orange/Diffuse.jpg",
+   "normal": "textures/rusty_metal_02/nor_gl.jpg",
+   "arm": "textures/rusty_metal_02/arm.jpg",
+   "colour": "b27637",
+   "rough": 0.423,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "used_metal_grey": {
+   "diffuse": "made/used_metal_grey/Diffuse.jpg",
+   "normal": "textures/rusty_metal_02/nor_gl.jpg",
+   "arm": "textures/rusty_metal_02/arm.jpg",
+   "colour": "998263",
+   "rough": 0.423,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "peeling_wood_olive": {
+   "diffuse": "made/peeling_wood_olive/Diffuse.jpg",
+   "normal": "textures/wood_peeling_paint_weathered/nor_gl.jpg",
+   "arm": "textures/wood_peeling_paint_weathered/arm.jpg",
+   "colour": "605d40",
+   "rough": 0.839,
+   "metal": 0.001,
+   "wide": [
+    0.762,
+    0.762
+   ],
+   "grain": "u"
+  },
+  "painted_wood_grey": {
+   "diffuse": "made/painted_wood_grey/Diffuse.jpg",
+   "normal": "textures/blue_painted_planks/nor_gl.jpg",
+   "arm": "textures/blue_painted_planks/arm.jpg",
+   "colour": "777b7d",
+   "rough": 0.528,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ],
+   "grain": "u"
+  },
+  "used_lacquer": {
+   "diffuse": "made/used_lacquer/Diffuse.jpg",
+   "arm": "made/used_lacquer/arm.jpg",
+   "colour": "e4e3df",
+   "rough": 0.379,
+   "metal": 0.003,
+   "wide": [
+    0.42,
+    0.42
+   ]
+  },
+  "winter_wood": {
+   "diffuse": "made/winter_wood/Diffuse.jpg",
+   "shine": "made/winter_wood/Diffuse.jpg",
+   "strength": 0.5,
+   "colour": "767476",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    1,
+    1.4
+   ]
+  },
+  "winter_valley": {
+   "diffuse": "made/winter_valley/Diffuse.jpg",
+   "shine": "made/winter_valley/Diffuse.jpg",
+   "strength": 0.5,
+   "colour": "848281",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    1,
+    1.4
+   ]
+  },
+  "wood_fire_0": {
+   "diffuse": "made/wood_fire_0/Diffuse.png",
+   "cut": "made/wood_fire_0/Opacity.png",
+   "soft": true,
+   "shine": "made/wood_fire_0/Diffuse.png",
+   "strength": 1,
+   "colour": "eea75f",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    0.625,
+    1
+   ]
+  },
+  "wood_fire_1": {
+   "diffuse": "made/wood_fire_1/Diffuse.png",
+   "cut": "made/wood_fire_1/Opacity.png",
+   "soft": true,
+   "shine": "made/wood_fire_1/Diffuse.png",
+   "strength": 1,
+   "colour": "f2a95c",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    0.625,
+    1
+   ]
+  },
+  "wood_fire_2": {
+   "diffuse": "made/wood_fire_2/Diffuse.png",
+   "cut": "made/wood_fire_2/Opacity.png",
+   "soft": true,
+   "shine": "made/wood_fire_2/Diffuse.png",
+   "strength": 1,
+   "colour": "f4ae5e",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    0.625,
+    1
+   ]
+  },
+  "wood_fire_3": {
+   "diffuse": "made/wood_fire_3/Diffuse.png",
+   "cut": "made/wood_fire_3/Opacity.png",
+   "soft": true,
+   "shine": "made/wood_fire_3/Diffuse.png",
+   "strength": 1,
+   "colour": "f6b162",
+   "rough": 0.9,
+   "metal": 0,
+   "wide": [
+    0.625,
+    1
+   ]
+  },
+  "fireball_0": {
+   "diffuse": "made/fireball_0/Diffuse.png",
+   "cut": "made/fireball_0/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "shine": "made/fireball_0/Diffuse.png",
+   "strength": 1,
+   "colour": "f5b972"
+  },
+  "fireball_1": {
+   "diffuse": "made/fireball_1/Diffuse.png",
+   "cut": "made/fireball_1/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "shine": "made/fireball_1/Diffuse.png",
+   "strength": 1,
+   "colour": "e19b5a"
+  },
+  "fireball_2": {
+   "diffuse": "made/fireball_2/Diffuse.png",
+   "cut": "made/fireball_2/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "shine": "made/fireball_2/Diffuse.png",
+   "strength": 1,
+   "colour": "de995c"
+  },
+  "fireball_3": {
+   "diffuse": "made/fireball_3/Diffuse.png",
+   "cut": "made/fireball_3/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "shine": "made/fireball_3/Diffuse.png",
+   "strength": 1,
+   "colour": "e49652"
+  },
+  "smoke_0": {
+   "diffuse": "made/smoke_0/Diffuse.png",
+   "cut": "made/smoke_0/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "a5a19d"
+  },
+  "smoke_1": {
+   "diffuse": "made/smoke_1/Diffuse.png",
+   "cut": "made/smoke_1/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "b1ada9"
+  },
+  "smoke_2": {
+   "diffuse": "made/smoke_2/Diffuse.png",
+   "cut": "made/smoke_2/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "b9b5b0"
+  },
+  "smoke_3": {
+   "diffuse": "made/smoke_3/Diffuse.png",
+   "cut": "made/smoke_3/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "afaba6"
+  },
+  "soot_0": {
+   "diffuse": "made/soot_0/Diffuse.png",
+   "cut": "made/soot_0/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "1f1e1c"
+  },
+  "soot_1": {
+   "diffuse": "made/soot_1/Diffuse.png",
+   "cut": "made/soot_1/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "1f1e1c"
+  },
+  "soot_2": {
+   "diffuse": "made/soot_2/Diffuse.png",
+   "cut": "made/soot_2/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "1f1e1c"
+  },
+  "soot_3": {
+   "diffuse": "made/soot_3/Diffuse.png",
+   "cut": "made/soot_3/Opacity.png",
+   "soft": true,
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "colour": "1f1e1c"
+  },
+  "Barrel_01:Barrel_01": {
+   "diffuse": "models/Barrel_01/textures/Barrel_01_explosive_diff_1k.jpg",
+   "normal": "models/Barrel_01/textures/Barrel_01_explosive_nor_gl_1k.jpg",
+   "arm": "models/Barrel_01/textures/Barrel_01_explosive_arm_1k.jpg",
+   "colour": "7b2f29",
+   "rough": 0.442,
+   "metal": 0.094,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "ammo_box:ammo_box": {
+   "diffuse": "models/ammo_box/textures/ammo_box_diff_1k.jpg",
+   "normal": "models/ammo_box/textures/ammo_box_nor_gl_1k.jpg",
+   "arm": "models/ammo_box/textures/ammo_box_arm_1k.jpg",
+   "colour": "412710",
+   "rough": 0.546,
+   "metal": 0.024,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "anthurium_botany_01:anthurium_botany_01": {
+   "diffuse": "models/anthurium_botany_01/textures/anthurium_botany_01_diff_1k.jpg",
+   "normal": "models/anthurium_botany_01/textures/anthurium_botany_01_nor_gl_1k.jpg",
+   "arm": "models/anthurium_botany_01/textures/anthurium_botany_01_arm_1k.jpg",
+   "colour": "3c411e",
+   "rough": 0.414,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ],
+   "cut": "models/anthurium_botany_01/textures/anthurium_botany_01_alpha_1k.jpg",
+   "soft": false
+  },
+  "barrel_03:barrel_03": {
+   "diffuse": "models/barrel_03/textures/barrel_03_diff_1k.jpg",
+   "normal": "models/barrel_03/textures/barrel_03_nor_gl_1k.jpg",
+   "arm": "models/barrel_03/textures/barrel_03_arm_1k.jpg",
+   "colour": "48596d",
+   "rough": 0.474,
+   "metal": 0.036,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "barrel_stove:barrel_stove": {
+   "diffuse": "models/barrel_stove/textures/barrel_stove_diff_1k.jpg",
+   "normal": "models/barrel_stove/textures/barrel_stove_nor_gl_1k.jpg",
+   "arm": "models/barrel_stove/textures/barrel_stove_arm_1k.jpg",
+   "colour": "876452",
+   "rough": 0.561,
+   "metal": 0.122,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "bench_vice_01:bench_vice_01": {
+   "diffuse": "models/bench_vice_01/textures/bench_vice_01_diff_1k.jpg",
+   "normal": "models/bench_vice_01/textures/bench_vice_01_nor_gl_1k.jpg",
+   "arm": "models/bench_vice_01/textures/bench_vice_01_arm_1k.jpg",
+   "colour": "89847e",
+   "rough": 0.42,
+   "metal": 0.287,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "binder_notebook:binder_notebook": {
+   "diffuse": "models/binder_notebook/textures/binder_notebook_diff_1k.jpg",
+   "normal": "models/binder_notebook/textures/binder_notebook_nor_gl_1k.jpg",
+   "arm": "models/binder_notebook/textures/binder_notebook_arm_1k.jpg",
+   "colour": "796d55",
+   "rough": 0.637,
+   "metal": 0.056,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "brass_blowtorch:brass_blowtorch": {
+   "diffuse": "models/brass_blowtorch/textures/brass_blowtorch_diff_1k.jpg",
+   "normal": "models/brass_blowtorch/textures/brass_blowtorch_nor_gl_1k.jpg",
+   "arm": "models/brass_blowtorch/textures/brass_blowtorch_arm_1k.jpg",
+   "colour": "514538",
+   "rough": 0.614,
+   "metal": 0.446,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "brass_candleholders:brass_candleholders_flame": {
+   "diffuse": "models/brass_candleholders/textures/brass_candleholders_flame_diff_1k.jpg",
+   "colour": "4e4833",
+   "rough": 1,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ],
+   "cut": "models/brass_candleholders/textures/brass_candleholders_flame_diff_1k.jpg",
+   "soft": true,
+   "shine": "models/brass_candleholders/textures/brass_candleholders_flame_diff_1k.jpg",
+   "strength": 4
+  },
+  "bunsen_burner:bunsen_burner": {
+   "diffuse": "models/bunsen_burner/textures/bunsen_burner_diff_1k.jpg",
+   "normal": "models/bunsen_burner/textures/bunsen_burner_nor_gl_1k.jpg",
+   "arm": "models/bunsen_burner/textures/bunsen_burner_arm_1k.jpg",
+   "colour": "787488",
+   "rough": 0.511,
+   "metal": 0.321,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "calathea_orbifolia_01:calathea_orbifolia_01": {
+   "diffuse": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_diff_1k.jpg",
+   "normal": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_nor_gl_1k.jpg",
+   "arm": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_arm_1k.jpg",
+   "colour": "505c31",
+   "rough": 0.509,
+   "metal": 0.002,
+   "wide": [
+    1,
+    1
+   ],
+   "cut": "models/calathea_orbifolia_01/textures/calathea_orbifolia_01_alpha_1k.jpg",
+   "soft": false
+  },
+  "can_rusted:can_rusted": {
+   "diffuse": "models/can_rusted/textures/can_rusted_diff_1k.jpg",
+   "normal": "models/can_rusted/textures/can_rusted_nor_gl_1k.jpg",
+   "arm": "models/can_rusted/textures/can_rusted_arm_1k.jpg",
+   "colour": "8a7865",
+   "rough": 0.716,
+   "metal": 0.154,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "cardboard_box_01:cardboard_box_01": {
+   "diffuse": "models/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg",
+   "normal": "models/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg",
+   "arm": "models/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg",
+   "colour": "9f8c67",
+   "rough": 0.584,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "chemistry_set:chemistry_set_glass": {
+   "diffuse": "models/chemistry_set/textures/chemistry_set_diff_1k.jpg",
+   "normal": "models/chemistry_set/textures/chemistry_set_nor_gl_1k.jpg",
+   "arm": "models/chemistry_set/textures/chemistry_set_arm_1k.jpg",
+   "colour": "767574",
+   "rough": 0.249,
+   "metal": 0.808,
+   "wide": [
+    1,
+    1
+   ],
+   "glass": true
+  },
+  "chemistry_set:chemistry_set": {
+   "diffuse": "models/chemistry_set/textures/chemistry_set_diff_1k.jpg",
+   "normal": "models/chemistry_set/textures/chemistry_set_nor_gl_1k.jpg",
+   "arm": "models/chemistry_set/textures/chemistry_set_arm_1k.jpg",
+   "colour": "767574",
+   "rough": 0.249,
+   "metal": 0.808,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "clipboard:clipboard": {
+   "diffuse": "models/clipboard/textures/clipboard_diff_1k.jpg",
+   "normal": "models/clipboard/textures/clipboard_nor_gl_1k.jpg",
+   "arm": "models/clipboard/textures/clipboard_arm_1k.jpg",
+   "colour": "806859",
+   "rough": 0.492,
+   "metal": 0.213,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "crowbar_01:crowbar_01": {
+   "diffuse": "models/crowbar_01/textures/crowbar_01_diff_1k.jpg",
+   "normal": "models/crowbar_01/textures/crowbar_01_nor_gl_1k.jpg",
+   "arm": "models/crowbar_01/textures/crowbar_01_arm_1k.jpg",
+   "colour": "504c44",
+   "rough": 0.613,
+   "metal": 0.522,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "flood_lights:flood_lights": {
+   "diffuse": "models/flood_lights/textures/flood_lights_diff_1k.jpg",
+   "normal": "models/flood_lights/textures/flood_lights_nor_gl_1k.jpg",
+   "arm": "models/flood_lights/textures/flood_lights_arm_1k.jpg",
+   "colour": "7a6645",
+   "rough": 0.506,
+   "metal": 0.159,
+   "wide": [
+    1,
+    1
+   ],
+   "shine": "models/flood_lights/textures/flood_lights_emissive_1k.jpg",
+   "strength": 8
+  },
+  "handsaw_wood:handsaw_wood": {
+   "diffuse": "models/handsaw_wood/textures/handsaw_wood_diff_1k.jpg",
+   "normal": "models/handsaw_wood/textures/handsaw_wood_nor_gl_1k.jpg",
+   "arm": "models/handsaw_wood/textures/handsaw_wood_arm_1k.jpg",
+   "colour": "74665b",
+   "rough": 0.545,
+   "metal": 0.214,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "industrial_microscope:industrial_microscope": {
+   "diffuse": "models/industrial_microscope/textures/industrial_microscope_diff_1k.jpg",
+   "normal": "models/industrial_microscope/textures/industrial_microscope_nor_gl_1k.jpg",
+   "arm": "models/industrial_microscope/textures/industrial_microscope_arm_1k.jpg",
+   "colour": "656966",
+   "rough": 0.366,
+   "metal": 0.288,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "industrial_pastic_container:industrial_pastic_container": {
+   "diffuse": "models/industrial_pastic_container/textures/industrial_pastic_container_diff_1k.jpg",
+   "normal": "models/industrial_pastic_container/textures/industrial_pastic_container_nor_gl_1k.jpg",
+   "arm": "models/industrial_pastic_container/textures/industrial_pastic_container_arm_1k.jpg",
+   "colour": "243aa7",
+   "rough": 0.316,
+   "metal": 0.002,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "long_life_food:long_life_food": {
+   "diffuse": "models/long_life_food/textures/long_life_food_diff_1k.jpg",
+   "normal": "models/long_life_food/textures/long_life_food_nor_gl_1k.jpg",
+   "arm": "models/long_life_food/textures/long_life_food_arm_1k.jpg",
+   "colour": "b39c96",
+   "rough": 0.319,
+   "metal": 0.267,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "metal_jerrycan:metal_jerrycan": {
+   "diffuse": "models/metal_jerrycan/textures/metal_jerrycan_diff_1k.jpg",
+   "normal": "models/metal_jerrycan/textures/metal_jerrycan_nor_gl_1k.jpg",
+   "arm": "models/metal_jerrycan/textures/metal_jerrycan_arm_1k.jpg",
+   "colour": "7d3825",
+   "rough": 0.699,
+   "metal": 0.009,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "metal_jerrycan_green:metal_jerrycan_green": {
+   "diffuse": "models/metal_jerrycan_green/textures/metal_jerrycan_green_diff_1k.jpg",
+   "normal": "models/metal_jerrycan_green/textures/metal_jerrycan_green_nor_gl_1k.jpg",
+   "arm": "models/metal_jerrycan_green/textures/metal_jerrycan_green_arm_1k.jpg",
+   "colour": "33342e",
+   "rough": 0.577,
+   "metal": 0.092,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "metal_toolbox:metal_toolbox": {
+   "diffuse": "models/metal_toolbox/textures/metal_toolbox_diff_1k.jpg",
+   "normal": "models/metal_toolbox/textures/metal_toolbox_nor_gl_1k.jpg",
+   "arm": "models/metal_toolbox/textures/metal_toolbox_arm_1k.jpg",
+   "colour": "6e7264",
+   "rough": 0.434,
+   "metal": 0.064,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "moon_rock_02:moon_rock_02": {
+   "diffuse": "models/moon_rock_02/textures/moon_rock_02_diff_2k.jpg",
+   "normal": "models/moon_rock_02/textures/moon_rock_02_nor_gl_2k.jpg",
+   "arm": "models/moon_rock_02/textures/moon_rock_02_arm_2k.jpg",
+   "colour": "868074",
+   "rough": 0.962,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "oil_tin:oil_tin": {
+   "diffuse": "models/oil_tin/textures/oil_tin_diff_1k.jpg",
+   "normal": "models/oil_tin/textures/oil_tin_nor_gl_1k.jpg",
+   "arm": "models/oil_tin/textures/oil_tin_arm_1k.jpg",
+   "colour": "3e3a35",
+   "rough": 0.498,
+   "metal": 0.004,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "old_tyre:old_tyre": {
+   "diffuse": "models/old_tyre/textures/old_tyre_diff_1k.jpg",
+   "normal": "models/old_tyre/textures/old_tyre_nor_gl_1k.jpg",
+   "arm": "models/old_tyre/textures/old_tyre_arm_1k.jpg",
+   "colour": "1f1c1a",
+   "rough": 0.812,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "plastic_crate_02:plastic_crate_02": {
+   "diffuse": "models/plastic_crate_02/textures/plastic_crate_02_diff_1k.jpg",
+   "normal": "models/plastic_crate_02/textures/plastic_crate_02_nor_gl_1k.jpg",
+   "arm": "models/plastic_crate_02/textures/plastic_crate_02_arm_1k.jpg",
+   "colour": "8a8685",
+   "rough": 0.659,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ],
+   "cut": "models/plastic_crate_02/textures/plastic_crate_02_alpha_1k.jpg",
+   "soft": true
+  },
+  "plastic_crate_03:plastic_crate_03": {
+   "diffuse": "models/plastic_crate_03/textures/plastic_crate_03_diff_1k.jpg",
+   "normal": "models/plastic_crate_03/textures/plastic_crate_03_nor_gl_1k.jpg",
+   "arm": "models/plastic_crate_03/textures/plastic_crate_03_arm_1k.jpg",
+   "colour": "995349",
+   "rough": 0.297,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "postcard_set_01:postcard_set_01": {
+   "diffuse": "models/postcard_set_01/textures/postcard_set_01_diff_1k.jpg",
+   "normal": "models/postcard_set_01/textures/postcard_set_01_nor_gl_1k.jpg",
+   "arm": "models/postcard_set_01/textures/postcard_set_01_rough_1k.jpg",
+   "colour": "b5b0aa",
+   "rough": 0.418,
+   "metal": 0.418,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "rubber_boots:rubber_boots": {
+   "diffuse": "models/rubber_boots/textures/rubber_boots_diff_1k.jpg",
+   "normal": "models/rubber_boots/textures/rubber_boots_nor_gl_1k.jpg",
+   "arm": "models/rubber_boots/textures/rubber_boots_arm_1k.jpg",
+   "colour": "4c4c3e",
+   "rough": 0.001,
+   "metal": 0,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "rubber_boots:rubber_boots_dirty": {
+   "diffuse": "models/rubber_boots/textures/rubber_boots_dirty_diff_1k.jpg",
+   "normal": "models/rubber_boots/textures/rubber_boots_dirty_nor_gl_1k.jpg",
+   "arm": "models/rubber_boots/textures/rubber_boots_dirty_arm_1k.jpg",
+   "colour": "515042",
+   "rough": 0.43,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "russian_food_cans_01:russian_food_cans_01": {
+   "diffuse": "models/russian_food_cans_01/textures/russian_food_cans_01_diff_1k.jpg",
+   "normal": "models/russian_food_cans_01/textures/russian_food_cans_01_nor_gl_1k.jpg",
+   "arm": "models/russian_food_cans_01/textures/russian_food_cans_01_arm_1k.jpg",
+   "colour": "9ea6ae",
+   "rough": 0.463,
+   "metal": 0.001,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "security_light:security_light": {
+   "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+   "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+   "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+   "colour": "64655e",
+   "rough": 0.65,
+   "metal": 0.402,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "security_light:security_light_bulb": {
+   "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+   "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+   "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+   "colour": "64655e",
+   "rough": 0.65,
+   "metal": 0.402,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "security_light:security_light_glass": {
+   "diffuse": "models/security_light/textures/security_light_diff_1k.jpg",
+   "normal": "models/security_light/textures/security_light_nor_gl_1k.jpg",
+   "arm": "models/security_light/textures/security_light_arm_1k.jpg",
+   "colour": "64655e",
+   "rough": 0.65,
+   "metal": 0.402,
+   "wide": [
+    1,
+    1
+   ],
+   "glass": true
+  },
+  "sledgehammer_01:sledgehammer_01": {
+   "diffuse": "models/sledgehammer_01/textures/sledgehammer_01_diff_1k.jpg",
+   "normal": "models/sledgehammer_01/textures/sledgehammer_01_nor_gl_1k.jpg",
+   "arm": "models/sledgehammer_01/textures/sledgehammer_01_arm_1k.jpg",
+   "colour": "938354",
+   "rough": 0.605,
+   "metal": 0.479,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "small_lpg_tank:small_lpg_tank": {
+   "diffuse": "models/small_lpg_tank/textures/small_lpg_tank_diff_2k.jpg",
+   "normal": "models/small_lpg_tank/textures/small_lpg_tank_nor_gl_2k.jpg",
+   "arm": "models/small_lpg_tank/textures/small_lpg_tank_arm_2k.jpg",
+   "colour": "58362f",
+   "rough": 0.678,
+   "metal": 0.138,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "small_oil_can_01:small_oil_can_01": {
+   "diffuse": "models/small_oil_can_01/textures/small_oil_can_01_diff_1k.jpg",
+   "normal": "models/small_oil_can_01/textures/small_oil_can_01_nor_gl_1k.jpg",
+   "arm": "models/small_oil_can_01/textures/small_oil_can_01_arm_1k.jpg",
+   "colour": "4e403e",
+   "rough": 0.367,
+   "metal": 0.422,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "stationery_supplies:stationery_supplies": {
+   "diffuse": "models/stationery_supplies/textures/stationery_supplies_diff_1k.jpg",
+   "normal": "models/stationery_supplies/textures/stationery_supplies_nor_gl_1k.jpg",
+   "arm": "models/stationery_supplies/textures/stationery_supplies_arm_1k.jpg",
+   "colour": "a8a098",
+   "rough": 0.38,
+   "metal": 0.621,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "vintage_hand_drill:vintage_hand_drill": {
+   "diffuse": "models/vintage_hand_drill/textures/vintage_hand_drill_diff_1k.jpg",
+   "normal": "models/vintage_hand_drill/textures/vintage_hand_drill_nor_gl_1k.jpg",
+   "arm": "models/vintage_hand_drill/textures/vintage_hand_drill_arm_1k.jpg",
+   "colour": "58453f",
+   "rough": 0.497,
+   "metal": 0.48,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "vintage_suitcase:vintage_suitcase_01": {
+   "diffuse": "models/vintage_suitcase/textures/vintage_suitcase_01_diff_1k.jpg",
+   "normal": "models/vintage_suitcase/textures/vintage_suitcase_01_nor_gl_1k.jpg",
+   "arm": "models/vintage_suitcase/textures/vintage_suitcase_01_arm_1k.jpg",
+   "colour": "514c40",
+   "rough": 0.415,
+   "metal": 0.033,
+   "wide": [
+    1,
+    1
+   ]
+  },
+  "wooden_crate_01:wooden_crate_01": {
+   "diffuse": "models/wooden_crate_01/textures/wooden_crate_01_diff_1k.jpg",
+   "normal": "models/wooden_crate_01/textures/wooden_crate_01_nor_gl_1k.jpg",
+   "arm": "models/wooden_crate_01/textures/wooden_crate_01_arm_1k.jpg",
+   "colour": "724a2d",
+   "rough": 0.705,
+   "metal": 0.279,
+   "wide": [
+    1,
+    1
+   ]
+  }
+ },
+ "models": {
+  "Barrel_01": {
+   "file": "models/Barrel_01/Barrel_01.gltf",
+   "colour": "7b2f29",
+   "triangles": 2682,
+   "box": [
+    [
+     -0.2815,
+     -0.2815,
+     -0.0066
+    ],
+    [
+     0.2815,
+     0.2815,
+     0.8734
+    ]
+   ],
+   "parts": {
+    "Barrel_01": [
+     [
+      -0.2815,
+      -0.2815,
+      -0.0066
+     ],
+     [
+      0.2815,
+      0.2815,
+      0.8734
+     ]
+    ]
+   }
+  },
+  "ammo_box": {
+   "file": "models/ammo_box/ammo_box.gltf",
+   "colour": "412710",
+   "triangles": 4382,
+   "box": [
+    [
+     -0.0433,
+     -0.1291,
+     0
+    ],
+    [
+     0.0433,
+     0.1288,
+     0.1775
+    ]
+   ],
+   "parts": {
+    "ammo_box_handle_ring_b": [
+     [
+      -0.0131,
+      0.0355,
+      0.1573
+     ],
+     [
+      0.0131,
+      0.0454,
+      0.1771
+     ]
+    ],
+    "ammo_box": [
+     [
+      -0.0433,
+      -0.1291,
+      0
+     ],
+     [
+      0.0433,
+      0.1288,
+      0.1595
+     ]
+    ],
+    "ammo_box_handle_ring_a": [
+     [
+      -0.0131,
+      -0.063,
+      0.1572
+     ],
+     [
+      0.0131,
+      -0.0417,
+      0.1621
+     ]
+    ],
+    "ammo_box_latch": [
+     [
+      -0.0361,
+      -0.1256,
+      0.0495
+     ],
+     [
+      0.0361,
+      -0.1214,
+      0.071
+     ]
+    ],
+    "ammo_box_handle": [
+     [
+      -0.0103,
+      -0.0438,
+      0.1606
+     ],
+     [
+      0.0103,
+      0.0375,
+      0.1775
+     ]
+    ]
+   }
+  },
+  "anthurium_botany_01": {
+   "file": "models/anthurium_botany_01/anthurium_botany_01.gltf",
+   "colour": "3c411e",
+   "triangles": 67152,
+   "box": [
+    [
+     -1.42,
+     -0.6517,
+     -0.0103
+    ],
+    [
+     1.3761,
+     1.146,
+     0.4893
+    ]
+   ],
+   "parts": {
+    "anthurium_botany_01_a": [
+     [
+      -1.42,
+      -0.6517,
+      -0.0103
+     ],
+     [
+      -0.5238,
+      0.4901,
+      0.4893
+     ]
+    ],
+    "anthurium_botany_01_b": [
+     [
+      -0.3785,
+      -0.2673,
+      -0.0068
+     ],
+     [
+      0.3782,
+      0.3044,
+      0.465
+     ]
+    ],
+    "anthurium_botany_04_d": [
+     [
+      -1.2481,
+      0.7953,
+      -0.0049
+     ],
+     [
+      -0.7672,
+      1.146,
+      0.2963
+     ]
+    ],
+    "anthurium_botany_01_c": [
+     [
+      0.7752,
+      -0.3182,
+      -0.0069
+     ],
+     [
+      1.3761,
+      0.3392,
+      0.3518
+     ]
+    ],
+    "anthurium_botany_05_e": [
+     [
+      -0.2031,
+      0.7774,
+      -0.0036
+     ],
+     [
+      0.1167,
+      1.0675,
+      0.155
+     ]
+    ],
+    "anthurium_botany_06_f": [
+     [
+      0.867,
+      0.8248,
+      -0.0043
+     ],
+     [
+      1.1802,
+      1.1035,
+      0.1352
+     ]
+    ]
+   }
+  },
+  "barrel_03": {
+   "file": "models/barrel_03/barrel_03.gltf",
+   "colour": "48596d",
+   "triangles": 1473,
+   "box": [
+    [
+     -0.317,
+     -0.3193,
+     0
+    ],
+    [
+     0.317,
+     0.3193,
+     0.9305
+    ]
+   ],
+   "parts": {
+    "barrel_03": [
+     [
+      -0.317,
+      -0.3193,
+      0
+     ],
+     [
+      0.317,
+      0.3193,
+      0.9305
+     ]
+    ]
+   }
+  },
+  "barrel_stove": {
+   "file": "models/barrel_stove/barrel_stove.gltf",
+   "colour": "876452",
+   "triangles": 9216,
+   "box": [
+    [
+     -0.2963,
+     -0.2963,
+     0
+    ],
+    [
+     0.2963,
+     0.2963,
+     0.8556
+    ]
+   ],
+   "parts": {
+    "barrel_stove": [
+     [
+      -0.2963,
+      -0.2963,
+      0
+     ],
+     [
+      0.2963,
+      0.2963,
+      0.8556
+     ]
+    ]
+   }
+  },
+  "bench_vice_01": {
+   "file": "models/bench_vice_01/bench_vice_01.gltf",
+   "colour": "89847e",
+   "triangles": 2864,
+   "box": [
+    [
+     -0.1004,
+     -0.2145,
+     -0.0856
+    ],
+    [
+     0.1001,
+     0.1812,
+     0.1996
+    ]
+   ],
+   "parts": {
+    "bench_vice_frame": [
+     [
+      -0.1004,
+      -0.1618,
+      0
+     ],
+     [
+      0.1001,
+      0.1114,
+      0.1996
+     ]
+    ],
+    "bench_vice_clamp": [
+     [
+      -0.067,
+      -0.1852,
+      0.04
+     ],
+     [
+      0.0668,
+      0.1812,
+      0.192
+     ]
+    ],
+    "bench_vice_dial": [
+     [
+      -0.0168,
+      -0.2145,
+      0.0626
+     ],
+     [
+      0.0128,
+      -0.1818,
+      0.0916
+     ]
+    ],
+    "bench_vice_bar": [
+     [
+      -0.0108,
+      -0.2064,
+      -0.0856
+     ],
+     [
+      0.0072,
+      -0.1886,
+      0.1137
+     ]
+    ]
+   }
+  },
+  "binder_notebook": {
+   "file": "models/binder_notebook/binder_notebook.gltf",
+   "colour": "796d55",
+   "triangles": 18077,
+   "box": [
+    [
+     -0.1568,
+     -0.1003,
+     -0.0021
+    ],
+    [
+     0.4272,
+     0.0996,
+     0.0232
+    ]
+   ],
+   "parts": {
+    "binder_notebook": [
+     [
+      -0.1568,
+      -0.1003,
+      -0.0021
+     ],
+     [
+      0.2084,
+      0.0996,
+      0.0158
+     ]
+    ],
+    "binder_notebook_closed": [
+     [
+      0.2566,
+      -0.1003,
+      -0.0021
+     ],
+     [
+      0.4272,
+      0.0996,
+      0.0232
+     ]
+    ]
+   }
+  },
+  "brass_blowtorch": {
+   "file": "models/brass_blowtorch/brass_blowtorch.gltf",
+   "colour": "514538",
+   "triangles": 11750,
+   "box": [
+    [
+     -0.0647,
+     -0.1452,
+     0
+    ],
+    [
+     0.0647,
+     0.114,
+     0.2106
+    ]
+   ],
+   "parts": {
+    "brass_blowtorch": [
+     [
+      -0.0647,
+      -0.1452,
+      0
+     ],
+     [
+      0.0647,
+      0.114,
+      0.2106
+     ]
+    ]
+   }
+  },
+  "brass_candleholders": {
+   "file": "models/brass_candleholders/brass_candleholders.gltf",
+   "colour": "9b8363",
+   "triangles": 41936,
+   "box": [
+    [
+     -0.4487,
+     -0.1824,
+     -0.0005
+    ],
+    [
+     0.6042,
+     0.1823,
+     0.8348
+    ]
+   ],
+   "parts": {
+    "brass_candleholder_03": [
+     [
+      0.196,
+      -0.1824,
+      -0.0005
+     ],
+     [
+      0.6042,
+      0.1823,
+      0.8348
+     ]
+    ],
+    "brass_candleholder_02": [
+     [
+      -0.1306,
+      -0.0487,
+      0
+     ],
+     [
+      0.1306,
+      0.0487,
+      0.4009
+     ]
+    ],
+    "brass_candleholder_01": [
+     [
+      -0.4487,
+      -0.0487,
+      0.0004
+     ],
+     [
+      -0.3513,
+      0.0487,
+      0.366
+     ]
+    ]
+   }
+  },
+  "bunsen_burner": {
+   "file": "models/bunsen_burner/bunsen_burner.gltf",
+   "colour": "787488",
+   "triangles": 8434,
+   "box": [
+    [
+     -0.0694,
+     -0.0694,
+     0
+    ],
+    [
+     0.0694,
+     0.0694,
+     0.1731
+    ]
+   ],
+   "parts": {
+    "bunsen_burner": [
+     [
+      -0.0439,
+      -0.04,
+      0
+     ],
+     [
+      0.045,
+      0.04,
+      0.153
+     ]
+    ],
+    "burner_stand": [
+     [
+      -0.0694,
+      -0.0694,
+      0
+     ],
+     [
+      0.0694,
+      0.0694,
+      0.1731
+     ]
+    ]
+   }
+  },
+  "calathea_orbifolia_01": {
+   "file": "models/calathea_orbifolia_01/calathea_orbifolia_01.gltf",
+   "colour": "505c31",
+   "triangles": 16688,
+   "box": [
+    [
+     -1.2937,
+     -0.8781,
+     -0.0084
+    ],
+    [
+     1.1978,
+     0.3155,
+     0.4159
+    ]
+   ],
+   "parts": {
+    "calathea_orbifolia_01_a": [
+     [
+      -1.2937,
+      -0.2101,
+      -0.0084
+     ],
+     [
+      -0.6931,
+      0.3155,
+      0.4159
+     ]
+    ],
+    "calathea_orbifolia_01_b": [
+     [
+      -0.1784,
+      -0.2428,
+      -0.006
+     ],
+     [
+      0.169,
+      0.1975,
+      0.2972
+     ]
+    ],
+    "calathea_orbifolia_01_c": [
+     [
+      0.8226,
+      -0.1551,
+      -0.0046
+     ],
+     [
+      1.1978,
+      0.2287,
+      0.2793
+     ]
+    ],
+    "calathea_orbifolia_01_d": [
+     [
+      -0.5789,
+      -0.8656,
+      -0.0035
+     ],
+     [
+      -0.3525,
+      -0.7025,
+      0.1268
+     ]
+    ],
+    "calathea_orbifolia_01_e": [
+     [
+      0.3909,
+      -0.8781,
+      -0.0044
+     ],
+     [
+      0.6037,
+      -0.6265,
+      0.1472
+     ]
+    ]
+   }
+  },
+  "can_rusted": {
+   "file": "models/can_rusted/can_rusted.gltf",
+   "colour": "8a7865",
+   "triangles": 3520,
+   "box": [
+    [
+     -0.062,
+     -0.0633,
+     -0.0012
+    ],
+    [
+     0.0625,
+     0.0614,
+     0.1502
+    ]
+   ],
+   "parts": {
+    "can_rusted": [
+     [
+      -0.062,
+      -0.0633,
+      -0.0012
+     ],
+     [
+      0.0625,
+      0.0614,
+      0.1502
+     ]
+    ]
+   }
+  },
+  "cardboard_box_01": {
+   "file": "models/cardboard_box_01/cardboard_box_01.gltf",
+   "colour": "9f8c67",
+   "triangles": 16952,
+   "box": [
+    [
+     -0.1925,
+     -0.2908,
+     -0.0068
+    ],
+    [
+     0.1945,
+     0.2251,
+     0.335
+    ]
+   ],
+   "parts": {
+    "cardboard_box_01": [
+     [
+      -0.1925,
+      -0.2908,
+      -0.0068
+     ],
+     [
+      0.1945,
+      0.2251,
+      0.335
+     ]
+    ]
+   }
+  },
+  "chemistry_set": {
+   "file": "models/chemistry_set/chemistry_set.gltf",
+   "colour": "767574",
+   "triangles": 41958,
+   "box": [
+    [
+     -0.5248,
+     -0.125,
+     -0.009
+    ],
+    [
+     0.5536,
+     0.2289,
+     0.42
+    ]
+   ],
+   "parts": {
+    "chemistry_set_beaker_large": [
+     [
+      0.4464,
+      -0.0466,
+      0.0002
+     ],
+     [
+      0.5536,
+      0.0466,
+      0.3125
+     ]
+    ],
+    "chemistry_set_beaker_med": [
+     [
+      0.3488,
+      -0.0454,
+      0
+     ],
+     [
+      0.4454,
+      0.0454,
+      0.1212
+     ]
+    ],
+    "chemistry_set_beaker_small": [
+     [
+      0.2667,
+      -0.0295,
+      0
+     ],
+     [
+      0.3295,
+      0.0295,
+      0.073
+     ]
+    ],
+    "chemistry_set_test_tube_a": [
+     [
+      0.1923,
+      -0.1077,
+      0.0002
+     ],
+     [
+      0.2077,
+      -0.0923,
+      0.1497
+     ]
+    ],
+    "chemistry_set_test_tube_b": [
+     [
+      0.1423,
+      -0.1077,
+      0.0002
+     ],
+     [
+      0.1577,
+      -0.0923,
+      0.1497
+     ]
+    ],
+    "chemistry_set_test_tube_content_a": [
+     [
+      0.0937,
+      -0.0563,
+      0.0011
+     ],
+     [
+      0.1063,
+      -0.0437,
+      0.0562
+     ]
+    ],
+    "chemistry_set_test_tube_content_b": [
+     [
+      0.1437,
+      -0.0563,
+      0.0011
+     ],
+     [
+      0.1563,
+      -0.0437,
+      0.0562
+     ]
+    ],
+    "chemistry_set_test_tube_content_c": [
+     [
+      0.1937,
+      -0.0563,
+      0.0011
+     ],
+     [
+      0.2063,
+      -0.0437,
+      0.0562
+     ]
+    ],
+    "chemistry_set_test_tube_content_d": [
+     [
+      0.0936,
+      -0.0064,
+      0.0011
+     ],
+     [
+      0.1064,
+      0.0064,
+      0.0869
+     ]
+    ],
+    "chemistry_set_test_tube_content_e": [
+     [
+      0.1436,
+      -0.0064,
+      0.0011
+     ],
+     [
+      0.1564,
+      0.0064,
+      0.0869
+     ]
+    ],
+    "chemistry_set_test_tube_content_f": [
+     [
+      0.1936,
+      -0.0064,
+      0.0011
+     ],
+     [
+      0.2064,
+      0.0064,
+      0.0869
+     ]
+    ],
+    "chemistry_set_clamp": [
+     [
+      0.3987,
+      0.1341,
+      0.3548
+     ],
+     [
+      0.541,
+      0.1514,
+      0.3617
+     ]
+    ],
+    "chemistry_set_clamp_stand": [
+     [
+      0.3523,
+      0.0878,
+      0.0001
+     ],
+     [
+      0.5477,
+      0.2122,
+      0.42
+     ]
+    ],
+    "chemistry_set_bottle_dark_a": [
+     [
+      -0.2248,
+      -0.1248,
+      0.0001
+     ],
+     [
+      -0.1752,
+      -0.0752,
+      0.0685
+     ]
+    ],
+    "chemistry_set_bottle_dark_a_lid": [
+     [
+      -0.2138,
+      -0.1138,
+      0.0535
+     ],
+     [
+      -0.1862,
+      -0.0862,
+      0.0847
+     ]
+    ],
+    "chemistry_set_bottle_dark_b": [
+     [
+      -0.1246,
+      -0.1246,
+      0.0001
+     ],
+     [
+      -0.0754,
+      -0.0754,
+      0.0647
+     ]
+    ],
+    "chemistry_set_bottle_dark_b_cork": [
+     [
+      -0.1145,
+      -0.1145,
+      0.0499
+     ],
+     [
+      -0.0855,
+      -0.0855,
+      0.0738
+     ]
+    ],
+    "chemistry_set_bottle_dark_c": [
+     [
+      -0.2248,
+      -0.0248,
+      0.0001
+     ],
+     [
+      -0.1752,
+      0.0248,
+      0.1006
+     ]
+    ],
+    "chemistry_set_bottle_dark_c_lid": [
+     [
+      -0.2111,
+      -0.0111,
+      0.083
+     ],
+     [
+      -0.1889,
+      0.0111,
+      0.1142
+     ]
+    ],
+    "chemistry_set_bottle_dark_d": [
+     [
+      -0.1249,
+      -0.0249,
+      0.0001
+     ],
+     [
+      -0.0751,
+      0.0249,
+      0.0999
+     ]
+    ],
+    "chemistry_set_bottle_dark_d_cork": [
+     [
+      -0.1085,
+      -0.0085,
+      0.0849
+     ],
+     [
+      -0.0915,
+      0.0085,
+      0.107
+     ]
+    ],
+    "chemistry_set_bottle_dark_e": [
+     [
+      -0.0249,
+      -0.0249,
+      0.0001
+     ],
+     [
+      0.0249,
+      0.0249,
+      0.0865
+     ]
+    ],
+    "chemistry_set_bottle_dark_e_dropper": [
+     [
+      -0.0116,
+      -0.0116,
+      0.0035
+     ],
+     [
+      0.0116,
+      0.0116,
+      0.1136
+     ]
+    ],
+    "chemistry_set_bottle_clear_a": [
+     [
+      -0.5248,
+      -0.1248,
+      0.0001
+     ],
+     [
+      -0.4752,
+      -0.0752,
+      0.0685
+     ]
+    ],
+    "chemistry_set_bottle_clear_b": [
+     [
+      -0.4246,
+      -0.1246,
+      0.0001
+     ],
+     [
+      -0.3754,
+      -0.0754,
+      0.0647
+     ]
+    ],
+    "chemistry_set_bottle_clear_b_cork": [
+     [
+      -0.4145,
+      -0.1145,
+      0.0499
+     ],
+     [
+      -0.3855,
+      -0.0855,
+      0.0738
+     ]
+    ],
+    "chemistry_set_bottle_clear_c": [
+     [
+      -0.5248,
+      -0.0248,
+      0.0001
+     ],
+     [
+      -0.4752,
+      0.0248,
+      0.1006
+     ]
+    ],
+    "chemistry_set_bottle_clear_c_lid": [
+     [
+      -0.5111,
+      -0.0111,
+      0.083
+     ],
+     [
+      -0.4889,
+      0.0111,
+      0.1142
+     ]
+    ],
+    "chemistry_set_bottle_clear_d": [
+     [
+      -0.4249,
+      -0.0249,
+      0.0001
+     ],
+     [
+      -0.3751,
+      0.0249,
+      0.0999
+     ]
+    ],
+    "chemistry_set_bottle_clear_d_cork": [
+     [
+      -0.4085,
+      -0.0085,
+      0.0849
+     ],
+     [
+      -0.3915,
+      0.0085,
+      0.107
+     ]
+    ],
+    "chemistry_set_bottle_clear_e": [
+     [
+      -0.3249,
+      -0.0249,
+      0.0001
+     ],
+     [
+      -0.2751,
+      0.0249,
+      0.0865
+     ]
+    ],
+    "chemistry_set_bottle_clear_e_dropper": [
+     [
+      -0.3116,
+      -0.0116,
+      0.0054
+     ],
+     [
+      -0.2884,
+      0.0116,
+      0.1136
+     ]
+    ],
+    "chemistry_set_bottle_clear_lid": [
+     [
+      -0.5138,
+      -0.1138,
+      0.0535
+     ],
+     [
+      -0.4862,
+      -0.0862,
+      0.0847
+     ]
+    ],
+    "chemistry_set_bottle_content_a": [
+     [
+      -0.5227,
+      0.0773,
+      0.0032
+     ],
+     [
+      -0.4773,
+      0.1227,
+      0.0225
+     ]
+    ],
+    "chemistry_set_bottle_content_b": [
+     [
+      -0.4227,
+      0.0773,
+      0.0032
+     ],
+     [
+      -0.3773,
+      0.1227,
+      0.0225
+     ]
+    ],
+    "chemistry_set_bottle_content_c": [
+     [
+      -0.3227,
+      0.0773,
+      0.0032
+     ],
+     [
+      -0.2773,
+      0.1227,
+      0.0225
+     ]
+    ],
+    "chemistry_set_bottle_content_d": [
+     [
+      -0.5227,
+      0.1773,
+      0.0032
+     ],
+     [
+      -0.4773,
+      0.2227,
+      0.0336
+     ]
+    ],
+    "chemistry_set_bottle_content_e": [
+     [
+      -0.4227,
+      0.1773,
+      0.0032
+     ],
+     [
+      -0.3773,
+      0.2227,
+      0.0346
+     ]
+    ],
+    "chemistry_set_bottle_content_f": [
+     [
+      -0.3227,
+      0.1773,
+      0.0032
+     ],
+     [
+      -0.2773,
+      0.2227,
+      0.0346
+     ]
+    ],
+    "chemistry_set_bottle_label_a": [
+     [
+      -0.3435,
+      -0.125,
+      0.0256
+     ],
+     [
+      -0.3165,
+      -0.1204,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_b": [
+     [
+      -0.3135,
+      -0.125,
+      0.0256
+     ],
+     [
+      -0.2865,
+      -0.1204,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_c": [
+     [
+      -0.2835,
+      -0.125,
+      0.0256
+     ],
+     [
+      -0.2565,
+      -0.1204,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_d": [
+     [
+      -0.0585,
+      -0.125,
+      0.0204
+     ],
+     [
+      -0.0315,
+      -0.1203,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_e": [
+     [
+      -0.0285,
+      -0.125,
+      0.0204
+     ],
+     [
+      -0.0015,
+      -0.1203,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_f": [
+     [
+      0.0015,
+      -0.125,
+      0.0204
+     ],
+     [
+      0.0285,
+      -0.1203,
+      0.036
+     ]
+    ],
+    "chemistry_set_bottle_label_g": [
+     [
+      0.0315,
+      -0.125,
+      0.0204
+     ],
+     [
+      0.0585,
+      -0.1203,
+      0.036
+     ]
+    ],
+    "chemistry_set_clamp_tool": [
+     [
+      0.3431,
+      -0.109,
+      -0.009
+     ],
+     [
+      0.5275,
+      -0.091,
+      0.009
+     ]
+    ],
+    "chemistry_set_bunsen_burner": [
+     [
+      -0.239,
+      0.1059,
+      0.0002
+     ],
+     [
+      -0.161,
+      0.1941,
+      0.1531
+     ]
+    ],
+    "chemistry_set_test_tube_stand_a": [
+     [
+      -0.1394,
+      0.1247,
+      0
+     ],
+     [
+      0.1394,
+      0.1753,
+      0.1212
+     ]
+    ],
+    "chemistry_set_test_tube_stand_b": [
+     [
+      0.146,
+      0.0711,
+      0
+     ],
+     [
+      0.2828,
+      0.2289,
+      0.2974
+     ]
+    ]
+   }
+  },
+  "clipboard": {
+   "file": "models/clipboard/clipboard.gltf",
+   "colour": "806859",
+   "triangles": 6176,
+   "box": [
+    [
+     -0.1143,
+     -0.1588,
+     -0.0025
+    ],
+    [
+     0.1143,
+     0.1778,
+     0.0395
+    ]
+   ],
+   "parts": {
+    "clipboard": [
+     [
+      -0.1143,
+      -0.1588,
+      -0.0025
+     ],
+     [
+      0.1143,
+      0.1778,
+      0.0395
+     ]
+    ]
+   }
+  },
+  "crowbar_01": {
+   "file": "models/crowbar_01/crowbar_01.gltf",
+   "colour": "504c44",
+   "triangles": 2300,
+   "box": [
+    [
+     -0.0155,
+     -0.0947,
+     -0.2959
+    ],
+    [
+     0.0249,
+     0.0329,
+     0.2595
+    ]
+   ],
+   "parts": {
+    "crowbar_01": [
+     [
+      -0.0155,
+      -0.0947,
+      -0.2959
+     ],
+     [
+      0.0249,
+      0.0329,
+      0.2595
+     ]
+    ]
+   }
+  },
+  "flood_lights": {
+   "file": "models/flood_lights/flood_lights.gltf",
+   "colour": "7a6645",
+   "triangles": 76868,
+   "box": [
+    [
+     -2.436,
+     -1.2377,
+     -0.0212
+    ],
+    [
+     2.1635,
+     0.875,
+     1.787
+    ]
+   ],
+   "parts": {
+    "flood_lights_cable_a_geo": [
+     [
+      1.7879,
+      -1.2377,
+      -0.0188
+     ],
+     [
+      2.1635,
+      -0.4264,
+      1.3568
+     ]
+    ],
+    "flood_lights_cable_b_geo": [
+     [
+      1.7879,
+      -0.2377,
+      -0.0212
+     ],
+     [
+      2.1635,
+      0.5465,
+      0.9768
+     ]
+    ],
+    "flood_lights_cable_extension_geo": [
+     [
+      1.596,
+      -0.02,
+      -0.0004
+     ],
+     [
+      1.604,
+      0.02,
+      0.9568
+     ]
+    ],
+    "flood_lights_floor_double_a_bar": [
+     [
+      -2.3229,
+      -1.1046,
+      -0.0018
+     ],
+     [
+      -1.6771,
+      -0.8954,
+      0.0532
+     ]
+    ],
+    "flood_lights_floor_double_a_handle_01": [
+     [
+      -2.3425,
+      -1.022,
+      0.1794
+     ],
+     [
+      -2.0579,
+      -0.9539,
+      0.4187
+     ]
+    ],
+    "flood_lights_floor_double_a_handle_02": [
+     [
+      -1.9424,
+      -1.0275,
+      0.1771
+     ],
+     [
+      -1.6579,
+      -0.9776,
+      0.4199
+     ]
+    ],
+    "flood_lights_floor_double_a_light_01": [
+     [
+      -2.3246,
+      -1.1198,
+      0.1183
+     ],
+     [
+      -2.0795,
+      -0.9048,
+      0.2983
+     ]
+    ],
+    "flood_lights_floor_double_a_light_02": [
+     [
+      -1.9208,
+      -1.1176,
+      0.1144
+     ],
+     [
+      -1.6755,
+      -0.9085,
+      0.2943
+     ]
+    ],
+    "flood_lights_floor_double_a_support_01": [
+     [
+      -2.3111,
+      -1.0228,
+      0.0531
+     ],
+     [
+      -2.0889,
+      -0.9772,
+      0.2181
+     ]
+    ],
+    "flood_lights_floor_double_a_support_02": [
+     [
+      -1.9107,
+      -1.0172,
+      0.0531
+     ],
+     [
+      -1.6893,
+      -0.9828,
+      0.2181
+     ]
+    ],
+    "flood_lights_floor_double_b_bar": [
+     [
+      -1.3229,
+      -1.1046,
+      -0.002
+     ],
+     [
+      -0.6771,
+      -0.8954,
+      0.053
+     ]
+    ],
+    "flood_lights_floor_double_b_handle": [
+     [
+      -1.0313,
+      -1.0648,
+      0.0515
+     ],
+     [
+      -0.9687,
+      -0.8674,
+      0.3605
+     ]
+    ],
+    "flood_lights_floor_double_b_light_01": [
+     [
+      -1.3371,
+      -1.1164,
+      0.1132
+     ],
+     [
+      -1.063,
+      -0.9089,
+      0.2932
+     ]
+    ],
+    "flood_lights_floor_double_b_light_02": [
+     [
+      -0.9369,
+      -1.1187,
+      0.1173
+     ],
+     [
+      -0.6627,
+      -0.9056,
+      0.2969
+     ]
+    ],
+    "flood_lights_floor_double_b_support_01": [
+     [
+      -1.311,
+      -1.0235,
+      0.0529
+     ],
+     [
+      -1.089,
+      -0.9765,
+      0.2179
+     ]
+    ],
+    "flood_lights_floor_double_b_support_02": [
+     [
+      -0.911,
+      -1.0194,
+      0.0529
+     ],
+     [
+      -0.689,
+      -0.9806,
+      0.2179
+     ]
+    ],
+    "flood_lights_floor_single_a_bar": [
+     [
+      -0.1229,
+      -1.1046,
+      -0.002
+     ],
+     [
+      0.1229,
+      -0.8954,
+      0.053
+     ]
+    ],
+    "flood_lights_floor_single_a_handle": [
+     [
+      -0.1417,
+      -1.0252,
+      0.1786
+     ],
+     [
+      0.1417,
+      -0.9542,
+      0.4185
+     ]
+    ],
+    "flood_lights_floor_single_a_light": [
+     [
+      -0.1206,
+      -1.1193,
+      0.1171
+     ],
+     [
+      0.1244,
+      -0.9073,
+      0.2971
+     ]
+    ],
+    "flood_lights_floor_single_a_support": [
+     [
+      -0.1111,
+      -1.0297,
+      0.0529
+     ],
+     [
+      0.1111,
+      -0.9697,
+      0.2179
+     ]
+    ],
+    "flood_lights_floor_single_b_bar": [
+     [
+      0.3769,
+      -1.1049,
+      -0.0018
+     ],
+     [
+      0.6227,
+      -0.8957,
+      0.0532
+     ]
+    ],
+    "flood_lights_floor_single_b_handle": [
+     [
+      0.4682,
+      -1.0647,
+      0.0563
+     ],
+     [
+      0.5315,
+      -0.8684,
+      0.3653
+     ]
+    ],
+    "flood_lights_floor_single_b_light": [
+     [
+      0.3619,
+      -1.1223,
+      0.1193
+     ],
+     [
+      0.6372,
+      -0.907,
+      0.2993
+     ]
+    ],
+    "flood_lights_floor_single_b_support": [
+     [
+      0.3885,
+      -1.0229,
+      0.0531
+     ],
+     [
+      0.6111,
+      -0.9778,
+      0.2181
+     ]
+    ],
+    "flood_lights_floor_single_handle_c": [
+     [
+      0.8136,
+      -1.0446,
+      0
+     ],
+     [
+      1.1864,
+      -0.8375,
+      0.342
+     ]
+    ],
+    "flood_lights_floor_single_light_c": [
+     [
+      0.8775,
+      -1.0951,
+      0.0692
+     ],
+     [
+      1.1225,
+      -0.884,
+      0.2469
+     ]
+    ],
+    "flood_lights_plug_a": [
+     [
+      1.477,
+      -1.0097,
+      0
+     ],
+     [
+      1.523,
+      -0.971,
+      0.0557
+     ]
+    ],
+    "flood_lights_plug_b": [
+     [
+      1.3772,
+      -1.0228,
+      0
+     ],
+     [
+      1.4228,
+      -0.9772,
+      0.0829
+     ]
+    ],
+    "flood_lights_plug_brick.": [
+     [
+      1.5809,
+      -1.0098,
+      0
+     ],
+     [
+      1.6191,
+      -0.9902,
+      0.1114
+     ]
+    ],
+    "flood_lights_standing_double_a_bar": [
+     [
+      -2.3229,
+      -0.1048,
+      0.6
+     ],
+     [
+      -1.6771,
+      0.1043,
+      1.4202
+     ]
+    ],
+    "flood_lights_standing_double_a_cable": [
+     [
+      -2.252,
+      -0.045,
+      0
+     ],
+     [
+      -1.8272,
+      0.875,
+      1.541
+     ]
+    ],
+    "flood_lights_standing_double_a_handle_01": [
+     [
+      -2.3423,
+      -0.0216,
+      1.5449
+     ],
+     [
+      -2.058,
+      0.028,
+      1.787
+     ]
+    ],
+    "flood_lights_standing_double_a_handle_02": [
+     [
+      -1.9432,
+      -0.0335,
+      1.5413
+     ],
+     [
+      -1.6577,
+      0.0565,
+      1.7847
+     ]
+    ],
+    "flood_lights_standing_double_a_light_01": [
+     [
+      -2.3238,
+      -0.1163,
+      1.4772
+     ],
+     [
+      -2.0788,
+      0.0922,
+      1.6572
+     ]
+    ],
+    "flood_lights_standing_double_a_light_02": [
+     [
+      -1.9173,
+      -0.123,
+      1.4815
+     ],
+     [
+      -1.6729,
+      0.0915,
+      1.6621
+     ]
+    ],
+    "flood_lights_standing_double_a_stand": [
+     [
+      -2.436,
+      -0.4075,
+      -0.0012
+     ],
+     [
+      -1.7242,
+      0.3549,
+      0.9474
+     ]
+    ],
+    "flood_lights_standing_double_a_support_01": [
+     [
+      -2.3109,
+      -0.0232,
+      1.4202
+     ],
+     [
+      -2.0891,
+      0.0227,
+      1.5852
+     ]
+    ],
+    "flood_lights_standing_double_a_support_02": [
+     [
+      -1.9116,
+      -0.0267,
+      1.4202
+     ],
+     [
+      -1.6884,
+      0.0262,
+      1.5852
+     ]
+    ],
+    "flood_lights_standing_double_b_bar": [
+     [
+      -1.3229,
+      -0.1048,
+      0.6
+     ],
+     [
+      -0.6771,
+      0.1043,
+      1.4202
+     ]
+    ],
+    "flood_lights_standing_double_b_cable": [
+     [
+      -1.2987,
+      -0.0318,
+      0.0005
+     ],
+     [
+      -0.8442,
+      0.7806,
+      1.541
+     ]
+    ],
+    "flood_lights_standing_double_b_handle": [
+     [
+      -1.0316,
+      -0.0649,
+      1.4187
+     ],
+     [
+      -0.9684,
+      0.1321,
+      1.7277
+     ]
+    ],
+    "flood_lights_standing_double_b_light_01": [
+     [
+      -1.3376,
+      -0.1176,
+      1.4768
+     ],
+     [
+      -1.0628,
+      0.0931,
+      1.6568
+     ]
+    ],
+    "flood_lights_standing_double_b_light_02": [
+     [
+      -0.938,
+      -0.1208,
+      1.4809
+     ],
+     [
+      -0.6629,
+      0.0953,
+      1.6612
+     ]
+    ],
+    "flood_lights_standing_double_b_stand": [
+     [
+      -1.2735,
+      -0.4063,
+      -0.0012
+     ],
+     [
+      -0.5636,
+      0.3566,
+      0.9474
+     ]
+    ],
+    "flood_lights_standing_double_b_support_01": [
+     [
+      -1.3111,
+      -0.0231,
+      1.4201
+     ],
+     [
+      -1.0889,
+      0.0226,
+      1.5851
+     ]
+    ],
+    "flood_lights_standing_double_b_support_02": [
+     [
+      -0.9114,
+      -0.0242,
+      1.4201
+     ],
+     [
+      -0.6886,
+      0.0237,
+      1.5851
+     ]
+    ],
+    "flood_lights_standing_double_c_bar": [
+     [
+      -0.3229,
+      -0.028,
+      0.498
+     ],
+     [
+      0.3229,
+      0.0275,
+      1.318
+     ]
+    ],
+    "flood_lights_standing_double_c_cable": [
+     [
+      -0.252,
+      -0.045,
+      0.0001
+     ],
+     [
+      0.1634,
+      0.7472,
+      1.441
+     ]
+    ],
+    "flood_lights_standing_double_c_light_01": [
+     [
+      -0.3374,
+      -0.1215,
+      1.3793
+     ],
+     [
+      -0.0628,
+      0.0915,
+      1.5597
+     ]
+    ],
+    "flood_lights_standing_double_c_light_02": [
+     [
+      0.063,
+      -0.1213,
+      1.3734
+     ],
+     [
+      0.338,
+      0.0957,
+      1.5541
+     ]
+    ],
+    "flood_lights_standing_double_c_stand": [
+     [
+      -0.3603,
+      -0.2686,
+      -0.0012
+     ],
+     [
+      0.4039,
+      0.4371,
+      0.9474
+     ]
+    ],
+    "flood_lights_standing_double_c_support_01": [
+     [
+      -0.3115,
+      -0.0247,
+      1.3179
+     ],
+     [
+      -0.0885,
+      0.0242,
+      1.4829
+     ]
+    ],
+    "flood_lights_standing_double_c_support_02": [
+     [
+      0.0886,
+      -0.0246,
+      1.3179
+     ],
+     [
+      0.3114,
+      0.0241,
+      1.4829
+     ]
+    ],
+    "flood_lights_standing_single_bar": [
+     [
+      0.8771,
+      -0.1048,
+      0.6
+     ],
+     [
+      1.1229,
+      0.1043,
+      1.42
+     ]
+    ],
+    "flood_lights_standing_single_cable": [
+     [
+      0.6407,
+      -0.0073,
+      -0.0006
+     ],
+     [
+      1.0924,
+      0.7968,
+      1.5442
+     ]
+    ],
+    "flood_lights_standing_single_light": [
+     [
+      0.8626,
+      -0.1203,
+      1.4759
+     ],
+     [
+      1.1372,
+      0.0913,
+      1.6562
+     ]
+    ],
+    "flood_lights_standing_single_stand": [
+     [
+      0.6751,
+      -0.4279,
+      -0.0012
+     ],
+     [
+      1.4229,
+      0.3107,
+      0.9474
+     ]
+    ],
+    "flood_lights_standing_single_support": [
+     [
+      0.8886,
+      -0.0235,
+      1.4199
+     ],
+     [
+      1.1114,
+      0.023,
+      1.5849
+     ]
+    ],
+    "flood_lights_wall_base": [
+     [
+      1.87,
+      -0.1803,
+      1.44
+     ],
+     [
+      2.13,
+      0,
+      1.56
+     ]
+    ],
+    "flood_lights_wall_light": [
+     [
+      1.8633,
+      -0.2799,
+      1.4242
+     ],
+     [
+      2.1367,
+      -0.071,
+      1.6034
+     ]
+    ]
+   }
+  },
+  "handsaw_wood": {
+   "file": "models/handsaw_wood/handsaw_wood.gltf",
+   "colour": "74665b",
+   "triangles": 2548,
+   "box": [
+    [
+     -0.0205,
+     -0.5462,
+     -0.0849
+    ],
+    [
+     0.0203,
+     0.0867,
+     0.0816
+    ]
+   ],
+   "parts": {
+    "handsaw_wood": [
+     [
+      -0.0205,
+      -0.5462,
+      -0.0849
+     ],
+     [
+      0.0203,
+      0.0867,
+      0.0816
+     ]
+    ]
+   }
+  },
+  "industrial_microscope": {
+   "file": "models/industrial_microscope/industrial_microscope.gltf",
+   "colour": "656966",
+   "triangles": 16598,
+   "box": [
+    [
+     -0.0938,
+     -0.1666,
+     -0.0016
+    ],
+    [
+     0.1208,
+     0.3315,
+     0.4601
+    ]
+   ],
+   "parts": {
+    "industrial_microscope_cable": [
+     [
+      -0.0505,
+      0.1972,
+      -0.0016
+     ],
+     [
+      0.0992,
+      0.3315,
+      0.0874
+     ]
+    ],
+    "industrial_microscope": [
+     [
+      -0.0938,
+      -0.1666,
+      0
+     ],
+     [
+      0.1208,
+      0.28,
+      0.4601
+     ]
+    ]
+   }
+  },
+  "industrial_pastic_container": {
+   "file": "models/industrial_pastic_container/industrial_pastic_container.gltf",
+   "colour": "243aa7",
+   "triangles": 7118,
+   "box": [
+    [
+     -0.2256,
+     -0.3152,
+     0
+    ],
+    [
+     0.2316,
+     0.3163,
+     0.4188
+    ]
+   ],
+   "parts": {
+    "industrial_pastic_container": [
+     [
+      -0.1748,
+      -0.313,
+      0
+     ],
+     [
+      0.1748,
+      0.313,
+      0.4148
+     ]
+    ],
+    "industrial_pastic_container_lid_a": [
+     [
+      0.1617,
+      -0.3152,
+      0.2136
+     ],
+     [
+      0.2316,
+      0.3163,
+      0.4188
+     ]
+    ],
+    "industrial_pastic_container_lid_b": [
+     [
+      -0.2256,
+      -0.3152,
+      0.1779
+     ],
+     [
+      -0.1617,
+      0.3163,
+      0.4185
+     ]
+    ]
+   }
+  },
+  "long_life_food": {
+   "file": "models/long_life_food/long_life_food.gltf",
+   "colour": "b39c96",
+   "triangles": 4712,
+   "box": [
+    [
+     -0.2856,
+     -0.0568,
+     -0.0017
+    ],
+    [
+     0.2381,
+     0.0568,
+     0.2359
+    ]
+   ],
+   "parts": {
+    "long_life_food_milk": [
+     [
+      0.1381,
+      -0.0354,
+      -0.0017
+     ],
+     [
+      0.2381,
+      0.0362,
+      0.2359
+     ]
+    ],
+    "long_life_food_tomatoes": [
+     [
+      -0.1268,
+      -0.0568,
+      0
+     ],
+     [
+      -0.0132,
+      0.0568,
+      0.1186
+     ]
+    ],
+    "long_life_food_beans": [
+     [
+      0.0159,
+      -0.0441,
+      0
+     ],
+     [
+      0.1041,
+      0.0441,
+      0.1475
+     ]
+    ],
+    "long_life_food_sardines": [
+     [
+      -0.2856,
+      -0.0398,
+      0
+     ],
+     [
+      -0.1544,
+      0.0398,
+      0.0275
+     ]
+    ]
+   }
+  },
+  "metal_jerrycan": {
+   "file": "models/metal_jerrycan/metal_jerrycan.gltf",
+   "colour": "7d3825",
+   "triangles": 20022,
+   "box": [
+    [
+     -0.1702,
+     -0.0831,
+     0
+    ],
+    [
+     0.1802,
+     0.0886,
+     0.4552
+    ]
+   ],
+   "parts": {
+    "metal_jerrycan": [
+     [
+      -0.1702,
+      -0.0831,
+      0
+     ],
+     [
+      0.1802,
+      0.0886,
+      0.4552
+     ]
+    ]
+   }
+  },
+  "metal_jerrycan_green": {
+   "file": "models/metal_jerrycan_green/metal_jerrycan_green.gltf",
+   "colour": "33342e",
+   "triangles": 9636,
+   "box": [
+    [
+     -0.1881,
+     -0.0854,
+     0
+    ],
+    [
+     0.1724,
+     0.0854,
+     0.4999
+    ]
+   ],
+   "parts": {
+    "metal_jerrycan_green_pin": [
+     [
+      -0.164,
+      -0.063,
+      0.4416
+     ],
+     [
+      -0.1487,
+      0.0092,
+      0.459
+     ]
+    ],
+    "metal_jerrycan_green_cap": [
+     [
+      -0.1881,
+      -0.0561,
+      0.4015
+     ],
+     [
+      -0.1424,
+      -0.0018,
+      0.4637
+     ]
+    ],
+    "metal_jerrycan_green_body": [
+     [
+      -0.178,
+      -0.0854,
+      0
+     ],
+     [
+      0.1724,
+      0.0854,
+      0.4828
+     ]
+    ],
+    "metal_jerrycan_green_latch": [
+     [
+      -0.1783,
+      -0.0585,
+      0.3955
+     ],
+     [
+      -0.1296,
+      0.0007,
+      0.4999
+     ]
+    ],
+    "metal_jerrycan_green_fastener": [
+     [
+      -0.1557,
+      -0.0477,
+      0.4356
+     ],
+     [
+      -0.1271,
+      -0.0102,
+      0.4635
+     ]
+    ]
+   }
+  },
+  "metal_toolbox": {
+   "file": "models/metal_toolbox/metal_toolbox.gltf",
+   "colour": "6e7264",
+   "triangles": 14228,
+   "box": [
+    [
+     -0.2,
+     -0.1138,
+     0
+    ],
+    [
+     0.2,
+     0.1567,
+     0.3047
+    ]
+   ],
+   "parts": {
+    "metal_toolbox": [
+     [
+      -0.2,
+      -0.1138,
+      0
+     ],
+     [
+      0.2,
+      0.1057,
+      0.1221
+     ]
+    ],
+    "metal_toolbox_tray": [
+     [
+      -0.1932,
+      -0.0933,
+      0.1011
+     ],
+     [
+      0.1932,
+      0.0933,
+      0.188
+     ]
+    ],
+    "metal_toolbox_lid": [
+     [
+      -0.2,
+      -0.0435,
+      0.1171
+     ],
+     [
+      0.2,
+      0.1567,
+      0.3047
+     ]
+    ]
+   }
+  },
+  "moon_rock_02": {
+   "file": "models/moon_rock_02/moon_rock_02.gltf",
+   "colour": "868074",
+   "triangles": 3304,
+   "box": [
+    [
+     -0.1247,
+     -0.1262,
+     -0.0061
+    ],
+    [
+     0.1218,
+     0.1251,
+     0.1959
+    ]
+   ],
+   "parts": {
+    "moon_rock_02_LOD0": [
+     [
+      -0.1247,
+      -0.1262,
+      -0.0061
+     ],
+     [
+      0.1218,
+      0.1251,
+      0.1959
+     ]
+    ]
+   }
+  },
+  "oil_tin": {
+   "file": "models/oil_tin/oil_tin.gltf",
+   "colour": "3e3a35",
+   "triangles": 2834,
+   "box": [
+    [
+     -0.0667,
+     -0.0755,
+     -0.0007
+    ],
+    [
+     0.048,
+     0.078,
+     0.2046
+    ]
+   ],
+   "parts": {
+    "oil_tin": [
+     [
+      -0.0667,
+      -0.0755,
+      -0.0007
+     ],
+     [
+      0.048,
+      0.078,
+      0.2046
+     ]
+    ],
+    "oil_tin_handle": [
+     [
+      -0.0381,
+      -0.0294,
+      0.1903
+     ],
+     [
+      0.0011,
+      0.047,
+      0.199
+     ]
+    ]
+   }
+  },
+  "old_tyre": {
+   "file": "models/old_tyre/old_tyre.gltf",
+   "colour": "1f1c1a",
+   "triangles": 2880,
+   "box": [
+    [
+     -0.3,
+     -0.0822,
+     -0.3
+    ],
+    [
+     0.3,
+     0.0828,
+     0.3
+    ]
+   ],
+   "parts": {
+    "old_tyre": [
+     [
+      -0.3,
+      -0.0822,
+      -0.3
+     ],
+     [
+      0.3,
+      0.0828,
+      0.3
+     ]
+    ]
+   }
+  },
+  "plastic_crate_02": {
+   "file": "models/plastic_crate_02/plastic_crate_02.gltf",
+   "colour": "8a8685",
+   "triangles": 5840,
+   "box": [
+    [
+     -0.2528,
+     -0.2028,
+     0
+    ],
+    [
+     0.2528,
+     0.2028,
+     0.2541
+    ]
+   ],
+   "parts": {
+    "plastic_crate_02": [
+     [
+      -0.2528,
+      -0.2028,
+      0
+     ],
+     [
+      0.2528,
+      0.2028,
+      0.2541
+     ]
+    ]
+   }
+  },
+  "plastic_crate_03": {
+   "file": "models/plastic_crate_03/plastic_crate_03.gltf",
+   "colour": "995349",
+   "triangles": 21740,
+   "box": [
+    [
+     -0.2406,
+     -0.1325,
+     0
+    ],
+    [
+     0.2406,
+     0.1325,
+     0.2659
+    ]
+   ],
+   "parts": {
+    "plastic_crate_03": [
+     [
+      -0.2406,
+      -0.1325,
+      0
+     ],
+     [
+      0.2406,
+      0.1325,
+      0.2659
+     ]
+    ]
+   }
+  },
+  "postcard_set_01": {
+   "file": "models/postcard_set_01/postcard_set_01.gltf",
+   "colour": "b5b0aa",
+   "triangles": 2720,
+   "box": [
+    [
+     -0.0833,
+     -0.2201,
+     -0.2725
+    ],
+    [
+     0.5933,
+     -0.2199,
+     0.2725
+    ]
+   ],
+   "parts": {
+    "postcard_01": [
+     [
+      -0.0833,
+      -0.2201,
+      0.1675
+     ],
+     [
+      0.0833,
+      -0.2199,
+      0.2725
+     ]
+    ],
+    "postcard_02": [
+     [
+      0.0867,
+      -0.2201,
+      0.1675
+     ],
+     [
+      0.2533,
+      -0.2199,
+      0.2725
+     ]
+    ],
+    "postcard_03": [
+     [
+      0.2567,
+      -0.2201,
+      0.1675
+     ],
+     [
+      0.4233,
+      -0.2199,
+      0.2725
+     ]
+    ],
+    "postcard_04": [
+     [
+      0.4267,
+      -0.2201,
+      0.1675
+     ],
+     [
+      0.5933,
+      -0.2199,
+      0.2725
+     ]
+    ],
+    "postcard_05": [
+     [
+      -0.0833,
+      -0.2201,
+      0.0575
+     ],
+     [
+      0.0833,
+      -0.2199,
+      0.1625
+     ]
+    ],
+    "postcard_06": [
+     [
+      0.0867,
+      -0.2201,
+      0.0575
+     ],
+     [
+      0.2533,
+      -0.2199,
+      0.1625
+     ]
+    ],
+    "postcard_07": [
+     [
+      0.2567,
+      -0.2201,
+      0.0575
+     ],
+     [
+      0.4233,
+      -0.2199,
+      0.1625
+     ]
+    ],
+    "postcard_08": [
+     [
+      0.4267,
+      -0.2201,
+      0.0575
+     ],
+     [
+      0.5933,
+      -0.2199,
+      0.1625
+     ]
+    ],
+    "postcard_09": [
+     [
+      -0.0833,
+      -0.2201,
+      -0.0525
+     ],
+     [
+      0.0833,
+      -0.2199,
+      0.0525
+     ]
+    ],
+    "postcard_10": [
+     [
+      0.0867,
+      -0.2201,
+      -0.0525
+     ],
+     [
+      0.2533,
+      -0.2199,
+      0.0525
+     ]
+    ],
+    "postcard_11": [
+     [
+      0.2567,
+      -0.2201,
+      -0.0525
+     ],
+     [
+      0.4233,
+      -0.2199,
+      0.0525
+     ]
+    ],
+    "postcard_12": [
+     [
+      0.4267,
+      -0.2201,
+      -0.0525
+     ],
+     [
+      0.5933,
+      -0.2199,
+      0.0525
+     ]
+    ],
+    "postcard_13": [
+     [
+      -0.0833,
+      -0.2201,
+      -0.1625
+     ],
+     [
+      0.0833,
+      -0.2199,
+      -0.0575
+     ]
+    ],
+    "postcard_14": [
+     [
+      0.0867,
+      -0.2201,
+      -0.1625
+     ],
+     [
+      0.2533,
+      -0.2199,
+      -0.0575
+     ]
+    ],
+    "postcard_15": [
+     [
+      0.2567,
+      -0.2201,
+      -0.1625
+     ],
+     [
+      0.4233,
+      -0.2199,
+      -0.0575
+     ]
+    ],
+    "postcard_16": [
+     [
+      0.4267,
+      -0.2201,
+      -0.1625
+     ],
+     [
+      0.5933,
+      -0.2199,
+      -0.0575
+     ]
+    ],
+    "postcard_17": [
+     [
+      -0.0833,
+      -0.2201,
+      -0.2725
+     ],
+     [
+      0.0833,
+      -0.2199,
+      -0.1675
+     ]
+    ],
+    "postcard_18": [
+     [
+      0.0867,
+      -0.2201,
+      -0.2725
+     ],
+     [
+      0.2533,
+      -0.2199,
+      -0.1675
+     ]
+    ],
+    "postcard_19": [
+     [
+      0.2567,
+      -0.2201,
+      -0.2725
+     ],
+     [
+      0.4233,
+      -0.2199,
+      -0.1675
+     ]
+    ],
+    "postcard_20": [
+     [
+      0.4267,
+      -0.2201,
+      -0.2725
+     ],
+     [
+      0.5933,
+      -0.2199,
+      -0.1675
+     ]
+    ]
+   }
+  },
+  "rubber_boots": {
+   "file": "models/rubber_boots/rubber_boots.gltf",
+   "colour": "4c4c3e",
+   "triangles": 56128,
+   "box": [
+    [
+     -0.4453,
+     -0.1323,
+     0
+    ],
+    [
+     0.4453,
+     0.1339,
+     0.3728
+    ]
+   ],
+   "parts": {
+    "rubber_boots_l": [
+     [
+      -0.246,
+      -0.1323,
+      0
+     ],
+     [
+      -0.1547,
+      0.1339,
+      0.3728
+     ]
+    ],
+    "rubber_boots_r": [
+     [
+      -0.4453,
+      -0.1323,
+      0
+     ],
+     [
+      -0.354,
+      0.1339,
+      0.3728
+     ]
+    ],
+    "rubber_boots_dirty_l": [
+     [
+      0.354,
+      -0.1323,
+      0
+     ],
+     [
+      0.4453,
+      0.1339,
+      0.3728
+     ]
+    ],
+    "rubber_boots_dirt_r": [
+     [
+      0.1547,
+      -0.1323,
+      0
+     ],
+     [
+      0.246,
+      0.1339,
+      0.3728
+     ]
+    ]
+   }
+  },
+  "russian_food_cans_01": {
+   "file": "models/russian_food_cans_01/russian_food_cans_01.gltf",
+   "colour": "9ea6ae",
+   "triangles": 1348,
+   "box": [
+    [
+     -0.0731,
+     -0.0231,
+     0
+    ],
+    [
+     0.0693,
+     0.0231,
+     0.0849
+    ]
+   ],
+   "parts": {
+    "russian_food_cans_01_salt_box": [
+     [
+      -0.0167,
+      -0.0134,
+      0
+     ],
+     [
+      0.0167,
+      0.0134,
+      0.0849
+     ]
+    ],
+    "russian_food_cans_01_can_cond": [
+     [
+      0.0307,
+      -0.0193,
+      0
+     ],
+     [
+      0.0693,
+      0.0193,
+      0.0375
+     ]
+    ],
+    "russian_food_cans_01_can_fish": [
+     [
+      -0.0731,
+      -0.0231,
+      0
+     ],
+     [
+      -0.0269,
+      0.0231,
+      0.0202
+     ]
+    ]
+   }
+  },
+  "security_light": {
+   "file": "models/security_light/security_light.gltf",
+   "colour": "64655e",
+   "triangles": 4668,
+   "box": [
+    [
+     -0.162,
+     -0.386,
+     -0.3593
+    ],
+    [
+     0.1612,
+     0.0312,
+     0.1716
+    ]
+   ],
+   "parts": {
+    "security_light": [
+     [
+      -0.162,
+      -0.386,
+      -0.2397
+     ],
+     [
+      0.1612,
+      0.0312,
+      0.1716
+     ]
+    ],
+    "security_light_glass": [
+     [
+      -0.1502,
+      -0.3739,
+      -0.3593
+     ],
+     [
+      0.1518,
+      -0.0719,
+      -0.1665
+     ]
+    ]
+   }
+  },
+  "sledgehammer_01": {
+   "file": "models/sledgehammer_01/sledgehammer_01.gltf",
+   "colour": "938354",
+   "triangles": 2596,
+   "box": [
+    [
+     -0.1043,
+     -0.0452,
+     -0.7466
+    ],
+    [
+     0.1042,
+     0.0452,
+     0.2591
+    ]
+   ],
+   "parts": {
+    "sledgehammer_01": [
+     [
+      -0.1043,
+      -0.0452,
+      -0.7466
+     ],
+     [
+      0.1042,
+      0.0452,
+      0.2591
+     ]
+    ]
+   }
+  },
+  "small_lpg_tank": {
+   "file": "models/small_lpg_tank/small_lpg_tank.gltf",
+   "colour": "58362f",
+   "triangles": 15042,
+   "box": [
+    [
+     -0.2047,
+     -0.2043,
+     0
+    ],
+    [
+     0.2053,
+     0.2049,
+     0.642
+    ]
+   ],
+   "parts": {
+    "small_lpg_tank": [
+     [
+      -0.2047,
+      -0.2043,
+      0
+     ],
+     [
+      0.2053,
+      0.2049,
+      0.642
+     ]
+    ]
+   }
+  },
+  "small_oil_can_01": {
+   "file": "models/small_oil_can_01/small_oil_can_01.gltf",
+   "colour": "4e403e",
+   "triangles": 16746,
+   "box": [
+    [
+     -0.0907,
+     -0.0519,
+     0
+    ],
+    [
+     0.1754,
+     0.0519,
+     0.2368
+    ]
+   ],
+   "parts": {
+    "small_oil_can_01": [
+     [
+      -0.0907,
+      -0.0519,
+      0
+     ],
+     [
+      0.1754,
+      0.0519,
+      0.2368
+     ]
+    ]
+   }
+  },
+  "stationery_supplies": {
+   "file": "models/stationery_supplies/stationery_supplies.gltf",
+   "colour": "a8a098",
+   "triangles": 4412,
+   "box": [
+    [
+     -0.1633,
+     -0.0418,
+     -0.0737
+    ],
+    [
+     0.1386,
+     0.0418,
+     0.0907
+    ]
+   ],
+   "parts": {
+    "stationery_supplies_pen_red": [
+     [
+      -0.1371,
+      -0.0039,
+      0.0044
+     ],
+     [
+      0.0036,
+      0.0039,
+      0.0122
+     ]
+    ],
+    "stationery_supplies_pencilcup": [
+     [
+      0.0549,
+      -0.0418,
+      -0.0737
+     ],
+     [
+      0.1386,
+      0.0418,
+      0.0102
+     ]
+    ],
+    "stationery_supplies_eraser": [
+     [
+      0.0748,
+      -0.0093,
+      0.0541
+     ],
+     [
+      0.1193,
+      0.0093,
+      0.0646
+     ]
+    ],
+    "stationery_supplies_pencil_new_a": [
+     [
+      -0.1633,
+      -0.004,
+      -0.0206
+     ],
+     [
+      0.0306,
+      0.004,
+      -0.0127
+     ]
+    ],
+    "stationery_supplies_pencil_new_b": [
+     [
+      -0.15,
+      -0.0039,
+      -0.0448
+     ],
+     [
+      0.0198,
+      0.0039,
+      -0.037
+     ]
+    ],
+    "stationery_supplies_pencil_used": [
+     [
+      -0.1251,
+      -0.004,
+      -0.0662
+     ],
+     [
+      -0.0051,
+      0.004,
+      -0.0583
+     ]
+    ],
+    "stationery_supplies_pencil_old": [
+     [
+      -0.1069,
+      -0.0039,
+      0.0828
+     ],
+     [
+      -0.0129,
+      0.0039,
+      0.0907
+     ]
+    ],
+    "stationery_supplies_pen_fancy": [
+     [
+      -0.1374,
+      -0.005,
+      0.0578
+     ],
+     [
+      -0.0062,
+      0.005,
+      0.072
+     ]
+    ],
+    "stationery_supplies_pen_blue": [
+     [
+      -0.1464,
+      -0.0045,
+      0.0287
+     ],
+     [
+      0.0146,
+      0.0045,
+      0.039
+     ]
+    ]
+   }
+  },
+  "vintage_hand_drill": {
+   "file": "models/vintage_hand_drill/vintage_hand_drill.gltf",
+   "colour": "58453f",
+   "triangles": 8338,
+   "box": [
+    [
+     -0.0622,
+     -0.0641,
+     -0.2359
+    ],
+    [
+     0.069,
+     0.061,
+     0.2498
+    ]
+   ],
+   "parts": {
+    "vintage_hand_drill": [
+     [
+      -0.0622,
+      -0.0641,
+      -0.2359
+     ],
+     [
+      0.069,
+      0.061,
+      0.2498
+     ]
+    ]
+   }
+  },
+  "vintage_suitcase": {
+   "file": "models/vintage_suitcase/vintage_suitcase.gltf",
+   "colour": "514c40",
+   "triangles": 16474,
+   "box": [
+    [
+     -0.8034,
+     -0.1104,
+     -0.0001
+    ],
+    [
+     0.8048,
+     0.1288,
+     0.5678
+    ]
+   ],
+   "parts": {
+    "vintage_suitcase_01_bottom": [
+     [
+      0.111,
+      -0.0073,
+      -0.0001
+     ],
+     [
+      0.8048,
+      0.1288,
+      0.5591
+     ]
+    ],
+    "vintage_suitcase_01_clasp": [
+     [
+      0.2288,
+      -0.0323,
+      0.54
+     ],
+     [
+      0.6856,
+      0.0325,
+      0.5445
+     ]
+    ],
+    "vintage_suitcase_01_handle": [
+     [
+      0.3593,
+      0.0071,
+      0.5363
+     ],
+     [
+      0.5585,
+      0.0954,
+      0.5678
+     ]
+    ],
+    "vintage_suitcase_01_top": [
+     [
+      0.111,
+      -0.1104,
+      -0.0001
+     ],
+     [
+      0.8048,
+      -0.0042,
+      0.5442
+     ]
+    ],
+    "vintage_suitcase_02_bottom": [
+     [
+      -0.8034,
+      -0.0073,
+      -0.0001
+     ],
+     [
+      -0.1096,
+      0.1288,
+      0.5591
+     ]
+    ],
+    "vintage_suitcase_02_clasp": [
+     [
+      -0.6856,
+      -0.0323,
+      0.54
+     ],
+     [
+      -0.2288,
+      0.0325,
+      0.5445
+     ]
+    ],
+    "vintage_suitcase_02_handle": [
+     [
+      -0.5551,
+      0.0071,
+      0.5363
+     ],
+     [
+      -0.3559,
+      0.0954,
+      0.5678
+     ]
+    ],
+    "vintage_suitcase_02_top": [
+     [
+      -0.8034,
+      -0.1104,
+      -0.0001
+     ],
+     [
+      -0.1096,
+      -0.0042,
+      0.5442
+     ]
+    ]
+   }
+  },
+  "wooden_crate_01": {
+   "file": "models/wooden_crate_01/wooden_crate_01.gltf",
+   "colour": "724a2d",
+   "triangles": 6576,
+   "box": [
+    [
+     -0.4126,
+     -0.2128,
+     -0.0079
+    ],
+    [
+     0.4126,
+     0.1961,
+     0.3417
+    ]
+   ],
+   "parts": {
+    "wooden_crate_01_lid": [
+     [
+      -0.3539,
+      -0.1961,
+      0.2995
+     ],
+     [
+      0.3539,
+      0.1961,
+      0.3417
+     ]
+    ],
+    "wooden_crate_01": [
+     [
+      -0.4126,
+      -0.2128,
+      -0.0079
+     ],
+     [
+      0.4126,
+      0.1955,
+      0.314
+     ]
+    ],
+    "wooden_crate_01_latch": [
+     [
+      -0.0161,
+      -0.2071,
+      0.2391
+     ],
+     [
+      0.0096,
+      -0.1312,
+      0.3358
+     ]
+    ]
+   }
+  }
+ },
+ "skies": {
+  "qwantani_night_puresky": {
+   "file": "skies/qwantani_night_puresky.hdr",
+   "bright": 0.8805
+  },
+  "snowy_hillside": {
+   "file": "skies/snowy_hillside.hdr",
+   "bright": 0.5932
+  }
+ }
+}
