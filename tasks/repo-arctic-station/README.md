@@ -115,6 +115,12 @@ The server plays one game, saves it in `recordings/session`, and stops. Give the
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `wait_and_cross` | 16/16 | 0 | 700.06 | 48562.5 | 99.93 |
+| Losing plan | `never_wait` | 0/16 | 0 | 195.48 | 16500 | 27.94 |
+| Losing plan, tested rule off | `never_wait` | 16/16 | 0 | 581.4 | 48725 | 99.91 |
+| Shortcut | `one_dock` | 0/16 | 0 | 928.95 | 44437.5 | 50 |
 <!-- /results -->
 
 **The losing plan** does the same work with the same skills as the winning one, and it ignores the golem. The golem notices it and strikes it until its health is gone. In 11 of its 16 games it has filled the near dock by then. In the film it does not even get into the hall. The golem sees it through the doorway while it loads the cart, comes out, and strikes it down.
@@ -149,13 +155,13 @@ gh pr create
 - We ran the fourth command 24 times side by side, with `--part 1/24` to `--part 24/24` and three to five processor cores for each, and joined the parts with `--merge`.
 - Before the fifth command, we copied one win and one loss from `recordings/` to `results/games/`.
 - `gh` is the [GitHub CLI](https://cli.github.com). The website of GitHub does the same.
-- The [pull request](https://github.com/primorLee/Game2Sim/pull/9) shows the form with every field filled in. Open yours as a [draft](../../CONTRIBUTING.md#4-open-a-pull-request) much earlier, as soon as your scene can be reset on another computer.
+- The [pull request](https://github.com/primorLee/Game2Sim/pull/10) shows the form with every field filled in. Open yours as a [draft](../../CONTRIBUTING.md#4-open-a-pull-request) much earlier, as soon as your scene can be reset on another computer.
 
 | What | Size | Where it is |
 |---|---|---|
-| Code, rules, tests, and the trial table | 1.5 MB | In this folder |
-| What happened in each of the 64 trials | 0.0 MB | In [results/traces](results/traces) |
-| Complete recordings of one win and one loss | 0.0 MB | In [results/games](results/games), because each file is below 10 MB |
+| Code, rules, tests, the trial table, and the moving picture above | 3.8 MB | In this folder |
+| What happened in each of the 64 trials | 0.1 MB | In [results/traces](results/traces) |
+| Complete recordings of one win and one loss | 8.0 MB | In [results/games](results/games), because each file is below 10 MB |
 | Films of these two games | 57 MB | On the project page. Yours go into a [dataset](../../CONTRIBUTING.md#large-files) |
 | Surfaces, models, and skies | 1.0 GB | With their makers. `get_assets.py` downloads them and compares every file with a checksum. Files that have no such home go into a dataset, too |
 
