@@ -104,12 +104,19 @@ Everything in this repository is released under the [Apache License 2.0](LICENSE
 
 Game images and icons belong to their rights holders and are shown to identify the games. Game2Sim is not affiliated with them. Tasks in this repository use original scenes and contain no files of the games.
 
+## Authors
+
+- **Wenzhen Li**, University of Macau
+- **Haojian Huang**, The Hong Kong University of Science and Technology (Guangzhou) and The University of Hong Kong
+
+Both lead the project and contributed equally.
+
 ## Citation
 
 ```bibtex
-@misc{game2sim2026,
+@misc{li2026game2sim,
   title  = {{Game2Sim}: Scaling Long-Horizon Environments for Robot-Use Agents},
-  author = {{Game2Sim Team}},
+  author = {Li, Wenzhen and Huang, Haojian},
   year   = {2026},
   month  = dec,
   note   = {Technical report},
