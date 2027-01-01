@@ -261,15 +261,16 @@ class Factory:
                  "source_score":self.game.produced["belt"],
                  "benchmark_score":self.game.score,
                  "events": self.game.events[self.mask_n:] if hasattr(self,"mask_n") else self.game.events[:],
-                 "camera":{"overview_eye_m":[0,-.14,2.7],
-                           "wrist_target_m":[round(float(s[0]),4) for s in xyz[:2]]+[0]}}
+                 "camera": {view: {"eye_m": eye, "look_at_m": target, "fov_deg": fov}
+                            for view in ("overview","wrist","shop")
+                            for eye,target,fov in (self.camera(view),)}}
         self.mask_n = len(self.game.events)
         if self.record is not None:
             self.record.write(json.dumps(block,separators=(",",":"))+"\n")
         if self.frame_sink is not None and (final or self.steps%24==0):
             self.frame_sink(self,block)
 
-    def rgb(self, w, h, view="overview"):
+    def camera(self, view):
         if view=="wrist":
             x,y,z=self.joints()[:3]
             # Rigid mount offset from the translating bridge; the oblique
@@ -285,6 +286,10 @@ class Factory:
             eye=(0,-.14,2.7)
             target=(0,0,0)
             fov=37
+        return eye,target,fov
+
+    def rgb(self, w, h, view="overview"):
+        eye,target,fov=self.camera(view)
         v=p.computeViewMatrix(eye,target,(0,1,0))
         proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6.)
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,

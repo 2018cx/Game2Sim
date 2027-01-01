@@ -10,6 +10,11 @@ from policies import plans
 
 def run(plan, seed, rules_off=(), recording=None, frame_sink=None):
     from env.factory import Factory
+    # Optional local capture of the winning evidence from the exact official
+    # trial; this does not alter the simulator's clock or observations.
+    capture_dir = os.environ.get("GAME2SIM_CAPTURE_DIR")
+    if recording is None and capture_dir and plan == "reserve_plates" and not rules_off:
+        recording = Path(capture_dir) / f"win-{seed}.jsonl.gz"
     sim = Factory(seed, rules_off, recording, frame_sink)
     try:
         notes = getattr(plans,plan)(sim)
