@@ -1,0 +1,116 @@
+{
+  "total_integration_ticks": 14965,
+  "measured_episode_ticks": 14840,
+  "peak_abs_speed": {
+    "base_translation": 0.24965245316132642,
+    "lift": 0.12344516967244035,
+    "extension": 0.1317791075972552,
+    "base_yaw": 0.5959525192702634
+  },
+  "peak_speed_when_bilaterally_held": {
+    "base_translation": 0.24965245316132642,
+    "lift": 0.12344516967244035,
+    "extension": 0.1317791075972552,
+    "base_yaw": 0.5959525192702634
+  },
+  "speeds_at_reset_peak": {
+    "base_translation": 0.0004374505417442106,
+    "lift": 0.006188850204404527,
+    "extension": 0.0009716093293067712,
+    "base_yaw": 0.0008556948842848047
+  },
+  "peak_speed_t_s": {
+    "base_translation": 83.19200000000001,
+    "lift": 48.616,
+    "extension": 108.52,
+    "base_yaw": 32.0
+  },
+  "bilateral_hold_ticks": 10380,
+  "native_positive_finger_geoms_checked": true,
+  "configured_generalized_force_lower": [
+    -58.0,
+    -58.0,
+    -6.5,
+    -55.8,
+    -39.5,
+    -4.5,
+    -5.0,
+    -5.0,
+    -35.0,
+    -4.0,
+    -4.0
+  ],
+  "configured_generalized_force_upper": [
+    58.0,
+    58.0,
+    6.5,
+    38.1,
+    56.3,
+    4.5,
+    5.0,
+    5.0,
+    35.0,
+    4.0,
+    4.0
+  ],
+  "observed_force_min": [
+    -27.446971815414145,
+    -34.239820407081424,
+    -2.5843583486542485,
+    -7.710292157321874,
+    -5.749665552391491,
+    -0.10034904673565563,
+    -0.20475171758470012,
+    -0.09317944361100314,
+    -20.17456584392168,
+    -0.0003260286266373771,
+    0.0
+  ],
+  "observed_force_max": [
+    27.355070159982006,
+    37.613774214928526,
+    3.6652037707535783,
+    16.527213570769618,
+    5.783466339033284,
+    0.09994806325947952,
+    0.7477874144267779,
+    0.1054456774199981,
+    8.012224063461286,
+    0.0003263378423625739,
+    0.009849459718665798
+  ],
+  "force_bounds_ok": true,
+  "geom_fingers": [
+    334,
+    343
+  ],
+  "geom_cartons": [
+    213,
+    209,
+    204,
+    224,
+    197,
+    216
+  ],
+  "peak_observed_planar_acceleration_m_s2": 0.22425598189163604,
+  "rated_velocity_limits": {
+    "base_translation": 0.3,
+    "lift": 0.15,
+    "extension": 0.4,
+    "base_yaw": 1.902408884673819
+  },
+  "episode_speed_bounds_ok": true,
+  "scope": "All actual 8 ms MuJoCo steps of this observed simulation, including physical generalized actuator-force readings; reset speeds separate. This is not a real robot test.",
+  "seed": 0,
+  "plan": "urgent_first_seed0_prefix_through_red_checkout",
+  "rules_off": [],
+  "outcome": {
+    "completed": false,
+    "timed_out": false,
+    "seconds": 118.72,
+    "source_score": 3.99,
+    "notes": "1 stock placements, 1 paid tickets"
+  },
+  "actual_official_trace_prefix_exact_match": true,
+  "red_paid_t_s": 98.48
+}

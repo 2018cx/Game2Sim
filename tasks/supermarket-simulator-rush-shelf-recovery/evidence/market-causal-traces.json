@@ -1,0 +1,1353 @@
+{
+  "exact_trial_rows": 64,
+  "deadline_s": 135.0,
+  "horizon_s": 750.0,
+  "same_seed_start_state_verified": true,
+  "causal_ordering_verified": true,
+  "seeds": [
+    {
+      "seed": 0,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 457.84,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 98.48,
+            "5": 457.84
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 485.456,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 422.256,
+            "5": 485.456
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 451.2,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 97.84,
+            "5": 451.2
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 492.32,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 429.104,
+            "5": 492.32
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 453.072,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 105.904,
+            "5": 453.072
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 480.56,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 417.36,
+            "5": 480.56
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 441.2,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.696,
+            "5": 441.2
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 482.128,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 418.912,
+            "5": 482.128
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 466.368,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 98.704,
+            "5": 466.368
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 507.344,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 444.144,
+            "5": 507.344
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 5,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 452.928,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.36,
+            "5": 452.928
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 473.072,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 409.856,
+            "5": 473.072
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 6,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 459.552,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 101.936,
+            "5": 459.552
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 487.12,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 423.92,
+            "5": 487.12
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 7,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 463.968,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.136,
+            "5": 463.968
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 501.056,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 437.84,
+            "5": 501.056
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 8,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 466.112,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.376,
+            "5": 466.112
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 507.024,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 443.808,
+            "5": 507.024
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 9,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 460.512,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 94.144,
+            "5": 460.512
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 487.904,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 424.704,
+            "5": 487.904
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 10,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 459.088,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 101.392,
+            "5": 459.088
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 486.544,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 423.344,
+            "5": 486.544
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 446.944,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 94.624,
+            "5": 446.944
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 474.336,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 411.12,
+            "5": 474.336
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 468.368,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.872,
+            "5": 468.368
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 491.984,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 428.784,
+            "5": 491.984
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 454.832,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 95.12,
+            "5": 454.832
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 487.056,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 423.856,
+            "5": 487.056
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 14,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 464.416,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 106.112,
+            "5": 464.416
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 496.768,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 433.552,
+            "5": 496.768
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    },
+    {
+      "seed": 15,
+      "conditions": {
+        "win": {
+          "terminal": "round_complete",
+          "terminal_t": 462.192,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 102.048,
+            "5": 462.192
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "lose": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            0,
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 0,
+          "scored_subgoals": 2,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        },
+        "lose_rule_off": {
+          "terminal": "round_complete",
+          "terminal_t": 503.36,
+          "stock_order": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "receipt_times": {
+            "0": 440.144,
+            "5": 503.36
+          },
+          "blocked_scan_count": 0,
+          "scored_subgoals": 8,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing",
+            "optical_scanning"
+          ]
+        },
+        "shortcut": {
+          "terminal": "urgent_customer_left",
+          "terminal_t": 135.0,
+          "stock_order": [
+            1
+          ],
+          "receipt_times": {},
+          "blocked_scan_count": 1,
+          "scored_subgoals": 1,
+          "semantic_action_types": [
+            "driving",
+            "grasping",
+            "placing"
+          ]
+        }
+      }
+    }
+  ]
+}

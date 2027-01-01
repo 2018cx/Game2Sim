@@ -7,14 +7,23 @@ p=argparse.ArgumentParser();p.add_argument('--record',required=True);p.add_argum
 out=Path(args.out);out.mkdir(parents=True,exist_ok=True)
 frames={}
 n=0
-try:
- with gzip.open(args.record,'rt') as f:
-  for line in f:
-   r=json.loads(line); n+=1
-   for key,t in (("start",0.),("grip",18.),("working",18.),("camera",41.)):
-    if key not in frames or abs(r["t"]-t)<abs(frames[key]["t"]-t): frames[key]=r
-   if r["t"]>42.: break
-except (EOFError, ValueError): pass
+with gzip.open(args.record,'rt') as f:
+ for line in f:
+  r=json.loads(line);n+=1
+  frames.setdefault("start",r)
+  if 0 in r["grip_skus"]:
+   if "grip" not in frames:
+    frames["grip"]=r
+   if "working" not in frames and r["act"]=="drive" and r["t"]>=frames["grip"]["t"]+.35:
+    frames["working"]=r
+   if "camera" not in frames and any(e["event"]=="checkout_paid" and e.get("sku")==0 for e in r["events"]):
+    frames["camera"]=r
+  if "head" not in frames and any(e["event"]=="shelf_stocked" and e.get("sku")==0 for e in r["events"]):
+   frames["head"]=r
+  if len(frames)==5:
+   break
+if set(frames)!={"start","grip","working","camera","head"}:
+ raise RuntimeError("need a complete native urgent-first recording with grasp, carry and paid scan states")
 m=Market(args.seed)
 def restore(row):
  m.data.qpos[:]=row['qpos']; m.data.qvel[:]=row['qvel']; m.data.ctrl[:]=row['ctrl']; m.mj.mj_forward(m.model,m.data)
@@ -41,6 +50,6 @@ if not args.only_working and not args.only_head:
  m.close()
 
 if not args.only_working:
- restore(frames['working']);result=call(m,{'tool':'observe','args':{'camera':'head'}})
+ restore(frames['head']);result=call(m,{'tool':'observe','args':{'camera':'head'}})
  (out/'market-native-head-camera.png').write_bytes(base64.b64decode(result['png_b64']))
  m.close()

@@ -1,0 +1,763 @@
+{
+  "completed": true,
+  "timed_out": false,
+  "seconds": 405.056,
+  "source_score": 9.48,
+  "benchmark_score": null,
+  "notes": "5 stock placements, 2 paid tickets",
+  "events": [
+    {
+      "t": 0.0,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 0.552,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 3.288,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 8.176,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 14.096,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 17.128,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 18.808,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 19.056,
+      "event": "grip_contact",
+      "sku": 0
+    },
+    {
+      "t": 19.464,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 22.496,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 24.176,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 24.728,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 30.352,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 35.24,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 42.832,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 44.512,
+      "event": "action",
+      "action": "scan"
+    },
+    {
+      "t": 45.696,
+      "event": "checkout_credit_without_shelf",
+      "sku": 0
+    },
+    {
+      "t": 45.696,
+      "event": "checkout_paid",
+      "sku": 0,
+      "cents": 399,
+      "scored_subgoal": true
+    },
+    {
+      "t": 46.696,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 48.88,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 50.56,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 55.504,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 57.184,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 60.216,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 60.736,
+      "event": "grip_contact_lost",
+      "sku": 0
+    },
+    {
+      "t": 61.224,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 62.904,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 65.936,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 66.488,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 70.672,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 75.56,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 87.12,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 90.152,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 91.832,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 92.08,
+      "event": "grip_contact",
+      "sku": 1
+    },
+    {
+      "t": 92.488,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 95.52,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 97.2,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 97.752,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 103.368,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 110.128,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 116.36,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 118.04,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 121.072,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 121.584,
+      "event": "grip_contact_lost",
+      "sku": 1
+    },
+    {
+      "t": 121.648,
+      "event": "shelf_stocked",
+      "sku": 1,
+      "slot": 1,
+      "scored_subgoal": true
+    },
+    {
+      "t": 122.08,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 123.76,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 126.792,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 127.344,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 132.968,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 139.728,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 145.368,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 148.4,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 150.08,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 150.32,
+      "event": "grip_contact",
+      "sku": 2
+    },
+    {
+      "t": 150.736,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 153.768,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 155.448,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 156.0,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 161.64,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 168.4,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 174.752,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 176.432,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 179.464,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 179.984,
+      "event": "grip_contact_lost",
+      "sku": 2
+    },
+    {
+      "t": 180.048,
+      "event": "shelf_stocked",
+      "sku": 2,
+      "slot": 2,
+      "scored_subgoal": true
+    },
+    {
+      "t": 180.472,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 182.152,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 185.184,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 185.736,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 191.36,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 198.12,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 207.944,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 210.976,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 212.656,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 212.896,
+      "event": "grip_contact",
+      "sku": 3
+    },
+    {
+      "t": 213.312,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 216.344,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 218.024,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 218.576,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 224.216,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 230.976,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 238.416,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 240.096,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 243.128,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 243.648,
+      "event": "grip_contact_lost",
+      "sku": 3
+    },
+    {
+      "t": 243.712,
+      "event": "shelf_stocked",
+      "sku": 3,
+      "slot": 3,
+      "scored_subgoal": true
+    },
+    {
+      "t": 244.136,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 245.816,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 248.848,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 249.4,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 255.024,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 261.784,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 271.808,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 274.84,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 276.52,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 276.752,
+      "event": "grip_contact",
+      "sku": 4
+    },
+    {
+      "t": 277.176,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 280.208,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 281.888,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 282.44,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 288.072,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 294.832,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 307.584,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 309.264,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 312.296,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 312.816,
+      "event": "grip_contact_lost",
+      "sku": 4
+    },
+    {
+      "t": 312.88,
+      "event": "shelf_stocked",
+      "sku": 4,
+      "slot": 4,
+      "scored_subgoal": true
+    },
+    {
+      "t": 313.304,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 314.984,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 318.016,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 318.568,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 324.192,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 330.952,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 336.552,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 339.584,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 341.264,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 341.504,
+      "event": "grip_contact",
+      "sku": 5
+    },
+    {
+      "t": 341.92,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 344.952,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 346.632,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 347.184,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 352.784,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 359.544,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 365.88,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 367.56,
+      "event": "action",
+      "action": "place"
+    },
+    {
+      "t": 370.592,
+      "event": "action",
+      "action": "release"
+    },
+    {
+      "t": 371.104,
+      "event": "grip_contact_lost",
+      "sku": 5
+    },
+    {
+      "t": 371.168,
+      "event": "shelf_stocked",
+      "sku": 5,
+      "slot": 5,
+      "scored_subgoal": true
+    },
+    {
+      "t": 371.6,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 373.28,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 376.312,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 376.864,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 377.592,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 380.624,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 382.304,
+      "event": "action",
+      "action": "grasp"
+    },
+    {
+      "t": 382.544,
+      "event": "grip_contact",
+      "sku": 5
+    },
+    {
+      "t": 382.96,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 385.992,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 387.672,
+      "event": "action",
+      "action": "lift"
+    },
+    {
+      "t": 388.224,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 393.856,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 398.744,
+      "event": "action",
+      "action": "drive"
+    },
+    {
+      "t": 402.192,
+      "event": "action",
+      "action": "reach"
+    },
+    {
+      "t": 403.872,
+      "event": "action",
+      "action": "scan"
+    },
+    {
+      "t": 405.056,
+      "event": "checkout_paid",
+      "sku": 5,
+      "cents": 549,
+      "scored_subgoal": true
+    },
+    {
+      "t": 405.056,
+      "event": "round_complete"
+    }
+  ]
+}

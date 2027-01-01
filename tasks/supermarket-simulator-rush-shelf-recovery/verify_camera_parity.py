@@ -39,11 +39,12 @@ def encoded_inset(path,index):
     return np.frombuffer(proc.stdout,dtype=np.uint8).reshape(IN_H,IN_W,3)
 
 
-def audit(recordings,media):
+def audit(recordings,media,condition="both"):
     result={"api_native_size_w_h":{},"head_old_camera_right_world_z":[],"clips":{}}
     m=Market(0)
     try:
         for cond,plan in (("win","urgent_first"),("lose","bulk_first")):
+            if condition not in ("both",cond): continue
             filename=f"market-{cond if cond=='win' else 'loss'}.mp4"
             indexed=[]; cursor=0
             for row,_,hold,_,terminal in playback_rows(recordings/f"{cond}-00.jsonl.gz",plan):
@@ -127,7 +128,8 @@ if __name__=="__main__":
     p.add_argument("recordings",type=Path)
     p.add_argument("media",type=Path)
     p.add_argument("report",type=Path)
+    p.add_argument("--condition",choices=("both","win","lose"),default="both")
     a=p.parse_args()
-    result=audit(a.recordings,a.media)
+    result=audit(a.recordings,a.media,a.condition)
     a.report.write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result))

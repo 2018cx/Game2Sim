@@ -1,5 +1,5 @@
 """Stream final native MJCF state recordings into a 720p review video."""
-import argparse,gzip,hashlib,json,subprocess
+import argparse,gzip,hashlib,json,subprocess,fcntl
 from pathlib import Path
 from PIL import Image,ImageFont
 from env.market import Market
@@ -7,7 +7,7 @@ from env.render import draw_dashboard,event_caption,WIDTH,HEIGHT,IN_W,IN_H,FPS
 
 def playback_rows(path, plan):
     """Return the exact model-backed pose rows selected for review playback."""
-    critical_times=set(); first_grip=None; first_stock=False
+    critical_times=set(); first_grip=None
     with gzip.open(path,'rt') as src:
         for ix,line in enumerate(src):
             r=json.loads(line)
@@ -16,8 +16,7 @@ def playback_rows(path, plan):
                 if event=="grip_contact" and first_grip is None:
                     first_grip=ix
                     critical_times.add(e["t"])
-                if event=="shelf_stocked" and not first_stock:
-                    first_stock=True
+                if event=="shelf_stocked":
                     critical_times.add(e["t"])
                 if event in ("checkout_paid","round_complete","urgent_customer_left"):
                     critical_times.add(e["t"])
@@ -109,21 +108,41 @@ def play(m,path,out,plan,seed):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--recordings",required=True);ap.add_argument("--out",required=True);ap.add_argument("--condition",choices=("win","lose","both"),default="both");ap.add_argument("--head",action="store_true")
     a=ap.parse_args(); root=Path(a.recordings); out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
-    m=Market(0)
-    try:
-        for condition,plan in (("win","urgent_first"),("lose","bulk_first")):
-            if a.condition not in ("both",condition): continue
-            play(m,root/f"{condition}-00.jsonl.gz",out/f"market-{condition if condition=='win' else 'loss'}.mp4",plan,0)
-        if a.head:
+    # A per-output lock enables parallel, nonduplicated win/loss rendering.
+    # A completed marker is tied to the input recording and this renderer.
+    for condition,plan in (("win","urgent_first"),("lose","bulk_first")):
+        if a.condition not in ("both",condition): continue
+        recording=root/f"{condition}-00.jsonl.gz"
+        video=out/f"market-{condition if condition=='win' else 'loss'}.mp4"
+        lock=video.with_suffix(".render.lock")
+        marker=video.with_suffix(".render.done")
+        def sha(path):
+            h=hashlib.sha256()
+            with Path(path).open("rb") as source:
+                for b in iter(lambda:source.read(2**20),b""): h.update(b)
+            return h.hexdigest()
+        identity=sha(recording)+" "+sha(__file__)
+        with lock.open("a") as fd:
+            fcntl.flock(fd,fcntl.LOCK_EX)
+            if marker.is_file() and marker.read_text().strip()==identity and video.is_file() and video.with_suffix(".frames.json").is_file():
+                print("Already encoded this exact recording and renderer",video,flush=True)
+                continue
+            m=Market(0)
+            try:
+                play(m,recording,video,plan,0)
+            finally:m.close()
+            marker.write_text(identity+"\n")
+    if a.head:
+        m=Market(0)
+        try:
             import base64
             from env.agent import call
             with gzip.open(root/"win-00.jsonl.gz","rt") as src:
                 for line in src:
                     row=json.loads(line)
                     if row["t"]>=18.: break
-            m.data.qpos[:]=row["qpos"]; m.data.qvel[:]=row["qvel"]; m.data.ctrl[:]=row["ctrl"]
-            m.mj.mj_forward(m.model,m.data)
+            restore(m,row)
             native=call(m,{"tool":"observe","args":{"camera":"head"}})
             (out/"market-native-head-camera.png").write_bytes(base64.b64decode(native["png_b64"]))
-    finally:m.close()
+        finally:m.close()
 if __name__=='__main__':main()

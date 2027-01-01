@@ -5,7 +5,7 @@ Move six cartons from receiving to their labeled shelves, then physically scan t
 ## Task
 
 - Task ID: `supermarket-simulator-rush-shelf-recovery`
-- Proposal: [local proposal brief](PROPOSAL.md); no public claim assumed.
+- Proposal: [issue #40](https://github.com/primorLee/Game2Sim/issues/40), [submission PR #42](https://github.com/primorLee/Game2Sim/pull/42); [local proposal brief](PROPOSAL.md).
 - Ability: time pressure. The compared strategies differ only in the point at which they leave restocking to serve the red ticket.
 - Winning trial: six separately scored shelf contacts and two scanned tickets. Three independently necessary manipulation/locomotion categories are base driving, grasping a carton, and supported placing/releasing; active checkout scanning is also present. Lowering, closing the jaws and lifting are grouped as one grasp, not three action categories.
 - Sources and adaptation: [RULES.md](RULES.md). Assets: [ASSETS.md](ASSETS.md).
@@ -42,15 +42,15 @@ On Ubuntu, `ffmpeg`, Mesa EGL and a software GL driver are needed just for video
 
 ## Results
 
-The results below are retained from the previous 85 s revision pending the fresh 135 s matrix; the archived visual evidence is also historical.
+The table below is the exact complete 135 s calibrated trial matrix; current multi-seed native records and actual scene screenshots are verified. Final current win-video and full replay evidence are still being prepared, and the archived 85 s videos are historical.
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `urgent_first` | 16/16 | 0 | 262.82 | 9.48 |  |
-| Losing plan | `bulk_first` | 0/16 | 16 | 85 | 0 |  |
-| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 275 | 9.48 |  |
-| Shortcut | `direct_scan` | 0/16 | 16 | 85 | 0 |  |
+| Winning plan | `urgent_first` | 16/16 | 0 | 458.04 | 9.48 |  |
+| Losing plan | `bulk_first` | 0/16 | 16 | 135 | 0 |  |
+| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 490.25 | 9.48 |  |
+| Shortcut | `direct_scan` | 0/16 | 16 | 135 | 0 |  |
 <!-- /results -->
 
 The following are direct simulator captures of the current Stretch 3 scene: [whole scene](evidence/market-whole-scene.png), [handled carton](evidence/market-handled-object.png), [robot transporting carton](evidence/market-robot-working.png), [D405 wrist](evidence/market-native-model-camera.png) and [D435i head](evidence/market-native-head-camera.png). The wrist panel in both review clips fits the exact API frame at 4:3, with unaltered FOV. Clips show real recorded states at documented accelerated playback; they are not human or real-robot recordings.

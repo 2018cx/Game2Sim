@@ -42,7 +42,7 @@ def checkout(recording, output):
             dims[name]=[round(2*float(v),5) for v in m.model.geom_size[geom]]
         masses=[round(float(m.model.body_mass[m.model.body(f"sku_{i}").id]),6) for i in range(6)]
         assert dims["carton_0"]==[.11,.09,.11] and .095<=min(masses)<=max(masses)<.12
-        report={"seed":0,"actual_scan_t_s":row["t"],"printed_net_contents_kg":.095,
+        report={"seed":0,"actual_scan_t_s":next(e["t"] for e in row["events"] if e["event"]=="checkout_paid" and e.get("sku")==0),"recorded_pose_t_s":row["t"],"printed_net_contents_kg":.095,
                 "primary_collidable_carton_geom_mass_kg":.095,"carton_total_body_masses_kg":masses,
                 "dimensions_m":dims,"reader_window_center_m":SCAN,
                 "carton_center_at_scan_m":[round(float(v),6) for v in m.xyz(0)],

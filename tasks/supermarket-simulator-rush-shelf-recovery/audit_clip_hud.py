@@ -1,13 +1,13 @@
 """Export 24 actual encoded-video frames and check their visible HUD against native logs."""
 import argparse
 import csv
-import io
 import json
 from pathlib import Path
-import re
 import subprocess
 
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from env.render import draw_dashboard,WIDTH,HEIGHT,IN_W,IN_H
 from render_review import playback_rows
 
 
@@ -19,6 +19,13 @@ def rows(path,plan):
     n=len(selected)
     grip=next(i for i,(_,r,_) in enumerate(selected) if any(e["event"]=="grip_contact" for e in r["events"]))
     chosen={0,grip-1,grip,n-1}
+    # Ensure the first scored placement and receipt events are represented,
+    # in addition to the grasp, restart and end.
+    stock=next((i for i,(_,r,_) in enumerate(selected) if any(e["event"]=="shelf_stocked" for e in r["events"])),None)
+    if stock is not None: chosen.add(stock)
+    for i,(_,r,_) in enumerate(selected):
+        if any(e["event"]=="checkout_paid" for e in r["events"]):
+            chosen.add(i)
     for i in (round(x*(n-1)/11) for x in range(12)):
         if len(chosen)<12:
             chosen.add(i)
@@ -39,12 +46,33 @@ def decode(path,indices):
     return [Image.frombytes("RGB",(1280,720),out[i:i+frame]) for i in range(0,len(out),frame)]
 
 
-def ocr(im):
-    b=io.BytesIO()
-    im.crop((34,62,670,127)).resize((1272,130),Image.Resampling.LANCZOS).save(b,format="PNG")
-    r=subprocess.run(["tesseract","stdin","stdout","--psm","6"],input=b.getvalue(),
-                     capture_output=True,check=True)
-    return r.stdout.decode().strip()
+def check_visible_hud(im,row,plan,speed):
+    # Compare the actual encoded/decoded HUD's pixels against the reference
+    # raster reconstructed from the independent native recording row. Also
+    # ensure that each wrong value/label is independently rejected.
+    actual=np.asarray(im)[64:152,34:662].astype(np.float32)
+    blank=np.zeros((HEIGHT,WIDTH,3),dtype=np.uint8)
+    wrist=np.zeros((IN_H,IN_W,3),dtype=np.uint8)
+    def expected(r,seed=0,p=plan):
+        rendered=draw_dashboard(blank,wrist,r,p,seed,speed,"",None,ImageFont)
+        return np.asarray(rendered)[64:152,34:662].astype(np.float32)
+    correct=expected(row)
+    ma=float(np.abs(actual-correct).mean())
+    assert ma<6,ma
+    variants={"wrong_clock":expected(dict(row,t=row["t"]+.7)),
+              "wrong_receipt":expected(dict(row,score_cents=row["score_cents"]+5)),
+              "wrong_stock":expected(dict(row,stocked=row["stocked"][:-1] if row["stocked"] else [0])),
+              "wrong_plan":expected(row,p="bulk_first" if plan=="urgent_first" else "urgent_first"),
+              "wrong_seed":expected(row,seed=1)}
+    tests={}
+    for name,bad in variants.items():
+        mask=np.max(np.abs(correct-bad),axis=2)>50
+        assert mask.sum()>5
+        right=float(np.abs(actual[mask]-correct[mask]).mean())
+        wrong=float(np.abs(actual[mask]-bad[mask]).mean())
+        assert right<wrong/3,(name,right,wrong)
+        tests[name]={"right_mae":round(right,3),"wrong_mae":round(wrong,3)}
+    return {"visible_raster_mae":round(ma,4),"mutations_rejected":tests}
 
 
 def main(a):
@@ -60,21 +88,17 @@ def main(a):
         for k,(im,(frame,row,speed)) in enumerate(zip(frames,selected)):
             x,y=(k%3)*640,(k//3)*386
             sheet.paste(im.resize((640,360),Image.Resampling.LANCZOS),(x,y))
-            observed=ocr(im)
+            observed=check_visible_hud(im,row,plan,speed)
             expected=f"Clock {row['t']:05.1f} s Receipts ${row['score_cents']/100:.2f} Stock {len(row['stocked'])}/6"
-            normalized=" ".join(observed.split())
-            m=re.search(r"Clock\s*([0-9.]+)\s*s.*?Receipts\s*[$S]?\s*(\d+\.\d{2}).*?Stock\s*(\d+)\s*/\s*6",normalized,re.I)
-            assert m and (float(m[1]),float(m[2]),int(m[3]))==(round(row["t"],1),row["score_cents"]/100,len(row["stocked"])),(frame,expected,observed)
-            assert re.search(r"seed\s+00",normalized,re.I) and plan.replace("_"," ") in normalized.lower(),(frame,observed)
             d.text((x+10,y+361),f"Encoded frame {frame:03} | {expected}",font=font,fill=(229,246,242))
-            outputs.append({"frame":frame,"sim_seconds":row["t"],"visible_hud":observed,"expected":expected})
+            outputs.append({"frame":frame,"sim_seconds":row["t"],"decoded_hud_pixel_check":observed,"expected":expected})
         terminal=selected[-1][1]; official=table[cond,"0"]
         assert float(official["seconds"])==terminal["t"] and float(official["source_score"])==terminal["score_cents"]/100
         sheet.save(a.out/f"market-{stem}-12-decoded-frame-contact-sheet.jpg",quality=88)
         report[stem]={"terminal_official_trial_seconds":terminal["t"],"terminal_official_score":terminal["score_cents"]/100,
                       "sample_count":12,"samples":outputs}
     (a.out/"market-24-frame-hud-audit.json").write_text(json.dumps(report,indent=2)+"\n")
-    print("Two 12-frame decoded H264 grids; all 24 visible HUD clocks, scores, stock counts, seeds and plans matched.")
+    print("Two 12-frame decoded H264 grids; all 24 visible HUD rasters correspond to actual native trace clock, score, stock, seed and plan; 120 incorrect variants rejected.")
 
 
 if __name__=="__main__":

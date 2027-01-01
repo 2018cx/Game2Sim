@@ -1,0 +1,70 @@
+{
+  "api_native_size_w_h": {
+    "head": [
+      480,
+      640
+    ],
+    "wrist": [
+      640,
+      480
+    ],
+    "nav": [
+      640,
+      480
+    ]
+  },
+  "head_old_camera_right_world_z": [
+    0.90030804,
+    0.90030791
+  ],
+  "clips": {
+    "market-loss.mp4": {
+      "samples": [
+        {
+          "video_frame": 0,
+          "sim_seconds": 0.0,
+          "mean_absolute_rgb_error": 1.374,
+          "p95_absolute_rgb_error": 6.0
+        },
+        {
+          "video_frame": 48,
+          "sim_seconds": 19.008,
+          "mean_absolute_rgb_error": 2.812,
+          "p95_absolute_rgb_error": 10.0
+        },
+        {
+          "video_frame": 49,
+          "sim_seconds": 19.056,
+          "mean_absolute_rgb_error": 2.762,
+          "p95_absolute_rgb_error": 10.0
+        },
+        {
+          "video_frame": 160,
+          "sim_seconds": 111.264,
+          "mean_absolute_rgb_error": 2.701,
+          "p95_absolute_rgb_error": 10.0
+        },
+        {
+          "video_frame": 233,
+          "sim_seconds": 135.0,
+          "mean_absolute_rgb_error": 1.764,
+          "p95_absolute_rgb_error": 5.0
+        }
+      ],
+      "adjacent_grasp_source_rejected": true,
+      "nonuniform_resize_rejected": true,
+      "grasp_adjacent_sim_seconds": [
+        19.008,
+        19.056
+      ],
+      "finger_to_carton_contacts": [
+        [],
+        [
+          "finger_left",
+          "finger_right"
+        ]
+      ],
+      "carton": "carton_0"
+    }
+  }
+}
