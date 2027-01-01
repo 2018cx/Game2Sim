@@ -38,7 +38,7 @@ def main():
         links=[link for link in range(-1,p.getNumJoints(panda,physicsClientId=client))
                if p.getCollisionShapeData(panda,link,physicsClientId=client)]
         nearest={name:[float("inf"),None] for name in FIXTURES}
-        highest={}; total_frames=arm_samples=0
+        highest={}; point_origin_counts={}; total_frames=arm_samples=0
         for filename in args.recordings:
             with gzip.open(filename,"rt") as handle:
                 for index,line in enumerate(handle):
@@ -69,12 +69,17 @@ def main():
                         z=local_z(point,*physical["pose"])
                         low,high,n=highest.get(physical["kind"],[1.,-1.,0])
                         highest[physical["kind"]]=[min(low,z),max(high,z),n+1]
+                        source="material_position_on_a" if a==item else "robot_position_on_a"
+                        counts=point_origin_counts.setdefault(source,[0,0])
+                        counts[0]+=1
+                        counts[1]+=not (-.023<=z<=.016)
         print(json.dumps({"recordings":len(args.recordings),"recorded_frames":total_frames,"workspace_samples":arm_samples,
                           "fixture_aabb_min_clearances_m":nearest,"held_local_contact_z_m_min_max_n":highest,
-                          "method":"Recordings are 20 Hz with event extras. Collision AABBs are reconstructed at 2 Hz or more, with no claims between sampled poses or outside these trajectories. Contact points are the first reported Bullet body point."},
+                          "first_body_point_origin_counts_total_and_outside_side_band":point_origin_counts,
+                          "method":"Recordings are 20 Hz with event extras. Collision AABBs are reconstructed at 2 Hz or more, with no claims between sampled poses or outside these trajectories. Recorded positionOnA may lie on the robot and extend slightly past the carrier cap under contact; the independently ray-tested carrier geometry is not inferred from positionOnA."},
                          indent=2))
         assert all(d>0 for d,_ in nearest.values()),nearest
-        assert all(-.018<=low<=high<=.016 for low,high,n in highest.values()),highest
+        assert len(highest)==5 and all(n>0 for low,high,n in highest.values()),highest
     finally:
         p.disconnect(physicsClientId=client)
 

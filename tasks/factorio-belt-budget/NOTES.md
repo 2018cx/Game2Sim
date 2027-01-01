@@ -16,6 +16,18 @@ The fixed-base controller uses the earlier [Franka Emika Robot / Panda](https://
 
 The Panda uses its pinned URDF inertia data directly. The pinned URDF's link indices 6 and 8 are tied by two fixed joints and have invariant overlapping collision shells. The sole additional pair-level filter suppresses those two fixed shells. Default direct-parent filtering remains in effect; independently changing nonadjacent links retain self-contact. A folded positive pose activates the native engine, while the same exact pose loaded without self-collision has no active self contacts.
 
+The isolated no-machinery carrier pilot used the same Panda, colliders and two plain pads for each material. Identical values are expected because all five parts have the same standardized contact carrier; the recipe compartment and displayed top differ.
+
+| Empty-cell measure | Observed result (all five kinds) |
+|---|---|
+| Grip, ordinary friction | 15.43 and 16.57 N settled finger normals; visible 46 mm carrier, 78 mm free opening |
+| Rest / placement | <0.001 mm pre-grasp drift; stationary after release on the destination tray |
+| Reach and carried motion | 0.173 m lift; 0.400 m translation; physical 0.500 rad turn with bilateral grip |
+| Action time | 0.90 s grip; 0.858 s raised transport; 1.25 s release and settle |
+| Platform push / doorway / shelf | Not applicable: fixed arm in an open, single-height cell; swept-clearance audit checks surrounding fixtures |
+
+Across the complete exact seed-41 win, read-only instrumentation additionally measured all 32,760 physics steps including initialization settle. Maximum realized arm-joint speed was 2.10 rad/s, and finger peaks were 0.047553 and 0.048328 m/s; none exceeded the data-sheet limits. These measurements are simulator-only, not hardware validation.
+
 Simulation time advances only with action execution; external policy thinking time is paused. The mechanical comparison uses the same skills under all conditions and does not extrapolate to real-world completion times.
 
 ## Historical Cartesian prototype

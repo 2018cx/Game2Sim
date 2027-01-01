@@ -21,7 +21,7 @@ from tools.replay_media import H,W,renderer
 
 SEED=41
 PLAN="reserve_plates"
-VIEWS={"overview":(32,116,608,380),"wrist":(640,116,608,380)}
+VIEWS={"overview":(32,116,768,480),"wrist":(832,116,416,260)}
 
 
 def sha(value):
@@ -134,7 +134,8 @@ def causal_frames():
         wrong_view=base64.b64decode(current["api"]["overview"])
         wrong_tick=base64.b64decode(previous["api"]["wrist"])
         bad_size=current["composite"].copy()
-        bad_size.paste(rgb(wanted).resize((608,379),Image.Resampling.LANCZOS),(640,116))
+        x,y,w,h=VIEWS["wrist"]
+        bad_size.paste(rgb(wanted).resize((w,h-1),Image.Resampling.LANCZOS),(x,y))
         expected=target,"wrist",wanted
         controls={"swapped_camera":("overview",target,wrong_view,current["composite"]),
                   "preceding_tick":("wrist",target-1,wrong_tick,previous["composite"]),
@@ -156,14 +157,13 @@ def published_start(mp4):
     manifest=mp4.with_suffix(".camera.jsonl")
     lines=[json.loads(line) for line in manifest.read_text().splitlines()]
     first=lines[0]
-    marker=str(mp4.name)
     from tools.replay_media import event_windows
-    condition="win" if "-win-" in marker else "lose"
+    condition={"reserve_plates":"win","all_gears":"lose"}[first["plan"]]
     windows=event_windows(condition,SEED)
     for left,right in windows:
         assert any(abs(k["sim_s"]-left)<1e-4 and k["time_scale"]==1 for k in lines)
         assert all(k["time_scale"]==1 for k in lines if left<=k["sim_s"]<=right)
-    assert first["seed"]==SEED and first["plan"]==PLAN and first["sim_tick_240hz"]==0
+    assert first["seed"]==SEED and first["sim_tick_240hz"]==0
     for left,right in zip(lines,lines[1:]):
         assert left["video_start_frame"]+left["video_frames"]==right["video_start_frame"]
         assert left["sim_tick_240hz"]<right["sim_tick_240hz"]
@@ -205,8 +205,12 @@ def published_start(mp4):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--video",type=Path)
+    parser.add_argument("--encoded-only",action="store_true",
+                        help="check the chosen native video without repeating the separate live causal test")
     args=parser.parse_args()
-    audit={"live_grasp":causal_frames()}
+    if args.encoded_only and not args.video:
+        parser.error("--encoded-only requires --video")
+    audit={} if args.encoded_only else {"live_grasp":causal_frames()}
     if args.video:
         audit["encoded_mp4"]=published_start(args.video)
     print(json.dumps(audit,indent=2))

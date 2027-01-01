@@ -38,6 +38,7 @@ def main():
                if cluster(i)!=cluster(j) and frozenset((cluster(i),cluster(j))) not in edges]
         samples=frames=active_proximity_queries=native_overlap_samples=0
         measured_speed=[0.]*9; measured_motor=[0.]*9
+        free_move=[0.]*9; carried_move=[0.]*9
         worst={}
         for filename in args.recordings:
             with gzip.open(filename,"rt") as handle:
@@ -45,6 +46,9 @@ def main():
                     row=json.loads(line); frames+=1
                     measured_speed=[max(a,abs(b)) for a,b in zip(measured_speed,row["joint_velocity_rad_or_m_s"])]
                     measured_motor=[max(a,abs(b)) for a,b in zip(measured_motor,row["joint_motor_Nm_or_N"])]
+                    if isinstance(row["action"],dict) and row["action"].get("tool")=="move":
+                        selected=carried_move if row["held"] else free_move
+                        selected[:]=[max(a,abs(b)) for a,b in zip(selected,row["joint_velocity_rad_or_m_s"])]
                     if idx%15 and not row["events"]:
                         continue
                     samples+=1
@@ -72,6 +76,8 @@ def main():
                           "closest_nonadjacent_geometry_m":worst,"franka_fer_arm_and_hand_datasheet_max_speed_rad_or_m_s":HARDWARE_JOINT_SPEED,
                           "simulated_motor_command_max_speed_rad_or_m_s":COMMAND_SPEED,
                           "sampled_max_speed_rad_or_m_s":measured_speed,"sampled_max_applied_motor_nm_or_n":measured_motor,
+                          "sampled_max_free_move_speed_rad_or_m_s":free_move,
+                          "sampled_max_loaded_move_speed_rad_or_m_s":carried_move,
                           "limitations":"Analysis uses sampled 20Hz recordings and does not step the dynamic runtime. Explicit geometry checks contract fixed joints and exclude touching adjacent shells; no guarantee between sampled poses.",
                           "official_arm":"https://frankarobotics.github.io/docs/robot_specifications.html#limits-for-franka-emika-robot-fer",
                           "official_hand":"https://download.franka.de/Product-Manual-Franka-Emika-Robot_EN_10_2021.pdf#page=164"},indent=2))

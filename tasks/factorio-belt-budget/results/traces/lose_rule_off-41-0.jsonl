@@ -1,262 +1,262 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.235]}
 {"t": 0.2417, "event": "command", "tool": "grasp"}
-{"t": 0.7, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.1]}
-{"t": 1.25, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.08]}
-{"t": 1.3333, "event": "selector_pressed", "deflection_m": 0.01359, "contact_s": 0.0667}
-{"t": 1.3333, "event": "belt_recipe_selected", "recipe": "transport_belt"}
-{"t": 1.5125, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 1.7125, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.235]}
-{"t": 2.2958, "event": "command", "tool": "release"}
-{"t": 2.7542, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.235]}
-{"t": 4.6792, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.06095462334570804]}
-{"t": 5.175, "event": "command", "tool": "grasp"}
-{"t": 5.6333, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.235]}
-{"t": 6.1375, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.235]}
-{"t": 7.0292, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.076]}
-{"t": 7.6208, "event": "command", "tool": "release"}
-{"t": 7.7333, "event": "loaded", "port": "fuel", "material": "coal", "item": "coal-01"}
-{"t": 8.0792, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 8.2792, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.235]}
-{"t": 8.875, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 8.975, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.235]}
-{"t": 9.8542, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.06095462334570804]}
-{"t": 10.35, "event": "command", "tool": "grasp"}
-{"t": 10.8083, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.235]}
-{"t": 11.3125, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 12.2083, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 12.8083, "event": "command", "tool": "release"}
-{"t": 12.9333, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-02"}
-{"t": 12.9333, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 13.2667, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 13.4667, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 14.0667, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 14.1667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 14.6667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 15.1667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 15.6667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 16.1333, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 16.1667, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 16.8542, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06091412951973403]}
-{"t": 17.4833, "event": "command", "tool": "grasp"}
-{"t": 17.9417, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 18.5667, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 19.2417, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 19.8375, "event": "command", "tool": "release"}
-{"t": 19.95, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-08"}
-{"t": 20.2958, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 20.4958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 21.0917, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 21.1917, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.235]}
-{"t": 22.2917, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.060954623317925664]}
-{"t": 22.7875, "event": "command", "tool": "grasp"}
-{"t": 23.2458, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.235]}
-{"t": 23.75, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 24.6333, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 25.2333, "event": "command", "tool": "release"}
-{"t": 25.35, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-03"}
-{"t": 25.35, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 25.6917, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 25.8917, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 26.4917, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 26.5917, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 27.0917, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 27.5917, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 28.0917, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 28.55, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 28.5917, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 29.2792, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06091532368626064]}
-{"t": 29.9083, "event": "command", "tool": "grasp"}
-{"t": 30.3667, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 30.9917, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 31.6667, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 32.2625, "event": "command", "tool": "release"}
-{"t": 32.3833, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-09"}
-{"t": 32.3833, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
-{"t": 32.7208, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 32.8833, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
-{"t": 32.9208, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 33.5167, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 33.6167, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
-{"t": 34.3042, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.060954623345708024]}
-{"t": 34.925, "event": "command", "tool": "grasp"}
-{"t": 35.3833, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
-{"t": 36.0042, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
-{"t": 37.15, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.076]}
-{"t": 37.7458, "event": "command", "tool": "release"}
-{"t": 37.8667, "event": "loaded", "port": "belt_gear", "material": "gear", "item": "gear-10"}
-{"t": 37.8667, "event": "recipe_started", "machine": "belt", "inputs": {"belt_gear": 1, "belt_plate": 0}}
-{"t": 38.2042, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 38.3667, "event": "recipe_finished", "machine": "belt", "material": "belt", "count": 2}
-{"t": 38.4042, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
-{"t": 39.0, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 39.1, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.235]}
-{"t": 41.2667, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.06095462334570804]}
-{"t": 41.7625, "event": "command", "tool": "grasp"}
-{"t": 42.2208, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.235]}
-{"t": 42.725, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 43.6083, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 44.2083, "event": "command", "tool": "release"}
-{"t": 44.3333, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-04"}
-{"t": 44.3333, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 44.6667, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 44.8667, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 45.4667, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 45.5667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 46.0667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 46.5667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 47.0667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 47.5333, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 47.5667, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 48.2542, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.060916790799463875]}
-{"t": 48.8833, "event": "command", "tool": "grasp"}
-{"t": 49.3417, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 49.9667, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 50.6417, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 51.2375, "event": "command", "tool": "release"}
-{"t": 51.35, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-13"}
-{"t": 51.6958, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 51.8958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 52.4917, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 52.5917, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.235]}
-{"t": 53.4875, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.060954623345708]}
-{"t": 53.9833, "event": "command", "tool": "grasp"}
-{"t": 54.4417, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.235]}
-{"t": 54.9458, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 55.9583, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 56.5583, "event": "command", "tool": "release"}
-{"t": 56.6833, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-05"}
-{"t": 56.6833, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 57.0167, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 57.2167, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 57.8167, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 57.9167, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 58.4167, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 58.9167, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 59.4167, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 59.8833, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 59.9167, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 60.6042, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06091412951973403]}
-{"t": 61.2333, "event": "command", "tool": "grasp"}
-{"t": 61.6917, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 62.3167, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 62.9917, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 63.5875, "event": "command", "tool": "release"}
-{"t": 63.7, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-14"}
-{"t": 63.7, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
-{"t": 64.0458, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 64.2, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
-{"t": 64.2458, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 64.8417, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 64.9417, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
-{"t": 65.6292, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.06095462334570804]}
-{"t": 66.25, "event": "command", "tool": "grasp"}
-{"t": 66.7083, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
-{"t": 67.3292, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
-{"t": 68.475, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.076]}
-{"t": 69.0708, "event": "command", "tool": "release"}
-{"t": 69.1833, "event": "loaded", "port": "belt_gear", "material": "gear", "item": "gear-15"}
-{"t": 69.1833, "event": "recipe_started", "machine": "belt", "inputs": {"belt_gear": 1, "belt_plate": 0}}
-{"t": 69.5292, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 69.6833, "event": "recipe_finished", "machine": "belt", "material": "belt", "count": 2}
-{"t": 69.7292, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
-{"t": 70.325, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 70.425, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.235]}
-{"t": 71.9792, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.06095462334570804]}
-{"t": 72.475, "event": "command", "tool": "grasp"}
-{"t": 72.9333, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.235]}
-{"t": 73.4375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 74.7375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 75.3375, "event": "command", "tool": "release"}
-{"t": 75.45, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-06"}
-{"t": 75.45, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 75.7958, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 75.9958, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 76.5958, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 76.6958, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 77.1958, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 77.6958, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 78.1958, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 78.65, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 78.6958, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 79.3833, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.060915660619165465]}
-{"t": 80.0125, "event": "command", "tool": "grasp"}
-{"t": 80.4708, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 81.0958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 81.7708, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 82.3667, "event": "command", "tool": "release"}
-{"t": 82.4833, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-16"}
-{"t": 82.825, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 83.025, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 83.6208, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 83.7208, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.235]}
-{"t": 84.5958, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.06091640469059251]}
-{"t": 85.0917, "event": "command", "tool": "grasp"}
-{"t": 85.55, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.235]}
-{"t": 86.0542, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 87.6083, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
-{"t": 88.2083, "event": "command", "tool": "release"}
-{"t": 88.3333, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-07"}
-{"t": 88.3333, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
-{"t": 88.6667, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 88.8667, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
-{"t": 89.4667, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 89.5667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 90.0667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 90.5667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 91.0667, "event": "command", "tool": "wait", "seconds": 0.5}
-{"t": 91.5333, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
-{"t": 91.5667, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 92.2542, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06091412951973403]}
-{"t": 92.8833, "event": "command", "tool": "grasp"}
-{"t": 93.3417, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
-{"t": 93.9667, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 94.6417, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
-{"t": 95.2375, "event": "command", "tool": "release"}
-{"t": 95.35, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-17"}
-{"t": 95.35, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
-{"t": 95.6958, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 95.85, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
-{"t": 95.8958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
-{"t": 96.4917, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 96.5917, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
-{"t": 98.7583, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.06095462334570804]}
-{"t": 99.3875, "event": "command", "tool": "grasp"}
-{"t": 99.8458, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
-{"t": 100.475, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.235]}
-{"t": 101.6125, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.076]}
-{"t": 102.0917, "event": "command", "tool": "release"}
-{"t": 102.2333, "event": "delivered", "port": "ship0", "material": "belt", "item": "belt-11", "total": 1}
-{"t": 102.55, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 102.75, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.235]}
-{"t": 103.2333, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 103.3333, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
-{"t": 103.8167, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.06095462334570799]}
-{"t": 104.3125, "event": "command", "tool": "grasp"}
-{"t": 104.7708, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
-{"t": 105.275, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.235]}
-{"t": 106.1333, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.076]}
-{"t": 106.6167, "event": "command", "tool": "release"}
-{"t": 106.75, "event": "delivered", "port": "ship1", "material": "belt", "item": "belt-12", "total": 2}
-{"t": 107.075, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 107.275, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.235]}
-{"t": 107.7625, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 107.8625, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
-{"t": 108.8458, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.06095462334570804]}
-{"t": 109.475, "event": "command", "tool": "grasp"}
-{"t": 109.9333, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
-{"t": 110.5625, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.235]}
-{"t": 111.4583, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.076]}
-{"t": 111.9417, "event": "command", "tool": "release"}
-{"t": 112.0833, "event": "delivered", "port": "ship2", "material": "belt", "item": "belt-19", "total": 3}
-{"t": 112.4, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 112.6, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.235]}
-{"t": 113.0875, "event": "command", "tool": "wait", "seconds": 0.1}
-{"t": 113.1875, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
-{"t": 114.2958, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.06095462333332128]}
-{"t": 114.7917, "event": "command", "tool": "grasp"}
-{"t": 115.25, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
-{"t": 115.7542, "event": "command", "tool": "move", "target_m": [-0.105, 0.642, 0.235]}
-{"t": 117.25, "event": "command", "tool": "move", "target_m": [-0.105, 0.642, 0.076]}
-{"t": 117.7292, "event": "command", "tool": "release"}
-{"t": 117.8667, "event": "delivered", "port": "ship3", "material": "belt", "item": "belt-20", "total": 4}
-{"t": 117.8667, "event": "trial_end", "completed": true, "notes": "Released four belts into the delivery sockets."}
+{"t": 1.1417, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.1]}
+{"t": 1.6917, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.08]}
+{"t": 1.7833, "event": "selector_pressed", "deflection_m": 0.01676, "contact_s": 0.0667}
+{"t": 1.7833, "event": "belt_recipe_selected", "recipe": "transport_belt"}
+{"t": 1.9542, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 2.1542, "event": "command", "tool": "move", "target_m": [0.4, 0.0, 0.235]}
+{"t": 2.7375, "event": "command", "tool": "release"}
+{"t": 3.6375, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.235]}
+{"t": 5.5625, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.06095462334570804]}
+{"t": 6.0667, "event": "command", "tool": "grasp"}
+{"t": 6.9667, "event": "command", "tool": "move", "target_m": [-0.098, -0.641, 0.235]}
+{"t": 7.4708, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.235]}
+{"t": 8.3625, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.076]}
+{"t": 8.9542, "event": "command", "tool": "release"}
+{"t": 9.1167, "event": "loaded", "port": "fuel", "material": "coal", "item": "coal-01"}
+{"t": 9.8542, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 10.0542, "event": "command", "tool": "move", "target_m": [-0.063, -0.393, 0.235]}
+{"t": 10.65, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 10.75, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.235]}
+{"t": 11.6292, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.06095462334570804]}
+{"t": 12.1292, "event": "command", "tool": "grasp"}
+{"t": 13.0292, "event": "command", "tool": "move", "target_m": [0.103, -0.636, 0.235]}
+{"t": 13.5375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 14.4333, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 15.0333, "event": "command", "tool": "release"}
+{"t": 15.2, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-02"}
+{"t": 15.2, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 15.9333, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 16.1333, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 16.7333, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 16.8333, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 17.3333, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 17.8333, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 18.3333, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 18.4, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 18.8333, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 19.5208, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 20.15, "event": "command", "tool": "grasp"}
+{"t": 21.05, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 21.675, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 22.35, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 22.9458, "event": "command", "tool": "release"}
+{"t": 23.1, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-08"}
+{"t": 23.8458, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 24.0458, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 24.6417, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 24.7417, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.235]}
+{"t": 25.8417, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.060954623317925664]}
+{"t": 26.35, "event": "command", "tool": "grasp"}
+{"t": 27.25, "event": "command", "tool": "move", "target_m": [0.288, -0.571, 0.235]}
+{"t": 27.7583, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 28.6417, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 29.2417, "event": "command", "tool": "release"}
+{"t": 29.4, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-03"}
+{"t": 29.4, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 30.1417, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 30.3417, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 30.9417, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 31.0417, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 31.5417, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 32.0417, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 32.5417, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 32.6, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 33.0417, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 33.7292, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 34.3583, "event": "command", "tool": "grasp"}
+{"t": 35.2583, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 35.8833, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 36.5583, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 37.1542, "event": "command", "tool": "release"}
+{"t": 37.3167, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-09"}
+{"t": 37.3167, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
+{"t": 37.8167, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
+{"t": 38.0542, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 38.2542, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 38.85, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 38.95, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
+{"t": 39.6375, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.06095462334570804]}
+{"t": 40.2583, "event": "command", "tool": "grasp"}
+{"t": 41.1583, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
+{"t": 41.7792, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
+{"t": 42.925, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.076]}
+{"t": 43.5208, "event": "command", "tool": "release"}
+{"t": 43.6833, "event": "loaded", "port": "belt_gear", "material": "gear", "item": "gear-10"}
+{"t": 43.6833, "event": "recipe_started", "machine": "belt", "inputs": {"belt_gear": 1, "belt_plate": 0}}
+{"t": 44.1833, "event": "recipe_finished", "machine": "belt", "material": "belt", "count": 2}
+{"t": 44.4208, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 44.6208, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
+{"t": 45.2167, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 45.3167, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.235]}
+{"t": 47.4833, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.06095462334570804]}
+{"t": 47.9917, "event": "command", "tool": "grasp"}
+{"t": 48.8917, "event": "command", "tool": "move", "target_m": [0.45, -0.452, 0.235]}
+{"t": 49.4, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 50.2833, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 50.8833, "event": "command", "tool": "release"}
+{"t": 51.0167, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-04"}
+{"t": 51.0167, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 51.7833, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 51.9833, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 52.5833, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 52.6833, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 53.1833, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 53.6833, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 54.1833, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 54.2167, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 54.6833, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 55.3708, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 56.0, "event": "command", "tool": "grasp"}
+{"t": 56.9, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 57.525, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 58.2, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 58.7958, "event": "command", "tool": "release"}
+{"t": 58.95, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-13"}
+{"t": 59.6958, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 59.8958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 60.4917, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 60.5917, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.235]}
+{"t": 61.4875, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.060954623345707996]}
+{"t": 61.9792, "event": "command", "tool": "grasp"}
+{"t": 62.8792, "event": "command", "tool": "move", "target_m": [0.579, -0.296, 0.235]}
+{"t": 63.3833, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 64.3958, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 64.9958, "event": "command", "tool": "release"}
+{"t": 65.1667, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-05"}
+{"t": 65.1667, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 65.8958, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 66.0958, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 66.6958, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 66.7958, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 67.2958, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 67.7958, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 68.2958, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 68.3667, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 68.7958, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 69.4833, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 70.1125, "event": "command", "tool": "grasp"}
+{"t": 71.0125, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 71.6375, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 72.3125, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 72.9083, "event": "command", "tool": "release"}
+{"t": 73.0667, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-14"}
+{"t": 73.0667, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
+{"t": 73.5667, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
+{"t": 73.8083, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 74.0083, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 74.6042, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 74.7042, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
+{"t": 75.3917, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.06095462334570804]}
+{"t": 76.0125, "event": "command", "tool": "grasp"}
+{"t": 76.9125, "event": "command", "tool": "move", "target_m": [0.386, 0.097, 0.235]}
+{"t": 77.5333, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
+{"t": 78.6792, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.076]}
+{"t": 79.275, "event": "command", "tool": "release"}
+{"t": 79.4333, "event": "loaded", "port": "belt_gear", "material": "gear", "item": "gear-15"}
+{"t": 79.4333, "event": "recipe_started", "machine": "belt", "inputs": {"belt_gear": 1, "belt_plate": 0}}
+{"t": 79.9333, "event": "recipe_finished", "machine": "belt", "material": "belt", "count": 2}
+{"t": 80.175, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 80.375, "event": "command", "tool": "move", "target_m": [0.135, 0.372, 0.235]}
+{"t": 80.9708, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 81.0708, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.235]}
+{"t": 82.625, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.06095462334570804]}
+{"t": 83.1333, "event": "command", "tool": "grasp"}
+{"t": 84.0333, "event": "command", "tool": "move", "target_m": [0.64, -0.098, 0.235]}
+{"t": 84.5375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 85.8375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 86.4375, "event": "command", "tool": "release"}
+{"t": 86.6, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-06"}
+{"t": 86.6, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 87.3375, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 87.5375, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 88.1375, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 88.2375, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 88.7375, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 89.2375, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 89.7375, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 89.8, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 90.2375, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 90.925, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 91.5542, "event": "command", "tool": "grasp"}
+{"t": 92.4542, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 93.0792, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 93.7542, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 94.35, "event": "command", "tool": "release"}
+{"t": 94.5167, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-16"}
+{"t": 95.25, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 95.45, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 96.0458, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 96.1458, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.235]}
+{"t": 97.0208, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.06091640469059251]}
+{"t": 97.5167, "event": "command", "tool": "grasp"}
+{"t": 98.4167, "event": "command", "tool": "move", "target_m": [0.633, 0.103, 0.235]}
+{"t": 98.925, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 100.4792, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.076]}
+{"t": 101.0792, "event": "command", "tool": "release"}
+{"t": 101.2333, "event": "loaded", "port": "ore", "material": "ore", "item": "ore-07"}
+{"t": 101.2333, "event": "recipe_started", "machine": "furnace", "inputs": {"ore": 1}}
+{"t": 101.9792, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 102.1792, "event": "command", "tool": "move", "target_m": [0.126, -0.368, 0.235]}
+{"t": 102.7792, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 102.8792, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 103.3792, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 103.8792, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 104.3792, "event": "command", "tool": "wait", "seconds": 0.5}
+{"t": 104.4333, "event": "recipe_finished", "machine": "furnace", "material": "plate", "count": 1}
+{"t": 104.8792, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 105.5667, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.06095462334570804]}
+{"t": 106.1958, "event": "command", "tool": "grasp"}
+{"t": 107.0958, "event": "command", "tool": "move", "target_m": [0.292, -0.264, 0.235]}
+{"t": 107.7208, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 108.3958, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.076]}
+{"t": 108.9917, "event": "command", "tool": "release"}
+{"t": 109.15, "event": "loaded", "port": "gear_in", "material": "plate", "item": "plate-17"}
+{"t": 109.15, "event": "recipe_started", "machine": "gear", "inputs": {"gear_in": 2}}
+{"t": 109.65, "event": "recipe_finished", "machine": "gear", "material": "gear", "count": 1}
+{"t": 109.8917, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 110.0917, "event": "command", "tool": "move", "target_m": [0.384, -0.098, 0.235]}
+{"t": 110.6875, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 110.7875, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
+{"t": 112.9542, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.06095462334570804]}
+{"t": 113.5833, "event": "command", "tool": "grasp"}
+{"t": 114.4833, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
+{"t": 115.1125, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.235]}
+{"t": 116.25, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.076]}
+{"t": 116.7417, "event": "command", "tool": "release"}
+{"t": 116.9167, "event": "delivered", "port": "ship0", "material": "belt", "item": "belt-11", "total": 1}
+{"t": 117.6417, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 117.8417, "event": "command", "tool": "move", "target_m": [0.458, 0.462, 0.235]}
+{"t": 118.325, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 118.425, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
+{"t": 118.9083, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.06095462334570798]}
+{"t": 119.4167, "event": "command", "tool": "grasp"}
+{"t": 120.3167, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
+{"t": 120.825, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.235]}
+{"t": 121.6792, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.076]}
+{"t": 122.175, "event": "command", "tool": "release"}
+{"t": 122.3667, "event": "delivered", "port": "ship1", "material": "belt", "item": "belt-12", "total": 2}
+{"t": 123.075, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 123.275, "event": "command", "tool": "move", "target_m": [0.287, 0.573, 0.235]}
+{"t": 123.7667, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 123.8667, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
+{"t": 124.85, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.06095462334570804]}
+{"t": 125.4792, "event": "command", "tool": "grasp"}
+{"t": 126.3792, "event": "command", "tool": "move", "target_m": [-0.066, 0.386, 0.235]}
+{"t": 127.0083, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.235]}
+{"t": 127.9042, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.076]}
+{"t": 128.3875, "event": "command", "tool": "release"}
+{"t": 128.5667, "event": "delivered", "port": "ship2", "material": "belt", "item": "belt-19", "total": 3}
+{"t": 129.2875, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 129.4875, "event": "command", "tool": "move", "target_m": [0.102, 0.638, 0.235]}
+{"t": 129.975, "event": "command", "tool": "wait", "seconds": 0.1}
+{"t": 130.075, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
+{"t": 131.1833, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.06095462334570804]}
+{"t": 131.6917, "event": "command", "tool": "grasp"}
+{"t": 132.5917, "event": "command", "tool": "move", "target_m": [0.57, 0.298, 0.235]}
+{"t": 133.1, "event": "command", "tool": "move", "target_m": [-0.105, 0.642, 0.235]}
+{"t": 134.5708, "event": "command", "tool": "move", "target_m": [-0.105, 0.642, 0.076]}
+{"t": 135.0625, "event": "command", "tool": "release"}
+{"t": 135.2333, "event": "delivered", "port": "ship3", "material": "belt", "item": "belt-20", "total": 4}
+{"t": 135.2333, "event": "trial_end", "completed": true, "notes": "Released four belts into the delivery sockets."}

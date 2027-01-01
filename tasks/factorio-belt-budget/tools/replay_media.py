@@ -89,22 +89,24 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
         # No viewport-only labels or lighting can obscure or change the input.
         observations=sim.observe()["images_jpeg_base64"]
         panes={}
-        for x,view,label in ((32,"overview","FIXED OVERVIEW · MODEL INPUT"),(640,"wrist","WRIST · MODEL INPUT")):
-            dr.text((x, 90),label,font=fonts[16],fill=(108,229,202))
+        for x,y,w,h,view,label in ((32,116,768,480,"overview","FIXED OVERVIEW · MODEL INPUT"),
+                                   (832,116,416,260,"wrist","WRIST INSET · MODEL INPUT")):
+            dr.text((x,90),label,font=fonts[16],fill=(108,229,202))
             source=base64.b64decode(observations[view])
             jpeg=Image.open(io.BytesIO(source)).convert("RGB")
-            inset=jpeg.resize((608,380),Image.Resampling.LANCZOS)
-            im.paste(inset,(x,116))
+            inset=jpeg.resize((w,h),Image.Resampling.LANCZOS)
+            im.paste(inset,(x,y))
             if manifest:
-                panes[view]={"rect_xywh":[x,116,608,380],"source_wh":list(jpeg.size),
+                panes[view]={"rect_xywh":[x,y,w,h],"source_wh":list(jpeg.size),
                              "api_jpeg_sha256":hashlib.sha256(source).hexdigest(),
                              "decoded_rgb_sha256":hashlib.sha256(jpeg.tobytes()).hexdigest(),
                              "inset_rgb_sha256":hashlib.sha256(inset.tobytes()).hexdigest()}
         dr=ImageDraw.Draw(im)
-        dr.text((32,525),"INPUTS: ore and coal in grippable carriers   |   OUTPUTS: plate, gear, and yellow-sided belt carriers",
-                font=fonts[20],fill=(209,220,230))
+        for index,line in enumerate(("INPUTS","Ore and coal in carriers","OUTPUTS","Plate, gear and yellow-sided belt")):
+            dr.text((832,402+30*index),line,font=fonts[16 if index%2==0 else 20],
+                    fill=(108,229,202) if index%2==0 else (209,220,230))
         if mode=="compact":
-            dr.text((32,555),"Continuous timeline: exact model views at 10 Hz around the key events, sparse sampling during acceleration.",
+            dr.text((32,607),"Continuous timeline: native 10 Hz views around key events, sparse sampling during acceleration.",
                     font=fonts[16],fill=(158,177,196))
         action=state["action"]
         a=action["tool"] if isinstance(action,dict) else action

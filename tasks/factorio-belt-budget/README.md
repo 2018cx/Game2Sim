@@ -49,10 +49,10 @@ For a new simulated policy add a named callable to `policies/plans.py` and run `
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `reserve_plates` | 16/16 | 0 | 118.97 | 4 | 100 |
-| Losing plan | `all_gears` | 0/16 | 0 | 102.59 | 0 | 0 |
-| Losing plan, tested rule off | `all_gears` | 16/16 | 0 | 117.86 | 4 | 100 |
-| Shortcut | `raw_delivery` | 0/16 | 0 | 29.88 | 0 | 0 |
+| Winning plan | `reserve_plates` | 16/16 | 0 | 136.36 | 4 | 100 |
+| Losing plan | `all_gears` | 0/16 | 0 | 116.78 | 0 | 0 |
+| Losing plan, tested rule off | `all_gears` | 16/16 | 0 | 135.25 | 4 | 100 |
+| Shortcut | `raw_delivery` | 0/16 | 0 | 33.5 | 0 | 0 |
 <!-- /results -->
 
 - **Sub-goals:** every winning complete run performs six plate conversions, two gear conversions, two belt batches, and four shipments. Four physical skills: transport, grasp, place, and press. Even if transport is treated as part of pick-and-place, pressing the selector is a separate required third action category. Lowering/pinching/lifting are one grasp, not three.
@@ -83,3 +83,5 @@ The previous public evidence's source commit d803d6076e7cdbe5e6849e16f70cb37421b
 - Across five material variants, 5,000 seeded grasp-band rays match within 3 mm (worst 2.027 mm); 5,000 body-angle rays match within 10 mm (worst 8.367 mm). All 10,000 agree on hits. In the recorded trajectories, a separate reconstruction checks the robot’s collision AABBs and bounded workpieces against the major decorative boxes at sampled poses; it does not certify arbitrarily commanded trajectories or the intervals between samples.
 
 Restore the local evidence independently with `python tools/native_images.py evidence`, `python tools/audit_contact_appearance.py`, and `python tools/audit_camera_parity.py` from this task's directory. To regenerate the complete win clip and time sidecar, use `python tools/replay_media.py --condition win --seed 41 --video candidate-win.mp4 --trajectory candidate-win.jsonl.gz`; for a shorter full-timeline preview add `--mode compact`, which densifies important events but does not skip intervals. Add `--video candidate-win.mp4` to the camera audit to check the encoded clip. Use `--condition lose` for the stopping case. The evidence-folder README distinguishes current native files from the older fixed public media.
+
+[Published visual-v2 predecessor](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-factorio-panda-20270101-realism-v2) used the earlier physical runtime `915fe93` and should not be used as evidence of the hardware-conformance revision.
