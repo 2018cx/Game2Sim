@@ -1,0 +1,34 @@
+[
+  {
+    "file": "ghost-tidybot-model-base-camera.png",
+    "t": 17.952,
+    "camera": "base",
+    "motion": "scan",
+    "view": "raw model API PNG",
+    "record": "win-00.jsonl.gz"
+  },
+  {
+    "file": "ghost-tidybot-model-camera.png",
+    "t": 17.952,
+    "camera": "wrist",
+    "motion": "scan",
+    "view": "raw model API PNG",
+    "record": "win-00.jsonl.gz"
+  },
+  {
+    "file": "ghost-tidybot-model-approach-base.png",
+    "t": 36.576,
+    "camera": "base",
+    "motion": "drive",
+    "view": "raw model API PNG",
+    "record": "win-00.jsonl.gz"
+  },
+  {
+    "file": "ghost-tidybot-model-approach-wrist.png",
+    "t": 36.576,
+    "camera": "wrist",
+    "motion": "drive",
+    "view": "raw model API PNG",
+    "record": "win-00.jsonl.gz"
+  }
+]
