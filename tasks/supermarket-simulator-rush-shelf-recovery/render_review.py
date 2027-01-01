@@ -1,5 +1,5 @@
 """Stream final native MJCF state recordings into a 720p review video."""
-import argparse,gzip,json,subprocess
+import argparse,gzip,hashlib,json,subprocess
 from pathlib import Path
 from PIL import Image,ImageFont
 from env.market import Market
@@ -7,12 +7,15 @@ from env.render import draw_dashboard,event_caption,WIDTH,HEIGHT,IN_W,IN_H,FPS
 
 def playback_rows(path, plan):
     """Return the exact model-backed pose rows selected for review playback."""
-    event_times=[]
+    event_times=[]; first_grip=None
     with gzip.open(path,'rt') as src:
-        for line in src:
+        for ix,line in enumerate(src):
             r=json.loads(line)
+            if first_grip is None and any(e["event"]=="grip_contact" for e in r["events"]):
+                first_grip=ix
             event_times.extend(e["t"] for e in r["events"]
                                if e["event"] in ("checkout_paid","round_complete","urgent_customer_left"))
+    mandatory=set() if first_grip is None else {max(0,first_grip-1),first_grip}
     last_caption="Replenish, then use the register"
     next_idx=0
     with gzip.open(path,'rt') as src:
@@ -24,7 +27,7 @@ def playback_rows(path, plan):
                     last_caption=caption
                     if event["event"] in ("urgent_customer_left","round_complete"):
                         terminal=caption
-            if idx<next_idx and not terminal:
+            if idx<next_idx and idx not in mandatory and not terminal:
                 continue
             speed=5 if any(abs(row["t"]-t)<.5 for t in event_times) else 55
             hold=2 if plan=="bulk_first" and speed==55 else 1
@@ -59,10 +62,18 @@ def play(m,path,out,plan,seed):
     frames=list(playback_rows(path,plan))
     if not frames or not frames[-1][-1]:
         raise RuntimeError('missing terminal event')
-    insets=[]
-    for row,*_ in frames:
+    insets=[]; selections=[]; cursor=0
+    for row,_,hold,_,terminal in frames:
         restore(m,row)
-        insets.append(letterbox(m.camera_rgb("wrist")))
+        native=m.camera_rgb("wrist")
+        inset=letterbox(native)
+        insets.append(inset)
+        keep=hold+(42 if terminal else 0)
+        selections.append({"video_first_frame":cursor,"frame_count":keep,"t":row["t"],"seed":seed,"plan":plan,
+                           "camera":"wrist","physics_step":round(row["t"]/.008),
+                           "source_rgb_sha256":hashlib.sha256(native.tobytes()).hexdigest(),
+                           "pre_encode_inset_rgb_sha256":hashlib.sha256(inset.tobytes()).hexdigest()})
+        cursor+=keep
     m.close()
     cmd=["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size",f"{WIDTH}x{HEIGHT}","-framerate",FPS,"-i","-","-an","-c:v","libx264","-preset","veryfast","-crf","24","-pix_fmt","yuv420p","-threads","2","-movflags","+faststart",str(out)]
     writer=subprocess.Popen(cmd,stdin=subprocess.PIPE)
@@ -81,6 +92,7 @@ def play(m,path,out,plan,seed):
         m.close()
     if rc:
         raise RuntimeError('render failed')
+    Path(out).with_suffix(".frames.json").write_text(json.dumps(selections,indent=2)+"\n")
     print(out,'frames',n,'terminal',terminal,flush=True)
 
 

@@ -13,7 +13,7 @@ def main():
     task=json.loads((P/'task.json').read_text());seeds=task['seeds']
     lookup={(r['condition'],int(r['seed'])):r for r in trials}
     expected={(c,s) for c in ('win','lose','lose_rule_off','shortcut') for s in seeds}
-    require(set(lookup)==expected,'incorrect 64 trial grid')
+    require(len(trials)==len(expected) and set(lookup)==expected,'incorrect or duplicated 64-trial grid')
     for seed in seeds:
         for cond in ('win','lose','lose_rule_off','shortcut'):
             row=lookup[cond,seed];events=[json.loads(l) for l in (P/row['trace_ref']).read_text().splitlines()]
@@ -36,7 +36,10 @@ def main():
             expected_terminal='round_complete' if cond=='win' else 'urgent_customer_left'
             require(ev[-1]['event']==expected_terminal,(p,'terminal'))
             require(abs(last['t']-float(lookup[cond,seed]['seconds']))<.01,(p,'time mismatch'))
-    for name in ('market-whole-scene.png','market-handled-object.png','market-robot-working.png','market-native-model-camera.png','market-win.mp4','market-loss.mp4'):
+    needed=('market-whole-scene.png','market-handled-object.png','market-robot-working.png',
+            'market-native-model-camera.png','market-native-head-camera.png','market-win.mp4',
+            'market-loss.mp4','market-win.frames.json','market-loss.frames.json')
+    for name in needed:
         require((Path(args.media)/name).stat().st_size>1000,name)
-    print('Verified 64 condition traces, 17 native recordings and 6 media files')
+    print(f'Verified 64 condition traces, 17 native recordings and {len(needed)} media files/manifests')
 if __name__=='__main__': main()

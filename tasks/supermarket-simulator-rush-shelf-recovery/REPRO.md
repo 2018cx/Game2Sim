@@ -1,6 +1,6 @@
 # Stretch 3 revision reproduction
 
-Runtime source commit: `796885e4c123347c16a6f6c4c272ca1c2cbf4a4c`; official trial code digest `35ed388926`. The pre-revision published PR snapshot was `11b10b68aedd5115cf752b09dc534e66460e212c`. The source bundle is incremental against that original commit; it includes the revision's actual runtime and final evidence commits. A separate packaged recording archive contains original simulator states, not manufactured event traces.
+The current revision’s native-state recordings store actual simulator samples, not manufactured event traces. Full-state replay reconstructs all media offline after the manufacturer assets have been retrieved.
 
 From repository root:
 
@@ -27,7 +27,11 @@ export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=1
 python capture_stills.py --record "$MARKET_FULL_RECORDINGS/win-00.jsonl.gz" --out media
 python render_review.py --recordings "$MARKET_FULL_RECORDINGS" --out media
 python validate_evidence.py --recordings "$MARKET_FULL_RECORDINGS" --media media
+python audit_visual_clearance.py "$MARKET_FULL_RECORDINGS" clearance.json --stride 1
+python verify_camera_parity.py "$MARKET_FULL_RECORDINGS" media camera-parity.json
 ```
+
+Both clips record nominal accelerated sampling rates (5× near terminal/checkout events, otherwise 55×), keep the immediately preceding native sample and the first bilateral grasp sample, and hold the final result on screen. For exact timing, the accompanying `.frames.json` maps each selected actual simulation tick to its encoded video frame index. It also contains the uncompressed wrist API RGB and fitted inset SHA-256 digests.
 
 The exact image tool can also be smoke-tested directly:
 

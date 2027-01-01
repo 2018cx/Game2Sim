@@ -4,7 +4,7 @@ Run from this task directory with installed requirements and downloaded assets:
 ```bash
 MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python -m env.agent --seed 0
 ```
-Send one JSON object per line; every successful call returns a 640×480 native RGB camera PNG (base64), local joint estimates, receiving manifest and public ticket status. No exact object positions, contacts or reference policy.
+Send one JSON object per line; every successful call returns a native RGB camera PNG (base64), local joint estimates, receiving manifest and public ticket status. Wrist and nav are 640×480; the D435i head’s 640×480 optical output is rotated 90° counterclockwise into 480×640 upright display coordinates. The rotation preserves all rays and the native FOV. The review videos display the same D405 stream at their recorded poses, fitted without cropping in a 320×180 panel (240×180 image, 40 px bars on each side). No exact object positions, contacts or reference policy.
 
 - `{"tool":"observe","args":{"camera":"wrist"}}`: no simulation time. Cameras: head (D435i), nav, wrist (D405).
 - `{"tool":"drive","args":{"x_m":0.2,"y_m":1.1,"yaw_rad":1.57,"camera":"head"}}`: base planar translation and optional yaw in world radians. x ∈ [−1.01,1.01], y ∈ [−2.30,1.98]. Max 0.60 m/s and 0.9 rad/s target rates, plus settling.
