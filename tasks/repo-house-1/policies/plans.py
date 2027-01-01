@@ -6,6 +6,8 @@ decision: where the robot is when the press comes down.
 
 from haul.player import Final, Player, Stuck
 
+SHORT = 0.08  # m; so far before the middle of the platform the cart stops. Whoever holds on to it is still under the press there
+
 
 def nothing(env):
     """Stands still for a minute. It shows how to connect a policy of your own."""
@@ -36,7 +38,7 @@ class Opener(Player):
         self.press(0)
 
     def deliver(self, number):
-        self.push_onto_platform(number)
+        self.push_onto_platform(number, short=SHORT)
         self.get_clear()
         self.say("waits for the press")
         for _ in range(120):
@@ -49,7 +51,7 @@ class Opener(Player):
         self.let_go()
 
     def get_clear(self):
-        """The platform counts the goods already. The press comes down 4.5 s later."""
+        """The dock has counted the goods while the cart was still rolling. So only some two seconds are left."""
         self.let_go()
 
 
