@@ -1,6 +1,6 @@
 # Review a task
 
-Record two reviews against the same commit, and aim to start within two weeks after the pull request is marked as ready. A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
+Record two reviews against the same commit. Aim to give a first answer within three days after the pull request is marked as ready, and a decision within two weeks. A reviewer who writes both reviews of a task earns 2 [points](AUTHORSHIP.md#points). A reviewer should be independent of the submitted implementation. If a maintainer wrote the task, assign an outside reviewer. Read untrusted code before you run it, and use an isolated test environment without credentials.
 
 ## Review A · Reproduction
 
@@ -20,7 +20,9 @@ If `on_github` in `task.json` is `null`, a reviewer plays the trials:
 - Inspect the shortcut. Check that `prohibited_events` in `task.json` lists everything that `RULES.md` forbids, because the checker looks for nothing else. If the shortcut ties with the winning plan, read its trace for a forbidden action. Play it once with the rule that stops it switched off, because a clumsy script proves nothing.
 - Confirm that the winning and losing plans use the same low-level skills and differ in one decision. Switch the tested rule off and replay the losing plan with the same seeds. When rules cannot be separated, test each part on its own.
 - If the task offers many layouts, scan them again, and play a few seeds that the authors did not report.
-- For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply.
+- Count the scored sub-goals and the kinds of action of the winning plan in its traces. [A task needs](CONTRIBUTING.md#what-a-task-needs) at least five sub-goals and three kinds in every trial, and at least 16 seeds.
+- Watch both videos, and open one of the uploaded recordings. Check that a model can play the task in the way the README describes.
+- For basic manipulation, require the winning plan and the shortcut check. Record why the other checks do not apply. Such a task may be shorter, and it earns half the points.
 
 ## Decision
 
@@ -32,7 +34,7 @@ Merge only after both reviews pass and the origin of every asset is documented. 
 
 - **Simulation reproduced.** GitHub or an independent reviewer repeated the reported simulation results. Report which checks ran, including negative results. This label says nothing about the original game.
 - **Same outcome in the game.** Both plans were also played in the original game, and each ended there as it did in simulation. In simulation, the winning plan completes every trial and the losing plan none. If evidence is missing or inconsistent, say what is missing.
-- **Accepted.** Both reviews passed, and the task is merged. This makes its authors co-authors of the paper, so check before the merge that the README names them, three at most, and says what each one did.
+- **Accepted.** Both reviews passed, and the task is merged. This gives its authors their points for the paper, so check before the merge that the README names them, three at most, and says what each one did.
 
 ## Paste into the pull request
 
