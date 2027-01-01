@@ -76,26 +76,26 @@ def world(seed):
         stock=side=="shelf"
         back=x+(.247 if stock else -.247)
         lip=x+(-.197 if stock else .197)
-        body.append(box(f"{side}_backboard",(back,-.21,.99),(.023,1.73,.70),(.65,.68,.63,1),visual))
-        for z in (.385,1.16,1.59):
-            body.append(box(f"{side}_plank_{z}",(x,-.21,z),(.228,1.74,.029),(.40,.45,.43,1),visual))
-            body.append(box(f"{side}_lip_{z}",(lip,-.21,z+.02),(.014,1.74,.032),(.71,.72,.67,1),visual))
+        body.append(box(f"{side}_backboard",(back,-.21,1.12),(.023,1.73,.87),(.65,.68,.63,1)))
+        for z in (.385,1.43,1.85):
+            body.append(box(f"{side}_plank_{z}",(x,-.21,z),(.228,1.74,.029),(.40,.45,.43,1)))
+            body.append(box(f"{side}_lip_{z}",(lip,-.21,z+.02),(.014,1.74,.032),(.71,.72,.67,1)))
         for col,y in enumerate((-1.91,-1.36,-.79,-.21,.37,.95,1.51)):
-            body.append(box(f"{side}_stile_{col}",(back-.03 if stock else back+.03,y,.91),
-                            (.025,.023,.90),(.36,.42,.39,1),visual))
+            body.append(box(f"{side}_stile_{col}",(back-.03 if stock else back+.03,y,1.02),
+                            (.025,.023,1.02),(.36,.42,.39,1),visual))
         mname="sign_stock" if stock else "sign_receive"
-        body.append(box(f"{side}_banner",(back-.04 if stock else back+.04,-.36,1.81),
+        body.append(box(f"{side}_banner",(back-.04 if stock else back+.04,-.36,2.07),
                         (.014,.43,.17),(1,1,1,1),visual+f' material="{mname}"'))
         for i,y in enumerate(YROWS):
             for k in (0,1):
                 if stock:
                     # Original background stock on a separate decorative display shelf.
-                    body.append(box(f"decor_sku_{i}_{k}",(x+.06,y+(k*2-1)*.09,1.255),
+                    body.append(box(f"decor_sku_{i}_{k}",(x+.06,y+(k*2-1)*.09,1.525),
                                     (.059,.050,.075),(1,1,1,1),visual+f' material="product_{i}"'))
                 else:
-                    body.append(box(f"shipping_crate_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.25),
+                    body.append(box(f"shipping_crate_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.52),
                                     (.076,.062,.063),(.59,.43,.30,1),visual))
-                    body.append(box(f"shipping_tape_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.314),
+                    body.append(box(f"shipping_tape_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.584),
                                     (.068,.012,.002),(.75,.63,.43,1),visual))
     for kind,x in [("receiving",RX),("shelf",SX)]:
         for i,y in enumerate(YROWS):
@@ -135,7 +135,7 @@ def world(seed):
       <worldbody>
        <light pos="-.4 -1.7 5" dir=".2 .45 -1" directional="true" diffuse=".56 .56 .54" castshadow="true"/>
        <light pos="1 2.1 3" dir="-.1 -.2 -1" directional="true" diffuse=".23 .25 .27"/>
-       <camera name="overview" pos="3.15 -3.95 5.25" xyaxes=".779 .627 0 -.48 .596 .644" fovy="51"/>
+       <camera name="overview" pos="0 -5.5 6.0" xyaxes="1 0 0 0 .71 .704" fovy="54"/>
        {content}
       </worldbody>
       <actuator/>

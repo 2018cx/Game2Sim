@@ -14,8 +14,16 @@ FPS="125/6"  # one frame per 0.048 s at 1x
 
 
 def load(path):
+    # Select 5x frame states while preserving every logged event for accurate captions.
+    out=[]; pending=[]
     with gzip.open(path,"rt",encoding="utf-8") as src:
-        return [json.loads(line) for line in src]
+        for idx,line in enumerate(src):
+            row=json.loads(line); pending.extend(row["events"])
+            if idx%5==0:
+                row["events"]=pending; pending=[]; out.append(row)
+        if row["t"]!=out[-1]["t"] or pending:
+            row["events"]=pending; out.append(row)
+    return out
 
 
 def draw_dashboard(im, inset, frame, plan, seed, rate, latest, terminal, Font):
@@ -81,7 +89,8 @@ def render(recording,seed,plan,output):
                         if event["event"] in ("urgent_customer_left","round_complete"):
                             terminal=caption
             last=idx+1
-            rate=5 if any(abs(row["t"]-t)<=.5 for t in moments) else 30
+            stride=1 if any(abs(row["t"]-t)<=.5 for t in moments) else 6
+            rate=5*stride
             firstcam.data.qpos[:]=row["qpos"]
             firstcam.data.qvel[:]=row["qvel"]
             firstcam.data.ctrl[:]=row["ctrl"]
@@ -97,7 +106,7 @@ def render(recording,seed,plan,output):
                 for _ in range(42):
                     writer.stdin.write(blob)
                 break
-            idx=min(len(frames)-1,idx+rate)
+            idx=min(len(frames)-1,idx+stride)
     finally:
         writer.stdin.close()
         bad=writer.wait()
