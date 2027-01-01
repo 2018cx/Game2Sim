@@ -4,11 +4,15 @@ from pathlib import Path
 import pybullet as p
 import pybullet_data
 from env.layout import *
-from env.rules import Game
+from env.rules import Game,SIM_LIMIT
 from env.detect import Dwell,Stroke
 HZ=240;DT=1/HZ
 OPEN=.04;CLOSED=.0
-HAND_MAX_MPS=.050
+HAND_MAX_MPS=.047
+ARM_NATIVE_MAX=2.10
+ARM_COMMAND_MAX=1.90
+CONTACT_NATIVE_MAX=.049
+HARDWARE_RATES=(2.175,)*4+(2.610,)*3+(.050,)*2
 PANDA_FLAGS=p.URDF_USE_INERTIA_FROM_FILE|p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT
 ARM=range(7);FINGERS=(9,10);EE=11
 REST=(0.,-.4,0.,-2.25,0.,1.95,.785)
@@ -25,11 +29,31 @@ class Room:
         self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Dwell(8);self.press=Dwell(8);self.stroke=Stroke()
         self.parts={};self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
+        self.speed_ticks=0;self.speed_peaks=[0.]*9;self.speed_raw_excess=[0]*9;self.speed_substantive_excess=[0]*9;self.speed_first=[]
         self.world()
         for _ in range(40):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.layout,"poses":{tag:[round(x,4) for x in self.pos(b)] for b,tag in self.parts.items()}}
         self.frame()
-    def call(self,n,*a,**k):return getattr(p,n)(*a,physicsClientId=self.id,**k)
+    def call(self,n,*a,**k):
+        result=getattr(p,n)(*a,physicsClientId=self.id,**k)
+        if n=="stepSimulation" and hasattr(self,"hand"):
+            self.speed_ticks+=1
+            states=p.getJointStates(self.hand,(*ARM,*FINGERS),physicsClientId=self.id)
+            for i,(state,limit) in enumerate(zip(states,HARDWARE_RATES)):
+                amount=abs(state[1])
+                self.speed_peaks[i]=max(amount,self.speed_peaks[i])
+                self.speed_raw_excess[i]+=amount>limit
+                if amount>limit+.0001:
+                    self.speed_substantive_excess[i]+=1
+                    if len(self.speed_first)<20:
+                        self.speed_first.append({"tick":self.speed_ticks,"joint_index":(*ARM,*FINGERS)[i],
+                                                 "actual_rate":amount,"action":self.action})
+        return result
+    def rate_audit(self):
+        return {"solver_ticks_including_settle":self.speed_ticks,"hardware_rates":HARDWARE_RATES,
+                "actual_native_peak":self.speed_peaks,"raw_joint_tick_excess":self.speed_raw_excess,
+                "excess_over_numerical_tolerance":self.speed_substantive_excess,"first_substantive_excess":self.speed_first}
+
     def close(self):
         if self.record:self.record.close()
         self.call("disconnect")
@@ -43,9 +67,12 @@ class Room:
     def tcp(self):return self.call("getLinkState",self.hand,EE,computeForwardKinematics=True)[4]
     def ik(self,q):
         return self.call("calculateInverseKinematics",self.hand,EE,q,ORIENT,lowerLimits=self.lower,upperLimits=self.upper,jointRanges=self.ranges,restPoses=self.joints(),maxNumIterations=100,residualThreshold=3e-5)[:7]
+    def drive_arm(self,target):
+        for j,v in enumerate(target):
+            self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=ARM_COMMAND_MAX,positionGain=.40,velocityGain=1)
     def arm(self,q):
-        target=self.ik(q)
-        for j,v in enumerate(target):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=2.1,positionGain=.40,velocityGain=1)
+        target=self.ik(q);self.drive_arm(target)
+        return target
     def jaws(self,q):
         for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=HAND_MAX_MPS,positionGain=.35,velocityGain=1)
     def store(self,tag,xyz,half,color,mass=.06):
@@ -121,6 +148,14 @@ class Room:
         # a collisionless frame; their meshes intentionally intersect in every
         # configuration. All moving nonadjacent mesh pairs remain enabled.
         self.call("setCollisionFilterPair",self.hand,self.hand,6,8,0)
+        self.native_ceiling=None
+        self.set_native_ceiling(CONTACT_NATIVE_MAX)
+        # The opposing Panda sliders are mechanically synchronized. No
+        # constraints are added to manipulable tools or task objects.
+        self.finger_sync=self.call("createConstraint",self.hand,FINGERS[0],self.hand,FINGERS[1],
+             p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
+        self.call("changeConstraint",self.finger_sync,gearRatio=-1,erp=.10,maxForce=20)
+
         self.lower=[];self.upper=[]
         for j in list(ARM)+list(FINGERS):
             info=self.call("getJointInfo",self.hand,j);self.lower.append(info[8]);self.upper.append(info[9])
@@ -251,22 +286,54 @@ class Room:
             if self.steps%4==0:
                 raw,held=self.process()
                 if self.steps%12==0 or len(self.game.events)!=before:self.frame(raw,held);before=len(self.game.events)
+    def set_native_ceiling(self,value):
+        if self.native_ceiling!=value:
+            self.call("changeDynamics",self.hand,-1,maxJointVelocity=value)
+            self.native_ceiling=value
+    def contact_zone(self,xyz):
+        # Closed, authored envelopes around the actual contact wall and
+        # submit station. They depend only on robot pose and fixed physical geometry,
+        # never object positions, held state, correct color or score.
+        x,y,z=xyz
+        bx,by=self.layout["submit"]
+        bin_contact=.346<=x<=.474 and -.195<=y<=.157 and z<=.095
+        return y>=.176 or bin_contact or (z<=.150 and math.hypot(x-bx,y-by)<=.085)
+    def waypoint(self,q,normal_ticks):
+        slow=self.contact_zone(self.tcp()) or self.contact_zone(q)
+        self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
+        if not slow:
+            self.arm(q);self.step(normal_ticks);return
+        # When the native solver caps every arm coordinate, independently
+        # driving all coordinates to a far target distorts the TCP path.
+        # Synchronized joint ramps keep the contact trajectory close to the
+        # planned short Cartesian step without overwriting any physical state.
+        current=self.joints()[:7];target=self.ik(q)
+        span=max(abs(x-y) for x,y in zip(current,target))
+        ticks=max(normal_ticks,math.ceil(span/.043*HZ))
+        prior=0
+        for k in range(8,ticks+8,8):
+            if self.game.ended:break
+            j=min(k,ticks);u=j/ticks
+            self.drive_arm([x+(y-x)*u for x,y in zip(current,target)])
+            self.step(j-prior);prior=j
+        self.step(16)
     def move(self,x,y,z):
         if self.game.ended:return
         q=[float(v) for v in (x,y,z)]
         if not all(math.isfinite(v) for v in q) or not(abs(q[0])<=.52 and -.20<=q[1]<=.23 and .022<=q[2]<=.52):raise ValueError("outside workspace")
         self.action={"tool":"move","target_m":q};self.game.emit("command",**self.action)
         start=self.tcp();distance=math.dist(start,q)
-        n=max(1,math.ceil(distance/.025))
+        tight=self.contact_zone(start) or self.contact_zone(q)
+        n=max(1,math.ceil(distance/(.007 if tight else .025)))
         for i in range(1,n+1):
-            self.arm(tuple(a+(b-a)*i/n for a,b in zip(start,q)));self.step(25)
-        self.arm(q);self.step(60)
+            self.waypoint(tuple(a+(b-a)*i/n for a,b in zip(start,q)),25)
+        self.waypoint(q,60)
     def grip(self,closed):
         if self.game.ended:return
-        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.jaws(CLOSED if closed else OPEN);self.step(math.ceil((OPEN-CLOSED)/HAND_MAX_MPS*HZ)+28)
+        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(math.ceil((OPEN-CLOSED)/HAND_MAX_MPS*HZ)+28)
     def wait(self,s):
         if self.game.ended:return
-        if not math.isfinite(s) or not 0<=s<=220:raise ValueError("wait")
+        if not math.isfinite(s) or not 0<=s<=SIM_LIMIT:raise ValueError("wait")
         self.action={"tool":"wait","seconds":s};self.game.emit("command",**self.action);self.step(round(s*HZ))
     def camera(self,kind):
         if kind=="wrist":

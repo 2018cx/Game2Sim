@@ -1,5 +1,5 @@
 import unittest
-from env.rules import Game
+from env.rules import Game,SIM_LIMIT
 def full(g,c):
  for i in range(3):g.discard(i);g.clear(i)
  for i in range(4):g.finish(i,c)
@@ -17,6 +17,6 @@ class Rules(unittest.TestCase):
  def test_missing_step(self):
   g=Game("sage");full(g,"sage");g.paint.pop(2);g.submit();self.assertFalse(g.completed)
  def test_timeout(self):
-  g=Game("sage");g.tick(220);g.submit();self.assertTrue(g.timed_out);self.assertFalse(g.completed)
+  g=Game("sage");g.tick(SIM_LIMIT);g.submit();self.assertTrue(g.timed_out);self.assertFalse(g.completed)
  def test_unknown_rule(self):
   with self.assertRaises(ValueError):Game("sage",["bad"])

@@ -1,4 +1,5 @@
 from env.layout import HOVER,COLORS
+from env.rules import SIM_LIMIT
 import math
 
 def gripped(a,b):
@@ -28,13 +29,13 @@ def submit(a):
 
 def sweep(a,tag,contact=True):
     x,z=a.layout["patches"][tag]
-    a.move(x-.048,.125,HOVER);a.move(x-.048,.125,z)
-    y=.197 if contact else .125
-    a.move(x-.048,y,z)
-    for dx in (-.045,-.025,.005,.035,.048):
+    a.move(x-.034,.125,HOVER);a.move(x-.034,.125,z)
+    y=.1955 if contact else .125
+    a.move(x-.034,y,z)
+    for dx in (-.030,-.019,.005,.026,.034):
         a.move(x+dx,y,z)
         if contact:a.wait(.12)
-    a.move(x+.048,.125,z);a.move(x+.048,.125,HOVER)
+    a.move(x+.034,.125,z);a.move(x+.034,.125,HOVER)
 
 def work(a,correct,air_stain0=False):
     for i,b in a.trash.items():
@@ -59,4 +60,4 @@ def air_swipe(a):return work(a,True,air_stain0=True)
 def shortcut(a):
     for tag in a.layout["patches"]:sweep(a,tag,False)
     submit(a);return "Moved near patches without collecting or applying tools."
-def nothing(a):a.wait(220);return "Idle."
+def nothing(a):a.wait(SIM_LIMIT);return "Idle."

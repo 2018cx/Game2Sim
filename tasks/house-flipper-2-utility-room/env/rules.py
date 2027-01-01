@@ -1,3 +1,4 @@
+SIM_LIMIT=360
 RULES={"requested_finish","stain0_contact_required"}
 class Game:
     def __init__(self,request="sage",off=()):
@@ -7,7 +8,7 @@ class Game:
         self.events.append({"t":round(self.t,4),"event":name,**kw})
     def tick(self,t):
         self.t=t
-        if t>=220 and not self.ended:
+        if t>=SIM_LIMIT and not self.ended:
             self.ended=self.timed_out=True;self.emit("timeout",clock="added_simulation_limit")
     def discard(self,i):
         if i not in self.trash:self.trash.add(i);self.emit("trash_collected",index=i)

@@ -10,6 +10,16 @@ def run(plan,seed,rules_off=(),recording=None,frame_sink=None):
         notes=getattr(plans,plan)(a)
         if not a.game.timed_out:a.game.emit("trial_end",completed=a.game.completed)
         a.frame(final=True)
+        audit_dir=os.environ.get("GAME2SIM_SPEED_AUDIT_DIR")
+        if audit_dir:
+            condition="lose_rule_off" if plan=="lose" and tuple(rules_off)==("requested_finish",) else (plan+"_other_guard" if rules_off else plan)
+            dst=Path(audit_dir)/f"{condition}-{seed}.json"
+            proof=a.rate_audit()
+            assert proof["solver_ticks_including_settle"]==a.steps+40
+            dst.write_text(json.dumps({**proof,"plan":plan,"seed":seed,"condition":condition,"rules_off":list(rules_off),
+                                      "simulated_seconds":round(a.game.t,4),"completed":a.game.completed,
+                                      "score":a.game.score},indent=2)+"\n")
+
         return {"completed":a.game.completed,"timed_out":a.game.timed_out,"seconds":round(a.game.t,4),"source_score":int(a.game.completed),"benchmark_score":a.game.score,"start":a.start,"events":a.game.events,"notes":notes}
     finally:a.close()
 def serve(seed):
