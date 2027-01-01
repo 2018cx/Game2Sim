@@ -1,4 +1,4 @@
-RULES={"requested_finish"}
+RULES={"requested_finish","stain0_contact_required"}
 class Game:
     def __init__(self,request="sage",off=()):
         if set(off)-RULES:raise ValueError("unknown rule")

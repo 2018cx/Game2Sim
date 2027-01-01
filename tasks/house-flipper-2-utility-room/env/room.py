@@ -8,6 +8,8 @@ from env.rules import Game
 from env.detect import Dwell,Stroke
 HZ=240;DT=1/HZ
 OPEN=.04;CLOSED=.0
+HAND_MAX_MPS=.050
+PANDA_FLAGS=p.URDF_USE_INERTIA_FROM_FILE|p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT
 ARM=range(7);FINGERS=(9,10);EE=11
 REST=(0.,-.4,0.,-2.25,0.,1.95,.785)
 BASE=(0.,-.40,0.)
@@ -45,7 +47,7 @@ class Room:
         target=self.ik(q)
         for j,v in enumerate(target):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=2.1,positionGain=.40,velocityGain=1)
     def jaws(self,q):
-        for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.16,positionGain=.35,velocityGain=1)
+        for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=HAND_MAX_MPS,positionGain=.35,velocityGain=1)
     def store(self,tag,xyz,half,color,mass=.06):
         b=self.solid(xyz,half,color,mass)
         self.call("changeDynamics",b,-1,lateralFriction=1.5,spinningFriction=.03,restitution=0,contactStiffness=8000,contactDamping=80)
@@ -114,7 +116,11 @@ class Room:
         c,v=self.geom((.019,.019,.009),(.13,.65,.32,1))
         self.button=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.083),linkMasses=[.05],linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],linkPositions=[(0,0,0)],linkOrientations=[(0,0,0,1)],linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
         self.call("setJointMotorControl2",self.button,0,p.POSITION_CONTROL,targetPosition=0,force=2.2,maxVelocity=.35,positionGain=.28)
-        self.hand=self.call("loadURDF",str(Path(pybullet_data.getDataPath())/"franka_panda/panda.urdf"),BASE,useFixedBase=True,baseOrientation=p.getQuaternionFromEuler((0,0,math.pi/2)),flags=p.URDF_USE_INERTIA_FROM_FILE)
+        self.hand=self.call("loadURDF",str(Path(pybullet_data.getDataPath())/"franka_panda/panda.urdf"),BASE,useFixedBase=True,baseOrientation=p.getQuaternionFromEuler((0,0,math.pi/2)),flags=PANDA_FLAGS)
+        # The URDF's link7 collision mesh and hand are rigidly joined through
+        # a collisionless frame; their meshes intentionally intersect in every
+        # configuration. All moving nonadjacent mesh pairs remain enabled.
+        self.call("setCollisionFilterPair",self.hand,self.hand,6,8,0)
         self.lower=[];self.upper=[]
         for j in list(ARM)+list(FINGERS):
             info=self.call("getJointInfo",self.hand,j);self.lower.append(info[8]);self.upper.append(info[9])
@@ -125,6 +131,7 @@ class Room:
             self.call("changeDynamics",self.hand,j,lateralFriction=2.0,spinningFriction=.02,contactStiffness=8000,contactDamping=80)
         for _ in range(3):
             for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.hand,j,q)
+        for j in FINGERS:self.call("resetJointState",self.hand,j,OPEN)
         self.arm(START);self.jaws(OPEN)
         self.fixtures(mt)
     def fixtures(self,mt):
@@ -189,6 +196,11 @@ class Room:
             if b==self.bin and a in self.trash.values():supports.add(a)
         held={b for b,j in grip.items() if j==set(FINGERS)}
         return raw,held,supports,button
+    def clear_stain(self,tag):
+        self.game.clear(int(tag[5:]))
+        for bmark in self.stain_marks[tag]:
+            xx,_,zz=self.pos(bmark)
+            self.call("resetBasePositionAndOrientation",bmark,(xx,.306,zz),(0,0,0,1))
     def process(self):
         raw,held,supports,pressed=self.scratch()
         valid=set()
@@ -214,11 +226,17 @@ class Room:
                 for n,cname in bins.items():self.call("changeVisualShape",self.pad_cells[tag][n],-1,rgbaColor=PALETTE[cname])
                 if done:self.game.finish(i,name)
                 else:self.game.paint.pop(i,None)
-            elif done:
-                self.game.clear(int(tag[5:]))
-                for bmark in self.stain_marks[tag]:
-                    xx,_,zz=self.pos(bmark)
-                    self.call("resetBasePositionAndOrientation",bmark,(xx,.306,zz),(0,0,0,1))
+            elif done:self.clear_stain(tag)
+        # A single guarded counterfactual: with stain0 contact not required,
+        # a physically held cloth may still sweep its existing three lateral
+        # bins using the same vertical tolerance, just at a clear standoff.
+        # Unavailable in --serve; every other stain/paint/bin/submit guard stays on.
+        if "stain0_contact_required" in self.game.off and self.tools["cloth"] in held and 0 not in self.game.stains:
+            px,py,pz=self.pos(self.tools["cloth"]);x,z=self.layout["patches"]["stain0"]
+            if abs(px-x)<=.062 and abs(pz-z)<=.039 and .105<=py<=.150:
+                if self.stroke.touch("stain0","cloth",px,x):
+                    self.game.emit("diagnostic_proximity_only_stain",index=0)
+                    self.clear_stain("stain0")
         if self.press.update({"submit"} if pressed else set()):
             # Rubbish remains physically in the receptacle in this adaptation.
             # Removing it before the work order is submitted invalidates that goal.
@@ -245,7 +263,7 @@ class Room:
         self.arm(q);self.step(60)
     def grip(self,closed):
         if self.game.ended:return
-        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.jaws(CLOSED if closed else OPEN);self.step(125)
+        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.jaws(CLOSED if closed else OPEN);self.step(math.ceil((OPEN-CLOSED)/HAND_MAX_MPS*HZ)+28)
     def wait(self,s):
         if self.game.ended:return
         if not math.isfinite(s) or not 0<=s<=220:raise ValueError("wait")

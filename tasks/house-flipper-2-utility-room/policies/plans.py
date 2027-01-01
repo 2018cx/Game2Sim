@@ -36,7 +36,7 @@ def sweep(a,tag,contact=True):
         if contact:a.wait(.12)
     a.move(x+.048,.125,z);a.move(x+.048,.125,HOVER)
 
-def work(a,correct):
+def work(a,correct,air_stain0=False):
     for i,b in a.trash.items():
         for _ in range(2):
             if pickup(a,b):
@@ -49,12 +49,13 @@ def work(a,correct):
             i=int(tag[-1])
             for _ in range(2):
                 if not gripped(a,b) and not pickup(a,b):continue
-                sweep(a,tag)
+                sweep(a,tag,contact=not (air_stain0 and tag=="stain0"))
                 if (tag.startswith("stain") and i in a.game.stains) or (tag.startswith("paint") and a.game.paint.get(i)==name):break
         if gripped(a,b):put(a,*a.layout["tools"][name],.076)
     submit(a);return "Completed physical work sequence; submitted color checked."
 def win(a):return work(a,True)
 def lose(a):return work(a,False)
+def air_swipe(a):return work(a,True,air_stain0=True)
 def shortcut(a):
     for tag in a.layout["patches"]:sweep(a,tag,False)
     submit(a);return "Moved near patches without collecting or applying tools."
