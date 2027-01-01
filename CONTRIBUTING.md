@@ -38,7 +38,6 @@ We tell you whether the part fits, and label the issue `claimed`. You can go on 
 - **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
 - Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem.
 - If another team is faster, turn yours into another part of the game or into a level that is hard in a new way. It then counts as a task of your own.
-- **One person can claim two parts at a time**, which means two open proposals. A third one is closed automatically. Once one of the two is accepted or withdrawn, you can propose the next. Proposals that are older than this rule stay open.
 - If you stop, say so in the issue.
 - Anybody may build a [starter idea](STARTER_IDEAS.md) for practice, without a proposal. To get it merged, propose it like any other part.
 
