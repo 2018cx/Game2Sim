@@ -9,9 +9,11 @@ except ImportError:
     raise unittest.SkipTest("needs numpy and scipy")
 
 import env as _  # noqa: F401  it tells Python where haul is
-from haul.house import ROOM
+from haul.furniture import Piece
+from haul.house import ROOM, Placed
 from haul.places import house_of
 from haul.scan import faults, numbers
+from haul.shapes import Box
 
 
 def moved(thing, at):
@@ -36,6 +38,13 @@ class Faults(unittest.TestCase):
         self.house.valuables[0] = moved(first, (500.0, 500.0, 0.0))
         self.assertIn(f"no place to stand in front of the {first.kind.name}", faults(self.house))
 
+    def test_a_thing_in_a_room_that_is_full_of_furniture(self):
+        first = self.house.valuables[0]
+        room = self.house.rooms[self.house.room_at(first.at)]
+        block = Piece("block", [], [Box((ROOM / 2, ROOM / 2, 1.0), (0.0, 0.0, 1.0))], ROOM, ROOM)
+        room.pieces.append(Placed(block, tuple(room.middle), 0.0))
+        self.assertIn(f"no place to stand in front of the {first.kind.name}", faults(self.house))
+
     def test_two_things_in_one_place(self):
         first, second = self.house.valuables[:2]
         self.house.valuables[1] = moved(second, first.at)
@@ -55,9 +64,9 @@ class Faults(unittest.TestCase):
 
 class Numbers(unittest.TestCase):
     def test_they_are_those_of_the_first_house(self):
-        house, told = house_of(0), numbers(house_of(0))
-        self.assertEqual((told["rooms"], told["things"]), (len(house.rooms), len(house.valuables)))
-        self.assertEqual(told["dollars_for_each_dock"], house.quota)
+        told = numbers(house_of(0))
+        found = told["rooms"], told["things"], told["dollars"], told["dollars_for_each_dock"]
+        self.assertEqual(found, (12, 27, 40800, 8605))
 
 
 if __name__ == "__main__":
