@@ -42,3 +42,16 @@ class Reset(unittest.TestCase):
         events=[e["event"] for e in result["events"]]
         self.assertIn("grip_contact",events)
         self.assertNotIn("shelf_stocked",events)
+
+    @unittest.skipUnless(importlib.util.find_spec("mujoco"),"the upstream static job has no simulator")
+    def test_motor_force_is_clipped_even_at_stall(self):
+        from env.market import Market
+        sim=Market(2)
+        try:
+            self.assertTrue(all(sim.model.actuator_forcelimited))
+            self.assertEqual(sim.model.actuator_forcerange[:,1].tolist(),[280,280,60,60,65,22,22])
+            sim.data.ctrl[0]=1.02
+            sim.mj.mj_forward(sim.model,sim.data)
+            self.assertAlmostEqual(float(sim.data.actuator_force[0]),280.0,places=6)
+        finally:
+            sim.close()

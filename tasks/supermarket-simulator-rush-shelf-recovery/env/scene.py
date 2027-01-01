@@ -162,10 +162,12 @@ def world(seed):
         wheel=box(f"wheel_visual_{j}",(x,y,.077),(.057,.058,.077),(.11,.14,.16,1),visual)
         body[-1]=body[-1].replace('<geom name="mast"',wheel+'<geom name="mast"',1)
     acts=[]
-    for name,gain,rng in [("base_x",3200,(-1.02,1.02)),("base_y",3200,(-2.34,2)),
-                           ("arm_x",1200,(-.81,.81)),("arm_y",1200,(-.64,.64)),
-                           ("lift",2900,(.75,1.31)),("finger_l",550,(0,.08)),("finger_r",550,(0,.08))]:
-        acts.append(f'<position name="{name}_cmd" joint="{name}" kp="{gain}" ctrlrange="{numbers(rng)}"/>')
+    # Force limits are per linear actuator (newtons); the idealized base is not a traction model.
+    for name,gain,rng,force in [("base_x",3200,(-1.02,1.02),280),("base_y",3200,(-2.34,2),280),
+                                 ("arm_x",1200,(-.81,.81),60),("arm_y",1200,(-.64,.64),60),
+                                 ("lift",2900,(.75,1.31),65),("finger_l",550,(0,.08),22),("finger_r",550,(0,.08),22)]:
+        acts.append(f'<position name="{name}_cmd" joint="{name}" kp="{gain}" ctrlrange="{numbers(rng)}" '
+                    f'forcelimited="true" forcerange="{-force} {force}"/>')
     content=''.join(body)
     return f'''<mujoco model="Rush Shelf Recovery">
       <compiler angle="radian"/><option timestep=".004" integrator="implicitfast" gravity="0 0 -9.81"/>
