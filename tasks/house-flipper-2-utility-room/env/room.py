@@ -2,11 +2,16 @@
 import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
+import pybullet_data
 from env.layout import *
 from env.rules import Game
 from env.detect import Dwell,Stroke
 HZ=240;DT=1/HZ
-OPEN=.065;CLOSED=-.014
+OPEN=.04;CLOSED=.0
+ARM=range(7);FINGERS=(9,10);EE=11
+REST=(0.,-.5,0.,-2.2,0.,1.7,.785398)
+BASE=(0.,-.40,0.)
+ORIENT=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
 SAGE=(.37,.58,.43,1);OCHRE=(.82,.60,.29,1);CLOTH=(.28,.65,.77,1);WALL=(.83,.80,.72,1);FLOOR=(.48,.41,.35,1);DARK=(.15,.20,.22,1)
 PALETTE={"sage":SAGE,"ochre":OCHRE,"cloth":CLOTH}
 class Room:
@@ -30,11 +35,15 @@ class Room:
         c,v=self.geom(half,color)
         return self.call("createMultiBody",mass,c if collide else -1,v,xyz)
     def pos(self,b):return self.call("getBasePositionAndOrientation",b)[0]
-    def joints(self):return [s[0] for s in self.call("getJointStates",self.hand,range(5))]
+    def joints(self):return [s[0] for s in self.call("getJointStates",self.hand,list(ARM)+list(FINGERS))]
+    def tcp(self):return self.call("getLinkState",self.hand,EE,computeForwardKinematics=True)[4]
+    def ik(self,q):
+        return self.call("calculateInverseKinematics",self.hand,EE,q,ORIENT,maxNumIterations=120,residualThreshold=1e-5)[:7]
     def arm(self,q):
-        for j,v in enumerate(q):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=180,maxVelocity=1.45 if j<2 else .75,positionGain=.25)
+        target=self.ik(q)
+        for j,v in enumerate(target):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=2.0,positionGain=.3,velocityGain=1)
     def jaws(self,q):
-        for j in (3,4):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=15,maxVelocity=.3,positionGain=.35)
+        for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.2,positionGain=.45,velocityGain=1)
     def store(self,tag,xyz,half,color,mass=.06):
         b=self.solid(xyz,half,color,mass)
         self.call("changeDynamics",b,-1,lateralFriction=1.65,spinningFriction=.03,restitution=0,contactStiffness=8000,contactDamping=80)
@@ -48,24 +57,29 @@ class Room:
         tile=self.call("loadTexture",str(mt/"tile.png"));plaster=self.call("loadTexture",str(mt/"plaster.png"))
         self.call("changeVisualShape",self.floor,-1,rgbaColor=(1,1,1,1),textureUniqueId=tile)
         # Plaster back wall (front face y=.35), baseboard, two side walls and timber ceiling beam.
-        back=self.solid((0,.382,.285),(.75,.032,.285),WALL)
+        back=self.solid((0,.307,.285),(.62,.032,.285),WALL)
         self.call("changeVisualShape",back,-1,rgbaColor=(1,1,1,1),textureUniqueId=plaster)
-        self.solid((0,.342,.025),(.74,.009,.025),(.68,.65,.57,1))
-        self.solid((-.755,.06,.29),(.015,.42,.29),(.74,.77,.74,1))
-        self.solid((.755,.06,.29),(.015,.42,.29),(.74,.77,.74,1))
-        self.solid((0,.45,.58),(.75,.03,.035),(.37,.30,.24,1),collide=False)
+        self.solid((0,.267,.025),(.62,.009,.025),(.68,.65,.57,1))
+        self.solid((-.635,.02,.29),(.015,.42,.29),(.74,.77,.74,1))
+        self.solid((.635,.02,.29),(.015,.42,.29),(.74,.77,.74,1))
+        self.solid((0,.375,.58),(.62,.03,.035),(.37,.30,.24,1),collide=False)
+        # Upper plaster and rectangular door frame around the utility alcove.
+        for x in (-.60,.60):
+            self.solid((x,.262,.34),(.014,.015,.33),(.90,.89,.84,1),collide=False)
+        self.solid((0,.255,.565),(.60,.016,.025),(.87,.85,.79,1),collide=False)
+        self.solid((0,-.485,-.047),(.75,.017,.023),(.25,.23,.21,1),collide=False)
         # Floor tile seams, tile baseboard, utility sink/cabinet and window trim are original decorative geometry.
-        for ix in range(-7,8):self.solid((ix*.10,0,.0005),(.001,.48,.0005),(.27,.25,.24,1),collide=False)
-        for iy in range(-4,5):self.solid((0,iy*.10,.0005),(.75,.001,.0005),(.27,.25,.24,1),collide=False)
+        for ix in range(-7,8):self.solid((ix*.10,0,.0005),(.0006,.48,.0005),(.53,.49,.42,1),collide=False)
+        for iy in range(-4,5):self.solid((0,iy*.10,.0005),(.75,.0006,.0005),(.53,.49,.42,1),collide=False)
         # Overhead utility shelving and folded laundry, visually distinct from work items.
-        self.solid((.0,.29,.51),(.27,.06,.009),(.51,.39,.26,1),collide=False)
-        for x in (-.24,.24):self.solid((x,.327,.48),(.01,.02,.035),(.36,.31,.24,1),collide=False)
+        self.solid((.0,.218,.51),(.27,.06,.009),(.51,.39,.26,1),collide=False)
+        for x in (-.24,.24):self.solid((x,.252,.48),(.01,.02,.035),(.36,.31,.24,1),collide=False)
         for j in range(3):
-            self.solid((-.12,.30,.525+j*.014),(.045,.035,.007),(.77,.78,.72,1),collide=False)
+            self.solid((-.12,.218,.525+j*.014),(.045,.035,.007),(.77,.78,.72,1),collide=False)
         for x,col in [(0.08,(.64,.75,.79,1)),(.15,(.82,.74,.45,1))]:
-            self.solid((x,.30,.55),(.018,.019,.03),col,collide=False)
-            self.solid((x,.30,.584),(.013,.013,.005),(.28,.30,.30,1),collide=False)
-        for x in (-.62,.60):
+            self.solid((x,.218,.55),(.018,.019,.03),col,collide=False)
+            self.solid((x,.218,.584),(.013,.013,.005),(.28,.30,.30,1),collide=False)
+        for x in (-.565,.565):
             self.solid((x,.19,.085),(.065,.09,.085),(.47,.55,.55,1),collide=False)
             self.solid((x,.19,.178),(.08,.10,.01),(.81,.81,.77,1),collide=False)
             self.solid((x,.093,.103),(.050,.002,.060),(.30,.39,.39,1),collide=False)
@@ -76,18 +90,18 @@ class Room:
             self.solid((x,.22,.236),(.009,.009,.012),(.71,.73,.70,1),collide=False)
             self.solid((x-.025,.31,.254),(.019,.014,.020),(.50,.65,.70,1),collide=False)
             self.solid((x-.025,.31,.278),(.010,.010,.004),(.25,.31,.34,1),collide=False)
-            self.solid((x,.340,.47),(.10,.008,.075),(.28,.32,.34,1),collide=False)
-            self.solid((x,.331,.47),(.084,.003,.06),(.63,.78,.83,1),collide=False)
-            self.solid((x,.327,.47),(.004,.004,.06),(.82,.8,.72,1),collide=False)
+            self.solid((x,.265,.47),(.058,.008,.075),(.28,.32,.34,1),collide=False)
+            self.solid((x,.256,.47),(.048,.003,.06),(.63,.78,.83,1),collide=False)
+            self.solid((x,.252,.47),(.004,.004,.06),(.82,.8,.72,1),collide=False)
         for tag,(x,z) in self.layout["patches"].items():
             # Seven real contact surfaces. Each patch is divided visually into three strips.
-            b=self.solid((x,.343,z),(.065,.007,.050),WALL)
+            b=self.solid((x,.268,z),(.055,.007,.050),WALL)
             self.patches[b]=(tag,x,z)
             self.call("changeDynamics",b,-1,lateralFriction=.08,contactStiffness=2600,contactDamping=35)
             self.pad_cells[tag]=[]
             for strip in (-1,0,1):
                 col=(.79,.75,.66,1) if tag.startswith("stain") else (.65,.66,.61,1)
-                v=self.solid((x+strip*.035,.3354,z),(.0175,.0006,.044),col,collide=False)
+                v=self.solid((x+strip*.035,.2604,z),(.0175,.0006,.044),col,collide=False)
                 self.pad_cells[tag].append(v)
             # Irregular marks laid on the surface, with no collision body.
             if tag.startswith("stain"):
@@ -96,30 +110,30 @@ class Room:
                 for j in range(22):
                     dx=r.uniform(-.042,.042);dz=r.uniform(-.035,.035)
                     dark=(.36+r.random()*.14,.24+r.random()*.10,.13+r.random()*.10,1)
-                    v=self.solid((x+dx,.334,z+dz),(r.uniform(.003,.012),.0005,r.uniform(.003,.011)),dark,collide=False)
+                    v=self.solid((x+dx,.259,z+dz),(r.uniform(.003,.012),.0005,r.uniform(.003,.011)),dark,collide=False)
                     self.pad_cells[tag].append(v)
         for i,(x,y) in enumerate(self.layout["trash"]):
             self.trash[i]=self.store("trash"+str(i),(x,y,.025),(.030,.022,.023),[(.66,.25,.19,1),(.34,.49,.66,1),(.78,.68,.45,1)][i])
             # Decorative stripe on actual asset isn't a separate collision body.
         for name,(x,y) in self.layout["tools"].items():
-            self.tools[name]=self.store(name,(x,y,.025),(.030,.044,.023),PALETTE[name])
+            self.tools[name]=self.store(name,(x,y,.025),(.030,.066,.023),PALETTE[name])
             self.solid((x,y,-.0005),(.052,.062,.001),(.22,.25,.28,1),collide=False)
         # Receptacle has three deliberately separated pockets and a real bottom.
-        self.bin=self.solid((.55,-.14,.019),(.075,.235,.019),(.24,.34,.35,1))
-        for y in (-.375,.095):self.solid((.55,y,.055),(.075,.009,.04),(.23,.32,.33,1))
-        for x in (.477,.623):self.solid((x,-.14,.055),(.008,.226,.04),(.23,.32,.33,1))
+        self.bin=self.solid((.41,-.02,.019),(.060,.190,.019),(.24,.34,.35,1))
+        for y in (-.21,.17):self.solid((.41,y,.055),(.060,.009,.04),(.23,.32,.33,1))
+        for x in (.35,.47):self.solid((x,-.02,.055),(.008,.181,.04),(.23,.32,.33,1))
         x,y=self.layout["submit"]
         self.solid((x,y,.027),(.04,.04,.027),DARK)
         c,v=self.geom((.019,.019,.009),(.13,.65,.32,1))
         self.button=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.083),linkMasses=[.05],linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],linkPositions=[(0,0,0)],linkOrientations=[(0,0,0,1)],linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
         self.call("setJointMotorControl2",self.button,0,p.POSITION_CONTROL,targetPosition=0,force=2.2,maxVelocity=.35,positionGain=.28)
-        c,v=self.geom((.06,.035,.018),(.72,.74,.75,1),(0,0,.075))
-        jc,jv=self.geom((.008,.024,.017),(.15,.43,.49,1))
-        _,bv=self.geom((.012,.42,.012),(.41,.44,.47,1),(0,0,.59))
-        _,cv=self.geom((.032,.025,.018),(.65,.68,.71,1),(0,0,.57))
-        self.hand=self.call("createMultiBody",baseMass=0,linkMasses=[2,1.7,1.2,.12,.12],linkCollisionShapeIndices=[-1,-1,c,jc,jc],linkVisualShapeIndices=[bv,cv,v,jv,jv],linkPositions=[(0,0,0)]*3+[(-.044,0,0),(.044,0,0)],linkOrientations=[(0,0,0,1)]*5,linkInertialFramePositions=[(0,0,0)]*5,linkInertialFrameOrientations=[(0,0,0,1)]*5,linkParentIndices=[0,1,2,3,3],linkJointTypes=[p.JOINT_PRISMATIC]*5,linkJointAxis=[(1,0,0),(0,1,0),(0,0,1),(-1,0,0),(1,0,0)])
-        for j,q in enumerate((*START,OPEN,OPEN)):self.call("resetJointState",self.hand,j,q)
-        for j in (3,4):self.call("changeDynamics",self.hand,j,lateralFriction=2.2,spinningFriction=.04,contactStiffness=8000,contactDamping=80)
+        self.hand=self.call("loadURDF",str(Path(pybullet_data.getDataPath())/"franka_panda/panda.urdf"),BASE,useFixedBase=True)
+        for j,q in enumerate(REST):self.call("resetJointState",self.hand,j,q)
+        target=self.ik(START)
+        for j,q in enumerate(target):self.call("resetJointState",self.hand,j,q)
+        for j in FINGERS:
+            self.call("resetJointState",self.hand,j,OPEN)
+            self.call("changeDynamics",self.hand,j,lateralFriction=2.2,spinningFriction=.04,contactStiffness=8000,contactDamping=80)
         self.arm(START);self.jaws(OPEN)
     def scratch(self):
         raw=self.call("getContactPoints");grip={};supports=set();button=False
@@ -127,19 +141,19 @@ class Room:
             a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9]
             if n<=.035:continue
             if b==self.hand:a,b,ja,jb=b,a,jb,ja
-            if a==self.hand and ja in (3,4):
+            if a==self.hand and ja in FINGERS:
                 if b in self.parts:grip.setdefault(b,set()).add(ja)
                 if b==self.button and jb==0 and self.call("getJointState",b,0)[0]<-.007:button=True
             if a==self.bin:a,b=b,a
             if b==self.bin and a in self.trash.values():supports.add(a)
-        held={b for b,j in grip.items() if j=={3,4}}
+        held={b for b,j in grip.items() if j==set(FINGERS)}
         return raw,held,supports,button
     def process(self):
         raw,held,supports,pressed=self.scratch()
         valid=set()
         for i,b in self.trash.items():
             x,y,z=self.pos(b)
-            if b in supports and b not in held and .48<x<.62 and -.36<y<.08 and .04<z<.08 and math.sqrt(sum(v*v for v in self.call("getBaseVelocity",b)[0]))<.05:
+            if b in supports and b not in held and .35<x<.47 and -.21<y<.17 and .04<z<.08 and math.sqrt(sum(v*v for v in self.call("getBaseVelocity",b)[0]))<.05:
                 valid.add(i)
         for i in self.stable.update(valid):self.game.discard(i)
         for c in raw:
@@ -179,10 +193,15 @@ class Room:
     def move(self,x,y,z):
         if self.game.ended:return
         q=[float(v) for v in (x,y,z)]
-        if not all(math.isfinite(v) for v in q) or not(abs(q[0])<=.71 and -.45<=q[1]<=.33 and .022<=q[2]<=.52):raise ValueError("outside workspace")
+        if not all(math.isfinite(v) for v in q) or not(abs(q[0])<=.52 and -.20<=q[1]<=.23 and .022<=q[2]<=.52):raise ValueError("outside workspace")
         self.action={"tool":"move","target_m":q};self.game.emit("command",**self.action)
-        d=max(abs(a-b)/(1.3 if j<2 else .65) for j,(a,b) in enumerate(zip(self.joints(),q)))
-        self.arm(q);self.step(round((d+.22)*HZ))
+        d=max(abs(a-b)/(1.3 if j<2 else .65) for j,(a,b) in enumerate(zip(self.tcp(),q)))
+        # Interpolate targets in Cartesian space, then drive joint motors;
+        # unlike kinematic teleportation, links and fingers contact real bodies.
+        start=self.tcp();n=max(2,int(d*25)+1)
+        for i in range(1,n+1):
+            self.arm(tuple(a+(b-a)*i/n for a,b in zip(start,q)));self.step(12)
+        self.arm(q);self.step(55)
     def grip(self,closed):
         if self.game.ended:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.jaws(CLOSED if closed else OPEN);self.step(125)
@@ -192,9 +211,15 @@ class Room:
         self.action={"tool":"wait","seconds":s};self.game.emit("command",**self.action);self.step(round(s*HZ))
     def camera(self,kind):
         if kind=="wrist":
-            x,y,z=self.joints()[:3];return (x+.14,y-.18,z+.14),(x,y+.13,max(.035,z-.035)),66,(0,0,1)
-        if kind=="overview":return (0,-.94,1.48),(0,.05,.22),49,(0,0,1)
-        return (.92,-.85,.93),(0,.04,.20),53,(0,0,1)
+            # Rigid camera mounting relative to the articulated gripper.
+            pose=self.call("getLinkState",self.hand,EE,computeForwardKinematics=True)
+            a,q=pose[4],pose[5]
+            eye=p.multiplyTransforms(a,q,(-.105,.045,-.115),(0,0,0,1))[0]
+            target=p.multiplyTransforms(a,q,(.055,0,.018),(0,0,0,1))[0]
+            up=p.rotateVector(q,(0,0,-1))
+            return eye,target,63,up
+        if kind=="overview":return (.90,-1.13,1.30),(0,-.03,.25),48,(0,0,1)
+        return (-.88,-.95,1.10),(0,-.06,.24),53,(0,0,1)
     def rgb(self,w,h,view="overview",shadow=1):
         eye,target,fov,up=self.camera(view);v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.02,5)
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-2,4),lightAmbientCoeff=.67,lightDiffuseCoeff=.68,flags=p.ER_NO_SEGMENTATION_MASK);return rgba.tobytes()
@@ -203,12 +228,12 @@ class Room:
         images={}
         for view in ("overview","wrist"):
             f=io.BytesIO();Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(f,"JPEG",quality=85);images[view]=base64.b64encode(f.getvalue()).decode()
-        return {"images_jpeg_base64":images,"gantry_xyz_m":[round(x,3) for x in self.joints()[:3]],"work_order":{"finish":self.game.request,"trash_remaining":3-len(self.game.trash),"stains_remaining":3-len(self.game.stains),"paint_matching":sum(c==self.game.request for c in self.game.paint.values())},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
+        return {"images_jpeg_base64":images,"panda_tcp_xyz_m":[round(x,3) for x in self.tcp()],"panda_joint_rad":self.joints()[:7],"work_order":{"finish":self.game.request,"trash_remaining":3-len(self.game.trash),"stains_remaining":3-len(self.game.stains),"paint_matching":sum(c==self.game.request for c in self.game.paint.values())},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
-        def name(b):return "gantry" if b==self.hand else self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0])
-        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,range(5)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.hand or c[2]==self.hand],"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
+        def name(b):return "panda" if b==self.hand else self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0])
+        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,list(ARM)+list(FINGERS)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.hand or c[2]==self.hand],"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
         self.last_event=len(self.game.events)
         if self.record:self.record.write(json.dumps(state,separators=(",",":"))+"\n")
         if self.sink and (final or self.steps%60==0):self.sink(self,state)

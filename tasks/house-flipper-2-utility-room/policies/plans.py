@@ -4,13 +4,15 @@ def pickup(a,b):
 def put(a,x,y,z):
     a.move(x,y,HOVER);a.move(x,y,z);a.grip(False);a.wait(.1);a.move(x,y,HOVER)
 def submit(a):
-    x,y=a.layout["submit"];a.move(x+.028,y,HOVER);a.grip(True);a.move(x+.028,y,.093);a.wait(.28)
+    x,y=a.layout["submit"];a.move(x,y,HOVER);a.grip(True)
+    for z in (.12,.10,.095,.091,.089):
+        a.move(x,y,z);a.wait(.15)
 def sweep(a,tag,contact=True):
     x,z=a.layout["patches"][tag]
-    a.move(x-.045,.20,HOVER);a.move(x-.045,.20,z)
-    a.move(x-.045,.294 if contact else .20,z)
-    for dx in (-.035,0,.035,.045):a.move(x+dx,.294 if contact else .20,z)
-    a.move(x+.045,.20,z);a.move(x+.045,.20,HOVER)
+    a.move(x-.045,.125,HOVER);a.move(x-.045,.125,z)
+    a.move(x-.045,.195 if contact else .125,z)
+    for dx in (-.035,0,.035,.045):a.move(x+dx,.195 if contact else .125,z)
+    a.move(x+.045,.125,z);a.move(x+.045,.125,HOVER)
 def work(a,correct):
     for i,b in a.trash.items():
         pickup(a,b);x,y=a.layout["slots"][i];put(a,x,y,.063)
