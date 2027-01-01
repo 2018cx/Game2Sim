@@ -12,6 +12,17 @@ class LayoutTest(unittest.TestCase):
 
 @unittest.skipUnless(importlib.util.find_spec("pybullet"),"install the simulator for physics tests")
 class PhysicalTest(unittest.TestCase):
+    def assert_only_native_hand_sync(self,a):
+        import pybullet as p
+        from env.panda import FINGERS
+        self.assertEqual(a.call("getNumConstraints"),1)
+        constraint=a.call("getConstraintInfo",a.call("getConstraintUniqueId",0))
+        parent,parent_link,child,child_link,kind=constraint[:5]
+        self.assertEqual((parent,child,kind),(a.tool,a.tool,p.JOINT_GEAR))
+        self.assertEqual({parent_link,child_link},set(FINGERS))
+        self.assertNotIn(parent,a.items)
+        self.assertNotIn(child,a.items)
+
     def test_idle_stable_and_same_seed_same_start(self):
         from env.factory import Factory
         a,b=Factory(41),Factory(41)
@@ -56,7 +67,7 @@ class PhysicalTest(unittest.TestCase):
             a.grip(True)
             a.move(x,y,HOVER)
             self.assertGreater(a.pos(b)[2],.19)
-            self.assertEqual(a.call("getNumConstraints"),0)
+            self.assert_only_native_hand_sync(a)
             a.grip(False)
             a.wait(.75)
             self.assertLess(a.pos(b)[2],.079)
@@ -98,5 +109,5 @@ class PhysicalTest(unittest.TestCase):
             a.move(x,y,HOVER)
             q1=[q[0] for q in a.robot.joints()]
             self.assertGreater(sum(abs(x-y) for x,y in zip(q0[:7],q1[:7])),.2)
-            self.assertEqual(a.call("getNumConstraints"),0)
+            self.assert_only_native_hand_sync(a)
         finally:a.close()
