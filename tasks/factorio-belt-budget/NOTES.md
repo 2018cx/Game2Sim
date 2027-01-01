@@ -7,3 +7,5 @@
 - No project-maintainer input or independent official review had been received during the local build.
 
 - Finished scene: original industrial floor, rails, gantry, sheet-metal machine housings, station faceplates and embedded stencil labels. The scene uses one directional TinyRenderer light with shadows. Standardized material carrier sides are the fixed grip fixture; ore, plate stacks, gears and belts are visibly distinct. No game art or commercial texture. Non-interactive surrounding hardware is outside the motion range.
+
+- Scope remained one production-cell recipe slice. Added original seeded concrete/steel maps, visible shop-lamp geometry and directional shadows. Separate selector actuation was added to avoid counting pickup phases or travel as the only distinct third task action.
