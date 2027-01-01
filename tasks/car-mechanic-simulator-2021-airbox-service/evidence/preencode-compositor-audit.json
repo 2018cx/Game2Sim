@@ -1,83 +1,89 @@
 {
-  "basis": "actual finalized recorded simulation states restored in native Workshop with exact camera transform; exact public API JPEG verified at before/grasp ticks",
-  "win": [
-    {
-      "t": 16.15,
-      "held": [],
-      "native_jpeg_sha256": "e493488b234d635b5d0d28de46f8944b17e37041bfb551de6a2b5b81307b8143",
-      "native_RGB_sha256": "41fb861890c0b856c715d90a6bb1f9734c6e523b02987587ddb03b4d630724db",
-      "canvas_sha256": "1ab5863042cf913edfc47545463e28da4d6bb1edb42a072e7a4a5372934dba0f",
-      "canvas_size": [
-        291,
-        166
-      ],
-      "native_contained_size": [
-        266,
-        166
-      ],
-      "exact_canvas_pixel_equality": true,
-      "stretched_rejected": true,
-      "swapped_actual_tick_rejected": true
-    },
-    {
-      "t": 16.6,
-      "held": [
-        "lid"
-      ],
-      "native_jpeg_sha256": "c7210a36a25de149120870c5ded750b5ad81420fa3918b4c98c4c52ec3462f80",
-      "native_RGB_sha256": "4dc1618d212d851c9c6e87dea23985551c1d45e0db47cdb13aa67aba50f99c3b",
-      "canvas_sha256": "d05affd224bf80e159ba87feedf5ac0050b7f80dd9823398a47030ec177f650b",
-      "canvas_size": [
-        291,
-        166
-      ],
-      "native_contained_size": [
-        266,
-        166
-      ],
-      "exact_canvas_pixel_equality": true,
-      "stretched_rejected": true,
-      "swapped_actual_tick_rejected": true
-    }
-  ],
-  "lose": [
-    {
-      "t": 16.15,
-      "held": [],
-      "native_jpeg_sha256": "e493488b234d635b5d0d28de46f8944b17e37041bfb551de6a2b5b81307b8143",
-      "native_RGB_sha256": "41fb861890c0b856c715d90a6bb1f9734c6e523b02987587ddb03b4d630724db",
-      "canvas_sha256": "1ab5863042cf913edfc47545463e28da4d6bb1edb42a072e7a4a5372934dba0f",
-      "canvas_size": [
-        291,
-        166
-      ],
-      "native_contained_size": [
-        266,
-        166
-      ],
-      "exact_canvas_pixel_equality": true,
-      "stretched_rejected": true,
-      "swapped_actual_tick_rejected": true
-    },
-    {
-      "t": 16.6,
-      "held": [
-        "lid"
-      ],
-      "native_jpeg_sha256": "c7210a36a25de149120870c5ded750b5ad81420fa3918b4c98c4c52ec3462f80",
-      "native_RGB_sha256": "4dc1618d212d851c9c6e87dea23985551c1d45e0db47cdb13aa67aba50f99c3b",
-      "canvas_sha256": "d05affd224bf80e159ba87feedf5ac0050b7f80dd9823398a47030ec177f650b",
-      "canvas_size": [
-        291,
-        166
-      ],
-      "native_contained_size": [
-        266,
-        166
-      ],
-      "exact_canvas_pixel_equality": true,
-      "stretched_rejected": true,
-      "swapped_actual_tick_rejected": true
-    }
-  ]
+  "basis": "native actual record-state restoration, direct public API bytes at anchors independently compared to live physics",
+  "actual_live_anchor_hashes": {
+    "26.35": "4968813226abdc5043b64238ee42cd4b54d0154344aaf386de3760ac5abdbaec",
+    "26.8": "87e8909ee86b9aa4cc9b29f38a2c55f4fc8b78f0dedb3c6ef53572432597dc88"
+  },
+  "recorded_movie_pregrasp_grasp": {
+    "win": [
+      {
+        "t": 26.35,
+        "held": [],
+        "native_jpeg_sha256": "4968813226abdc5043b64238ee42cd4b54d0154344aaf386de3760ac5abdbaec",
+        "native_RGB_sha256": "89ce17f75f1713f2f09f80978bc1daa70d5c1eb78bc19c5bcdd7c095458f887b",
+        "canvas_sha256": "b5ebfee7b10b1866db2309665bcfb28a9cec80b0d70a64371b31d724a9bab126",
+        "canvas_size": [
+          291,
+          166
+        ],
+        "native_contained_size": [
+          266,
+          166
+        ],
+        "exact_canvas_pixel_equality": true,
+        "stretched_rejected": true,
+        "swapped_actual_tick_rejected": true
+      },
+      {
+        "t": 26.8,
+        "held": [
+          "lid"
+        ],
+        "native_jpeg_sha256": "87e8909ee86b9aa4cc9b29f38a2c55f4fc8b78f0dedb3c6ef53572432597dc88",
+        "native_RGB_sha256": "57850bcb43b78fde4adb159f95092e09cfbdcb5f1be0624127c4719060e48f4d",
+        "canvas_sha256": "8f71dccb32dc8171653853ea5c8c49ae263ce8646f6bee08662919ab7b3ab1c4",
+        "canvas_size": [
+          291,
+          166
+        ],
+        "native_contained_size": [
+          266,
+          166
+        ],
+        "exact_canvas_pixel_equality": true,
+        "stretched_rejected": true,
+        "swapped_actual_tick_rejected": true
+      }
+    ],
+    "lose": [
+      {
+        "t": 26.35,
+        "held": [],
+        "native_jpeg_sha256": "4968813226abdc5043b64238ee42cd4b54d0154344aaf386de3760ac5abdbaec",
+        "native_RGB_sha256": "89ce17f75f1713f2f09f80978bc1daa70d5c1eb78bc19c5bcdd7c095458f887b",
+        "canvas_sha256": "b5ebfee7b10b1866db2309665bcfb28a9cec80b0d70a64371b31d724a9bab126",
+        "canvas_size": [
+          291,
+          166
+        ],
+        "native_contained_size": [
+          266,
+          166
+        ],
+        "exact_canvas_pixel_equality": true,
+        "stretched_rejected": true,
+        "swapped_actual_tick_rejected": true
+      },
+      {
+        "t": 26.8,
+        "held": [
+          "lid"
+        ],
+        "native_jpeg_sha256": "87e8909ee86b9aa4cc9b29f38a2c55f4fc8b78f0dedb3c6ef53572432597dc88",
+        "native_RGB_sha256": "57850bcb43b78fde4adb159f95092e09cfbdcb5f1be0624127c4719060e48f4d",
+        "canvas_sha256": "8f71dccb32dc8171653853ea5c8c49ae263ce8646f6bee08662919ab7b3ab1c4",
+        "canvas_size": [
+          291,
+          166
+        ],
+        "native_contained_size": [
+          266,
+          166
+        ],
+        "exact_canvas_pixel_equality": true,
+        "stretched_rejected": true,
+        "swapped_actual_tick_rejected": true
+      }
+    ]
+  }
 }

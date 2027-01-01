@@ -1,20 +1,40 @@
 {
-  "final_runtime": "96c060ce252bda5da537b977bc159ed163808369",
-  "basis": "deterministic generator repair only altered seed104; complete exact v3 seed81 rerun records compared",
+  "runtime": "bfd4236a38fa3d33b372be15c5d71c0b29eb6577",
   "movies": {
     "win": {
-      "superseded_record_sha256": "69f93cc4ed568aebbe7c5ee2e69319b6c06b14334987262dc1ab869deb36e4b9",
-      "final_record_sha256": "cb0606666335dbb7399fe9359c1a71af311b7ede9d2d65f6a615efdcf90e936c",
-      "raw_bytes": 8427365,
-      "raw_sha256": "1d016d440516e2584d07983346bbba4f5ac3b9956ec693b4d75ae846fb585b27",
-      "raw_state_byte_equality": true
+      "record_sha256": "e43a9eabc618e2c9670869bc60201f899f165b9522de72e190a1150908ac2482",
+      "raw_state_sha256": "1026674d9c27d5564ec72adfcac274365b7a5981d5345dc2d4c304960d10531d",
+      "raw_frames": 2229,
+      "native_video_sha256": "d2d5ffea9c98b00b1bdd4e4efda49a8e47690310d9bee47ffcfe5803a28a9d9b",
+      "actual_rendered_record_states": 81,
+      "native_cache_counts": {
+        "native": 32,
+        "identical_record_cache": 49
+      },
+      "all_events_equal_official": true,
+      "sim_seconds": 111.0167,
+      "output_duration": 112.5,
+      "source_score": 1,
+      "benchmark_score": 100.0,
+      "complete_interval_accounting": true
     },
     "lose": {
-      "superseded_record_sha256": "4983439bfa1ff77bd1948ed8ed8fa8dc6acb86c033cb73559f5f45c21157a318",
-      "final_record_sha256": "d50a3acd77c379dd39907ac5207c5324ac10f47c957e168acf4934c98f2ec91d",
-      "raw_bytes": 8633970,
-      "raw_sha256": "2e39a2d130e34df5eb57a90ec70a86a1744dd9f6e58942f9dc23a2058ae5895d",
-      "raw_state_byte_equality": true
+      "record_sha256": "4393248518b6c3316b350d79a34c9fd6b2280dd8483af3d845ebd2d1fec0d2ad",
+      "raw_state_sha256": "66c03d8ad9d9f3f2298a9235b88d650da1047da95a40899a6a07a723b3eb8dc3",
+      "raw_frames": 2322,
+      "native_video_sha256": "15eb586e8efcf088238f839a7aca343affb6ff0447812a4d4d10e10d9364df85",
+      "actual_rendered_record_states": 85,
+      "native_cache_counts": {
+        "native": 32,
+        "identical_record_cache": 53
+      },
+      "all_events_equal_official": true,
+      "sim_seconds": 115.6,
+      "output_duration": 117.08333333333333,
+      "source_score": 0,
+      "benchmark_score": 88.88888888888889,
+      "complete_interval_accounting": true
     }
-  }
+  },
+  "native_renderer_reads_exact_current_official_recordings": true
 }

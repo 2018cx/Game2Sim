@@ -1,0 +1,11 @@
+{
+  "seed": 81,
+  "actual_body": "lid",
+  "region": "interior of two parallel analytic visual handle faces (excluding silhouettes/base junction)",
+  "samples": 1000,
+  "same_body_hits": 1000,
+  "miss_or_other_body": 0,
+  "max_absolute_difference_m": 7.629394532804312e-09,
+  "above_3mm": 0,
+  "note": "This is a targeted analytic face-to-native-collision check; the general rendered-depth ray audit retains silhouette outliers."
+}

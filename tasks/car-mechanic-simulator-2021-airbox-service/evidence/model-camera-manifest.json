@@ -1,20 +1,20 @@
 {
   "seed": 81,
-  "sim_s": 18.05,
+  "sim_s": 28.3,
   "held": "lid",
-  "source_recording_sha256": "cb0606666335dbb7399fe9359c1a71af311b7ede9d2d65f6a615efdcf90e936c",
+  "source_recording_sha256": "e43a9eabc618e2c9670869bc60201f899f165b9522de72e190a1150908ac2482",
   "api_images": {
     "wrist": {
-      "jpg_sha256": "88759e6368a5f1e8a99996ec92c408d7de3e1f440101a9ed10c0c2f00bec87d9",
-      "decoded_rgb_sha256": "fac2fc7147c87b1a5621dc88d34cc4d60d479065209e419be82a090bcefc5ba7",
+      "jpg_sha256": "a9602a46671845591f33063d4f7ecd674aecc00ccbb45fa21b78f934305f4191",
+      "decoded_rgb_sha256": "61c55b2d2796365bbe2812a957792ade845cdcd0da72c0a7cd5ac0636f748281",
       "size": [
         512,
         320
       ]
     },
     "overview": {
-      "jpg_sha256": "c7e7ed564c508aae9e001a928728764121dec875c971f73f0b75228f36db59f3",
-      "decoded_rgb_sha256": "55e52201a0d36c1d6ef1510288e8b8ffcc3969e19927af1fd9aa349e06f95cf4",
+      "jpg_sha256": "583eeb34055f94dafd205eb4998b521f118a847905a9e66929b7d48695d6b086",
+      "decoded_rgb_sha256": "65e58396497901cd7a056db77e5852536d1ba44fd4b9b0c413fe12181c055155",
       "size": [
         512,
         320

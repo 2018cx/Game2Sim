@@ -1,784 +1,519 @@
 {
-  "record_sha256": "69f93cc4ed568aebbe7c5ee2e69319b6c06b14334987262dc1ab869deb36e4b9",
+  "record_sha256": "e43a9eabc618e2c9670869bc60201f899f165b9522de72e190a1150908ac2482",
   "mode": "win",
-  "native_rendered_frames": 128,
-  "sim_seconds": 85.8167,
+  "actual_recorded_state_frames": 81,
+  "native_render_cache_counts": {
+    "native": 32,
+    "identical_record_cache": 49
+  },
+  "sampling_cadence_policy": {
+    "dense_key_contact": 0.1,
+    "other": "all actual event timestamps, prior cached exact states, and <=4 s gap fill"
+  },
+  "dense_events": [
+    5.0167,
+    26.8,
+    111.0167
+  ],
+  "normal_speed_window_seconds": [
+    -2,
+    0.5
+  ],
+  "sim_seconds": 111.0167,
   "output_fps": 12,
-  "output_frames": 873,
-  "expected_video_duration": 72.75,
+  "output_frames": 1350,
+  "expected_video_duration": 112.5,
   "terminal_hold_frames": 18,
   "all_sim_intervals_accounted_for": true,
   "intervals": [
     {
       "sim_from": 0.0,
-      "sim_to": 0.85,
+      "sim_to": 1.2,
       "speed": 1,
-      "frames": 10
+      "frames": 14
     },
     {
-      "sim_from": 0.85,
+      "sim_from": 1.2,
       "sim_to": 1.25,
       "speed": 1,
-      "frames": 5
+      "frames": 1
     },
     {
       "sim_from": 1.25,
-      "sim_to": 1.5,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 1.5,
-      "sim_to": 1.75,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 1.75,
-      "sim_to": 2.6,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 2.6,
-      "sim_to": 3.45,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 3.45,
-      "sim_to": 3.4833,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 3.4833,
-      "sim_to": 3.7,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 3.7,
-      "sim_to": 4.0,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 4.0,
-      "sim_to": 4.85,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 4.85,
-      "sim_to": 5.7,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 5.7,
-      "sim_to": 6.2,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 6.2,
-      "sim_to": 6.6,
-      "speed": 1,
-      "frames": 5
-    },
-    {
-      "sim_from": 6.6,
-      "sim_to": 7.45,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 7.45,
-      "sim_to": 8.3,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 8.3,
-      "sim_to": 8.6,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 8.6,
-      "sim_to": 8.8,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 8.8,
-      "sim_to": 9.1,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 9.1,
-      "sim_to": 9.95,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 9.95,
-      "sim_to": 10.8,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 10.8,
-      "sim_to": 11.05,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 11.05,
-      "sim_to": 11.3,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 11.3,
-      "sim_to": 12.15,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 12.15,
-      "sim_to": 13.0,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 13.0,
-      "sim_to": 13.05,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 13.05,
-      "sim_to": 13.55,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 13.55,
-      "sim_to": 14.4,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 14.4,
-      "sim_to": 15.25,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 15.25,
-      "sim_to": 16.1,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 16.1,
-      "sim_to": 16.15,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 16.15,
-      "sim_to": 16.4,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 16.4,
-      "sim_to": 16.6,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 16.6,
-      "sim_to": 16.9,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 16.9,
-      "sim_to": 19.4,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 19.4,
-      "sim_to": 20.9,
-      "speed": 3,
-      "frames": 6
-    },
-    {
-      "sim_from": 20.9,
-      "sim_to": 21.0,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 21.0,
-      "sim_to": 21.85,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 21.85,
-      "sim_to": 22.7,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 22.7,
-      "sim_to": 22.9,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 22.9,
-      "sim_to": 23.0,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 23.0,
-      "sim_to": 23.4,
-      "speed": 1,
-      "frames": 5
-    },
-    {
-      "sim_from": 23.4,
-      "sim_to": 23.5,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 23.5,
-      "sim_to": 26.0,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 26.0,
-      "sim_to": 28.05,
-      "speed": 1,
-      "frames": 25
-    },
-    {
-      "sim_from": 28.05,
-      "sim_to": 28.9,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 28.9,
-      "sim_to": 29.75,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 29.75,
-      "sim_to": 30.05,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 30.05,
-      "sim_to": 30.55,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 30.55,
-      "sim_to": 33.05,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 33.05,
-      "sim_to": 34.9,
+      "sim_to": 3.05,
       "speed": 1,
       "frames": 22
     },
     {
-      "sim_from": 34.9,
-      "sim_to": 35.05,
+      "sim_from": 3.05,
+      "sim_to": 4.25,
       "speed": 1,
-      "frames": 2
+      "frames": 14
     },
     {
-      "sim_from": 35.05,
-      "sim_to": 35.9,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 35.9,
-      "sim_to": 36.75,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 36.75,
-      "sim_to": 36.9,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 36.9,
-      "sim_to": 37.0333,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 37.0333,
-      "sim_to": 37.4,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 37.4,
-      "sim_to": 37.55,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 37.55,
-      "sim_to": 40.05,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 40.05,
-      "sim_to": 42.55,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 42.55,
-      "sim_to": 43.4,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 43.4,
-      "sim_to": 44.25,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 44.25,
-      "sim_to": 45.1,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 45.1,
-      "sim_to": 45.4,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 45.4,
-      "sim_to": 45.9,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 45.9,
-      "sim_to": 48.4,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 48.4,
-      "sim_to": 50.55,
-      "speed": 1,
-      "frames": 26
-    },
-    {
-      "sim_from": 50.55,
-      "sim_to": 50.75,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 50.75,
-      "sim_to": 51.6,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 51.6,
-      "sim_to": 51.8,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 51.8,
-      "sim_to": 52.55,
-      "speed": 1,
-      "frames": 9
-    },
-    {
-      "sim_from": 52.55,
-      "sim_to": 52.75,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 52.75,
-      "sim_to": 53.05,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 53.05,
-      "sim_to": 53.25,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 53.25,
-      "sim_to": 53.7833,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 53.7833,
-      "sim_to": 54.3,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 54.3,
-      "sim_to": 56.8,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 56.8,
-      "sim_to": 57.4,
-      "speed": 1,
-      "frames": 7
-    },
-    {
-      "sim_from": 57.4,
-      "sim_to": 58.25,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 58.25,
-      "sim_to": 59.1,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 59.1,
-      "sim_to": 59.4,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 59.4,
-      "sim_to": 59.9,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 59.9,
-      "sim_to": 62.4,
-      "speed": 3,
-      "frames": 10
-    },
-    {
-      "sim_from": 62.4,
-      "sim_to": 63.8,
-      "speed": 1,
-      "frames": 17
-    },
-    {
-      "sim_from": 63.8,
-      "sim_to": 63.9,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 63.9,
-      "sim_to": 64.75,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 64.75,
-      "sim_to": 65.6,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 65.6,
-      "sim_to": 65.8,
-      "speed": 1,
-      "frames": 2
-    },
-    {
-      "sim_from": 65.8,
-      "sim_to": 65.8667,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 65.8667,
-      "sim_to": 66.3,
+      "sim_from": 4.25,
+      "sim_to": 4.7,
       "speed": 1,
       "frames": 5
     },
     {
-      "sim_from": 66.3,
-      "sim_to": 66.4,
-      "speed": 1,
-      "frames": 1
-    },
-    {
-      "sim_from": 66.4,
-      "sim_to": 67.3,
-      "speed": 1,
-      "frames": 11
-    },
-    {
-      "sim_from": 67.3,
-      "sim_to": 68.15,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 68.15,
-      "sim_to": 69.0,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 69.0,
-      "sim_to": 69.3,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 69.3,
-      "sim_to": 69.5,
+      "sim_from": 4.7,
+      "sim_to": 4.8,
       "speed": 1,
       "frames": 2
     },
     {
-      "sim_from": 69.5,
-      "sim_to": 69.8,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 69.8,
-      "sim_to": 70.65,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 70.65,
-      "sim_to": 71.4833,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 71.4833,
-      "sim_to": 71.75,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 71.75,
-      "sim_to": 72.0,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 72.0,
-      "sim_to": 72.85,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 72.85,
-      "sim_to": 73.7,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 73.7,
-      "sim_to": 73.75,
+      "sim_from": 4.8,
+      "sim_to": 4.9,
       "speed": 1,
       "frames": 1
     },
     {
-      "sim_from": 73.75,
-      "sim_to": 74.25,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 74.25,
-      "sim_to": 74.6,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 74.6,
-      "sim_to": 75.45,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 75.45,
-      "sim_to": 76.3,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 76.3,
-      "sim_to": 76.6,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 76.6,
-      "sim_to": 76.85,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 76.85,
-      "sim_to": 77.1,
-      "speed": 1,
-      "frames": 3
-    },
-    {
-      "sim_from": 77.1,
-      "sim_to": 77.95,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 77.95,
-      "sim_to": 78.8,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 78.8,
-      "sim_to": 78.8167,
+      "sim_from": 4.9,
+      "sim_to": 5.0,
       "speed": 1,
       "frames": 1
     },
     {
-      "sim_from": 78.8167,
-      "sim_to": 79.05,
+      "sim_from": 5.0,
+      "sim_to": 5.0167,
       "speed": 1,
-      "frames": 3
+      "frames": 0
     },
     {
-      "sim_from": 79.05,
-      "sim_to": 79.35,
-      "speed": 1,
-      "frames": 4
-    },
-    {
-      "sim_from": 79.35,
-      "sim_to": 80.2,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 80.2,
-      "sim_to": 81.05,
-      "speed": 1,
-      "frames": 10
-    },
-    {
-      "sim_from": 81.05,
-      "sim_to": 81.55,
-      "speed": 1,
-      "frames": 6
-    },
-    {
-      "sim_from": 81.55,
-      "sim_to": 81.7,
+      "sim_from": 5.0167,
+      "sim_to": 5.15,
       "speed": 1,
       "frames": 2
     },
     {
-      "sim_from": 81.7,
-      "sim_to": 82.55,
+      "sim_from": 5.15,
+      "sim_to": 5.25,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 5.25,
+      "sim_to": 5.35,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 5.35,
+      "sim_to": 8.75,
+      "speed": 1,
+      "frames": 41
+    },
+    {
+      "sim_from": 8.75,
+      "sim_to": 9.95,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 9.95,
+      "sim_to": 10.75,
       "speed": 1,
       "frames": 10
     },
     {
-      "sim_from": 82.55,
-      "sim_to": 83.4,
+      "sim_from": 10.75,
+      "sim_to": 11.15,
       "speed": 1,
-      "frames": 10
+      "frames": 5
     },
     {
-      "sim_from": 83.4,
-      "sim_to": 83.7,
+      "sim_from": 11.15,
+      "sim_to": 12.35,
       "speed": 1,
-      "frames": 4
+      "frames": 14
     },
     {
-      "sim_from": 83.7,
-      "sim_to": 83.85,
+      "sim_from": 12.35,
+      "sim_to": 13.55,
       "speed": 1,
-      "frames": 2
+      "frames": 15
     },
     {
-      "sim_from": 83.85,
-      "sim_to": 84.2,
+      "sim_from": 13.55,
+      "sim_to": 13.65,
       "speed": 1,
-      "frames": 4
+      "frames": 1
     },
     {
-      "sim_from": 84.2,
-      "sim_to": 85.05,
+      "sim_from": 13.65,
+      "sim_to": 15.55,
       "speed": 1,
-      "frames": 10
+      "frames": 23
     },
     {
-      "sim_from": 85.05,
-      "sim_to": 85.8167,
+      "sim_from": 15.55,
+      "sim_to": 16.75,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 16.75,
+      "sim_to": 17.5167,
       "speed": 1,
       "frames": 9
     },
     {
-      "sim_from": 85.8167,
-      "sim_to": 85.8167,
-      "speed": 3,
+      "sim_from": 17.5167,
+      "sim_to": 21.05,
+      "speed": 1,
+      "frames": 43
+    },
+    {
+      "sim_from": 21.05,
+      "sim_to": 22.25,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 22.25,
+      "sim_to": 23.25,
+      "speed": 1,
+      "frames": 12
+    },
+    {
+      "sim_from": 23.25,
+      "sim_to": 23.45,
+      "speed": 1,
+      "frames": 2
+    },
+    {
+      "sim_from": 23.45,
+      "sim_to": 24.65,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 24.65,
+      "sim_to": 25.85,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 25.85,
+      "sim_to": 26.35,
+      "speed": 1,
+      "frames": 6
+    },
+    {
+      "sim_from": 26.35,
+      "sim_to": 26.45,
+      "speed": 1,
       "frames": 1
+    },
+    {
+      "sim_from": 26.45,
+      "sim_to": 26.55,
+      "speed": 1,
+      "frames": 2
+    },
+    {
+      "sim_from": 26.55,
+      "sim_to": 26.65,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 26.65,
+      "sim_to": 26.75,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 26.75,
+      "sim_to": 26.8,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 26.8,
+      "sim_to": 26.9,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 26.9,
+      "sim_to": 27.0,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 27.0,
+      "sim_to": 27.1,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 27.1,
+      "sim_to": 30.6,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 30.6,
+      "sim_to": 31.8,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 31.8,
+      "sim_to": 33.0,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 33.0,
+      "sim_to": 33.15,
+      "speed": 1,
+      "frames": 2
+    },
+    {
+      "sim_from": 33.15,
+      "sim_to": 33.2,
+      "speed": 1,
+      "frames": 0
+    },
+    {
+      "sim_from": 33.2,
+      "sim_to": 36.7,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 36.7,
+      "sim_to": 38.25,
+      "speed": 1,
+      "frames": 19
+    },
+    {
+      "sim_from": 38.25,
+      "sim_to": 39.45,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 39.45,
+      "sim_to": 40.25,
+      "speed": 1,
+      "frames": 10
+    },
+    {
+      "sim_from": 40.25,
+      "sim_to": 40.65,
+      "speed": 1,
+      "frames": 5
+    },
+    {
+      "sim_from": 40.65,
+      "sim_to": 44.15,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 44.15,
+      "sim_to": 45.35,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 45.35,
+      "sim_to": 46.55,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 46.55,
+      "sim_to": 47.15,
+      "speed": 1,
+      "frames": 7
+    },
+    {
+      "sim_from": 47.15,
+      "sim_to": 47.2333,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 47.2333,
+      "sim_to": 50.75,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 50.75,
+      "sim_to": 53.65,
+      "speed": 1,
+      "frames": 35
+    },
+    {
+      "sim_from": 53.65,
+      "sim_to": 54.85,
+      "speed": 1,
+      "frames": 14
+    },
+    {
+      "sim_from": 54.85,
+      "sim_to": 55.65,
+      "speed": 1,
+      "frames": 10
+    },
+    {
+      "sim_from": 55.65,
+      "sim_to": 59.65,
+      "speed": 1,
+      "frames": 48
+    },
+    {
+      "sim_from": 59.65,
+      "sim_to": 62.75,
+      "speed": 1,
+      "frames": 37
+    },
+    {
+      "sim_from": 62.75,
+      "sim_to": 62.8167,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 62.8167,
+      "sim_to": 66.85,
+      "speed": 1,
+      "frames": 48
+    },
+    {
+      "sim_from": 66.85,
+      "sim_to": 69.6,
+      "speed": 1,
+      "frames": 33
+    },
+    {
+      "sim_from": 69.6,
+      "sim_to": 73.6,
+      "speed": 1,
+      "frames": 48
+    },
+    {
+      "sim_from": 73.6,
+      "sim_to": 76.0,
+      "speed": 1,
+      "frames": 29
+    },
+    {
+      "sim_from": 76.0,
+      "sim_to": 76.1,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 76.1,
+      "sim_to": 79.5,
+      "speed": 1,
+      "frames": 41
+    },
+    {
+      "sim_from": 79.5,
+      "sim_to": 83.5,
+      "speed": 1,
+      "frames": 48
+    },
+    {
+      "sim_from": 83.5,
+      "sim_to": 84.8667,
+      "speed": 1,
+      "frames": 16
+    },
+    {
+      "sim_from": 84.8667,
+      "sim_to": 88.9,
+      "speed": 1,
+      "frames": 49
+    },
+    {
+      "sim_from": 88.9,
+      "sim_to": 92.4,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 92.4,
+      "sim_to": 95.25,
+      "speed": 1,
+      "frames": 34
+    },
+    {
+      "sim_from": 95.25,
+      "sim_to": 99.1167,
+      "speed": 1,
+      "frames": 46
+    },
+    {
+      "sim_from": 99.1167,
+      "sim_to": 103.15,
+      "speed": 1,
+      "frames": 49
+    },
+    {
+      "sim_from": 103.15,
+      "sim_to": 104.8,
+      "speed": 1,
+      "frames": 20
+    },
+    {
+      "sim_from": 104.8,
+      "sim_to": 107.45,
+      "speed": 1,
+      "frames": 31
+    },
+    {
+      "sim_from": 107.45,
+      "sim_to": 110.7,
+      "speed": 1,
+      "frames": 39
+    },
+    {
+      "sim_from": 110.7,
+      "sim_to": 110.8,
+      "speed": 1,
+      "frames": 2
+    },
+    {
+      "sim_from": 110.8,
+      "sim_to": 110.9,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 110.9,
+      "sim_to": 111.0,
+      "speed": 1,
+      "frames": 1
+    },
+    {
+      "sim_from": 111.0,
+      "sim_to": 111.0167,
+      "speed": 1,
+      "frames": 0
+    },
+    {
+      "sim_from": 111.0167,
+      "sim_to": 111.0167,
+      "speed": 3,
+      "frames": 0
     }
   ],
   "parity": [
     {
-      "t": 16.15,
+      "t": 26.35,
       "held": [],
-      "native_jpeg_sha256": "e493488b234d635b5d0d28de46f8944b17e37041bfb551de6a2b5b81307b8143",
-      "native_RGB_sha256": "41fb861890c0b856c715d90a6bb1f9734c6e523b02987587ddb03b4d630724db",
-      "canvas_sha256": "1ab5863042cf913edfc47545463e28da4d6bb1edb42a072e7a4a5372934dba0f",
+      "native_jpeg_sha256": "4968813226abdc5043b64238ee42cd4b54d0154344aaf386de3760ac5abdbaec",
+      "native_RGB_sha256": "89ce17f75f1713f2f09f80978bc1daa70d5c1eb78bc19c5bcdd7c095458f887b",
+      "canvas_sha256": "b5ebfee7b10b1866db2309665bcfb28a9cec80b0d70a64371b31d724a9bab126",
       "canvas_size": [
         291,
         166
@@ -792,13 +527,13 @@
       "swapped_actual_tick_rejected": true
     },
     {
-      "t": 16.6,
+      "t": 26.8,
       "held": [
         "lid"
       ],
-      "native_jpeg_sha256": "c7210a36a25de149120870c5ded750b5ad81420fa3918b4c98c4c52ec3462f80",
-      "native_RGB_sha256": "4dc1618d212d851c9c6e87dea23985551c1d45e0db47cdb13aa67aba50f99c3b",
-      "canvas_sha256": "d05affd224bf80e159ba87feedf5ac0050b7f80dd9823398a47030ec177f650b",
+      "native_jpeg_sha256": "87e8909ee86b9aa4cc9b29f38a2c55f4fc8b78f0dedb3c6ef53572432597dc88",
+      "native_RGB_sha256": "57850bcb43b78fde4adb159f95092e09cfbdcb5f1be0624127c4719060e48f4d",
+      "canvas_sha256": "8f71dccb32dc8171653853ea5c8c49ae263ce8646f6bee08662919ab7b3ab1c4",
       "canvas_size": [
         291,
         166
@@ -812,5 +547,5 @@
       "swapped_actual_tick_rejected": true
     }
   ],
-  "native_video_sha256": "4c4e26458352dd475c25646ba1e479dd9371c00caaad1df62b3a7634f0e4fdd3"
+  "native_video_sha256": "d2d5ffea9c98b00b1bdd4e4efda49a8e47690310d9bee47ffcfe5803a28a9d9b"
 }

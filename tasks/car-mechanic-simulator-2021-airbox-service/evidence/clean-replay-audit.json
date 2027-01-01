@@ -1,102 +1,802 @@
 {
-  "source_bundle_references_exact_runtime": true,
-  "seed81_all_fields_match_original64": true,
-  "clean_replayed_controls": [
+  "exact_source_bundle_runtime": "bfd4236a38fa3d33b372be15c5d71c0b29eb6577",
+  "fresh_checkout": true,
+  "heldout_seeds": [
+    0,
+    1
+  ],
+  "clean_replayed_seed": 81,
+  "conditions": [
     {
       "condition": "win",
       "seed": "0",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "1",
       "timed_out": "0",
-      "seconds": "76.767",
+      "seconds": "113.933",
       "source_score": "1",
       "benchmark_score": "100.0",
-      "start": "85861f0b88"
+      "start": "85861f0b88",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 27380,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          1.9691687818949197,
+          1.900038313596049,
+          1.9150657747769133,
+          1.9001873444340842,
+          2.1,
+          2.1,
+          2.1,
+          0.0496331946358219,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          16348,
+          10443,
+          17546,
+          26340,
+          9511,
+          550,
+          221,
+          15070,
+          1280
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 0,
+        "plan": "qualifying_spare",
+        "rules_off": [],
+        "completed": true,
+        "benchmark_score": 100.0
+      }
+    },
+    {
+      "condition": "win",
+      "seed": "1",
+      "code": "95b0799688",
+      "commit": "bfd4236",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "112.05",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "c5df133375",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 26928,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          1.9735303404493656,
+          1.9001180724481523,
+          1.900406999789955,
+          1.9003388035756412,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          16205,
+          16211,
+          16209,
+          16178,
+          9698,
+          580,
+          251,
+          1288,
+          1288
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 1,
+        "plan": "qualifying_spare",
+        "rules_off": [],
+        "completed": true,
+        "benchmark_score": 100.0
+      }
     },
     {
       "condition": "win",
       "seed": "81",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "1",
       "timed_out": "0",
-      "seconds": "76.95",
+      "seconds": "111.017",
       "source_score": "1",
       "benchmark_score": "100.0",
-      "start": "161565222a"
+      "start": "161565222a",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 26680,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          1.9457047129993776,
+          1.9001414721889072,
+          1.9031612280964907,
+          1.9005105069903117,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          17342,
+          160,
+          16232,
+          25638,
+          9427,
+          580,
+          221,
+          1283,
+          1283
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 81,
+        "plan": "qualifying_spare",
+        "rules_off": [],
+        "completed": true,
+        "benchmark_score": 100.0
+      },
+      "all_fields_and_trace_match_exact_full64": true
     },
     {
       "condition": "lose",
       "seed": "0",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "0",
       "timed_out": "0",
-      "seconds": "78.108",
+      "seconds": "118.933",
       "source_score": "0",
       "benchmark_score": "88.888889",
-      "start": "85861f0b88"
+      "start": "85861f0b88",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 28580,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          2.1,
+          1.9000894786306346,
+          1.9115004451386277,
+          1.900511486686705,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          16077,
+          16023,
+          8818,
+          16080,
+          9511,
+          550,
+          221,
+          1280,
+          1280
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 0,
+        "plan": "under_condition_spare",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 88.88888888888889
+      }
+    },
+    {
+      "condition": "lose",
+      "seed": "1",
+      "code": "95b0799688",
+      "commit": "bfd4236",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "119.2",
+      "source_score": "0",
+      "benchmark_score": "88.888889",
+      "start": "c5df133375",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 28644,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          1.9450901994913148,
+          1.90006798218452,
+          1.9003842364258288,
+          1.9002136237293996,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          17523,
+          7872,
+          16461,
+          7868,
+          9698,
+          580,
+          251,
+          1288,
+          1288
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 1,
+        "plan": "under_condition_spare",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 88.88888888888889
+      }
     },
     {
       "condition": "lose",
       "seed": "81",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "0",
       "timed_out": "0",
-      "seconds": "78.233",
+      "seconds": "115.6",
       "source_score": "0",
       "benchmark_score": "88.888889",
-      "start": "161565222a"
+      "start": "161565222a",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 27780,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          2.0330020210321513,
+          1.9001414721889072,
+          1.9027968870305818,
+          1.900517066660308,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          15963,
+          160,
+          15901,
+          25296,
+          9427,
+          580,
+          221,
+          1283,
+          1283
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 81,
+        "plan": "under_condition_spare",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 88.88888888888889
+      },
+      "all_fields_and_trace_match_exact_full64": true
     },
     {
       "condition": "lose_rule_off",
       "seed": "0",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "1",
       "timed_out": "0",
-      "seconds": "75.517",
+      "seconds": "112.983",
       "source_score": "1",
       "benchmark_score": "100.0",
-      "start": "85861f0b88"
+      "start": "85861f0b88",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 27152,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          2.1,
+          1.9000894786306346,
+          1.9115004451386277,
+          1.900511486686705,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          16077,
+          16023,
+          8818,
+          16080,
+          9511,
+          550,
+          221,
+          1280,
+          1280
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 0,
+        "plan": "under_condition_spare",
+        "rules_off": [
+          "job_minimum"
+        ],
+        "completed": true,
+        "benchmark_score": 100.0
+      }
+    },
+    {
+      "condition": "lose_rule_off",
+      "seed": "1",
+      "code": "95b0799688",
+      "commit": "bfd4236",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "113.233",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "c5df133375",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 27212,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          1.9450901994913148,
+          1.90006798218452,
+          1.9003842364258288,
+          1.9002136237293996,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          17523,
+          7872,
+          16461,
+          7868,
+          9698,
+          580,
+          251,
+          1288,
+          1288
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 1,
+        "plan": "under_condition_spare",
+        "rules_off": [
+          "job_minimum"
+        ],
+        "completed": true,
+        "benchmark_score": 100.0
+      }
     },
     {
       "condition": "lose_rule_off",
       "seed": "81",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "1",
       "timed_out": "0",
-      "seconds": "75.567",
+      "seconds": "109.633",
       "source_score": "1",
       "benchmark_score": "100.0",
-      "start": "161565222a"
+      "start": "161565222a",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 26348,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          2.0330020210321513,
+          1.9001414721889072,
+          1.9027968870305818,
+          1.900517066660308,
+          2.1,
+          2.1,
+          2.1,
+          0.049,
+          0.049
+        ],
+        "peak_tick_each_joint": [
+          15963,
+          160,
+          15901,
+          25296,
+          9427,
+          580,
+          221,
+          1283,
+          1283
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 81,
+        "plan": "under_condition_spare",
+        "rules_off": [
+          "job_minimum"
+        ],
+        "completed": true,
+        "benchmark_score": 100.0
+      },
+      "all_fields_and_trace_match_exact_full64": true
     },
     {
       "condition": "shortcut",
       "seed": "0",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "0",
       "timed_out": "0",
-      "seconds": "6.992",
+      "seconds": "12.162",
       "source_score": "0",
       "benchmark_score": "0.0",
-      "start": "85861f0b88"
+      "start": "85861f0b88",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 2955,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          0.7941319704924477,
+          1.899979113241364,
+          0.8687045223582237,
+          1.9001352788513772,
+          0.8197004866752593,
+          2.000376853240882,
+          1.4505696444236298,
+          0.04700081411981366,
+          0.04702417544471315
+        ],
+        "peak_tick_each_joint": [
+          41,
+          553,
+          42,
+          459,
+          40,
+          910,
+          41,
+          670,
+          668
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 0,
+        "plan": "submit_untouched",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 0.0
+      }
+    },
+    {
+      "condition": "shortcut",
+      "seed": "1",
+      "code": "95b0799688",
+      "commit": "bfd4236",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "12.037",
+      "source_score": "0",
+      "benchmark_score": "0.0",
+      "start": "c5df133375",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 2925,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          0.7947574738268075,
+          1.899979255201839,
+          0.8554469118694941,
+          1.9001699752562993,
+          0.8198905968038276,
+          2.0003094497615828,
+          1.4483322736839366,
+          0.04700080821711618,
+          0.04702443522193312
+        ],
+        "peak_tick_each_joint": [
+          41,
+          553,
+          42,
+          401,
+          40,
+          910,
+          41,
+          670,
+          668
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 1,
+        "plan": "submit_untouched",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 0.0
+      }
     },
     {
       "condition": "shortcut",
       "seed": "81",
-      "code": "2c3eaa80ec",
-      "commit": "8a0c421",
+      "code": "95b0799688",
+      "commit": "bfd4236",
       "completed": "0",
       "timed_out": "0",
-      "seconds": "6.867",
+      "seconds": "12.117",
       "source_score": "0",
       "benchmark_score": "0.0",
-      "start": "161565222a"
+      "start": "161565222a",
+      "actual_rate_audit": {
+        "measured_solver_ticks_including_settle": 2944,
+        "actual_joint_speed_peak_rad_or_m_s": [
+          0.7872381735165669,
+          1.8780541171838192,
+          0.8630068396737571,
+          1.9003679364607693,
+          0.8574849084822003,
+          2.018755088200497,
+          1.43168304689293,
+          0.04700046391514427,
+          0.0470261331166161
+        ],
+        "peak_tick_each_joint": [
+          41,
+          462,
+          42,
+          371,
+          40,
+          909,
+          41,
+          640,
+          638
+        ],
+        "beyond_manufacturer_limits_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "manufacturer_limits_rad_or_m_s": [
+          2.175,
+          2.175,
+          2.175,
+          2.175,
+          2.61,
+          2.61,
+          2.61,
+          0.05,
+          0.05
+        ],
+        "outlier_samples": [],
+        "seed": 81,
+        "plan": "submit_untouched",
+        "rules_off": [],
+        "completed": false,
+        "benchmark_score": 0.0
+      },
+      "all_fields_and_trace_match_exact_full64": true
     }
-  ]
+  ],
+  "all_12_native_rate_valid": true
 }
