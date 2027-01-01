@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 
+from env.graphics import scene_assets
 from env.detect import in_scan_zone, shelf_contact
 from env.rules import MarketRules
 from env.scene import build_layout, world
@@ -27,7 +28,7 @@ class Market:
         self.layout=build_layout(seed)
         self.seed=seed
         self.manifest=tuple(self.layout["manifest"])
-        self.model=mujoco.MjModel.from_xml_string(world(seed))
+        self.model=mujoco.MjModel.from_xml_string(world(seed),assets=scene_assets()[1])
         self.data=mujoco.MjData(self.model)
         self.geoms={i:mujoco.mj_id2name(self.model,mujoco.mjtObj.mjOBJ_GEOM,i) for i in range(self.model.ngeom)}
         self.rule=MarketRules(tuple(rules_off))
