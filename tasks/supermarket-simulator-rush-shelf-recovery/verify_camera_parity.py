@@ -39,6 +39,19 @@ def encoded_inset(path,index):
     return np.frombuffer(proc.stdout,dtype=np.uint8).reshape(IN_H,IN_W,3)
 
 
+def identity(recordings,media,cond):
+    filename="market-win.mp4" if cond=="win" else "market-loss.mp4"
+    paths=[recordings/f"{cond}-00.jsonl.gz",media/filename,
+           (media/filename).with_suffix(".frames.json"),Path(__file__)]
+    found={}
+    for path in paths:
+        h=hashlib.sha256()
+        with path.open("rb") as f:
+            for block in iter(lambda:f.read(2**20),b""):h.update(block)
+        found[path.name]=h.hexdigest()
+    return found
+
+
 def audit(recordings,media,condition="both"):
     result={"api_native_size_w_h":{},"head_old_camera_right_world_z":[],"clips":{}}
     m=Market(0)
@@ -46,6 +59,21 @@ def audit(recordings,media,condition="both"):
         for cond,plan in (("win","urgent_first"),("lose","bulk_first")):
             if condition not in ("both",cond): continue
             filename=f"market-{cond if cond=='win' else 'loss'}.mp4"
+            cached_file=media/"market-loss-parity.json"
+            cached_key=media/"market-loss-parity.identity.json"
+            if cond=="lose" and condition=="both" and cached_file.is_file() and cached_key.is_file():
+                if json.loads(cached_key.read_text())==identity(recordings,media,cond):
+                    completed=json.loads(cached_file.read_text())
+                    assert completed["clips"][filename]["adjacent_grasp_source_rejected"]
+                    assert completed["clips"][filename]["nonuniform_resize_rejected"]
+                    if result["api_native_size_w_h"]:
+                        assert result["api_native_size_w_h"]==completed["api_native_size_w_h"]
+                    else:
+                        result["api_native_size_w_h"]=completed["api_native_size_w_h"]
+                    result["head_old_camera_right_world_z"].extend(completed["head_old_camera_right_world_z"])
+                    result["clips"][filename]=completed["clips"][filename]
+                    result["loss_reused_exact_verified_inputs"]=True
+                    continue
             indexed=[]; cursor=0
             for row,_,hold,_,terminal in playback_rows(recordings/f"{cond}-00.jsonl.gz",plan):
                 indexed.append((cursor,row))

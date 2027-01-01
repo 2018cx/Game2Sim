@@ -1,0 +1,144 @@
+{
+  "win": {
+    "frame_rate": "125/6",
+    "encoded_frame_count": 631,
+    "normal_rate_window_verified": true,
+    "terminal_hold_frames": 43,
+    "events": [
+      {
+        "event": "first_grasp",
+        "event_t_s": 19.056,
+        "first_native_t_s": 17.088,
+        "last_native_t_s": 19.296,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 7,
+        "last_encoded_frame": 53
+      },
+      {
+        "event": "stocked_0",
+        "event_t_s": 52.048,
+        "first_native_t_s": 50.064,
+        "last_native_t_s": 52.272,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 66,
+        "last_encoded_frame": 112
+      },
+      {
+        "event": "checkout_0",
+        "event_t_s": 98.48,
+        "first_native_t_s": 96.48,
+        "last_native_t_s": 98.688,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 130,
+        "last_encoded_frame": 176
+      },
+      {
+        "event": "stocked_1",
+        "event_t_s": 174.432,
+        "first_native_t_s": 172.464,
+        "last_native_t_s": 174.672,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 205,
+        "last_encoded_frame": 251
+      },
+      {
+        "event": "stocked_2",
+        "event_t_s": 232.832,
+        "first_native_t_s": 230.832,
+        "last_native_t_s": 233.04,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 274,
+        "last_encoded_frame": 320
+      },
+      {
+        "event": "stocked_3",
+        "event_t_s": 296.496,
+        "first_native_t_s": 294.528,
+        "last_native_t_s": 296.736,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 345,
+        "last_encoded_frame": 391
+      },
+      {
+        "event": "stocked_4",
+        "event_t_s": 365.664,
+        "first_native_t_s": 363.696,
+        "last_native_t_s": 365.904,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 418,
+        "last_encoded_frame": 464
+      },
+      {
+        "event": "stocked_5",
+        "event_t_s": 423.952,
+        "first_native_t_s": 421.968,
+        "last_native_t_s": 424.176,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 487,
+        "last_encoded_frame": 533
+      },
+      {
+        "event": "checkout_5",
+        "event_t_s": 457.84,
+        "first_native_t_s": 455.856,
+        "last_native_t_s": 457.84,
+        "native_selected_frames": 43,
+        "first_encoded_frame": 546,
+        "last_encoded_frame": 588
+      },
+      {
+        "event": "round_complete",
+        "event_t_s": 457.84,
+        "first_native_t_s": 455.856,
+        "last_native_t_s": 457.84,
+        "native_selected_frames": 43,
+        "first_encoded_frame": 546,
+        "last_encoded_frame": 588
+      }
+    ]
+  },
+  "loss": {
+    "frame_rate": "125/6",
+    "encoded_frame_count": 276,
+    "normal_rate_window_verified": true,
+    "terminal_hold_frames": 43,
+    "events": [
+      {
+        "event": "first_grasp",
+        "event_t_s": 19.056,
+        "first_native_t_s": 17.088,
+        "last_native_t_s": 19.296,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 8,
+        "last_encoded_frame": 54
+      },
+      {
+        "event": "stocked_0",
+        "event_t_s": 52.048,
+        "first_native_t_s": 50.064,
+        "last_native_t_s": 52.272,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 67,
+        "last_encoded_frame": 113
+      },
+      {
+        "event": "stocked_1",
+        "event_t_s": 112.096,
+        "first_native_t_s": 110.112,
+        "last_native_t_s": 112.32,
+        "native_selected_frames": 47,
+        "first_encoded_frame": 136,
+        "last_encoded_frame": 182
+      },
+      {
+        "event": "urgent_customer_left",
+        "event_t_s": 135.0,
+        "first_native_t_s": 133.008,
+        "last_native_t_s": 135.0,
+        "native_selected_frames": 43,
+        "first_encoded_frame": 191,
+        "last_encoded_frame": 233
+      }
+    ]
+  }
+}

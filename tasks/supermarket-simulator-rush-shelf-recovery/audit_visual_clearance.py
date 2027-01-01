@@ -10,6 +10,8 @@ import argparse
 from collections import Counter
 from contextlib import ExitStack
 import gzip
+import hashlib
+import fcntl
 import json
 from pathlib import Path
 import re
@@ -113,4 +115,21 @@ if __name__=="__main__":
     a=p.parse_args()
     if a.stride<1:
         p.error("stride must be positive")
-    audit(a.recordings,a.out,a.stride)
+    # A content-keyed lock prevents duplicate large geometry audits when the
+    # media and reproduction reviews overlap in time.
+    h=hashlib.sha256(str(a.stride).encode())
+    def add(path):
+        with Path(path).open("rb") as raw:
+            for b in iter(lambda:raw.read(2**20),b""): h.update(b)
+    add(__file__)
+    files=[a.recordings] if a.recordings.is_file() else sorted(a.recordings.glob("*.jsonl.gz"))
+    for f in files: h.update(f.name.encode());add(f)
+    signature=h.hexdigest()
+    marker=a.out.with_suffix(".clearance-cache")
+    with a.out.with_suffix(".clearance-lock").open("a") as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        if marker.is_file() and a.out.is_file() and marker.read_text().strip()==signature:
+            print("Reused completed exact-input clearance diagnostic",a.out,flush=True)
+        else:
+            audit(a.recordings,a.out,a.stride)
+            marker.write_text(signature+"\n")

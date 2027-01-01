@@ -1,17 +1,2 @@
-test_reader_requires_jaw_contact_and_position (test_detect.Detect.test_reader_requires_jaw_contact_and_position) ... ok
-test_shelf_requires_support (test_detect.Detect.test_shelf_requires_support) ... ok
-test_deterministic_and_varied (test_reset.Reset.test_deterministic_and_varied) ... ok
-test_empty_scanner (test_reset.Reset.test_empty_scanner) ... ok
-test_motor_force_is_clipped_even_at_stall (test_reset.Reset.test_motor_force_is_clipped_even_at_stall) ... ok
-test_physics_reset_is_same_before_action (test_reset.Reset.test_physics_reset_is_same_before_action) ... ok
-test_wrong_slot (test_reset.Reset.test_wrong_slot) ... ok
-test_boundary_and_intervention (test_rules.Rules.test_boundary_and_intervention) ... ok
-test_explicit_shortcut_rule (test_rules.Rules.test_explicit_shortcut_rule) ... ok
-test_full_completion_not_just_checkouts (test_rules.Rules.test_full_completion_not_just_checkouts) ... ok
-test_payout_requires_shelving (test_rules.Rules.test_payout_requires_shelving) ... ok
-test_stock_is_correct_label_and_once (test_rules.Rules.test_stock_is_correct_label_and_once) ... ok
-
-----------------------------------------------------------------------
-Ran 12 tests in 15.210s
-
-OK
+Frozen runtime 3ee8ed9c5e4a6a2861d876df42bf27f6c1783b3b
+16 unit tests completed: OK

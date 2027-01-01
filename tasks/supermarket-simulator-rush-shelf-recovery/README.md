@@ -42,7 +42,7 @@ On Ubuntu, `ffmpeg`, Mesa EGL and a software GL driver are needed just for video
 
 ## Results
 
-The table below is the exact complete 135 s calibrated trial matrix; current multi-seed native records and actual scene screenshots are verified. Final current win-video and full replay evidence are still being prepared, and the archived 85 s videos are historical.
+The table below is measured on the calibrated 135 s revision; every result and current media sample refers to the exact frozen runtime `3ee8ed9c5e4a6a2861d876df42bf27f6c1783b3b` (code digest `91f5d734b8`).
 
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
@@ -55,7 +55,7 @@ The table below is the exact complete 135 s calibrated trial matrix; current mul
 
 The following are direct simulator captures of the current Stretch 3 scene: [whole scene](evidence/market-whole-scene.png), [handled carton](evidence/market-handled-object.png), [robot transporting carton](evidence/market-robot-working.png), [D405 wrist](evidence/market-native-model-camera.png) and [D435i head](evidence/market-native-head-camera.png). The wrist panel in both review clips fits the exact API frame at 4:3, with unaltered FOV. Clips show real recorded states at documented accelerated playback; they are not human or real-robot recordings.
 
-See [REPRO.md](REPRO.md) for native-state replay, full-state recordings, the paired videos, camera parity, and swept-clearance auditing. The previous robot revision remains separately archived in the [published Stretch 3 release](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-stretch3-20270101); its media predates the present material, camera and décor corrections.
+See [REPRO.md](REPRO.md) for native-state replay, full-state recordings, the paired videos, camera parity, and swept-clearance auditing. An older, superseded robot revision remains separately archived in the [published Stretch 3 release](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-stretch3-20270101); its media predates the present material, camera and décor corrections.
 
 ## Work record
 
@@ -65,6 +65,10 @@ See [REPRO.md](REPRO.md) for native-state replay, full-state recordings, the pai
 - Development and evidence production used an AI coding assistant. Human verification or work hours are not represented here as already done. No core team assistance was used.
 - See [NOTES.md](NOTES.md) for failed iterations and limits; prospective human reviewers should record their actual review separately.
 
+
+## Calibrated evidence
+
+See the [measured native speed and control audit](evidence/market-v3-summary.json), [causal trace audit](evidence/market-causal-traces.json), [1× video timing audit](evidence/market-1x-windows.json), [24-frame HUD report](evidence/market-24-frame-hud-audit.json) and [native self-contact probe](evidence/market-native-self-contact.json). The associated two MP4 clips, exact renderer manifests and 17 native recordings are separately packaged with their SHA-256 file manifest.
 
 ## Previous Stretch 3 revision archive
 

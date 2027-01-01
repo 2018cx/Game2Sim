@@ -2,18 +2,18 @@
   "stride": 1,
   "threshold_m": -0.003,
   "scope": "camera-only modeled clutter vs robot collision proxies and cartons; no continuous-path claim",
-  "samples_total": 7244,
+  "samples_total": 12356,
   "recordings": {
     "lose-00.jsonl.gz": {
-      "samples": 1773,
-      "frames": 1773,
+      "samples": 2815,
+      "frames": 2815,
       "min_distance_m_capped": 0.03,
       "overlap_pair_samples": 0,
       "overlaps": []
     },
     "win-00.jsonl.gz": {
-      "samples": 5471,
-      "frames": 5471,
+      "samples": 9541,
+      "frames": 9541,
       "min_distance_m_capped": 0.03,
       "overlap_pair_samples": 0,
       "overlaps": []

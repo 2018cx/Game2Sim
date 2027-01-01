@@ -40,3 +40,14 @@ printf '%s\n' '{"tool":"observe","args":{"camera":"wrist"}}' | python -m env.age
 ```
 
 Native model assets are downloaded from the pinned Menagerie commit, directly from the manufacturer's Apache-2.0 model; see `ASSETS.md` and the checksums. No commercial game files, mesh substitutes, or learned policy results are included.
+
+For the independent causal and final render checks, also run from the task directory:
+```bash
+python -m env.trial --plan direct_scan --off shelf_origin_interlock --seed 0 --events
+python audit_v3_controls.py . causal-traces.json
+python audit_motor_speeds.py "$MARKET_FULL_RECORDINGS"/*.jsonl.gz
+python audit_review_speed_windows.py "$MARKET_FULL_RECORDINGS" media review-speed.json
+python audit_clip_hud.py "$MARKET_FULL_RECORDINGS" media results/trials.csv media
+python probe_jsonl.py model-facing-probe.json
+python audit_every_physics_step.py heldout-step-audit.jsonl --task . --heldout 170 171 172
+```

@@ -1,0 +1,30 @@
+{
+  "runtime_commit": "3ee8ed9c5e4a6a2861d876df42bf27f6c1783b3b",
+  "code_digest": "91f5d734b8",
+  "matrix_rows": 64,
+  "native_recordings": 17,
+  "native_speed_maxima": {
+    "base_translation": 0.2499624870935637,
+    "lift": 0.1234592,
+    "extension": 0.1318491
+  },
+  "sampled_clearance_count": 155530,
+  "decor_overlaps_gt_3mm": 0,
+  "fresh_asset_checksums": 116,
+  "fresh_replayed_trials": 4,
+  "no_op_deadline": 135,
+  "guard_alone_seconds": 405.056,
+  "guard_alone_receipts_usd": 9.48,
+  "clock_pauses_with_observations": true,
+  "native_self_contact_positive_probes": 4,
+  "critical_1x_windows": 14,
+  "hud_frames_checked": 24,
+  "every_tick_native_sentinel_steps": 14840,
+  "every_tick_native_replayed_trials": 4,
+  "every_tick_native_heldout_seeds": [
+    170,
+    171,
+    172
+  ],
+  "every_tick_native_episode_steps": 321978
+}

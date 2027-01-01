@@ -1,0 +1,736 @@
+{
+  "win": {
+    "terminal_official_trial_seconds": 457.84,
+    "terminal_official_score": 9.48,
+    "sample_count": 12,
+    "samples": [
+      {
+        "frame": 0,
+        "sim_seconds": 0.0,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3335,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 7.165,
+              "wrong_mae": 165.769
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.446,
+              "wrong_mae": 138.962
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 000.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 47,
+        "sim_seconds": 19.008,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3071,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 11.003,
+              "wrong_mae": 160.91
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.5,
+              "wrong_mae": 141.298
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 019.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 48,
+        "sim_seconds": 19.056,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.287,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 5.557,
+              "wrong_mae": 166.529
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.5,
+              "wrong_mae": 141.298
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 019.1 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 53,
+        "sim_seconds": 19.296,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3007,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 7.924,
+              "wrong_mae": 143.191
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.5,
+              "wrong_mae": 141.298
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 019.3 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 107,
+        "sim_seconds": 52.032,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3288,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 10.775,
+              "wrong_mae": 159.565
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.766,
+              "wrong_mae": 141.029
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 052.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 108,
+        "sim_seconds": 52.08,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3152,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 8.792,
+              "wrong_mae": 164.835
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 3.626,
+              "wrong_mae": 171.934
+            },
+            "wrong_plan": {
+              "right_mae": 4.766,
+              "wrong_mae": 141.029
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 052.1 s Receipts $0.00 Stock 1/6"
+      },
+      {
+        "frame": 160,
+        "sim_seconds": 97.92,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3166,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 6.816,
+              "wrong_mae": 148.425
+            },
+            "wrong_receipt": {
+              "right_mae": 5.091,
+              "wrong_mae": 131.49
+            },
+            "wrong_stock": {
+              "right_mae": 3.616,
+              "wrong_mae": 171.925
+            },
+            "wrong_plan": {
+              "right_mae": 4.659,
+              "wrong_mae": 141.066
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 097.9 s Receipts $0.00 Stock 1/6"
+      },
+      {
+        "frame": 172,
+        "sim_seconds": 98.496,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.1988,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 8.487,
+              "wrong_mae": 144.279
+            },
+            "wrong_receipt": {
+              "right_mae": 8.01,
+              "wrong_mae": 151.604
+            },
+            "wrong_stock": {
+              "right_mae": 3.616,
+              "wrong_mae": 171.925
+            },
+            "wrong_plan": {
+              "right_mae": 4.659,
+              "wrong_mae": 141.066
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 098.5 s Receipts $3.99 Stock 1/6"
+      },
+      {
+        "frame": 214,
+        "sim_seconds": 172.896,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.1726,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 8.856,
+              "wrong_mae": 131.774
+            },
+            "wrong_receipt": {
+              "right_mae": 7.233,
+              "wrong_mae": 152.428
+            },
+            "wrong_stock": {
+              "right_mae": 3.616,
+              "wrong_mae": 171.925
+            },
+            "wrong_plan": {
+              "right_mae": 4.8,
+              "wrong_mae": 141.127
+            },
+            "wrong_seed": {
+              "right_mae": 5.109,
+              "wrong_mae": 137.165
+            }
+          }
+        },
+        "expected": "Clock 172.9 s Receipts $3.99 Stock 1/6"
+      },
+      {
+        "frame": 267,
+        "sim_seconds": 214.32,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.033,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 10.283,
+              "wrong_mae": 146.846
+            },
+            "wrong_receipt": {
+              "right_mae": 3.999,
+              "wrong_mae": 153.694
+            },
+            "wrong_stock": {
+              "right_mae": 4.265,
+              "wrong_mae": 163.883
+            },
+            "wrong_plan": {
+              "right_mae": 4.552,
+              "wrong_mae": 139.199
+            },
+            "wrong_seed": {
+              "right_mae": 3.792,
+              "wrong_mae": 136.858
+            }
+          }
+        },
+        "expected": "Clock 214.3 s Receipts $3.99 Stock 2/6"
+      },
+      {
+        "frame": 321,
+        "sim_seconds": 233.088,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.0547,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 6.116,
+              "wrong_mae": 167.694
+            },
+            "wrong_receipt": {
+              "right_mae": 3.999,
+              "wrong_mae": 153.694
+            },
+            "wrong_stock": {
+              "right_mae": 6.393,
+              "wrong_mae": 139.736
+            },
+            "wrong_plan": {
+              "right_mae": 4.848,
+              "wrong_mae": 138.816
+            },
+            "wrong_seed": {
+              "right_mae": 3.792,
+              "wrong_mae": 136.858
+            }
+          }
+        },
+        "expected": "Clock 233.1 s Receipts $3.99 Stock 3/6"
+      },
+      {
+        "frame": 588,
+        "sim_seconds": 457.84,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 1.9782,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 5.362,
+              "wrong_mae": 149.099
+            },
+            "wrong_receipt": {
+              "right_mae": 6.582,
+              "wrong_mae": 154.623
+            },
+            "wrong_stock": {
+              "right_mae": 8.878,
+              "wrong_mae": 106.415
+            },
+            "wrong_plan": {
+              "right_mae": 4.711,
+              "wrong_mae": 144.049
+            },
+            "wrong_seed": {
+              "right_mae": 3.792,
+              "wrong_mae": 136.858
+            }
+          }
+        },
+        "expected": "Clock 457.8 s Receipts $9.48 Stock 6/6"
+      }
+    ]
+  },
+  "loss": {
+    "terminal_official_trial_seconds": 135.0,
+    "terminal_official_score": 0.0,
+    "sample_count": 12,
+    "samples": [
+      {
+        "frame": 0,
+        "sim_seconds": 0.0,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2908,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 6.0,
+              "wrong_mae": 164.802
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.137,
+              "wrong_mae": 139.013
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 000.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 23,
+        "sim_seconds": 17.808,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2525,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 6.888,
+              "wrong_mae": 149.086
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.055,
+              "wrong_mae": 141.505
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 017.8 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 42,
+        "sim_seconds": 18.72,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2638,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 9.525,
+              "wrong_mae": 156.105
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.055,
+              "wrong_mae": 141.505
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 018.7 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 48,
+        "sim_seconds": 19.008,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2745,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 11.138,
+              "wrong_mae": 161.52
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.055,
+              "wrong_mae": 141.505
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 019.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 49,
+        "sim_seconds": 19.056,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.257,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 6.651,
+              "wrong_mae": 167.514
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.055,
+              "wrong_mae": 141.505
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 019.1 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 67,
+        "sim_seconds": 50.064,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2695,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 5.456,
+              "wrong_mae": 167.04
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.06,
+              "wrong_mae": 141.511
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 050.1 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 86,
+        "sim_seconds": 50.976,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2773,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 9.288,
+              "wrong_mae": 162.126
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.059,
+              "wrong_mae": 141.51
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 051.0 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 105,
+        "sim_seconds": 51.888,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2809,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 7.603,
+              "wrong_mae": 147.291
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 5.742,
+              "wrong_mae": 169.673
+            },
+            "wrong_plan": {
+              "right_mae": 4.059,
+              "wrong_mae": 141.51
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 051.9 s Receipts $0.00 Stock 0/6"
+      },
+      {
+        "frame": 109,
+        "sim_seconds": 52.08,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2612,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 5.994,
+              "wrong_mae": 168.434
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 3.969,
+              "wrong_mae": 172.264
+            },
+            "wrong_plan": {
+              "right_mae": 4.059,
+              "wrong_mae": 141.51
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 052.1 s Receipts $0.00 Stock 1/6"
+      },
+      {
+        "frame": 132,
+        "sim_seconds": 99.84,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.3252,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 8.915,
+              "wrong_mae": 138.65
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 3.959,
+              "wrong_mae": 172.217
+            },
+            "wrong_plan": {
+              "right_mae": 4.249,
+              "wrong_mae": 138.973
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 099.8 s Receipts $0.00 Stock 1/6"
+      },
+      {
+        "frame": 153,
+        "sim_seconds": 110.928,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2633,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 9.185,
+              "wrong_mae": 152.515
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 3.959,
+              "wrong_mae": 172.217
+            },
+            "wrong_plan": {
+              "right_mae": 4.076,
+              "wrong_mae": 141.513
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 110.9 s Receipts $0.00 Stock 1/6"
+      },
+      {
+        "frame": 233,
+        "sim_seconds": 135.0,
+        "decoded_hud_pixel_check": {
+          "visible_raster_mae": 2.2783,
+          "mutations_rejected": {
+            "wrong_clock": {
+              "right_mae": 7.586,
+              "wrong_mae": 162.844
+            },
+            "wrong_receipt": {
+              "right_mae": 5.641,
+              "wrong_mae": 131.253
+            },
+            "wrong_stock": {
+              "right_mae": 6.394,
+              "wrong_mae": 163.314
+            },
+            "wrong_plan": {
+              "right_mae": 4.411,
+              "wrong_mae": 144.146
+            },
+            "wrong_seed": {
+              "right_mae": 4.855,
+              "wrong_mae": 137.056
+            }
+          }
+        },
+        "expected": "Clock 135.0 s Receipts $0.00 Stock 2/6"
+      }
+    ]
+  }
+}

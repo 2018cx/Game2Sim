@@ -1,0 +1,76 @@
+{
+  "idle_wall_seconds": 0.502,
+  "model_clock_unchanged": true,
+  "responses": [
+    {
+      "operation": "observe",
+      "camera": "head",
+      "size": [
+        480,
+        640
+      ],
+      "clock_s": 0.0,
+      "png_sha256": "4e3690568b6d43a487a910ee22053d7e1505bdd9d3c5694f51268f5c94c71cf3"
+    },
+    {
+      "operation": "observe",
+      "camera": "head",
+      "size": [
+        480,
+        640
+      ],
+      "clock_s": 0.0,
+      "png_sha256": "4e3690568b6d43a487a910ee22053d7e1505bdd9d3c5694f51268f5c94c71cf3"
+    },
+    {
+      "operation": "observe",
+      "camera": "nav",
+      "size": [
+        640,
+        480
+      ],
+      "clock_s": 0.0,
+      "png_sha256": "5abccae5176efe9465c65a75831864ac713fe0275808abc32cadbb7fd788dbe9"
+    },
+    {
+      "operation": "observe",
+      "camera": "wrist",
+      "size": [
+        640,
+        480
+      ],
+      "clock_s": 0.0,
+      "png_sha256": "42301e6e8791a17d797e75cd8cde0b94540775bb5693c0c4207e817040cb401d"
+    },
+    {
+      "operation": "drive",
+      "camera": "nav",
+      "size": [
+        640,
+        480
+      ],
+      "clock_s": 6.624,
+      "png_sha256": "b0a54aa4271d26e986d9381b182c8c497c2748c9896afa641183c81cad12d5b4"
+    },
+    {
+      "operation": "arm",
+      "camera": "wrist",
+      "size": [
+        640,
+        480
+      ],
+      "clock_s": 9.656,
+      "png_sha256": "7f0df33b8241115f1011ec5a3caacdea501d3434b4c68781a6656e20bb394d11"
+    },
+    {
+      "operation": "gripper",
+      "camera": "wrist",
+      "size": [
+        640,
+        480
+      ],
+      "clock_s": 10.312,
+      "png_sha256": "cf8d6b3107f2458b35f08bdb6673d8e331e334c89109bd54f9f2532788910c76"
+    }
+  ]
+}
