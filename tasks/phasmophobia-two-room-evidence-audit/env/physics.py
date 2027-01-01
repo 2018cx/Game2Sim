@@ -8,18 +8,20 @@ from pathlib import Path
 from env.graphics import scene_assets
 from env.detect import supported_slot, survey_zone
 from env.rules import Investigation, INSTRUMENTS
-from env.scene import build_layout, world
+from env.scene import build_layout
+from env.tidybot_model import combined
+from env.native_control import NativeControl
 
 DT=.004
 N_JOINTS=("base_x","base_y","arm_x","arm_y","lift","finger_l","finger_r")
 N_CTRL=len(N_JOINTS)
-SAFE_Z=1.12
-GRIP_Z=.801
+SAFE_Z=1.02
+GRIP_Z=.881
 STOW=(0.,0.,SAFE_Z)
 FRAME_STRIDE=12  # 20.8 snapshots/s
 
 
-class FieldRobot:
+class FieldRobot(NativeControl):
     def __init__(self, seed, rules_off=(), recording=None):
         import mujoco
         import numpy as np
@@ -28,28 +30,25 @@ class FieldRobot:
         self.layout=build_layout(seed)
         self.seed=seed
         self.manifest=tuple(self.layout["manifest"])
-        self.model=mujoco.MjModel.from_xml_string(world(seed),assets=scene_assets()[1])
+        xml,assets=combined(seed)
+        self.model=mujoco.MjModel.from_xml_string(xml,assets=assets)
         self.data=mujoco.MjData(self.model)
         self.geoms={i:mujoco.mj_id2name(self.model,mujoco.mjtObj.mjOBJ_GEOM,i) for i in range(self.model.ngeom)}
         self.rule=Investigation(seed,tuple(rules_off))
-        self.ctrl=np.array([*self.layout["base"],0,0,SAFE_Z,0,0],dtype=float)
-        self.ctrl_indices=[self.model.actuator(f"{n}_cmd").id for n in N_JOINTS]
-        self.qpos_indices=[self.model.jnt_qposadr[self.model.joint(n).id] for n in N_JOINTS]
+        self.setup_native()
+        self.ctrl=np.array([*self.layout["base"],0,0,SAFE_Z,0,0],float)
         self.cartons=[self.model.body(f"device_{i}").id for i in range(3)]
         self.carton_qadr=[self.model.jnt_qposadr[self.model.joint(f"free_{i}").id] for i in range(3)]
         self.carton_vadr=[self.model.jnt_dofadr[self.model.joint(f"free_{i}").id] for i in range(3)]
-        self.data.qpos[self.qpos_indices]=self.ctrl
-        self.data.ctrl[self.ctrl_indices]=self.ctrl
-        for _ in range(125):
-            mujoco.mj_step(self.model,self.data)
+        for _ in range(125):mujoco.mj_step(self.model,self.data)
         self.epoch=float(self.data.time)
         self.steps=0
         self.start={"qpos":np.round(self.data.qpos,6).tolist(),"layout":self.layout}
         self.recording=recording
         self.action="reset"
         self.arg=[]
-        self.camera_choice="N"
-        self.cam_ids={n:self.model.camera(n).id for n in ("N","S","E","W","DOWN","wrist","overview")}
+        self.camera_choice="base"
+        self.cam_ids={n:self.model.camera(n).id for n in ("base","wrist","overview")}
         self.event_cursor=0
         self.shelf_dwell={}
         self.scan_dwell={}
@@ -63,11 +62,11 @@ class FieldRobot:
 
     @property
     def base(self):
-        return self.data.qpos[self.qpos_indices[:2]].copy()
+        return self.actual_base()[:2]
 
     @property
     def arm(self):
-        return self.data.qpos[self.qpos_indices[2:5]].copy()
+        return self.data.site_xpos[self.pinch].copy()-self.np.r_[self.base,0.]
 
     def contacts(self):
         pairs=set()
@@ -82,7 +81,7 @@ class FieldRobot:
         pairs=self.contacts(); holding=set()
         for i in range(3):
             cart=f"instrument_{i}"
-            if (cart,"finger_left") in pairs and (cart,"finger_right") in pairs:
+            if any((cart,f"left_pad{k}") in pairs for k in (1,2)) and any((cart,f"right_pad{k}") in pairs for k in (1,2)):
                 holding.add(i)
             p=self.xyz(i)
             v=self.data.qvel[self.carton_vadr[i]:self.carton_vadr[i]+3]
@@ -134,61 +133,60 @@ class FieldRobot:
         self.event_cursor=len(self.rule.events)
         self.recording.write(json.dumps(row,separators=(",",":"))+"\n")
 
-    def advance(self,target, seconds, action, args=(), direction=None):
-        if self.rule.over:
-            return
-        self.action=action
-        self.arg=list(args)
-        if direction:
-            self.camera_choice=direction
-        start=self.ctrl.copy()
-        target=self.np.array(target,dtype=float)
-        if not self.np.all(self.np.isfinite(target)) or not math.isfinite(seconds):
-            raise ValueError("actuator commands must be finite")
-        count=max(1,math.ceil(seconds/DT))
-        if action!="wait":
-            self.rule.record("action",action=action)
-        for step in range(1,count+1):
-            self.ctrl[:]=start+(target-start)*min(1,step/count)
-            self.data.ctrl[self.ctrl_indices]=self.ctrl
-            self.mj.mj_step(self.model,self.data)
-            self.steps+=1
-            self.rule.tick(self.steps*DT)
-            if not self.rule.over and self.steps%2==0:
-                self.monitor()
-            if self.steps%FRAME_STRIDE==0 or self.rule.over:
-                self.write_frame()
-            if self.rule.over:
-                break
+    def advance_native(self,target, seconds, action, args=(), record=True):
+        if self.rule.over:return
+        self.action=action;self.arg=list(args);self.camera_choice="wrist" if action in ("reach","grasp","release","scan","place","lift") else "base"
+        old=self.data.ctrl.copy();target=self.np.array(target,float);count=max(1,math.ceil(seconds/DT))
+        if record and action!="wait":self.rule.record("action",action=action)
+        for k in range(1,count+1):
+            self.data.ctrl[:]=old+(target-old)*(k/count)
+            self.mj.mj_step(self.model,self.data);self.steps+=1;self.rule.tick(self.steps*DT)
+            if not self.rule.over and self.steps%2==0:self.monitor()
+            if self.steps%FRAME_STRIDE==0 or self.rule.over:self.write_frame()
+            if self.rule.over:break
+
+    def native_command(self):
+        return self.np.r_[self.target_base,self.target_arm,self.target_finger]
 
     def drive(self,x,y):
-        limited=(-1.01<=x<=1.01 and -2.30<=y<=1.98)
-        if not limited:
-            raise ValueError("drive target is outside the shop's actuated aisle")
-        dx,dy=x-self.ctrl[0],y-self.ctrl[1]
-        cam=("E" if dx>0 else "W") if abs(dx)>abs(dy) else ("N" if dy>0 else "S")
-        t=max(abs(dx),abs(dy))/.96+.16
-        self.advance([x,y,*self.ctrl[2:]],t,"drive",(x,y),cam)
+        if not -1.01<=x<=1.01 or not -2.30<=y<=1.98:raise ValueError("base target beyond room")
+        if self.rule.over:return
+        old=self.target_base.copy()
+        heading=(math.pi if x<-.48 else 0. if x>.48 else old[2])
+        self.target_base[:]=(x,y,heading)
+        self.ctrl[:2]=(x,y)
+        t=max(abs(x-old[0]),abs(y-old[1]))/.64+abs(heading-old[2])/1.70+.45
+        self.advance_native(self.native_command(),t,"drive",(x,y))
+        self.advance_native(self.native_command(),.45,"wait")
 
     def arm_to(self,x,y,z,action="reach"):
-        if not(-.80<=x<=.80 and -.63<=y<=.63 and .765<=z<=1.30):
-            raise ValueError("mast target outside the reachable volume")
-        if action not in ("reach","lift","place","scan"):
-            raise ValueError("unknown mast action")
-        delta=max(abs(a-b) for a,b in zip((x,y,z),self.ctrl[2:5]))
-        cam=("E" if x>0 else "W") if abs(x)>.32 else ("N" if y>=0 else "S")
-        self.advance([*self.ctrl[:2],x,y,z,*self.ctrl[5:]],delta/.64+.20,action,(x,y,z),cam)
+        if self.rule.over:return
+        if not(-.8<=x<=.8 and -.63<=y<=.63 and .765<=z<=1.30):raise ValueError("mast target outside reach")
+        if action not in ("reach","lift","place","scan"):raise ValueError("unknown arm motion")
+        h=self.target_base[2]
+        if abs(x)<.025 and abs(y)<.025:
+            x=.36*math.cos(h);y=.36*math.sin(h)
+        target=self.np.r_[self.target_base[:2]+[x,y],z]
+        orig=self.data.site_xpos[self.pinch].copy()
+        # Resolve an intermediate Cartesian target for each ~15 cm of motion.
+        n=max(1,math.ceil(self.np.linalg.norm(target-orig)/.15))
+        for i in range(1,n+1):
+            q=orig+(target-orig)*(i/n);a=self.ik(q,h)
+            delta=max(abs(a-self.target_arm));self.target_arm=a
+            self.advance_native(self.native_command(),max(.25,delta/1.2)+.14,action,(x,y,z),record=i==1)
+        self.advance_native(self.native_command(),.32,action,(x,y,z),record=False)
+        self.ctrl[2:5]=(x,y,z)
 
     def grip(self,closed):
-        state=.075 if closed else 0.
-        self.advance([*self.ctrl[:5],state,state],.36,"grasp" if closed else "release")
+        self.target_finger=255. if closed else 0.
+        self.advance_native(self.native_command(),.82,"grasp" if closed else "release")
+        self.advance_native(self.native_command(),.20,"wait")
 
     def wait(self,seconds):
-        if not .02<=seconds<=6.0:
-            raise ValueError("wait must be .02–6 seconds")
-        self.advance(self.ctrl,seconds,"wait")
+        if not .02<=seconds<=6.0:raise ValueError("wait outside bounds")
+        self.advance_native(self.native_command(),seconds,"wait")
 
-    def image(self,camera="N", width=640, height=480):
+    def image(self,camera="base", width=640, height=480):
         if camera not in self.cam_ids:
             raise ValueError("use a documented camera")
         if self.renderer is None or (self.renderer.width,self.renderer.height)!=(width,height):
@@ -198,11 +196,11 @@ class FieldRobot:
         self.renderer.update_scene(self.data,camera=camera)
         return self.renderer.render().copy()
 
-    def observe(self,camera="N"):
+    def observe(self,camera="base"):
         from io import BytesIO
         import base64
         from PIL import Image
-        if camera not in {"N","E","S","W","DOWN","wrist"}:
+        if camera not in {"base","wrist"}:
             raise ValueError("overview is unavailable")
         encoded=BytesIO()
         Image.fromarray(self.image(camera)).save(encoded,format="PNG")

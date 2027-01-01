@@ -6,7 +6,7 @@ import sys
 
 from env.physics import FieldRobot
 
-CAMERAS={"N","S","E","W","DOWN","wrist"}
+CAMERAS={"base","wrist"}
 
 
 def number(x):
@@ -29,11 +29,11 @@ def call(sim,message):
         raise ValueError("tool arguments must be an object")
     if op=="observe":
         fields(args,(),("camera",))
-        cam=args.get("camera","N")
+        cam=args.get("camera","base")
     else:
         if sim.rule.over:
             raise ValueError("episode already ended")
-        cam=args.get("camera","N")
+        cam=args.get("camera","base")
         if cam not in CAMERAS:
             raise ValueError("choose one of the documented on-robot cameras")
         if op=="drive":

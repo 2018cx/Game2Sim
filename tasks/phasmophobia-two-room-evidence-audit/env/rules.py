@@ -4,7 +4,7 @@ import random
 KINDS=("Shade","Myling","Revenant")
 INSTRUMENTS=("thermometer","emf","book")
 SIGNATURE={"Shade":(-5.2,5,True),"Myling":(1.4,5,True),"Revenant":(-5.2,2,True)}
-TIME_LIMIT=110.
+TIME_LIMIT=165.
 def case(seed):
  r=random.Random(seed+6523)
  return r.choice(("A","B")),r.choice(KINDS)

@@ -20,4 +20,4 @@ class RuleTests(unittest.TestCase):
    for room in ("A","B"):a.sample(room);b.sample(room)
    self.assertEqual(a.survey,b.survey);self.assertEqual(min(a.survey,key=a.survey.get),a.active)
  def test_timeout(self):
-  g=Investigation(1);g.tick(110.);self.assertTrue(g.timed_out)
+  g=Investigation(1);g.tick(165.);self.assertTrue(g.timed_out)

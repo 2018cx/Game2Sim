@@ -1,7 +1,8 @@
 """Original domestic scene with physical equipment and a bounded mobile base."""
 import random,math
 TOP=.730
-HALF=.055
+DOCK=.830
+HALF=.047
 STAGING_Y=(-2.0,-1.43,-.86)
 ROOM_Y=(.12,.70,1.28)
 ROOM_X={"A":-1.40,"B":1.40}
@@ -9,7 +10,7 @@ COLORS=((.22,.56,.70),(.25,.55,.30),(.71,.58,.39))
 def build_layout(seed):
     r=random.Random(seed);order=list(range(3));r.shuffle(order)
     return {"base":(r.uniform(-.10,.10),-1.05+r.uniform(-.10,.10)),
-     "manifest":tuple(order),"receiving":{sku:(-1.40+r.uniform(-.009,.009),STAGING_Y[k]+r.uniform(-.023,.023)) for k,sku in enumerate(order)},
+     "manifest":tuple(order),"receiving":{sku:(-1.40+r.uniform(-.005,.005),STAGING_Y[k]+r.uniform(-.006,.006)) for k,sku in enumerate(order)},
      "rooms":{name:{i:(x,y) for i,y in enumerate(ROOM_Y)} for name,x in ROOM_X.items()}}
 def describe(seed):
     layout=build_layout(seed);reasons=[];vals=list(layout["receiving"].values())
@@ -38,7 +39,8 @@ def world(seed):
         decor(f"door_post_{room}",(side*.99,-.22,1.01),(.04,.052,1.01),(.38,.27,.18,1))
         decor(f"door_lintel_{room}",(side*.99,.77,1.96),(.04,1.,.05),(.38,.27,.18,1))
         for i,y in enumerate(ROOM_Y):
-            body.append(box(f"table_top_{room}_{i}",(x,y,TOP-.035),(.205,.23,.035),(.44,.30,.20,1)))
+            body.append(box(f"furniture_top_{room}_{i}",(x,y,TOP-.035),(.205,.23,.035),(.44,.30,.20,1)))
+            body.append(box(f"table_top_{room}_{i}",(x,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
             body.append(box(f"table_leg_{room}_{i}",(x,y,.32),(.155,.18,.32),(.39,.28,.20,1)))
             decor(f"drawer_{room}_{i}",(x-side*.160,y,.48),(.010,.15,.055),(.52,.37,.25,1));decor(f"handle_{room}_{i}",(x-side*.177,y,.48),(.015,.05,.012),(.65,.62,.49,1))
         decor(f"rug_{room}",(side*1.23,.76,.005),(.67,1,.005),(.43,.31,.27,1) if room=="B" else (.31,.38,.34,1))
@@ -52,13 +54,14 @@ def world(seed):
     decor("entry_rug",(0,-2.15,.006),(.52,.35,.006),(.35,.32,.27,1))
     decor("kit_sign",(-1.89,-1.42,1.40),(.02,.48,.20),(1,1,1,1),"station")
     for i,y in enumerate(STAGING_Y):
-        body.append(box(f"kit_top_{i}",(-1.4,y,TOP-.035),(.2,.23,.035),(.29,.31,.30,1)))
+        body.append(box(f"kit_furniture_{i}",(-1.4,y,TOP-.035),(.2,.23,.035),(.29,.31,.30,1)))
+        body.append(box(f"kit_top_{i}",(-1.4,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
         body.append(box(f"kit_legs_{i}",(-1.4,y,.32),(.16,.18,.32),(.29,.31,.30,1)))
         decor(f"kit_brass_{i}",(-1.2,y,.55),(.008,.11,.022),(.70,.56,.29,1))
     for i,(x,y) in layout["receiving"].items():
         mat=("thermo","emf","book")[i]
-        body.append(f'<body name="device_{i}" pos="{numbers((x,y,TOP+HALF+.012))}"><freejoint name="free_{i}"/>')
-        body.append(box(f"instrument_{i}",(0,0,0),(HALF,.045,HALF),(1,1,1,1),f'mass="0.095" friction="1.1 .006 .001" material="{mat}"'))
+        body.append(f'<body name="device_{i}" pos="{numbers((x,y,DOCK+HALF+.006))}"><freejoint name="free_{i}"/>')
+        body.append(box(f"instrument_{i}",(0,0,0),(HALF,.032,HALF),(1,1,1,1),f'mass="0.095" friction="1.1 .006 .001" material="{mat}"'))
         body.append(box(f"device_tag_{i}",(0,0,HALF+.001),(.035,.030,.001),(*COLORS[i],1),visual))
         body.append('</body>')
     bx,by=layout["base"]

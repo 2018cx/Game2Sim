@@ -8,10 +8,14 @@ def stow(m):m.arm_to(*STOW,"lift")
 def station(m,p):
  stow(m);m.drive(-.79 if p[0]<0 else .79,p[1])
 def pickup(m,p):
- station(m,p);at(m,p,SAFE_Z,"reach");at(m,p,GRIP_Z,"reach");m.grip(True);at(m,p,SAFE_Z,"lift");stow(m)
+ station(m,p);pre=(p[0]+(.16 if p[0]<0 else -.16),p[1]);at(m,pre,SAFE_Z,"reach");at(m,pre,GRIP_Z,"reach");at(m,p,GRIP_Z,"reach");m.grip(True);at(m,p,SAFE_Z,"lift");stow(m)
 def place(m,p):
- station(m,p);at(m,p,SAFE_Z,"reach");at(m,p,GRIP_Z,"place");m.grip(False);m.wait(.26)
- at(m,p,SAFE_Z,"lift");stow(m)
+ station(m,p)
+ sign=-1 if p[0]<0 else 1
+ target=(p[0]-.022*sign,p[1])
+ pre=(target[0]-.16*sign,target[1])
+ at(m,target,SAFE_Z,"reach");at(m,target,GRIP_Z,"place");m.grip(False);m.wait(.35)
+ at(m,pre,GRIP_Z,"reach");at(m,pre,SAFE_Z,"lift");stow(m)
 def hint(m,i):return (-1.4,STAGING_Y[m.manifest.index(i)])
 def survey(m,room):
  p=(ROOM_X[room],ROOM_Y[0]);station(m,p);at(m,p,SAFE_Z,"reach");at(m,p,.97,"scan")
