@@ -14,13 +14,15 @@ BASE=(0.,-.40,0.)
 ORIENT=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
 SAGE=(.37,.58,.43,1);OCHRE=(.82,.60,.29,1);CLOTH=(.28,.65,.77,1);WALL=(.83,.80,.72,1);FLOOR=(.48,.41,.35,1);DARK=(.15,.20,.22,1)
 PALETTE={"sage":SAGE,"ochre":OCHRE,"cloth":CLOTH}
+# TinyRenderer directional approximation of the visible overhead utility fixture.
+LIGHT={"lightDirection":(-1,-1.5,3),"lightAmbientCoeff":.43,"lightDiffuseCoeff":.77,"lightSpecularCoeff":.14}
 class Room:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.seed=seed;self.layout=layout(seed)
         self.game=Game(self.layout["request"],rules_off);self.steps=0;self.action={"tool":"reset"}
         self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Dwell(8);self.press=Dwell(8);self.stroke=Stroke()
-        self.parts={};self.patches={};self.pad_cells={};self.trash={};self.tools={}
+        self.parts={};self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
         self.world()
         for _ in range(40):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.layout,"poses":{tag:[round(x,4) for x in self.pos(b)] for b,tag in self.parts.items()}}
@@ -56,7 +58,7 @@ class Room:
         mt=Path(__file__).resolve().parent/"materials"
         tile=self.call("loadTexture",str(mt/"tile.png"));plaster=self.call("loadTexture",str(mt/"plaster.png"))
         self.call("changeVisualShape",self.floor,-1,rgbaColor=(1,1,1,1),textureUniqueId=tile)
-        # Plaster back wall (front face y=.35), baseboard, two side walls and timber ceiling beam.
+        # Plaster back wall (front face y=.275), baseboard, two side walls and timber ceiling beam.
         back=self.solid((0,.307,.285),(.62,.032,.285),WALL)
         self.call("changeVisualShape",back,-1,rgbaColor=(1,1,1,1),textureUniqueId=plaster)
         self.solid((0,.267,.025),(.62,.009,.025),(.68,.65,.57,1))
@@ -68,31 +70,6 @@ class Room:
             self.solid((x,.262,.34),(.014,.015,.33),(.90,.89,.84,1),collide=False)
         self.solid((0,.255,.565),(.60,.016,.025),(.87,.85,.79,1),collide=False)
         self.solid((0,-.485,-.047),(.75,.017,.023),(.25,.23,.21,1),collide=False)
-        # Floor tile seams, tile baseboard, utility sink/cabinet and window trim are original decorative geometry.
-        for ix in range(-7,8):self.solid((ix*.10,0,.0005),(.0006,.48,.0005),(.53,.49,.42,1),collide=False)
-        for iy in range(-4,5):self.solid((0,iy*.10,.0005),(.75,.0006,.0005),(.53,.49,.42,1),collide=False)
-        # Overhead utility shelving and folded laundry, visually distinct from work items.
-        self.solid((.0,.218,.51),(.27,.06,.009),(.51,.39,.26,1),collide=False)
-        for x in (-.24,.24):self.solid((x,.252,.48),(.01,.02,.035),(.36,.31,.24,1),collide=False)
-        for j in range(3):
-            self.solid((-.12,.218,.525+j*.014),(.045,.035,.007),(.77,.78,.72,1),collide=False)
-        for x,col in [(0.08,(.64,.75,.79,1)),(.15,(.82,.74,.45,1))]:
-            self.solid((x,.218,.55),(.018,.019,.03),col,collide=False)
-            self.solid((x,.218,.584),(.013,.013,.005),(.28,.30,.30,1),collide=False)
-        for x in (-.565,.565):
-            self.solid((x,.19,.085),(.065,.09,.085),(.47,.55,.55,1),collide=False)
-            self.solid((x,.19,.178),(.08,.10,.01),(.81,.81,.77,1),collide=False)
-            self.solid((x,.093,.103),(.050,.002,.060),(.30,.39,.39,1),collide=False)
-            self.solid((x,.088,.105),(.018,.005,.005),DARK,collide=False)
-            self.solid((x,.20,.20),(.055,.065,.012),(.60,.68,.66,1),collide=False)
-            self.solid((x,.268,.223),(.008,.010,.024),(.71,.73,.70,1),collide=False)
-            self.solid((x,.246,.244),(.008,.029,.008),(.71,.73,.70,1),collide=False)
-            self.solid((x,.22,.236),(.009,.009,.012),(.71,.73,.70,1),collide=False)
-            self.solid((x-.025,.31,.254),(.019,.014,.020),(.50,.65,.70,1),collide=False)
-            self.solid((x-.025,.31,.278),(.010,.010,.004),(.25,.31,.34,1),collide=False)
-            self.solid((x,.265,.47),(.058,.008,.075),(.28,.32,.34,1),collide=False)
-            self.solid((x,.256,.47),(.048,.003,.06),(.63,.78,.83,1),collide=False)
-            self.solid((x,.252,.47),(.004,.004,.06),(.82,.8,.72,1),collide=False)
         for tag,(x,z) in self.layout["patches"].items():
             # Seven real contact surfaces. Each patch is divided visually into three strips.
             b=self.solid((x,.268,z),(.055,.007,.050),WALL)
@@ -103,15 +80,23 @@ class Room:
                 col=(.79,.75,.66,1) if tag.startswith("stain") else (.65,.66,.61,1)
                 v=self.solid((x+strip*.035,.2604,z),(.0175,.0006,.044),col,collide=False)
                 self.pad_cells[tag].append(v)
-            # Irregular marks laid on the surface, with no collision body.
+            # Thin organic grime decals above the same physical painted/wipe coupon.
             if tag.startswith("stain"):
                 import random
                 r=random.Random(int(tag[-1])+43)
-                for j in range(22):
-                    dx=r.uniform(-.042,.042);dz=r.uniform(-.035,.035)
-                    dark=(.36+r.random()*.14,.24+r.random()*.10,.13+r.random()*.10,1)
-                    v=self.solid((x+dx,.259,z+dz),(r.uniform(.003,.012),.0005,r.uniform(.003,.011)),dark,collide=False)
-                    self.pad_cells[tag].append(v)
+                self.stain_marks[tag]=[]
+                for j in range(18):
+                    dx=r.uniform(-.038,.038);dz=r.uniform(-.030,.030)
+                    dark=(.30+r.random()*.22,.22+r.random()*.17,.14+r.random()*.13,1)
+                    rx=r.uniform(.002,.010);rz=r.uniform(.002,.009)
+                    verts=[[0,0,0]]
+                    for k in range(12):
+                        f=r.uniform(.72,1.11);t=math.tau*k/12
+                        verts.append([rx*f*math.cos(t),0,rz*f*math.sin(t)])
+                    indices=[i for k in range(12) for i in (0,1+k,1+(k+1)%12)]
+                    v=self.call("createVisualShape",p.GEOM_MESH,vertices=verts,indices=indices,rgbaColor=dark,specularColor=(.03,.03,.03))
+                    bmark=self.call("createMultiBody",0,-1,v,(x+dx,.2594-j*.000008,z+dz))
+                    self.stain_marks[tag].append(bmark)
         for i,(x,y) in enumerate(self.layout["trash"]):
             self.solid((x,y,.026),(.052,.045,.026),(.61,.62,.56,1))
             self.trash[i]=self.store("trash"+str(i),(x,y,.076),(.030,.022,.023),[(.66,.25,.19,1),(.34,.49,.66,1),(.78,.68,.45,1)][i])
@@ -141,6 +126,56 @@ class Room:
         for _ in range(3):
             for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.hand,j,q)
         self.arm(START);self.jaws(OPEN)
+        self.fixtures(mt)
+    def fixtures(self,mt):
+        """Real static furniture in the work bay and visual-only distant room finish."""
+        textures={n:self.call("loadTexture",str(mt/(n+".png"))) for n in ("wood","cabinet","concrete","painted_wall","metal")}
+        def piece(key,pos,dim,rgba,material=None,touch=True):
+            b=self.solid(pos,dim,rgba,collide=touch)
+            if material:self.call("changeVisualShape",b,-1,rgbaColor=(1,1,1,1),textureUniqueId=textures[material])
+            if touch:self.furniture[key]=b
+            else:self.context[key]=(pos,dim)
+            return b
+        # Slim service cabinets now clear the lateral TCP box. Walls and contact coupons stay unchanged.
+        for i,x in enumerate((-.583,.583)):
+            pfx=f"cabinet{i}_"
+            piece(pfx+"body",(x,.188,.087),(.043,.084,.073),(.37,.47,.46,1),"cabinet")
+            piece(pfx+"counter",(x,.187,.170),(.049,.095,.010),(.69,.72,.70,1),"metal")
+            piece(pfx+"door",(x,.102,.092),(.037,.003,.060),(.36,.48,.46,1),"cabinet")
+            piece(pfx+"pull",(x,.096,.111),(.020,.004,.003),(.12,.14,.13,1))
+            for j,yy in enumerate((.121,.254)):
+                piece(pfx+f"foot_{j}",(x,yy,.009),(.033,.010,.009),DARK)
+            # Folded sink rim around a recessed basin (not a fake one-solid-block sink).
+            for j,(dx,dy,sx,sy) in enumerate(((0,-.042,.037,.005),(0,.042,.037,.005),(-.035,0,.005,.040),(.035,0,.005,.040))):
+                piece(pfx+f"rim{j}",(x+dx,.204+dy,.183),(sx,sy,.004),(.72,.73,.71,1),"metal")
+            piece(pfx+"faucet_stem",(x,.253,.205),(.006,.006,.028),(.62,.67,.68,1),"metal")
+            piece(pfx+"faucet_spout",(x,.232,.232),(.006,.022,.006),(.62,.67,.68,1),"metal")
+            piece(pfx+"window_sash",(x,.267,.439),(.038,.004,.060),(.26,.31,.31,1))
+            piece(pfx+"window_glazing",(x,.263,.439),(.031,.002,.051),(.47,.58,.60,1))
+            piece(pfx+"mullion",(x,.260,.439),(.002,.003,.051),(.69,.68,.62,1))
+        # Storage shelf against the distant room wall, outside the articulated swept volume.
+        piece("utility_shelf",(0,1.032,.744),(.288,.073,.012),(.43,.36,.26,1),"wood")
+        for i,x in enumerate((-.23,.23)):
+            piece(f"shelf_bracket{i}",(x,1.069,.709),(.009,.024,.024),(.29,.32,.31,1))
+        for i,color in enumerate(((.64,.70,.69,1),(.69,.60,.45,1),(.62,.65,.62,1))):
+            x=-.15+.127*i
+            piece(f"supplies{i}",(x,1.032,.785),(.027,.024,.029),color)
+        # Visual architectural extension does not change the small benchmark's physical workspace.
+        piece("surrounding_floor",(0,0,-.073),(1.82,1.43,.020),(.41,.41,.39,1),"concrete",False)
+        piece("distant_wall",(0,1.13,.67),(1.82,.027,.71),(.64,.64,.60,1),"painted_wall",False)
+        piece("distant_skirt",(0,1.097,.054),(1.82,.009,.055),(.31,.34,.32,1),None,False)
+        for i,x in enumerate((-1.50,1.50)):
+            piece(f"room_partition{i}",(x,.44,.61),(.021,.63,.66),(.63,.62,.58,1),"painted_wall",False)
+        piece("outside_service_door",(.67,1.096,.493),(.245,.013,.48),(.51,.52,.46,1),"cabinet",False)
+        piece("outside_service_door_trim",(.67,1.08,.976),(.267,.019,.015),(.38,.39,.34,1),None,False)
+        piece("door_handle",(.82,1.077,.54),(.031,.007,.006),(.60,.59,.54,1),None,False)
+        # A visible inspection light is outside the actuated volume. TinyRenderer uses one shared directional light.
+        piece("lamp_post",(-.83,-.43,.465),(.020,.020,.468),(.32,.35,.34,1),"metal",False)
+        piece("lamp_support",(-.69,-.43,.933),(.153,.020,.021),(.34,.36,.35,1),"metal",False)
+        piece("lamp_housing",(-.53,-.43,.910),(.042,.145,.014),(.45,.49,.46,1),"metal",False)
+        piece("lamp_diffuser",(-.53,-.43,.895),(.030,.132,.004),(.98,.94,.80,1),None,False)
+        # Visible anchored robot base plate; no scoring or contact geometry changed.
+        piece("mount_plate",(0,-.400,.001),(.092,.088,.003),(.52,.54,.52,1),"metal",False)
     def scratch(self):
         raw=self.call("getContactPoints");grip={};supports=set();button=False
         for c in raw:
@@ -181,7 +216,9 @@ class Room:
                 else:self.game.paint.pop(i,None)
             elif done:
                 self.game.clear(int(tag[5:]))
-                for cell in self.pad_cells[tag]:self.call("changeVisualShape",cell,-1,rgbaColor=WALL)
+                for bmark in self.stain_marks[tag]:
+                    xx,_,zz=self.pos(bmark)
+                    self.call("resetBasePositionAndOrientation",bmark,(xx,.306,zz),(0,0,0,1))
         if self.press.update({"submit"} if pressed else set()):
             # Rubbish remains physically in the receptacle in this adaptation.
             # Removing it before the work order is submitted invalidates that goal.
@@ -226,7 +263,7 @@ class Room:
         return (-.88,-.95,1.10),(0,-.06,.24),53,(0,0,1)
     def rgb(self,w,h,view="overview",shadow=1):
         eye,target,fov,up=self.camera(view);v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.02,5)
-        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-2,4),lightAmbientCoeff=.67,lightDiffuseCoeff=.68,flags=p.ER_NO_SEGMENTATION_MASK);return rgba.tobytes()
+        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,**LIGHT,flags=p.ER_NO_SEGMENTATION_MASK);return rgba.tobytes()
     def observe(self):
         from PIL import Image
         images={}
