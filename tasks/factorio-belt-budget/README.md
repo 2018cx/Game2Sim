@@ -69,3 +69,8 @@ For a new simulated policy add a named callable to `policies/plans.py` and run `
 - [Development notes and unresolved limits](NOTES.md).
 
 The exact tested source commit d803d6076e7cdbe5e6849e16f70cb37421b717a3 is included in the [source archive](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-source.tar.gz); [bundle checksum](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-source-SHA256SUMS.txt). Replay code digest c3b2a194b4.
+
+
+## Fixed new robot-revision evidence
+
+[Winning replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-win-41.mp4) · [Losing replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-lose-41.mp4) · [17 complete recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-recordings.tar.gz) · [Runtime source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-source.bundle) · [Evidence manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/factorio-panda-manifest.json) · [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/game2sim-factorio-panda-20270101-SHA256SUMS.txt) · [Fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-factorio-panda-20270101). All media are tied to the exact evaluated runtime `d803d6076e7cdbe5e6849e16f70cb37421b717a3`. No account is required.
