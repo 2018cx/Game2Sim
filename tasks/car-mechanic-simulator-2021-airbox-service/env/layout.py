@@ -20,6 +20,13 @@ def coordinates(seed):
     a,b=slots["box"];slots.update(left=(a-.157,b),right=(a+.157,b))
     condition=[92,48]
     if r.randrange(2):condition.reverse()
+    # Only repair genuine pad-envelope overlaps. Preserve every accepted
+    # original draw (and its stock conditions); retry spare1 inside its original
+    # jitter range using the same seeded RNG after assigning conditions.
+    for _ in range(100):
+        if not (abs(slots["spare0"][0]-slots["spare1"][0]) < .170 and abs(slots["spare0"][1]-slots["spare1"][1]) < .162):break
+        slots["spare1"]=(round(.45+r.uniform(-.017,.017),3),round(-.09+r.uniform(-.017,.017),3))
+    else:raise ValueError("no nonoverlapping spare-pad layout after 100 seeded retries")
     return slots,condition
 
 def describe(seed):
