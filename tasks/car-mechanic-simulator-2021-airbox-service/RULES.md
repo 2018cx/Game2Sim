@@ -15,3 +15,7 @@ Kept part-condition suitability and dependencies of enclosed filter/cover/retain
 ## Scoring, start, and end
 
 Nine unique goals: free each retainer, park lid, remove old filter to scrap, seat spare, seat lid, lock each retainer, accept order. Repeated actions cannot inflate score. Two policies select opposite-condition stock, whose positions swap across seeds; all other skills and steps are identical. The untouched-order attempt demonstrates nontrivial condition enforcement: it passes only under separate rule ablation. A structurally incomplete assembly must fail even when threshold is removed.
+
+## Supplemental causal probe (not another official score)
+
+The original untouched submit shortcut uses the originally closed housing and worn 12% filter, so it tests condition alone when the physical assembly is intact. A separate `premature_assembly` diagnostic physically fits a qualifying spare but omits restoring the cover and locks before submitting. Default rules reject incomplete assembly independently of the condition threshold; switching off `job_assembly` only in this diagnostic isolates that guard, without changing the official winning/losing condition ablation (`job_minimum`). The source order outcome and unique-subgoal partial score remain separate.

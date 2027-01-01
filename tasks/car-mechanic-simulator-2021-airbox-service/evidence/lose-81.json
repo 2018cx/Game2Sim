@@ -1,0 +1,418 @@
+{
+  "record_sha256": "4983439bfa1ff77bd1948ed8ed8fa8dc6acb86c033cb73559f5f45c21157a318",
+  "mode": "lose",
+  "native_rendered_frames": 61,
+  "sampling_cadence_target_s": {
+    "critical": 1.25,
+    "otherwise": 3.5
+  },
+  "sim_seconds": 87.7333,
+  "output_fps": 12,
+  "output_frames": 1070,
+  "expected_video_duration": 89.16666666666667,
+  "terminal_hold_frames": 18,
+  "all_sim_intervals_accounted_for": true,
+  "intervals": [
+    {
+      "sim_from": 0.0,
+      "sim_to": 1.25,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 1.25,
+      "sim_to": 2.5,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 2.5,
+      "sim_to": 3.4833,
+      "speed": 1,
+      "frames": 12
+    },
+    {
+      "sim_from": 3.4833,
+      "sim_to": 4.75,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 4.75,
+      "sim_to": 6.0,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 6.0,
+      "sim_to": 7.25,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 7.25,
+      "sim_to": 8.5,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 8.5,
+      "sim_to": 9.75,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 9.75,
+      "sim_to": 10.8,
+      "speed": 1,
+      "frames": 13
+    },
+    {
+      "sim_from": 10.8,
+      "sim_to": 12.05,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 12.05,
+      "sim_to": 13.3,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 13.3,
+      "sim_to": 14.55,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 14.55,
+      "sim_to": 15.8,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 15.8,
+      "sim_to": 16.15,
+      "speed": 1,
+      "frames": 4
+    },
+    {
+      "sim_from": 16.15,
+      "sim_to": 16.6,
+      "speed": 1,
+      "frames": 5
+    },
+    {
+      "sim_from": 16.6,
+      "sim_to": 20.1,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 20.1,
+      "sim_to": 21.35,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 21.35,
+      "sim_to": 22.6,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 22.6,
+      "sim_to": 23.0,
+      "speed": 1,
+      "frames": 5
+    },
+    {
+      "sim_from": 23.0,
+      "sim_to": 26.5,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 26.5,
+      "sim_to": 28.05,
+      "speed": 1,
+      "frames": 19
+    },
+    {
+      "sim_from": 28.05,
+      "sim_to": 29.3,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 29.3,
+      "sim_to": 32.8,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 32.8,
+      "sim_to": 34.9,
+      "speed": 1,
+      "frames": 25
+    },
+    {
+      "sim_from": 34.9,
+      "sim_to": 36.15,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 36.15,
+      "sim_to": 37.0333,
+      "speed": 1,
+      "frames": 11
+    },
+    {
+      "sim_from": 37.0333,
+      "sim_to": 40.55,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 40.55,
+      "sim_to": 42.4,
+      "speed": 1,
+      "frames": 22
+    },
+    {
+      "sim_from": 42.4,
+      "sim_to": 43.65,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 43.65,
+      "sim_to": 47.15,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 47.15,
+      "sim_to": 49.15,
+      "speed": 1,
+      "frames": 24
+    },
+    {
+      "sim_from": 49.15,
+      "sim_to": 50.4,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 50.4,
+      "sim_to": 51.2667,
+      "speed": 1,
+      "frames": 10
+    },
+    {
+      "sim_from": 51.2667,
+      "sim_to": 54.8,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 54.8,
+      "sim_to": 56.05,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 56.05,
+      "sim_to": 57.3,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 57.3,
+      "sim_to": 60.8,
+      "speed": 1,
+      "frames": 42
+    },
+    {
+      "sim_from": 60.8,
+      "sim_to": 62.4,
+      "speed": 1,
+      "frames": 19
+    },
+    {
+      "sim_from": 62.4,
+      "sim_to": 63.65,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 63.65,
+      "sim_to": 64.5,
+      "speed": 1,
+      "frames": 10
+    },
+    {
+      "sim_from": 64.5,
+      "sim_to": 65.9,
+      "speed": 1,
+      "frames": 17
+    },
+    {
+      "sim_from": 65.9,
+      "sim_to": 67.15,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 67.15,
+      "sim_to": 68.4,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 68.4,
+      "sim_to": 69.65,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 69.65,
+      "sim_to": 70.2,
+      "speed": 1,
+      "frames": 7
+    },
+    {
+      "sim_from": 70.2,
+      "sim_to": 71.45,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 71.45,
+      "sim_to": 72.7,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 72.7,
+      "sim_to": 73.95,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 73.95,
+      "sim_to": 75.2,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 75.2,
+      "sim_to": 76.45,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 76.45,
+      "sim_to": 77.4333,
+      "speed": 1,
+      "frames": 12
+    },
+    {
+      "sim_from": 77.4333,
+      "sim_to": 78.7,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 78.7,
+      "sim_to": 79.95,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 79.95,
+      "sim_to": 81.2,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 81.2,
+      "sim_to": 82.45,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 82.45,
+      "sim_to": 83.7,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 83.7,
+      "sim_to": 84.5167,
+      "speed": 1,
+      "frames": 10
+    },
+    {
+      "sim_from": 84.5167,
+      "sim_to": 85.8,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 85.8,
+      "sim_to": 87.05,
+      "speed": 1,
+      "frames": 15
+    },
+    {
+      "sim_from": 87.05,
+      "sim_to": 87.7333,
+      "speed": 1,
+      "frames": 8
+    }
+  ],
+  "parity": [
+    {
+      "t": 16.15,
+      "held": [],
+      "native_jpeg_sha256": "e493488b234d635b5d0d28de46f8944b17e37041bfb551de6a2b5b81307b8143",
+      "native_RGB_sha256": "41fb861890c0b856c715d90a6bb1f9734c6e523b02987587ddb03b4d630724db",
+      "canvas_sha256": "1ab5863042cf913edfc47545463e28da4d6bb1edb42a072e7a4a5372934dba0f",
+      "canvas_size": [
+        291,
+        166
+      ],
+      "native_contained_size": [
+        266,
+        166
+      ],
+      "exact_canvas_pixel_equality": true,
+      "stretched_rejected": true,
+      "swapped_actual_tick_rejected": true
+    },
+    {
+      "t": 16.6,
+      "held": [
+        "lid"
+      ],
+      "native_jpeg_sha256": "c7210a36a25de149120870c5ded750b5ad81420fa3918b4c98c4c52ec3462f80",
+      "native_RGB_sha256": "4dc1618d212d851c9c6e87dea23985551c1d45e0db47cdb13aa67aba50f99c3b",
+      "canvas_sha256": "d05affd224bf80e159ba87feedf5ac0050b7f80dd9823398a47030ec177f650b",
+      "canvas_size": [
+        291,
+        166
+      ],
+      "native_contained_size": [
+        266,
+        166
+      ],
+      "exact_canvas_pixel_equality": true,
+      "stretched_rejected": true,
+      "swapped_actual_tick_rejected": true
+    }
+  ],
+  "native_video_sha256": "6a3f9cb08df24ba9a3cbce4eca8b3f3e6151d985ee1283083d644428022112ee"
+}

@@ -1,0 +1,868 @@
+{
+  "flags": {
+    "published": 2,
+    "self": 10,
+    "self_exclude_parent": 26
+  },
+  "positive_control": {
+    "q": [
+      2.144844531661311,
+      0.9428695074924354,
+      -0.3584800461374247,
+      -0.2638290991889769,
+      0.14582686577786852,
+      0.1541820370165652,
+      -1.6047240584424776,
+      0.04,
+      0.04
+    ],
+    "nonadjacent_penetrations_over_5mm": {
+      "published": {},
+      "self": {
+        "(6, 8)": 0.025192038108791143
+      },
+      "self_exclude_parent": {
+        "(6, 8)": 0.025192038108791143
+      }
+    }
+  },
+  "stride": 4,
+  "results": {
+    "published": [
+      {
+        "record": "lose-81.jsonl.gz",
+        "sampled": 394,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-81.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-82.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-83.jsonl.gz",
+        "sampled": 378,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-84.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-85.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-86.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-87.jsonl.gz",
+        "sampled": 379,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-88.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-89.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-90.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-91.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-92.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-93.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-94.jsonl.gz",
+        "sampled": 389,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-95.jsonl.gz",
+        "sampled": 377,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      },
+      {
+        "record": "win-96.jsonl.gz",
+        "sampled": 383,
+        "frames_contact_per_pair": {},
+        "worst": {}
+      }
+    ],
+    "self": [
+      {
+        "record": "lose-81.jsonl.gz",
+        "sampled": 394,
+        "frames_contact_per_pair": {
+          "(6, 8)": 394,
+          "(9, 10)": 91
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792246,
+            "t": 23.65,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023167602261261492,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-81.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 79
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792298,
+            "t": 54.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023167602261261492,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-82.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {
+          "(6, 8)": 386,
+          "(9, 10)": 82,
+          "(0, 4)": 2
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 24.7,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023375561954689476,
+            "t": 3.0,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-83.jsonl.gz",
+        "sampled": 378,
+        "frames_contact_per_pair": {
+          "(6, 8)": 378,
+          "(9, 10)": 75
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792246,
+            "t": 6.75,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0022170666789593702,
+            "t": 2.8,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-84.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879225,
+            "t": 8.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002217199694279235,
+            "t": 70.8,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-85.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 84
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792243,
+            "t": 5.35,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023273118384001,
+            "t": 9.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-86.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879222,
+            "t": 7.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002810228560120533,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-87.jsonl.gz",
+        "sampled": 379,
+        "frames_contact_per_pair": {
+          "(6, 8)": 379,
+          "(9, 10)": 79
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879224,
+            "t": 54.55,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0028431207150887397,
+            "t": 69.45,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-88.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {
+          "(6, 8)": 380,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879223,
+            "t": 21.1,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002236303218337117,
+            "t": 9.15,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-89.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 5.95,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002830337334044439,
+            "t": 3.0,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-90.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {
+          "(6, 8)": 380,
+          "(9, 10)": 77
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792232,
+            "t": 0.6,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0029087431107860727,
+            "t": 9.55,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-91.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {
+          "(6, 8)": 386,
+          "(9, 10)": 77,
+          "(0, 4)": 4
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879228,
+            "t": 35.5,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0025810440891043942,
+            "t": 64.55,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.004173038577396463,
+            "t": 33.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-92.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 80,
+          "(0, 4)": 3
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879226,
+            "t": 64.7,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.00224457343268633,
+            "t": 71.25,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0019664610100819627,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-93.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 74
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792243,
+            "t": 49.45,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002214676999769925,
+            "t": 11.15,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-94.jsonl.gz",
+        "sampled": 389,
+        "frames_contact_per_pair": {
+          "(6, 8)": 389,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792232,
+            "t": 34.65,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0022332629738572238,
+            "t": 9.9,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-95.jsonl.gz",
+        "sampled": 377,
+        "frames_contact_per_pair": {
+          "(6, 8)": 377,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 59.8,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0032737740430555484,
+            "t": 9.55,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-96.jsonl.gz",
+        "sampled": 383,
+        "frames_contact_per_pair": {
+          "(6, 8)": 383,
+          "(9, 10)": 80,
+          "(0, 4)": 2
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 35.9,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0030669433171449617,
+            "t": 9.7,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      }
+    ],
+    "self_exclude_parent": [
+      {
+        "record": "lose-81.jsonl.gz",
+        "sampled": 394,
+        "frames_contact_per_pair": {
+          "(6, 8)": 394,
+          "(9, 10)": 91
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792246,
+            "t": 23.65,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023167602261261492,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-81.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 79
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792298,
+            "t": 54.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023167602261261492,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-82.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {
+          "(6, 8)": 386,
+          "(9, 10)": 82,
+          "(0, 4)": 2
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 24.7,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023375561954689476,
+            "t": 3.0,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-83.jsonl.gz",
+        "sampled": 378,
+        "frames_contact_per_pair": {
+          "(6, 8)": 378,
+          "(9, 10)": 75
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792246,
+            "t": 6.75,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0022170666789593702,
+            "t": 2.8,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-84.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879225,
+            "t": 8.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002217199694279235,
+            "t": 70.8,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-85.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 84
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792243,
+            "t": 5.35,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0023273118384001,
+            "t": 9.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-86.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879222,
+            "t": 7.15,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002810228560120533,
+            "t": 9.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-87.jsonl.gz",
+        "sampled": 379,
+        "frames_contact_per_pair": {
+          "(6, 8)": 379,
+          "(9, 10)": 79
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879224,
+            "t": 54.55,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0028431207150887397,
+            "t": 69.45,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-88.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {
+          "(6, 8)": 380,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879223,
+            "t": 21.1,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002236303218337117,
+            "t": 9.15,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-89.jsonl.gz",
+        "sampled": 381,
+        "frames_contact_per_pair": {
+          "(6, 8)": 381,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 5.95,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002830337334044439,
+            "t": 3.0,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-90.jsonl.gz",
+        "sampled": 380,
+        "frames_contact_per_pair": {
+          "(6, 8)": 380,
+          "(9, 10)": 77
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792232,
+            "t": 0.6,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0029087431107860727,
+            "t": 9.55,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-91.jsonl.gz",
+        "sampled": 386,
+        "frames_contact_per_pair": {
+          "(6, 8)": 386,
+          "(9, 10)": 77,
+          "(0, 4)": 4
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879228,
+            "t": 35.5,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0025810440891043942,
+            "t": 64.55,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.004173038577396463,
+            "t": 33.7,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-92.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 80,
+          "(0, 4)": 3
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.02519203810879226,
+            "t": 64.7,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.00224457343268633,
+            "t": 71.25,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0019664610100819627,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-93.jsonl.gz",
+        "sampled": 387,
+        "frames_contact_per_pair": {
+          "(6, 8)": 387,
+          "(9, 10)": 74
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792243,
+            "t": 49.45,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.002214676999769925,
+            "t": 11.15,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-94.jsonl.gz",
+        "sampled": 389,
+        "frames_contact_per_pair": {
+          "(6, 8)": 389,
+          "(9, 10)": 83
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792232,
+            "t": 34.65,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0022332629738572238,
+            "t": 9.9,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-95.jsonl.gz",
+        "sampled": 377,
+        "frames_contact_per_pair": {
+          "(6, 8)": 377,
+          "(9, 10)": 82
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 59.8,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0032737740430555484,
+            "t": 9.55,
+            "adjacent": false
+          }
+        }
+      },
+      {
+        "record": "win-96.jsonl.gz",
+        "sampled": 383,
+        "frames_contact_per_pair": {
+          "(6, 8)": 383,
+          "(9, 10)": 80,
+          "(0, 4)": 2
+        },
+        "worst": {
+          "(6, 8)": {
+            "penetration_m": 0.025192038108792236,
+            "t": 35.9,
+            "adjacent": false
+          },
+          "(9, 10)": {
+            "penetration_m": 0.0030669433171449617,
+            "t": 9.7,
+            "adjacent": false
+          },
+          "(0, 4)": {
+            "penetration_m": 0.0,
+            "t": 32.3,
+            "adjacent": false
+          }
+        }
+      }
+    ]
+  }
+}

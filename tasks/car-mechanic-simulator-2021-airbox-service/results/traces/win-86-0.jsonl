@@ -1,79 +1,78 @@
 {"t": 0.0, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
 {"t": 1.25, "event": "command", "tool": "grasp"}
-{"t": 1.7083, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.081]}
-{"t": 2.9333, "event": "control_pressed", "control": "left", "deflection_m": 0.00841, "contact_s": 0.0667}
-{"t": 2.9333, "event": "unlock_left"}
-{"t": 3.3333, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 3.5333, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
-{"t": 5.1583, "event": "command", "tool": "release"}
-{"t": 5.6167, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
-{"t": 7.4917, "event": "command", "tool": "grasp"}
-{"t": 7.95, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.081]}
-{"t": 9.1833, "event": "control_pressed", "control": "right", "deflection_m": 0.01186, "contact_s": 0.0667}
-{"t": 9.1833, "event": "unlock_right"}
-{"t": 9.575, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 9.775, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
-{"t": 11.4, "event": "command", "tool": "release"}
-{"t": 11.8583, "event": "command", "tool": "move", "target_m": [0.01499920208134966, -0.2729998293712966, 0.35]}
-{"t": 12.9833, "event": "command", "tool": "move", "target_m": [0.01499920208134966, -0.2729998293712966, 0.1539781183659231]}
-{"t": 14.2333, "event": "command", "tool": "grasp"}
-{"t": 14.6917, "event": "command", "tool": "move", "target_m": [0.01499920208134966, -0.2729998293712966, 0.35]}
-{"t": 15.9417, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.35]}
-{"t": 18.6917, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.10300000000000001]}
-{"t": 20.1917, "event": "command", "tool": "release"}
-{"t": 20.2667, "event": "lid_parked"}
-{"t": 20.65, "event": "command", "tool": "wait", "seconds": 0.12}
-{"t": 20.7708, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.35]}
-{"t": 22.2708, "event": "command", "tool": "move", "target_m": [0.015019387231463642, -0.27299144391004787, 0.35]}
-{"t": 25.0208, "event": "command", "tool": "move", "target_m": [0.015019387231463642, -0.27299144391004787, 0.0749721171845745]}
-{"t": 26.7708, "event": "command", "tool": "grasp"}
-{"t": 27.2292, "event": "command", "tool": "move", "target_m": [0.015019387231463642, -0.27299144391004787, 0.35]}
-{"t": 28.8542, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.35]}
-{"t": 31.4792, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.076]}
-{"t": 33.1042, "event": "command", "tool": "release"}
-{"t": 33.1833, "event": "old_removed"}
-{"t": 33.5625, "event": "command", "tool": "wait", "seconds": 0.12}
-{"t": 33.6833, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.35]}
-{"t": 35.3083, "event": "command", "tool": "move", "target_m": [0.27004404391268444, 0.10400771751696743, 0.35]}
-{"t": 38.4333, "event": "command", "tool": "move", "target_m": [0.27004404391268444, 0.10400771751696743, 0.0749721171845773]}
-{"t": 40.1833, "event": "command", "tool": "grasp"}
-{"t": 40.6417, "event": "command", "tool": "move", "target_m": [0.27004404391268444, 0.10400771751696743, 0.35]}
-{"t": 42.2667, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
-{"t": 44.8917, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.076]}
-{"t": 46.5167, "event": "command", "tool": "release"}
-{"t": 46.6, "event": "spare_installed", "condition": 92}
-{"t": 46.975, "event": "command", "tool": "wait", "seconds": 0.12}
-{"t": 47.0958, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
-{"t": 47.2167, "event": "spare_installed", "condition": 92}
-{"t": 48.7208, "event": "command", "tool": "move", "target_m": [-0.43528597560707694, -0.0941495706396037, 0.35]}
-{"t": 51.4708, "event": "command", "tool": "move", "target_m": [-0.43528597560707694, -0.0941495706396037, 0.10196248563667497]}
-{"t": 52.9708, "event": "command", "tool": "grasp"}
-{"t": 53.4292, "event": "command", "tool": "move", "target_m": [-0.43528597560707694, -0.0941495706396037, 0.35]}
-{"t": 54.9292, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
-{"t": 57.6792, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.155]}
-{"t": 58.9292, "event": "command", "tool": "release"}
-{"t": 59.0167, "event": "lid_installed"}
-{"t": 59.3875, "event": "command", "tool": "wait", "seconds": 0.12}
-{"t": 59.5083, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
-{"t": 60.7583, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
-{"t": 61.8833, "event": "command", "tool": "grasp"}
-{"t": 62.3417, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.081]}
-{"t": 63.6667, "event": "control_pressed", "control": "left", "deflection_m": 0.0149, "contact_s": 0.0667}
-{"t": 63.6667, "event": "lock_left"}
-{"t": 63.9667, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 64.1667, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
-{"t": 65.7917, "event": "command", "tool": "release"}
-{"t": 66.25, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
-{"t": 68.125, "event": "command", "tool": "grasp"}
-{"t": 68.5833, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.081]}
-{"t": 69.8167, "event": "control_pressed", "control": "right", "deflection_m": 0.00815, "contact_s": 0.0667}
-{"t": 69.8167, "event": "lock_right"}
-{"t": 70.2083, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 70.4083, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
-{"t": 72.0333, "event": "command", "tool": "release"}
-{"t": 72.4917, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
-{"t": 73.9917, "event": "command", "tool": "grasp"}
-{"t": 74.45, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.081]}
-{"t": 75.6667, "event": "control_pressed", "control": "submit", "deflection_m": 0.01632, "contact_s": 0.0667}
-{"t": 75.6667, "event": "order_complete", "condition": 92}
-{"t": 75.6667, "event": "trial_end", "completed": true}
+{"t": 2.25, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.081]}
+{"t": 3.5667, "event": "control_pressed", "control": "left", "deflection_m": 0.01445, "contact_s": 0.0667}
+{"t": 3.5667, "event": "unlock_left"}
+{"t": 3.875, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 4.075, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
+{"t": 5.7, "event": "command", "tool": "release"}
+{"t": 6.7, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
+{"t": 8.575, "event": "command", "tool": "grasp"}
+{"t": 9.575, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.081]}
+{"t": 10.9, "event": "control_pressed", "control": "right", "deflection_m": 0.01657, "contact_s": 0.0667}
+{"t": 10.9, "event": "unlock_right"}
+{"t": 11.2, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 11.4, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
+{"t": 13.025, "event": "command", "tool": "release"}
+{"t": 14.025, "event": "command", "tool": "move", "target_m": [0.014999892439022671, -0.2730001252880841, 0.35]}
+{"t": 15.15, "event": "command", "tool": "move", "target_m": [0.014999892439022671, -0.2730001252880841, 0.1539781183636392]}
+{"t": 16.4, "event": "command", "tool": "grasp"}
+{"t": 17.4, "event": "command", "tool": "move", "target_m": [0.014999892439022671, -0.2730001252880841, 0.35]}
+{"t": 18.65, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.35]}
+{"t": 21.4, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.10300000000000001]}
+{"t": 22.9, "event": "command", "tool": "release"}
+{"t": 22.9833, "event": "lid_parked"}
+{"t": 23.9, "event": "command", "tool": "wait", "seconds": 0.12}
+{"t": 24.0208, "event": "command", "tool": "move", "target_m": [-0.439, -0.096, 0.35]}
+{"t": 25.5208, "event": "command", "tool": "move", "target_m": [0.015024137937055817, -0.27299503364861477, 0.35]}
+{"t": 28.2708, "event": "command", "tool": "move", "target_m": [0.015024137937055817, -0.27299503364861477, 0.0749721171845748]}
+{"t": 30.0208, "event": "command", "tool": "grasp"}
+{"t": 31.0208, "event": "command", "tool": "move", "target_m": [0.015024137937055817, -0.27299503364861477, 0.35]}
+{"t": 32.7708, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.35]}
+{"t": 35.3958, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.076]}
+{"t": 37.0208, "event": "command", "tool": "release"}
+{"t": 37.15, "event": "old_removed"}
+{"t": 38.0208, "event": "command", "tool": "wait", "seconds": 0.12}
+{"t": 38.1417, "event": "command", "tool": "move", "target_m": [-0.287, 0.085, 0.35]}
+{"t": 39.7667, "event": "command", "tool": "move", "target_m": [0.2700495817272332, 0.10400850990083556, 0.35]}
+{"t": 42.8917, "event": "command", "tool": "move", "target_m": [0.2700495817272332, 0.10400850990083556, 0.07497211718457826]}
+{"t": 44.6417, "event": "command", "tool": "grasp"}
+{"t": 45.6417, "event": "command", "tool": "move", "target_m": [0.2700495817272332, 0.10400850990083556, 0.35]}
+{"t": 47.2667, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
+{"t": 49.8917, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.076]}
+{"t": 51.5167, "event": "command", "tool": "release"}
+{"t": 51.6167, "event": "spare_installed", "condition": 92}
+{"t": 52.5167, "event": "command", "tool": "wait", "seconds": 0.12}
+{"t": 52.6375, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
+{"t": 54.2625, "event": "command", "tool": "move", "target_m": [-0.4354181662017995, -0.09416194500183529, 0.35]}
+{"t": 57.0125, "event": "command", "tool": "move", "target_m": [-0.4354181662017995, -0.09416194500183529, 0.10196248544259845]}
+{"t": 58.5125, "event": "command", "tool": "grasp"}
+{"t": 59.5125, "event": "command", "tool": "move", "target_m": [-0.4354181662017995, -0.09416194500183529, 0.35]}
+{"t": 61.0125, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
+{"t": 63.7625, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.155]}
+{"t": 65.0125, "event": "command", "tool": "release"}
+{"t": 65.15, "event": "lid_installed"}
+{"t": 66.0125, "event": "command", "tool": "wait", "seconds": 0.12}
+{"t": 66.1333, "event": "command", "tool": "move", "target_m": [0.015, -0.273, 0.35]}
+{"t": 67.3833, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
+{"t": 68.5083, "event": "command", "tool": "grasp"}
+{"t": 69.5083, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.081]}
+{"t": 70.8333, "event": "control_pressed", "control": "left", "deflection_m": 0.01813, "contact_s": 0.0667}
+{"t": 70.8333, "event": "lock_left"}
+{"t": 71.1333, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 71.3333, "event": "command", "tool": "move", "target_m": [-0.14200000000000002, -0.273, 0.35]}
+{"t": 72.9583, "event": "command", "tool": "release"}
+{"t": 73.9583, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
+{"t": 75.8333, "event": "command", "tool": "grasp"}
+{"t": 76.8333, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.081]}
+{"t": 78.0667, "event": "control_pressed", "control": "right", "deflection_m": 0.00815, "contact_s": 0.0667}
+{"t": 78.0667, "event": "lock_right"}
+{"t": 78.4583, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 78.6583, "event": "command", "tool": "move", "target_m": [0.172, -0.273, 0.35]}
+{"t": 80.2833, "event": "command", "tool": "release"}
+{"t": 81.2833, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.35]}
+{"t": 82.7833, "event": "command", "tool": "grasp"}
+{"t": 83.7833, "event": "command", "tool": "move", "target_m": [0.416, -0.258, 0.081]}
+{"t": 85.1, "event": "control_pressed", "control": "submit", "deflection_m": 0.01554, "contact_s": 0.0667}
+{"t": 85.1, "event": "order_complete", "condition": 92}
+{"t": 85.1, "event": "trial_end", "completed": true}

@@ -1,27 +1,20 @@
 {
-  "official_winning_record_byte_equal_after_decompression": true,
-  "videorecords": {
+  "final_runtime": "96c060ce252bda5da537b977bc159ed163808369",
+  "basis": "deterministic generator repair only altered seed104; complete exact v3 seed81 rerun records compared",
+  "movies": {
     "win": {
-      "record_file": "win-81.jsonl.gz",
-      "sha256_gzip": "72a7a9234181bca083bbd235e048f042ea737d760a0b04c2955fd20f313f495c",
-      "sha256_raw_states": "42b95e8f92852cd843a991fe191a72bb4989381f3a58f40529c4901a36d5074c",
-      "state_frames": 1548,
-      "terminal_event_matches_official": true,
-      "all_events_equal_official": true,
-      "sim_seconds": 76.95,
-      "source_score": 1,
-      "benchmark_score": 100.0
+      "superseded_record_sha256": "69f93cc4ed568aebbe7c5ee2e69319b6c06b14334987262dc1ab869deb36e4b9",
+      "final_record_sha256": "cb0606666335dbb7399fe9359c1a71af311b7ede9d2d65f6a615efdcf90e936c",
+      "raw_bytes": 8427365,
+      "raw_sha256": "1d016d440516e2584d07983346bbba4f5ac3b9956ec693b4d75ae846fb585b27",
+      "raw_state_byte_equality": true
     },
     "lose": {
-      "record_file": "lose-81.jsonl.gz",
-      "sha256_gzip": "a943aaa10adf00d238a00ebb5dfdfd369e7355f5498e5e77a0ca2b0f8252fefa",
-      "sha256_raw_states": "81d6106df633dc04ba12cb49d8fd0f5adde917b9c062ede816cfe5dd3179a055",
-      "state_frames": 1575,
-      "terminal_event_matches_official": true,
-      "all_events_equal_official": true,
-      "sim_seconds": 78.2333,
-      "source_score": 0,
-      "benchmark_score": 88.88888888888889
+      "superseded_record_sha256": "4983439bfa1ff77bd1948ed8ed8fa8dc6acb86c033cb73559f5f45c21157a318",
+      "final_record_sha256": "d50a3acd77c379dd39907ac5207c5324ac10f47c957e168acf4934c98f2ec91d",
+      "raw_bytes": 8633970,
+      "raw_sha256": "2e39a2d130e34df5eb57a90ec70a86a1744dd9f6e58942f9dc23a2058ae5895d",
+      "raw_state_byte_equality": true
     }
   }
 }

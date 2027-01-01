@@ -2,7 +2,7 @@
   "seed": 81,
   "initial_sim_time_s": 0,
   "checked_still_equal_RGB": true,
-  "raw_resized_api_rgb_sha256": "85285cff10b3110731c01b8464acc62501c6d0b1e6b253de8f5c70aa299bfc9e",
+  "raw_resized_api_rgb_sha256": "742d63a24ba6008ff7f06fe58984db6e5171e9e0d2fe1d71417b86850916b2cf",
   "inset_rect_xywh": [
     954,
     132,
@@ -11,18 +11,18 @@
   ],
   "video_first_frame_decoded_vs_api": {
     "win": {
-      "duration_s": 78.5,
-      "fps": "24/1",
-      "RGB_mae_0_255": 2.176623788386629,
-      "RGB_PSNR_dB": 38.40196090343164,
-      "file_sha256": "72bc235a7981256710ce8140bf2f4ee2b7cd07a087b327ad21d3b32647af3625"
+      "duration_s": 72.75,
+      "fps": "12/1",
+      "RGB_mae_0_255": 1.990767581604614,
+      "RGB_PSNR_dB": 39.2859139336135,
+      "file_sha256": "4c4e26458352dd475c25646ba1e479dd9371c00caaad1df62b3a7634f0e4fdd3"
     },
     "lose": {
-      "duration_s": 80.0,
-      "fps": "24/1",
-      "RGB_mae_0_255": 2.1819986713772384,
-      "RGB_PSNR_dB": 38.38543025077839,
-      "file_sha256": "426402f0cd468917b74cd87eda833040aa9049012ea8a857760f0b7369cbbbe7"
+      "duration_s": 89.166667,
+      "fps": "12/1",
+      "RGB_mae_0_255": 1.9113597246127367,
+      "RGB_PSNR_dB": 39.69999990903932,
+      "file_sha256": "6a3f9cb08df24ba9a3cbce4eca8b3f3e6151d985ee1283083d644428022112ee"
     }
   }
 }

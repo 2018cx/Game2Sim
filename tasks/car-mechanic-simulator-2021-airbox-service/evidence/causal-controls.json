@@ -1,0 +1,185 @@
+[
+  {
+    "plan": "nothing",
+    "rules_off": [],
+    "completed": false,
+    "timed_out": false,
+    "seconds": 60.0,
+    "source_score": 0,
+    "benchmark_score": 0.0,
+    "noncommand_events": [
+      {
+        "t": 60.0,
+        "event": "trial_end",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "plan": "submit_untouched",
+    "rules_off": [
+      "job_minimum"
+    ],
+    "completed": true,
+    "timed_out": false,
+    "seconds": 4.7,
+    "source_score": 1,
+    "benchmark_score": 11.11111111111111,
+    "noncommand_events": [
+      {
+        "t": 4.7,
+        "event": "control_pressed",
+        "control": "submit",
+        "deflection_m": 0.00993,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 4.7,
+        "event": "order_complete",
+        "condition": 12
+      },
+      {
+        "t": 4.7,
+        "event": "trial_end",
+        "completed": true
+      }
+    ]
+  },
+  {
+    "plan": "premature_assembly",
+    "rules_off": [],
+    "completed": false,
+    "timed_out": false,
+    "seconds": 63.0875,
+    "source_score": 0,
+    "benchmark_score": 55.55555555555556,
+    "noncommand_events": [
+      {
+        "t": 3.4833,
+        "event": "control_pressed",
+        "control": "left",
+        "deflection_m": 0.00925,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 3.4833,
+        "event": "unlock_left"
+      },
+      {
+        "t": 10.8,
+        "event": "control_pressed",
+        "control": "right",
+        "deflection_m": 0.00841,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 10.8,
+        "event": "unlock_right"
+      },
+      {
+        "t": 23.0,
+        "event": "lid_parked"
+      },
+      {
+        "t": 37.0333,
+        "event": "old_removed"
+      },
+      {
+        "t": 52.75,
+        "event": "spare_installed",
+        "condition": 92
+      },
+      {
+        "t": 53.7833,
+        "event": "spare_installed",
+        "condition": 92
+      },
+      {
+        "t": 59.8333,
+        "event": "control_pressed",
+        "control": "submit",
+        "deflection_m": 0.01418,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 59.8333,
+        "event": "incomplete_assembly_submission"
+      },
+      {
+        "t": 63.0875,
+        "event": "trial_end",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "plan": "premature_assembly",
+    "rules_off": [
+      "job_assembly"
+    ],
+    "completed": true,
+    "timed_out": false,
+    "seconds": 59.8333,
+    "source_score": 1,
+    "benchmark_score": 66.66666666666667,
+    "noncommand_events": [
+      {
+        "t": 3.4833,
+        "event": "control_pressed",
+        "control": "left",
+        "deflection_m": 0.00925,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 3.4833,
+        "event": "unlock_left"
+      },
+      {
+        "t": 10.8,
+        "event": "control_pressed",
+        "control": "right",
+        "deflection_m": 0.00841,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 10.8,
+        "event": "unlock_right"
+      },
+      {
+        "t": 23.0,
+        "event": "lid_parked"
+      },
+      {
+        "t": 37.0333,
+        "event": "old_removed"
+      },
+      {
+        "t": 52.75,
+        "event": "spare_installed",
+        "condition": 92
+      },
+      {
+        "t": 53.7833,
+        "event": "spare_installed",
+        "condition": 92
+      },
+      {
+        "t": 59.8333,
+        "event": "control_pressed",
+        "control": "submit",
+        "deflection_m": 0.01418,
+        "contact_s": 0.0667
+      },
+      {
+        "t": 59.8333,
+        "event": "order_complete",
+        "condition": 92
+      },
+      {
+        "t": 59.8333,
+        "event": "trial_end",
+        "completed": true
+      }
+    ]
+  }
+]

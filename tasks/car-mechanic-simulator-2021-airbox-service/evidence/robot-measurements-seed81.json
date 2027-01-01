@@ -1,0 +1,99 @@
+{
+  "seed": 81,
+  "prior_v3_record_source": "same layout and motor/controller physics; final raw replay equality verified separately",
+  "max_abs_joint_velocities_rad_s_or_m_s": [
+    2.1014878076998773,
+    2.1000330923606128,
+    2.100276336827242,
+    2.1000407720918943,
+    2.7928245521398947,
+    2.9198334397593815,
+    2.43171120466598,
+    0.2280450053174823,
+    0.09717446342076388
+  ],
+  "max_abs_motor_torque_Nm_or_force_N": [
+    87.0,
+    87.0,
+    87.0,
+    87.0,
+    12.0,
+    12.0,
+    12.0,
+    20.0,
+    20.0
+  ],
+  "joint_position_minmax": [
+    [
+      0.11390249411199882,
+      1.3732474263822214
+    ],
+    [
+      -1.2138363262303113,
+      0.7414942809219685
+    ],
+    [
+      -2.219225948356036,
+      0.09896052540228024
+    ],
+    [
+      -2.8574692913737403,
+      -1.3461209541241248
+    ],
+    [
+      -1.4700973476668997,
+      0.603790650170756
+    ],
+    [
+      1.584619741865579,
+      2.657669953853649
+    ],
+    [
+      -2.967888961667087,
+      -1.4037948661556543
+    ],
+    [
+      -0.0008068520903352812,
+      0.04011867562351013
+    ],
+    [
+      -0.0007433740626553161,
+      0.04016767423172606
+    ]
+  ],
+  "held_measurements": {
+    "lid": {
+      "state_samples": 251,
+      "normal_force_sum_min_N": 24.59587392588395,
+      "normal_force_sum_median_N": 39.94726124181968,
+      "max_part_speed_m_s": 0.9657927922997996
+    },
+    "old": {
+      "state_samples": 136,
+      "normal_force_sum_min_N": 2.1005876974508197,
+      "normal_force_sum_median_N": 39.970239845637856,
+      "max_part_speed_m_s": 0.9611821262529386
+    },
+    "spare1": {
+      "state_samples": 142,
+      "normal_force_sum_min_N": 3.249473972126384,
+      "normal_force_sum_median_N": 39.67155346847062,
+      "max_part_speed_m_s": 0.881119401905766
+    }
+  },
+  "max_object_height_m": {
+    "lid": 0.3288912923219744,
+    "old": 0.35173448995786466,
+    "spare0": 0.0749721171927262,
+    "spare1": 0.3508014559580625
+  },
+  "simulator_commanded_grip_speed_per_finger_m_s": 0.05,
+  "simulator_commanded_arm_speed_rad_s": 2.1,
+  "simulator_commanded_grip_duration_s": 1.0,
+  "grip_width_m": 0.08,
+  "grip_force_limit_total_N": 40,
+  "part_masses_kg": {
+    "lid": 0.09,
+    "filter": 0.06
+  }
+}
