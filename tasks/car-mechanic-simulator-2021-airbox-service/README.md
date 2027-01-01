@@ -53,3 +53,9 @@ Source-game gameplay comparison is not independently performed; part order and c
 [Development notes](NOTES.md). GPT-6.2 Sol assisted original task implementation and reproducible evidence. No claimed hours of personal game play or physical repair work.
 
 Exact evaluated Panda runtime commit: `86e732b`. The unmodified upstream Panda asset inventory is pinned in [PANDA_ASSETS.json](PANDA_ASSETS.json). The previous published gantry revision is preserved in its own Git and media history.
+
+## Fixed replay archive
+
+- [Winning replay (720p)](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-win-81.mp4) and [losing replay (720p)](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-lose-81.mp4).
+- [Full native recordings, all 16 seeds plus the losing exemplar](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-recordings.tar.gz), [source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-source.bundle), [independent evidence audit](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-audit.json), and [SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/car-panda-SHA256SUMS.txt).
+- [Versioned public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-car-panda-20270101) is tagged at the exact evaluated runtime. No account is needed.
