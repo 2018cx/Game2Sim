@@ -62,3 +62,8 @@ The original published media uses the superseded prototype; it is not evidence f
 - Development and evidence production used an AI coding assistant. Human verification or work hours are not represented here as already done. No core team assistance was used.
 - See [NOTES.md](NOTES.md) for failed iterations and limits; prospective human reviewers should record their actual review separately.
 
+
+
+## Fixed new robot-revision evidence
+
+[Winning video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/market-win.mp4) · [Losing video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/market-loss.mp4) · [17 native full recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/market-recordings.zip) · [Runtime source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/market-source.bundle) · [Original evidence manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/market-media-SHA256SUMS.txt) · [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-20270101/game2sim-market-stretch3-20270101-SHA256SUMS.txt) · [Fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-stretch3-20270101). All media are tied to the exact evaluated runtime `796885e4c123347c16a6f6c4c272ca1c2cbf4a4c`. No account is required.
