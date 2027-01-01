@@ -1,11 +1,11 @@
 """Real Bullet camera captures of the actual replay, without source-game assets."""
-import argparse,sys,json,subprocess
+import argparse,sys,json,subprocess,base64,io,hashlib
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from env.trial import run
 from env.workshop import Workshop
 from policies.plans import press
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageOps
 def stills(seed):
  a=Workshop(seed)
  try:
@@ -21,6 +21,14 @@ def stills(seed):
   assert a.lid in a.scratch()[1]
   Image.frombytes("RGBA",(1024,620),a.rgb(1024,620,"work")).convert("RGB").save("evidence/handling.png")
   Image.frombytes("RGBA",(1024,620),a.rgb(1024,620,"wrist")).convert("RGB").save("evidence/handled-object.png")
+  # Save the actual API JPEG, not an approximation at a different size/light.
+  # All views above and this capture come from the same held-lid timestamp.
+  model=a.observe();manifest={"seed":seed,"sim_s":a.game.t,"held":"lid","api_images":{}}
+  for view,tag in (("wrist","model-facing"),("overview","model-overview")):
+   encoded=base64.b64decode(model["images_jpeg_base64"][view]);im=Image.open(io.BytesIO(encoded)).convert("RGB")
+   Path(f"evidence/{tag}.jpg").write_bytes(encoded);im.save(f"evidence/{tag}.png")
+   manifest["api_images"][view]={"jpg_sha256":hashlib.sha256(encoded).hexdigest(),"decoded_rgb_sha256":hashlib.sha256(im.tobytes()).hexdigest(),"size":im.size}
+  Path("evidence/model-camera-manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
  finally:a.close()
 def video(seed,mode,record):
  plan="qualifying_spare" if mode=="win" else "under_condition_spare"
@@ -36,12 +44,15 @@ def video(seed,mode,record):
   d.text((24,39),"Franka Panda / Airbox service",font=font[30],fill=(237,243,246))
   d.text((697,22),f"Seed {seed} / simulated {s['t']:.2f}s / 1x replay",font=font[20],fill=(227,231,236))
   d.text((697,51),"QUALIFYING SPARE 92%" if mode=="win" else "UNDER-CONDITION SPARE 48%",font=font[20],fill=(249,190,86))
-  main=Image.frombytes("RGBA",(456,238),a.rgb(456,238,"work",shadow=0)).convert("RGB")
-  im.paste(main.resize((1190,528),Image.Resampling.LANCZOS),(24,91))
+  main=Image.frombytes("RGBA",(768,480),a.rgb(768,480,"work")).convert("RGB")
+  # Keep both optical aspect ratios instead of stretching to the HUD rectangles.
+  main=ImageOps.contain(main,(1190,528),Image.Resampling.LANCZOS)
+  im.paste(main,(24+(1190-main.width)//2,91+(528-main.height)//2))
   d=ImageDraw.Draw(im);d.rectangle((930,99,1245,312),fill=(17,23,29),outline=(80,193,174),width=2)
   d.text((943,106),"MODEL VIEW / WRIST",font=font[16],fill=(112,221,187))
-  wrist=Image.frombytes("RGBA",(240,150),a.rgb(240,150,"wrist",0)).convert("RGB")
-  im.paste(wrist.resize((291,166),Image.Resampling.LANCZOS),(942,132))
+  wrist=Image.open(io.BytesIO(base64.b64decode(a.observe()["images_jpeg_base64"]["wrist"]))).convert("RGB")
+  wrist=ImageOps.contain(wrist,(291,166),Image.Resampling.LANCZOS)
+  im.paste(wrist,(942+(291-wrist.width)//2,132+(166-wrist.height)//2))
   d=ImageDraw.Draw(im);d.text((24,636),f"ORDER MIN 80%   /   STOCK L {a.conditions[0]}% R {a.conditions[1]}%   /   CLIPS {a.game.locked}",font=font[20],fill=(221,230,235))
   action=s["action"];action=action["tool"] if isinstance(action,dict) else action
   d.text((24,674),f"TOOL {action.upper()}    |    SUB-GOALS {len(a.game.goals)}/9",font=font[20],fill=(148,184,201))

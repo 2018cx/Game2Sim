@@ -90,6 +90,10 @@ class Workshop:
         for tag in ("park","scrap","spare0","spare1","box"):
             x,y=self.xy[tag]
             self.pads[tag]=self.solid((x,y,PAD_TOP/2),(.085,.081,PAD_TOP/2),(.37,.47,.49,1))
+            # Texture/color only: the same actual load-bearing pad remains the
+            # independently tested collision body.
+            color=(.47,.55,.57,1) if tag=="box" else (.39,.46,.48,1) if tag=="scrap" else (.36,.45,.47,1)
+            self.call("changeVisualShape",self.pads[tag],-1,rgbaColor=color,textureUniqueId=brushed,specularColor=(.15,.15,.15))
         x,y=self.xy["box"]
         self.rims=[]
         for dy in (-.054,.054):
@@ -213,18 +217,33 @@ class Workshop:
         if self.game.completed or self.game.timed_out:return
         if not math.isfinite(s) or not 0<=s<=60:raise ValueError("wait")
         self.action={"tool":"wait","seconds":s};self.game.emit("command",**self.action);self.step(round(s*HZ))
+    def wrist_mount(self):
+        # A fixed virtual camera offset in the actual Panda end-effector frame.
+        # At the nominal downward pose this reproduces the original useful angle;
+        # link FK, not a fixed world offset, controls the camera at other poses.
+        state=self.call("getLinkState",self.tool,EE,computeForwardKinematics=True)
+        origin,orientation=state[4:6]
+        eye=p.multiplyTransforms(origin,orientation,(-.21,.16,-.11),(0,0,0,1))[0]
+        target=p.multiplyTransforms(origin,orientation,(0,0,.09),(0,0,0,1))[0]
+        target=(target[0],target[1],max(.025,target[2]))
+        matrix=p.getMatrixFromQuaternion(orientation)
+        up=(matrix[0],matrix[3],matrix[6]) # nominal global +Y
+        return eye,target,up
     def camera(self,kind):
         if kind=="wrist":
-            x,y,z=self.ee();return (x+.16,y-.21,z+.11),(x,y,max(.025,z-.09)),65
+            eye,target,_=self.wrist_mount();return eye,target,65
         if kind=="shop":return (1.15,1.28,1.43),(0,-.08,.21),65
         if kind=="work":return (.86,.74,.97),(0,-.08,.25),58
         if kind=="object":
             x,y=self.xy["box"];return (x+.34,y-.31,.47),(x,y,.10),38
         return (0,-.23,1.95),(0,0,0),45
     def rgb(self,w,h,view="overview",shadow=1):
-        eye,target,fov=self.camera(view);v=p.computeViewMatrix(eye,target,(0,0,1) if view in ("shop","work","object") else (0,1,0))
-        proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6)
-        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-2,4),lightAmbientCoeff=.62,lightDiffuseCoeff=.7,flags=p.ER_NO_SEGMENTATION_MASK)
+        eye,target,fov=self.camera(view)
+        up=self.wrist_mount()[2] if view=="wrist" else (0,0,1) if view in ("shop","work","object") else (0,1,0)
+        v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6)
+        # The single native directional source points toward the modeled overhead
+        # work light; low residual diffuse fill is a TinyRenderer approximation.
+        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-1.6,2.8),lightAmbientCoeff=.35,lightDiffuseCoeff=.80,lightSpecularCoeff=.24,flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
     def observe(self):
         from PIL import Image

@@ -113,7 +113,18 @@ def contextual_shop(call,xy,concrete,brushed):
                  box((-2.35,0,.85),(.04,1.8,1.),wall),
                  box((0,-1.755,.22),(2.5,.014,.22),(.25,.33,.35,1)),
                  box((-2.3,0,.22),(.015,1.8,.22),(.25,.33,.35,1)),
-                 box((0,-1.74,.49),(2.5,.014,.016),(.79,.56,.17,1))])
+                 box((0,-1.74,.49),(2.5,.014,.016),(.79,.56,.17,1)),
+                 box((2.35,0,.85),(.04,1.8,1.),wall),
+                 box((2.30,0,.22),(.015,1.8,.22),(.25,.33,.35,1)),
+                 box((0,1.8,.85),(2.5,.04,1.),wall),
+                 box((0,1.755,.22),(2.5,.014,.22),(.25,.33,.35,1))])
+    # Original closed service-bay shutter, with individual shallow panel lips.
+    # Kept behind the review cameras and far outside the robot workspace.
+    visual(call,[box((0,1.746,.78),(1.03,.015,.75),(.38,.42,.43,1)),
+                 box((-1.04,1.72,.78),(.025,.025,.75),trim),
+                 box((1.04,1.72,.78),(.025,.025,.75),trim)])
+    for z in (.16,.36,.56,.76,.96,1.16,1.36):
+        visual(call,[box((0,1.723,z),(1.02,.003,.004),(.28,.31,.32,1))])
     # Cabinet bays, workbenches and visible workshop hardware along back wall.
     for x in (-1.48,-.72,.18,1.05,1.79):
         cabinet=visual(call,[box((x,-1.40,.30),(.28,.20,.30),(.32,.43,.47,1)),
@@ -165,8 +176,26 @@ def contextual_shop(call,xy,concrete,brushed):
         visual(call,[box((-.525+j*.058,-.8,.101),(.01,.009,.029),STEEL)])
     # Raised open hood with swept tapered surface, positioned behind engine bay.
     body_panel(call,[(-.85,.76,.45,.48),(-.93,.78,.57,.61),(-1.01,.80,.71,.76),(-1.08,.76,.81,.87)],paint)
-    visual(call,[box((-.68,-.84,.41),(.009,.009,.22),STEEL),
+    # Folded lower edge / dark underside, generic stamped stiffening ribs and
+    # hinge hardware. All are behind the commanded workspace at y < -.82.
+    visual(call,[box((0,-.853,.452),(.747,.009,.002),trim),
+                 box((0,-1.069,.799),(.73,.009,.003),trim),
+                 box((-.60,-.84,.453),(.061,.029,.007),STEEL),
+                 box((.60,-.84,.453),(.061,.029,.007),STEEL),
+                 cylinder((-.60,-.84,.465),.010,.10,trim,p.getQuaternionFromEuler((0,math.pi/2,0))),
+                 cylinder((.60,-.84,.465),.010,.10,trim,p.getQuaternionFromEuler((0,math.pi/2,0))),
+                 box((-.68,-.84,.41),(.009,.009,.22),STEEL),
                  box((.68,-.84,.41),(.009,.009,.22),STEEL)])
+    # Original overhead shop light mounted near the back wall; the native
+    # renderer uses a directional source from this approximate direction.
+    visual(call,[box((-.73,-1.37,1.65),(.40,.11,.025),SLATE),
+                 box((-.73,-1.37,1.621),(.38,.092,.003),(.98,.94,.83,1)),
+                 box((-.73,-1.43,1.73),(.015,.015,.09),STEEL)])
+    # Side rails and radiator/inlet context connect the front clip spatially;
+    # keep additional steel detail behind the active pickup envelope.
+    for side in (-1,1):
+        visual(call,[box((.79*side,-.68,.09),(.025,.125,.012),trim),
+                     box((.76*side,-.69,.116),(.014,.095,.008),LIGHT)])
     # Molded intake connection takes the non-participating path behind the
     # fixture. Its flexible tube and clamp rings are visible from wrist camera.
     x,y=xy["box"]
@@ -174,6 +203,10 @@ def contextual_shop(call,xy,concrete,brushed):
          (x+.25,y-.20,.13),(x+.33,y-.21,.13),(x+.39,y-.21,.13)]
     duct(call,pts,.025,rubber)
     duct(call,pts[:2],.029,STEEL);duct(call,pts[-2:],.029,STEEL)
+    # Flared coupling at the original intake side. This is stationary scene
+    # context; the collision audit below catches any contact-envelope overlap.
+    for xx,yy,zz in (pts[0],pts[-1]):
+        visual(call,[cylinder((xx,yy,zz),.030,.009,trim,p.getQuaternionFromEuler((0,math.pi/2,0)))])
     for n in range(4):
         visual(call,[cylinder((x+.18+n*.025,y-.185,.125),.027,.006,trim,p.getQuaternionFromEuler((0,math.pi/2,0)))])
 def shop(call,xy,conditions,concrete,brushed):
@@ -188,9 +221,9 @@ def shop(call,xy,conditions,concrete,brushed):
                      box((x,-.59,.06),(.026,.026,.055),STEEL),
                      box((x,.59,.06),(.026,.026,.055),STEEL)])
     for x in (-.67,.0,.67):
-        visual(call,[box((x,.55,.37),(.023,.016,.14),STEEL),
-                     box((x,.52,.505),(.16,.045,.015),LIGHT),
-                     box((x,.52,.489),(.14,.039,.003),WHITE)])
+        visual(call,[box((x,.78,.37),(.023,.016,.14),STEEL),
+                     box((x,.75,.505),(.16,.045,.015),LIGHT),
+                     box((x,.75,.489),(.14,.039,.003),WHITE)])
     b=visual(call,[box((-.54,-.4,.07),(.20,.105,.07),SLATE),
                    box((-.54,-.4,.147),(.20,.094,.009),STEEL),
                    box((-.54,-.32,.13),(.18,.012,.006),LIGHT)])
@@ -212,18 +245,25 @@ def shop(call,xy,conditions,concrete,brushed):
         visual(call,[box((x,y+off,.026),(.08,.026,.013),BLACK)])
         stencil(call,lab,(x,y+off,.039),.008)
 def part_shape(call,kind,condition):
+    # Preserve the tested collision geometry. Only visible surfaces change.
+    # Grip and rest faces exactly match the box collider; embossed/decorative
+    # detail stays <=1 mm from that envelope except the modeled pleat recesses.
     if kind=="lid":
         un=[box((0,0,0),(.047,.061,.016),(.07,.09,.11,1)),
-            box((0,0,.017),(.042,.057,.002),(.25,.30,.31,1)),
-            box((0,.050,.021),(.038,.005,.004),BLACK),
+            box((0,0,.0155),(.042,.057,.001),(.19,.23,.24,1)),
             box((0,0,.034),(.030,.027,.023),STEEL)]
         for y in (-.04,-.026,-.012,.002,.016,.030):
-            un.append(box((0,y,.02),(.039,.003,.003),BLACK))
+            un.append(box((0,y,.0165),(.039,.003,.0005),BLACK))
     else:
         dark=(.67,.49,.24,1) if condition>=80 else (.31,.22,.14,1)
-        un=[box((0,0,-.016),(.030,.027,.007),BLACK),
-            box((-.027,0,0),(.003,.025,.018),STEEL),box((.027,0,0),(.003,.025,.018),STEEL)]
+        # The old deeply recessed decorative pleat geometry left invisible
+        # collider space along the visible grasp face. Match the full 60×54
+        # mm footprint with a thin gasket frame and continuous visual backing.
+        un=[box((0,0,-.0015),(.030,.027,.0215),dark),
+            box((0,0,-.020),(.030,.027,.003),BLACK),
+            box((-.027,0,.011),(.003,.027,.012),STEEL),box((.027,0,.011),(.003,.027,.012),STEEL),
+            box((0,-.024,.011),(.024,.003,.012),BLACK),box((0,.024,.011),(.024,.003,.012),BLACK)]
         for y in (-.021,-.014,-.007,0,.007,.014,.021):
-            un.append(box((0,y,.002),(.023,.0028,.016),dark))
-        un.append(box((0,.024,-.006),(.024,.002,.009),LIME if condition>=80 else RUST))
+            un.append(box((0,y,.0215),(.023,.0028,.0015),dark))
+        un.append(box((0,.027,-.005),(.024,.0005,.009),LIME if condition>=80 else RUST))
     return shape(call,un)

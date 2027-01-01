@@ -13,8 +13,8 @@ def render(a,eye,target,path,field=48):
     v=p.computeViewMatrix(eye,target,(0,0,1))
     pr=p.computeProjectionMatrixFOV(field,w/h,.035,8.)
     _,_,rgba,_,_=a.call("getCameraImage",w,h,v,pr,renderer=p.ER_TINY_RENDERER,
-                          shadow=1,lightDirection=(-1,-.4,2.0),lightAmbientCoeff=.43,
-                          lightDiffuseCoeff=.86,lightSpecularCoeff=.30,flags=p.ER_NO_SEGMENTATION_MASK)
+                          shadow=1,lightDirection=(-1,-1.6,2.8),lightAmbientCoeff=.35,
+                          lightDiffuseCoeff=.80,lightSpecularCoeff=.24,flags=p.ER_NO_SEGMENTATION_MASK)
     Image.frombytes("RGBA",(w,h),rgba.tobytes()).convert("RGB").save(path)
 
 if __name__=="__main__":
