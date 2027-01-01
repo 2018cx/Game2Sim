@@ -10,7 +10,7 @@ MOVABLE=tuple(range(7))+FINGERS
 ARM=tuple(range(7))
 OPEN=.039
 CLOSED=.001
-MAX_FINGER_SPEED=.05
+MAX_FINGER_SPEED=.047
 FINGER_FORCE=16.
 SELF_LINKS_6_8=(6,8)  # Authored fixed wrist shells, same rigid assembly.
 class Panda:
@@ -23,6 +23,13 @@ class Panda:
         # native collision meshes intentionally intersect; leave every
         # other non-parent link pair enabled.
         call("setCollisionFilterPair",self.body,self.body,*SELF_LINKS_6_8,0)
+        # Native articulated ceiling applies after solver impulses, including
+        # coupled arm dynamics. Retain a separate lower parallel hand limit.
+        call("changeDynamics",self.body,-1,maxJointVelocity=2.10)
+        # Physically synchronize the opposed hand slides, never weld a part.
+        sync=call("createConstraint",self.body,FINGERS[0],self.body,FINGERS[1],
+                  p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
+        call("changeConstraint",sync,gearRatio=-1,erp=.1,maxForce=20)
         self.scratch=p.connect(p.DIRECT)
         self.ik=p.loadURDF(path,useFixedBase=True,
              flags=p.URDF_IGNORE_VISUAL_SHAPES|p.URDF_IGNORE_COLLISION_SHAPES,
@@ -30,7 +37,7 @@ class Panda:
         self.ll=[call("getJointInfo",self.body,j)[8] for j in MOVABLE]
         self.ul=[call("getJointInfo",self.body,j)[9] for j in MOVABLE]
         # Each native finger slide gets the same opening/closing
-        # position target. No robot or workpiece weld/gear constraint.
+        # position target; the native gear constrains only finger synchronization.
         for finger in FINGERS:
             call("changeDynamics",self.body,finger,lateralFriction=1.0,spinningFriction=.015,frictionAnchor=0,
                  restitution=0.,contactStiffness=8000,contactDamping=80)

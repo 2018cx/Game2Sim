@@ -11,7 +11,7 @@ import pybullet_data
 MOVABLE=(*range(7),9,10)
 MODEL=str(Path(pybullet_data.getDataPath())/"franka_panda/panda.urdf")
 HARDWARE_JOINT_SPEED=(2.175,)*4+(2.61,)*3+(0.05,)*2
-COMMAND_SPEED=(1.9,)*7+(0.05,)*2
+COMMAND_SPEED=(1.9,)*7+(0.047,)*2
 
 
 def close_aabbs(a,b,margin):

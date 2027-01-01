@@ -27,19 +27,23 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
     last_paint=[-1.0]
     seen_products=set()
     emitted_frames=0
+    ideal_frames=0.0
     manifest=camera_manifest.open('w') if camera_manifest else None
     pending=None
 
     def flush(until=None):
-        nonlocal pending,emitted_frames
+        nonlocal pending,emitted_frames,ideal_frames
         if pending is None:
             return
         last,pixels,tempo,terminal,panes,tick=pending
-        repeats=36 if until is None else max(1,round(24*(until-last)/tempo))
+        ideal_start=ideal_frames
+        ideal_frames+=36 if until is None else 24*(until-last)/tempo
+        repeats=max(1,round(ideal_frames)-emitted_frames)
         if manifest:
             print(json.dumps({"seed":seed,"plan":plan,"mode":mode,"sim_tick_240hz":tick,
                               "sim_s":last,"sim_span_end_s":last if until is None else until,
                               "time_scale":tempo,"terminal":terminal,"video_start_frame":emitted_frames,
+                              "ideal_video_start_frame":ideal_start,"ideal_video_end_frame":ideal_frames,
                               "video_frames":repeats,"fps":24,"panes":panes},
                               separators=(",",":")),file=manifest)
         for _ in range(repeats):

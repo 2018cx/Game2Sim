@@ -169,8 +169,9 @@ def published_start(mp4):
         assert left["sim_tick_240hz"]<right["sim_tick_240hz"]
         assert left["sim_span_end_s"]==right["sim_s"]
         assert right["sim_s"]-left["sim_s"]<=4.0001
-        expected_frames=round(first["fps"]*(right["sim_s"]-left["sim_s"])/left["time_scale"])
-        assert left["video_frames"]==max(1,expected_frames)
+        ideal_duration=first["fps"]*(right["sim_s"]-left["sim_s"])/left["time_scale"]
+        assert abs(left["ideal_video_end_frame"]-left["ideal_video_start_frame"]-ideal_duration)<1e-9
+        assert abs(right["video_start_frame"]-right["ideal_video_start_frame"])<=1
     probe=json.loads(subprocess.check_output(["ffprobe","-v","error","-select_streams","v:0",
                       "-show_entries","stream=width,height,nb_frames,r_frame_rate","-of","json",str(mp4)]))
     stream=probe["streams"][0]
