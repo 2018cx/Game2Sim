@@ -17,13 +17,15 @@ const all = async what => {
   for (let n = 1; ; n++) { const got = await (await get(`https://api.github.com/repos/primorLee/Game2Sim/${what}sort=created&direction=asc&per_page=100&page=${n}`, { authorization: `Bearer ${process.env.GITHUB_TOKEN}`, accept: 'application/vnd.github+json' })).json(); list.push(...got); if (got.length < 100) return list }
 }
 // One picture, in the sizes that the page needs: files has a width for each copy. If it cannot be had, the page keeps the one before, and the next run tries again.
+// Behind an address with a commit in it, or of an upload, there is always the same picture. Behind any other address, and that of a face, there can be a new one, so those are asked every time.
+const fixed = url => /\/[\da-f]{40}\/|\/user-attachments\/|^https:\/\/user-images\./.test(url)
 const bring = async (url, files) => {
   const list = Object.entries(files).map(([file, width]) => ({ file, width, made: `${temp}-${width}.webp` }))
-  if (!list.every(c => fs.existsSync(at(c.file)))) try {
+  if (!fixed(url) || !list.every(c => fs.existsSync(at(c.file)))) try {
     const parts = []; let size = 0
     for await (const p of (await get(url)).body) { if ((size += p.length) > 3e7) throw new Error('more than 30 MB'); parts.push(p) }
     fs.writeFileSync(temp, Buffer.concat(parts)); execFileSync('python3', [path.join(here, 'small.py'), temp, ...list.flatMap(c => [c.made, String(c.width)])], { stdio: 'pipe', timeout: 6e4 })
-    for (const { file, made } of list) { fs.mkdirSync(path.dirname(at(file)), { recursive: true }); fs.copyFileSync(made, at(file)); console.log('new:', file, 'from', url) }
+    for (const { file, made } of list) if (!fs.existsSync(at(file)) || !fs.readFileSync(at(file)).equals(fs.readFileSync(made))) { fs.mkdirSync(path.dirname(at(file)), { recursive: true }); fs.copyFileSync(made, at(file)); console.log('new:', file, 'from', url) }
   } catch (e) { console.log('::warning::No picture from', url, String(e.stderr || e.message).trim().split('\n').pop()); return false }
   return true
 }
@@ -34,10 +36,11 @@ facts.games = rows.map(r => facts.games.find(g => g.icon === r[id]) || { name: r
 
 const saved = board.save(start, await all('issues?state=all&'), await all('issues/comments?'), before.items), { groups, people } = board.parts(saved, facts, pics)
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h.toString(36) }
-for (const { first, url } of board.wanted(groups)) { const name = `${first}-${hash(url)}.webp`; if (await bring(url, { ['shots/' + name]: 960, ['small/' + name]: 440 })) { pics.shots[first] = 'shots/' + name; pics.have[first] = url } }
-for (const [login, face] of new Map([...people, ...groups.flat().flatMap(t => t.people)].map(p => [p.login, p.face]))) if (!pics.faces[login] && /^[\w-]+$/.test(login) && /^https:\/\/avatars\.githubusercontent\.com\//.test(face || '')) { const file = `people/${login}.webp`; if (await bring(face + (face.includes('?') ? '&' : '?') + 's=112', { [file]: 112 })) pics.faces[login] = file }
+const again = groups.flat().filter(t => t.first && t.posts.length && !t.posts[0].fresh && !fixed(t.posts[0].url)).map(t => ({ first: t.first, url: t.posts[0].url }))
+for (const { first, url } of [...board.wanted(groups), ...again]) { const name = `${first}-${hash(url)}.webp`; if (await bring(url, { ['shots/' + name]: 960, ['small/' + name]: 440 })) { pics.shots[first] = 'shots/' + name; pics.have[first] = url } }
+for (const [login, face] of new Map([...people, ...groups.flat().flatMap(t => t.people)].map(p => [p.login, p.face]))) if (/^[\w-]+$/.test(login) && /^https:\/\/avatars\.githubusercontent\.com\//.test(face || '')) { const file = `people/${login}.webp`; if (await bring(face + (face.includes('?') ? '&' : '?') + 's=112', { [file]: 112 })) pics.faces[login] = file }
 
-if (json([{ ...saved, at: 0 }, facts, pics]) === json([{ ...before, at: 0 }, data('facts'), data('pics')])) { console.log('nothing new'); process.exit() }
+if (json([{ ...saved, at: 0 }, facts, pics]) === json([{ ...before, at: 0 }, data('facts'), data('pics')])) { console.log('the lists are as before'); process.exit() }
 let html = page
 const put = (from, to, what) => { const a = html.indexOf(from) + from.length, b = html.indexOf(to, a); if (a < from.length || b < 0) throw new Error('the page has no ' + from); html = html.slice(0, a) + what + html.slice(b) }
 for (const [k, v] of Object.entries(board.still(saved, facts, pics).html)) put(`<!--${k}-->`, `<!--/${k}-->`, v)

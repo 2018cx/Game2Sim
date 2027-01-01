@@ -28,7 +28,7 @@ New games bring their own goals and rules. New levels bring new difficulties. Ne
 
 **Turn your favorite video game into a robotics benchmark.**
 
-We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
+We invite researchers and developers to build tasks for Game2Sim. **If your task is accepted, you are a co-author of the paper.** Only a task of basic manipulation counts half. Credit is counted in points, and reviewing the tasks of others earns points too. Round 1 closes on 14 January 2027 and has lower bars. Round 2 closes on 31 January. The [authorship policy](AUTHORSHIP.md) has the details.
 
 The [catalog](CATALOG.md) has 53 games to choose from. The [progress board](https://game2sim.com/progress/) shows which of them are still free, who is building what, how far each task is, and the points.
 
