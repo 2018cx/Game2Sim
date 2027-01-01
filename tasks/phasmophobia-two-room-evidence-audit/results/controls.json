@@ -1,0 +1,36 @@
+[
+  {
+    "kind": "new_seed",
+    "seed": 1001,
+    "result": true,
+    "seconds": 54.136
+  },
+  {
+    "kind": "new_seed",
+    "seed": 1002,
+    "result": true,
+    "seconds": 51.368
+  },
+  {
+    "kind": "guess_gate_off",
+    "seed": 4,
+    "result": true,
+    "events": [
+      {
+        "t": 0.0,
+        "event": "uncorroborated_credit"
+      },
+      {
+        "t": 0.0,
+        "event": "identified",
+        "guess": "Shade",
+        "corroborated": false
+      }
+    ]
+  },
+  {
+    "kind": "no_thermometer",
+    "seed": 7,
+    "surveys": {}
+  }
+]
