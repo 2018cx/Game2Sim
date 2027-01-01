@@ -1,0 +1,9 @@
+# Pre-submission audit
+Our own checks, not claims of reviewing or project approval.
+- **Visual richness:** a confined original domestic interior with wood flooring, rug, layered windows/curtains, living-room furniture, lights and separate kit/equipment worktables. This is the chosen scenario rather than a recreation of the whole game.
+- **Mobile robot vs stationary arm:** the bounded translating base carries real friction-held tools between rooms. Force clipping is directly tested, in addition to command slew. No weld or object teleportation.
+- **Semantic actions and progress:** drive, actual grip and supported placement/release are three distinct kinds; two thermal surveys, three instrument placements and three observed evidence events are eight real progress milestones in every winning trace.
+- **Valid negative reference:** all 16 wrong-room trials remain physically solvable when only the local response rule is switched off, not when it remains active. The robot measures the same preliminary temperatures in both arms.
+- **Actual camera input/output:** the restricted JSONL tool surface returns live RGB, and both videos use head/wrist views plus an explicitly reviewer-only whole-robot inset. The actual book material changes after writing evidence. Evidence C/EMF values also appear in modeled displays and the accessible measurement journal.
+- **Evidence completeness:** each seed has a complete state recording, plus the losing video source and all 64 event traces and trial rows. No simulated evidence labels masquerade as original-game recordings.
+- In regard to common maintainer issues [#18](https://github.com/primorLee/Game2Sim/pull/18), [#23](https://github.com/primorLee/Game2Sim/pull/23), [#27](https://github.com/primorLee/Game2Sim/pull/27), limitations are documented rather than claimed away.

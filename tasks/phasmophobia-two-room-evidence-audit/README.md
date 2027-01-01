@@ -32,6 +32,12 @@ Optional video capture/rerender from the task directory: `python -m env.trial --
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `colder_room` | 16/16 | 0 | 52.76 | 100 |  |
+| Losing plan | `warmer_room` | 0/16 | 0 | 52.97 | 0 |  |
+| Losing plan, tested rule off | `warmer_room` | 16/16 | 0 | 52.97 | 100 |  |
+| Shortcut | `guess` | 0/16 | 0 | 0 | 0 |  |
 <!-- /results -->
 
 - Videos: [complete evidence-driven success](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/MEDIA_REVISION/ghost-win.mp4) and [wrong-room reference](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/MEDIA_REVISION/ghost-loss.mp4).
