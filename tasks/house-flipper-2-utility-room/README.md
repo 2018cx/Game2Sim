@@ -2,6 +2,8 @@
 
 An original utility-room work order: collect three empty discarded packages, remove three wall stains, and apply the requested paint finish (sage or ochre) to four marked wall sections. The same work performed with the other finish is rejected. This evaluates contact-based multi-step handling and task-specific finish selection, not a graphical menu imitation.
 
+## Task
+
 - Task ID: `house-flipper-2-utility-room`.
 - Proposal: [#67](https://github.com/primorLee/Game2Sim/issues/67).
 - Contributor: Xiao Cui (@2018cx); AI-assisted implementation and testing, no unperformed human checks claimed.
@@ -29,9 +31,15 @@ python skills/game2sim/scripts/check_task.py tasks/house-flipper-2-utility-room
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `win` | 16/16 | 0 | 50.71 | 1 | 100 |
+| Losing plan | `lose` | 0/16 | 0 | 50.71 | 0 | 60 |
+| Losing plan, tested rule off | `lose` | 16/16 | 0 | 50.71 | 1 | 100 |
+| Shortcut | `shortcut` | 0/16 | 0 | 21.53 | 0 | 0 |
 <!-- /results -->
 
-See [evidence](evidence/README.md) for immutable public videos, images, recordings and source bundle. Winning and losing plans share the same motor actions; only finish choice changes. Shortcut passes near wall without contact or collecting rubbish; current work-order checks reject it. Rule-off relaxes only target color, leaving full contact work.
+Videos: [win](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/38222348e626d2b8c0b6afb8504ea3de55e141c1/house-win.mp4), [loss](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/38222348e626d2b8c0b6afb8504ea3de55e141c1/house-loss.mp4). [Evidence and full recordings](evidence/README.md). Winning and losing plans share the same motor actions; only finish choice changes. Shortcut passes near wall without contact or collecting rubbish; current work-order checks reject it. Rule-off relaxes only target color, leaving full contact work.
 
 ## Work record
 

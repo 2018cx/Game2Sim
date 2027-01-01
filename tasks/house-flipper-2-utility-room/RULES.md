@@ -1,5 +1,7 @@
 # Rules and trace vocabulary
 
+## Rules
+
 | Source rule / evidence | Simulation implementation | Origin / adaptation |
 |---|---|---|
 | House Flipper 2 Story Mode renovation jobs and tools including paint roller; [official site](https://houseflipper2.com/) | One original utility-room work order: remove trash, clear stains, repaint four designated sections | Source mechanic. Room dimensions, 3 trash, 3 stains, 4 paint patches are authored level choices. No full-house game economy. |
@@ -9,3 +11,11 @@
 | No original time constraint asserted | Added simulation watchdog 100 s; timeout event identifies clock. | Own safety horizon; physical work normal time measured below. |
 
 **Events:** `trash_collected`, `stain_removed`, `patch_painted`, `submit_button`, `work_order_completed`, `incomplete_submission`, `wrong_finish_submission`, `timeout` and command/terminal telemetry. Objects cannot be attached or teleported by the policy; settled rubbish is checked again at submission. A partial repaint invalidates a previously homogeneous patch. Source mechanics supported by developer documentation, not a side-by-side original-game replay.
+
+## Kept, changed, left out
+
+Kept room work-order semantics and interactive cleaning/painting. Authored original room, robot, three-strip abstraction, color work order, and bin. Left out economy, original assets, actual original-game stars, full houses, painting fluid and furniture changes.
+
+## Scoring, start, and end
+
+Seeded geometry and finish are frozen at reset. Source completion proxy is 1 for a fully accepted work order, 0 otherwise; progress is ten points per satisfied subgoal. A physically operated submit button ends the trial; 100 s added timeout also ends it.
