@@ -1,5 +1,5 @@
 """Four native simulator frames, capturing actual physical work."""
-import sys
+import sys,base64,io
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from env.room import Room
@@ -31,13 +31,13 @@ def main():
         pickup(a,a.tools['cloth'])
         assert a.tools['cloth'] in a.scratch()[1], 'cloth not physically held'
         x,z=a.layout['patches']['stain0']
-        a.move(x-.045,.125,.41);a.move(x-.045,.125,z);a.move(x-.045,.195,z)
-        a.move(x-.035,.195,z)
+        a.move(x-.045,.125,.41);a.move(x-.045,.125,z);a.move(x-.045,.197,z)
+        a.move(x-.035,.197,z)
         raw,held,_,_=a.scratch()
         assert a.tools['cloth'] in held, 'cloth dropped'
         assert any(c[9]>.1 and {c[1],c[2]}=={a.tools['cloth'],next(k for k,v in a.patches.items() if v[0]=='stain0')} for c in raw), 'no physical wall contact'
-        save(a,'stroke.png','shop')
-        save(a,'wrist.png','wrist')
+        save(a,'stroke.png','overview')
+        Image.open(io.BytesIO(base64.b64decode(a.observe()['images_jpeg_base64']['wrist']))).convert('RGB').save('evidence/wrist.png')
         save(a,'shop.png','shop')
         print('native four views: actual bilateral grasp and cloth/wall force contact verified')
     finally:a.close()

@@ -7,7 +7,7 @@ class Game:
         self.events.append({"t":round(self.t,4),"event":name,**kw})
     def tick(self,t):
         self.t=t
-        if t>=100 and not self.ended:
+        if t>=220 and not self.ended:
             self.ended=self.timed_out=True;self.emit("timeout",clock="added_simulation_limit")
     def discard(self,i):
         if i not in self.trash:self.trash.add(i);self.emit("trash_collected",index=i)

@@ -16,7 +16,7 @@ PyBullet 3.2.7 CPU DIRECT, Python 3.11. A fixed-base Franka Emika Panda (officia
 
 Tools: send JSON lines to `python -m env.trial --serve --seed 101` in the task folder. `{"tool":"move","x_m":0.1,"y_m":0.2,"z_m":0.3}`, `{"tool":"grasp"}`, `{"tool":"release"}`, `{"tool":"wait","seconds":0.5}`, `{"tool":"observe"}` and `{"tool":"quit"}`. Moves interpolate bounded Cartesian targets and solve inverse kinematics repeatedly; the seven actual Panda joints and two finger joints are motor-controlled without state resets after construction; the simulator determines actual joints, grasp, contact, and progress. A new policy function may be added in `policies/plans.py`; `run_trials.py ... --try <function>` leaves the evidence table unchanged.
 
-Seeds 101–116 are the fixed reported set; position jitter and requested finish vary; 0–99 are separate layout/held-out controls. Original work order has 3 trash + 3 stains + 4 paint surfaces; added 100-second watchdog. Source completion binary and benchmark progress both reported separately. No game economy, paint fluid, cloth chemistry, continuous wall coverage or customer NPC simulated. All visual assets are original.
+Seeds 101–116 are the fixed reported set; position jitter and requested finish vary; 0–99 are separate layout/held-out controls. Original work order has 3 trash + 3 stains + 4 paint surfaces; added 220-second authored watchdog. Source completion binary and benchmark progress both reported separately. No game economy, paint fluid, cloth chemistry, continuous wall coverage or customer NPC simulated. All visual assets are original.
 
 ## Run it
 

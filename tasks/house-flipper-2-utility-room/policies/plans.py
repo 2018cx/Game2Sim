@@ -7,21 +7,19 @@ def gripped(a,b):
 def pickup(a,b):
     # Reference controller observes object pose, retries only actual missed grasps.
     # This does not create constraints, move an object, or increment work-order state.
-    for lift in (.006,.013,.002):
+    for lift in (0.,.006,.012):
         if a.game.ended:return False
         a.grip(False)
         x,y,z=a.pos(b)
         if not(-.515<x<.515 and -.19<y<.23):return False
-        a.move(x,y,.16);a.move(x,y,max(.024,z+lift));a.grip(True);a.wait(.08)
-        a.move(x,y,.16)
-        if gripped(a,b):
-            a.move(x,y,HOVER)
-            if gripped(a,b):return True
+        a.move(x,y,HOVER);a.move(x,y,max(.024,z+lift));a.grip(True);a.wait(.08)
+        a.move(x,y,HOVER)
+        if a.pos(b)[2]>HOVER-.08 and math.dist(a.pos(b),a.tcp())<.075:return True
         a.grip(False);a.move(x,y,HOVER);a.wait(.1)
     return False
 
 def put(a,x,y,z):
-    a.move(x,y,HOVER);a.move(x,y,.16);a.move(x,y,z);a.wait(.08);a.grip(False);a.wait(.20);a.move(x,y,HOVER)
+    a.move(x,y,HOVER);a.move(x,y,z);a.wait(.08);a.grip(False);a.wait(.20);a.move(x,y,HOVER)
 
 def submit(a):
     x,y=a.layout["submit"];a.move(x,y,HOVER);a.grip(True)
@@ -31,7 +29,7 @@ def submit(a):
 def sweep(a,tag,contact=True):
     x,z=a.layout["patches"][tag]
     a.move(x-.048,.125,HOVER);a.move(x-.048,.125,z)
-    y=.199 if contact else .125
+    y=.197 if contact else .125
     a.move(x-.048,y,z)
     for dx in (-.045,-.025,.005,.035,.048):
         a.move(x+dx,y,z)
@@ -53,11 +51,11 @@ def work(a,correct):
                 if not gripped(a,b) and not pickup(a,b):continue
                 sweep(a,tag)
                 if (tag.startswith("stain") and i in a.game.stains) or (tag.startswith("paint") and a.game.paint.get(i)==name):break
-        if gripped(a,b):put(a,*a.layout["tools"][name],.029)
+        if gripped(a,b):put(a,*a.layout["tools"][name],.076)
     submit(a);return "Completed physical work sequence; submitted color checked."
 def win(a):return work(a,True)
 def lose(a):return work(a,False)
 def shortcut(a):
     for tag in a.layout["patches"]:sweep(a,tag,False)
     submit(a);return "Moved near patches without collecting or applying tools."
-def nothing(a):a.wait(100);return "Idle."
+def nothing(a):a.wait(220);return "Idle."

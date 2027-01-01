@@ -17,6 +17,6 @@ class Rules(unittest.TestCase):
  def test_missing_step(self):
   g=Game("sage");full(g,"sage");g.paint.pop(2);g.submit();self.assertFalse(g.completed)
  def test_timeout(self):
-  g=Game("sage");g.tick(100);g.submit();self.assertTrue(g.timed_out);self.assertFalse(g.completed)
+  g=Game("sage");g.tick(220);g.submit();self.assertTrue(g.timed_out);self.assertFalse(g.completed)
  def test_unknown_rule(self):
   with self.assertRaises(ValueError):Game("sage",["bad"])
