@@ -44,3 +44,8 @@ python skills/game2sim/scripts/check_task.py tasks/house-flipper-2-utility-room
 ## Work record
 
 See [NOTES.md](NOTES.md) for two actual failures and remedies, visual upgrades and limitations. AI assisted code, tests, geometry, evidence; human hours not recorded; no source-game replay or trained policy claimed.
+
+
+## Fixed new robot-revision evidence
+
+[Winning replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-win.mp4) · [Losing replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-loss.mp4) · [17 complete recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-recordings.zip) · [Exact source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-source.bundle) · [Original media manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-media-SHA256SUMS.txt) · [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/game2sim-house-panda-20270101-SHA256SUMS.txt) · [Fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-house-panda-20270101). All media are tied to the exact evaluated runtime `6169a587db38da3ed50cb875137277cd1c67ea3f`. No account is required.
