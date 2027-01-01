@@ -1,6 +1,6 @@
 import importlib.util
 import unittest
-from env.layout import coordinates,describe,HOVER
+from env.layout import coordinates,describe,HOVER,SELECTOR
 from env.trial import run
 
 class LayoutTest(unittest.TestCase):
@@ -60,5 +60,26 @@ class PhysicalTest(unittest.TestCase):
             a.grip(False)
             a.wait(.75)
             self.assertLess(a.pos(b)[2],.079)
+        finally:
+            a.close()
+
+    def test_recipe_selector_requires_measured_press(self):
+        from env.factory import Factory
+        from policies.plans import configure
+        a=Factory(41)
+        try:
+            x,y=SELECTOR
+            a.move(x+.027,y,HOVER)
+            a.grip(True)
+            a.wait(.2)
+            self.assertFalse(a.game.belt_configured)
+            configure(a)
+            self.assertTrue(a.game.belt_configured)
+            hits=[e for e in a.game.events if e["event"]=="selector_pressed"]
+            self.assertEqual(len(hits),1)
+            self.assertGreater(hits[0]["deflection_m"],.009)
+            self.assertGreaterEqual(hits[0]["contact_s"],.06)
+            a.wait(.2)
+            self.assertGreater(a.call("getJointState",a.selector,0)[0],-.002)
         finally:
             a.close()

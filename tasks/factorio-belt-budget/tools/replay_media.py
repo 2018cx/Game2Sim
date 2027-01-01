@@ -27,7 +27,7 @@ def renderer(output,seed,plan):
     for size in (14,16,18,20,23,27,32):
         fonts[size]=ImageFont.load_default(size)
     out=subprocess.Popen(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo",
-                        "-pixel_format","rgb24","-video_size",f"{W}x{H}","-framerate","30","-i","-",
+                        "-pixel_format","rgb24","-video_size",f"{W}x{H}","-framerate","24","-i","-",
                         "-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-preset","fast",
                         "-crf","23","-movflags","+faststart",str(output)],stdin=subprocess.PIPE)
     camera = np.array(p.computeProjectionMatrixFOV(37,1216/532,.04,6.)).reshape(4,4,order="F")
@@ -45,7 +45,7 @@ def renderer(output,seed,plan):
             tempo=1
         dr.text((690,54),f"Seed {seed}   |   simulated {state['t']:.1f} s   |   playback {tempo}x",font=fonts[18],fill=(209,220,230))
         z=float(state["source_score"])
-        main=Image.frombytes("RGBA",(608,266),sim.rgb(608,266)).convert("RGB")
+        main=Image.frombytes("RGBA",(456,200),sim.rgb(456,200)).convert("RGB")
         im.paste(main.resize((1216,532),Image.Resampling.LANCZOS),(32,95))
         dr=ImageDraw.Draw(im)
         for name,label in LABELS.items():
@@ -57,8 +57,8 @@ def renderer(output,seed,plan):
             dr.text((px,py),label,font=fonts[14],fill=(233,239,243),anchor="mm")
         dr.rounded_rectangle((941,103,1234,305),6,fill=(18,30,41),outline=(43,204,185),width=2)
         dr.text((952,111),"WRIST CAMERA",font=fonts[14],fill=(108,229,202))
-        wrist=Image.frombytes("RGBA",(272,156),sim.rgb(272,156,"wrist")).convert("RGB")
-        im.paste(wrist,(951,137))
+        wrist=Image.frombytes("RGBA",(204,117),sim.rgb(204,117,"wrist")).convert("RGB")
+        im.paste(wrist.resize((272,156),Image.Resampling.LANCZOS),(951,137))
         dr=ImageDraw.Draw(im)
         action=state["action"]
         a=action["tool"] if isinstance(action,dict) else action
@@ -72,7 +72,7 @@ def renderer(output,seed,plan):
         elif budget:
             dr.text((777,674),"NO DIRECT IRON PLATE LEFT",font=fonts[18],fill=(248,171,109))
         pixels=im.tobytes()
-        for _ in range(45 if terminal else 3 if tempo==1 else 1):
+        for _ in range(36 if terminal else 6 if tempo==1 else 2):
             out.stdin.write(pixels)
     def finish():
         out.stdin.close()

@@ -25,6 +25,7 @@ class Game:
         self.busy = set()
         self.outputs = Counter()
         self.delivered = 0
+        self.belt_configured = False
         self.events = []
         self.consumed_ids = set()
         self.completed = self.timed_out = False
@@ -62,6 +63,13 @@ class Game:
         self._schedule()
         return True
 
+    def configure_belt(self):
+        if self.completed or self.timed_out or self.belt_configured:
+            return
+        self.belt_configured = True
+        self.emit("belt_recipe_selected", recipe="transport_belt")
+        self._schedule()
+
     def _schedule(self):
         direct_plate = int("belt_needs_plate" not in self.rules_off)
         for machine, ingredients, seconds in (
@@ -69,6 +77,8 @@ class Game:
             ("gear", {"gear_in": 2}, GEAR),
             ("belt", {"belt_gear": 1, "belt_plate": direct_plate}, BELT),
         ):
+            if machine == "belt" and not self.belt_configured:
+                continue
             if machine in self.busy or any(self.store[k] < n for k, n in ingredients.items()):
                 continue
             if machine == "furnace":

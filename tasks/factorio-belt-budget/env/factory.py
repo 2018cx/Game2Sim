@@ -8,11 +8,12 @@ import gzip
 import io
 import json
 import math
+from pathlib import Path
 
 import pybullet as p
 
 from env.detect import SettledContacts
-from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, X_LIMIT, Y_LIMIT, Z_LIMIT
+from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, SELECTOR, X_LIMIT, Y_LIMIT, Z_LIMIT
 from env.rules import Game
 from env.visuals import decorate_floor, part_shape, shape, box, SLATE, STEEL, LIGHT
 
@@ -36,7 +37,8 @@ class Factory:
         self.record = gzip.open(recording, "wt", encoding="utf-8", compresslevel=4) if recording else None
         self.xy = coordinates(seed)
         self.game = Game(rules_off)
-        self.detector = SettledContacts()
+        self.detector = SettledContacts(minimum_steps=4)
+        self.press_samples = 0
         self.pads = {}
         self.items = {}
         self.counter = 0
@@ -48,6 +50,7 @@ class Factory:
         self.start = {
             "seed": seed,
             "pads_m": self.xy,
+            "selector_xyz_m": [*SELECTOR,.072],
             "products": {a["name"]: [round(x, 3) for x in self.pos(b)]
                          for b, a in sorted(self.items.items())},
             "joints_m": [round(x, 3) for x in self.joints()],
@@ -77,7 +80,11 @@ class Factory:
         self.call("setGravity",0,0,-9.81)
         self.call("setTimeStep",STEP)
         self.call("setPhysicsEngineParameter",numSolverIterations=80, deterministicOverlappingPairs=1)
-        self._box((0,0,-.035),(1.29,.79,.035),(.26,.29,.34,1))
+        floor=self._box((0,0,-.035),(1.29,.79,.035),(.26,.29,.34,1))
+        matpath=Path(__file__).resolve().parent/"materials"
+        self.concrete=self.call("loadTexture",str(matpath/"concrete.png"))
+        self.brushed=self.call("loadTexture",str(matpath/"brushed-steel.png"))
+        self.call("changeVisualShape",floor,-1,textureUniqueId=self.concrete)
         # Original, inert plant framing, not copied scenery.
         for y in (-.75,.75):
             self._box((0,y,.019),(1.27,.021,.019),(.20,.22,.27,1))
@@ -87,7 +94,8 @@ class Factory:
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=0.9)
-        decorate_floor(self.call,self.xy)
+        decorate_floor(self.call,self.xy,self.concrete,self.brushed)
+        self._selector()
         self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
         self.part_collision = self.call("createCollisionShape",p.GEOM_BOX,halfExtents=(.030,.027,TOKEN_Z))
         c,v = self._box_shapes((.072,.049,.021),(.15,.50,.60,1),shift=(0,0,.082))
@@ -121,6 +129,33 @@ class Factory:
         self._spawn("coal","coal")
         for i in range(6):
             self._spawn("ore",f"ore{i}")
+
+    def _selector(self):
+        x,y=SELECTOR
+        self._box((x,y,.024),(.035,.033,.024),(.24,.31,.32,1))
+        self._box((x,y-.004,.056),(.024,.023,.008),(.22,.25,.26,1))
+        c=self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.016,height=.012)
+        v=self.call("createVisualShape",p.GEOM_CYLINDER,radius=.016,length=.012,rgbaColor=(.84,.55,.08,1))
+        self.selector=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.083),
+                linkMasses=[.05],linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],
+                linkPositions=[(0,0,0)],linkOrientations=[(0,0,0,1)],
+                linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],
+                linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
+        self.call("setJointMotorControl2",self.selector,0,p.POSITION_CONTROL,targetPosition=0.,
+                  force=2.2, maxVelocity=.35, positionGain=.28,velocityGain=1.)
+
+    def _press_sample(self, raw):
+        if self.game.belt_configured:
+            return
+        q=self.call("getJointState",self.selector,0)[0]
+        hit=any(c[9]>.12 and ((c[1]==self.tool and c[2]==self.selector and c[3] in (3,4) and c[4]==0)
+                   or (c[2]==self.tool and c[1]==self.selector and c[4] in (3,4) and c[3]==0))
+                for c in raw)
+        self.press_samples=self.press_samples+1 if hit and q<-.009 else 0
+        if self.press_samples>=4:
+            self.game.emit("selector_pressed",deflection_m=round(-q,5),contact_s=round(4*4*STEP,4))
+            self.game.configure_belt()
+            self.call("changeVisualShape",self.selector,0,rgbaColor=(.22,.77,.38,1))
 
     def _spawn(self, kind, pad):
         self.counter += 1
@@ -192,17 +227,19 @@ class Factory:
             self.steps += 1
             self.call("stepSimulation")
             self.game.advance(self.steps*STEP)
-            raw,held,reading = self._contacts()
-            for b,port in list(self.detector.see(reading)):
-                obj = self.items.get(b)
-                if obj and self.game.accept(port,obj["kind"],obj["name"]):
-                    self.call("removeBody",b)
-                    del self.items[b]
-            # Flush completed recipes when the physically occupied tray clears.
-            self._output()
-            if self.steps%12==0 or len(self.game.events)!=event_n:
-                self._record_frame(raw,held)
-                event_n = len(self.game.events)
+            if self.steps % 4 == 0:
+                raw,held,reading = self._contacts()
+                self._press_sample(raw)
+                for b,port in list(self.detector.see(reading)):
+                    obj = self.items.get(b)
+                    if obj and self.game.accept(port,obj["kind"],obj["name"]):
+                        self.call("removeBody",b)
+                        del self.items[b]
+                if any(self.game.outputs.values()):
+                    self._output()
+                if self.steps%12==0 or len(self.game.events)!=event_n:
+                    self._record_frame(raw,held)
+                    event_n = len(self.game.events)
 
     def move(self,x,y,z):
         xyz = [float(v) for v in (x,y,z)]
@@ -243,6 +280,8 @@ class Factory:
         def label(b):
             if b==self.tool:
                 return "gantry"
+            if b==self.selector:
+                return "recipe_selector"
             if b in self.items:
                 return self.items[b]["name"]
             return next((f"pad:{n}" for n,k in self.pads.items() if k==b),f"static:{b}")
@@ -258,6 +297,8 @@ class Factory:
                  "contacts":[[label(c[1]),label(c[2]),c[3],c[4],list(c[5]),list(c[7]),round(c[9],4)]
                              for c in raw if c[1] in self.items or c[2] in self.items or
                              c[1]==self.tool or c[2]==self.tool],
+                 "selector_joint_m":round(self.call("getJointState",self.selector,0)[0],5),
+                 "belt_recipe_configured":self.game.belt_configured,
                  "source_score":self.game.produced["belt"],
                  "benchmark_score":self.game.score,
                  "events": self.game.events[self.mask_n:] if hasattr(self,"mask_n") else self.game.events[:],
@@ -267,7 +308,7 @@ class Factory:
         self.mask_n = len(self.game.events)
         if self.record is not None:
             self.record.write(json.dumps(block,separators=(",",":"))+"\n")
-        if self.frame_sink is not None and (final or self.steps%24==0):
+        if self.frame_sink is not None and (final or self.steps%60==0):
             self.frame_sink(self,block)
 
     def camera(self, view):
@@ -310,4 +351,5 @@ class Factory:
         return {"images_jpeg_base64":images,"gantry_xyz_m":[round(v,3) for v in self.joints()[:3]],
                 "elapsed_s":round(self.game.t,2),"clock_limit_s":210,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
-                "quota":4, "done":self.game.completed or self.game.timed_out}
+                "quota":4, "belt_recipe_configured":self.game.belt_configured,
+                "done":self.game.completed or self.game.timed_out}

@@ -1,5 +1,5 @@
 """Replay controls use exact positions internally, never in the public API."""
-from env.layout import HOVER, PAD_TOP, TOKEN_Z
+from env.layout import HOVER, PAD_TOP, TOKEN_Z, SELECTOR
 
 def transfer(sim, body, port):
     x,y,z = sim.pos(body)
@@ -22,7 +22,20 @@ def find(sim, material, origin, wait=True):
             sim.wait(.5)
     raise RuntimeError(f"missing {material} at {origin}")
 
+def configure(sim):
+    # Close empty jaw and depress the physical selector with the left jaw.
+    x,y=SELECTOR
+    sim.move(x+.027,y,HOVER)
+    sim.grip(True)
+    sim.move(x+.027,y,.092)
+    sim.wait(.2)
+    sim.move(x+.027,y,HOVER)
+    sim.grip(False)
+    if not sim.game.belt_configured:
+        raise RuntimeError("physical recipe selector did not engage")
+
 def factory(sim, budget):
+    configure(sim)
     transfer(sim,find(sim,"coal","coal",False),"fuel")
     for i in range(6):
         transfer(sim,find(sim,"ore",f"ore{i}",False),"ore")

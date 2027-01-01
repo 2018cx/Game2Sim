@@ -62,12 +62,19 @@ def stencil(call,text,xyz,scale=.009):
                                         (.44*scale,.44*scale,.0007),WHITE))
         visual(call,bricks,xyz)
 
-def decorate_floor(call, xy):
+def decorate_floor(call, xy, concrete, brushed):
     # The work cell sits in a separate concrete bay, not in a white void.
-    visual(call,[box((0,0,-.096),(2.65,1.95,.025),(.19,.23,.26,1)),
+    bay=visual(call,[box((0,0,-.096),(2.65,1.95,.025),(.19,.23,.26,1)),
                  box((0,1.30,.115),(2.05,.045,.20),(.31,.35,.37,1)),
                  box((-1.92,.18,.110),(.041,1.16,.19),(.30,.34,.36,1)),
                  box((1.84,.14,.104),(.058,.89,.18),(.26,.30,.32,1))])
+    call("changeVisualShape",bay,-1,textureUniqueId=concrete)
+    for lx in (-.81,.0,.81):
+        visual(call,[box((lx,-.747,.39),(.035,.020,.14),STEEL),
+                     box((lx,-.665,.521),(.097,.076,.015),SLATE),
+                     box((lx,-.651,.504),(.089,.060,.004),WHITE)])
+    visual(call,[box((.29,-.18,.035),(.095,.027,.003),SLATE)])
+    stencil(call,"BELT SELECT",(.29,-.174,.039),.0036)
     for x in (-1.55,1.51):
         for y in (-.48,.45):
             visual(call,[box((x,y,.034),(.108,.064,.021),BLACK),
@@ -100,12 +107,13 @@ def decorate_floor(call, xy):
     # metal housings, inspection stripes, status lamps and original marks.
     for label,x,half,c in (("FURNACE",-.715,.269,RUST),("GEAR",-.212,.177,SLATE),
                            ("BELT",.421,.384,SLATE)):
-        visual(call,[box((x,-.592,.074),(half,.067,.074),c),
+        machine=visual(call,[box((x,-.592,.074),(half,.067,.074),c),
                      box((x,-.591,.149),(half,.069,.007),STEEL),
                      box((x,-.523,.076),(half-.014,.005,.036),BLACK),
                      box((x,-.517,.106),(half-.031,.007,.004),LIGHT),
                      box((x+half-.031,-.565,.161),(.014,.020,.004),LIME),
                      box((x-half+.025,-.568,.161),(.012,.017,.004),BRASS)])
+        call("changeVisualShape",machine,-1,textureUniqueId=brushed)
         for z in (.047,.076):
             for n in range(8):
                 visual(call,[box((x-half+.038+n*(2*half-.076)/7,-.517,z),
@@ -121,7 +129,7 @@ def decorate_floor(call, xy):
                      box((x-.059,y,.038),(.005,.060,.0017),color),
                      box((x+.059,y,.038),(.005,.060,.0017),color),
                      box((x,y+.059,.038),(.060,.005,.0017),color),
-                     box((x,y-.059,.038),(.060,.005,.0017),color)]) 
+                     box((x,y-.059,.038),(.060,.005,.0017),color)])
 
 def part_shape(call,kind):
     """Same grippable steel shuttle envelope; distinct top pieces and silhouettes."""

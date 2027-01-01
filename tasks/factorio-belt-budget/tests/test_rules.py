@@ -26,6 +26,7 @@ class Rules(unittest.TestCase):
 
     def test_one_plate_one_gear_make_two_belts(self):
         g=Game()
+        g.configure_belt()
         g.accept("belt_gear","gear","g1")
         g.advance(1)
         self.assertEqual(g.produced["belt"],0)
@@ -37,12 +38,25 @@ class Rules(unittest.TestCase):
 
     def test_only_direct_plate_rule_switches_off(self):
         g=Game(("belt_needs_plate",))
+        g.configure_belt()
         self.assertFalse(g.accept("ship0","ore","ore0"))
         g.accept("belt_gear","gear","gear1")
         g.advance(BELT)
         self.assertEqual(g.produced["belt"],2)
         self.assertFalse(g.accept("gear_in","gear","gear2"))
         self.assertEqual(g.store["gear_in"],0)
+
+    def test_recipe_requires_configuration(self):
+        g=Game()
+        g.accept("belt_gear","gear","g1")
+        g.accept("belt_plate","plate","p1")
+        g.advance(5)
+        self.assertEqual(g.produced["belt"],0)
+        g.configure_belt()
+        g.advance(5.5)
+        self.assertEqual(g.produced["belt"],2)
+        g.configure_belt()
+        self.assertEqual(sum(e["event"]=="belt_recipe_selected" for e in g.events),1)
 
     def test_ship_type_gate_and_non_duplicate_quota(self):
         g=Game()
