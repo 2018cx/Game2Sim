@@ -42,7 +42,7 @@ def probe():
                 speeds[i]=max(speeds[i],abs(root.call("getJointState",root.hand,j)[1]))
         ends=[root.call("getJointState",root.hand,j)[0] for j in FINGERS]
         assert all(x>.039 for x in starts) and all(x<.002 for x in ends)
-        assert all(.049<d<=HAND_MAX_MPS+.0001 for d in speeds),speeds
+        assert all(HAND_MAX_MPS-.001<d<=HAND_MAX_MPS+.0001 for d in speeds),speeds
         a=reset_witness(root);assert a is not None and a<-.001,a
         root.call("stepSimulation")
         contacts=active(root,0,4)
