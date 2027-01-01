@@ -49,9 +49,9 @@ class Reset(unittest.TestCase):
         sim=Market(2)
         try:
             self.assertTrue(all(sim.model.actuator_forcelimited))
-            self.assertEqual(sim.model.actuator_forcerange[:,1].tolist(),[200,200,35,70,56,5,5,5,35,4,4])
+            self.assertEqual(sim.model.actuator_forcerange[:,1].tolist(),[58,58,6.5,38.1,56.3,4.5,5,5,35,4,4])
             sim.data.ctrl[0]=1.02
             sim.mj.mj_forward(sim.model,sim.data)
-            self.assertAlmostEqual(float(sim.data.actuator_force[0]),200.0,places=6)
+            self.assertAlmostEqual(float(sim.data.actuator_force[0]),58.0,places=6)
         finally:
             sim.close()

@@ -13,7 +13,7 @@ Move six cartons from receiving to their labeled shelves, then physically scan t
 ## Environment
 
 - MuJoCo 3.3.7 (CPU), 125 Hz physics. Robot: **Hello Robot Stretch 3**, sourced directly from the manufacturer-provided Apache-2.0 model in MuJoCo Menagerie, pinned to 75baad4273c9baa79bbafd158a96098831a96b3a. The actual meshes, articulated lift, four coupled telescopic arm joints, three wrist joints, compliant rubber tips, native gripper mechanism and camera mounts are used. No Cartesian gantry, welded object or teleporting grasp. Force-limited actuator commands drive the actual joint chain.
-- The real robot has differential-drive wheels. The simulated base uses the permitted force-limited planar translation/yaw abstraction; its native wheels, collision geometry and mass remain, but wheel torque, traction and tipping are not simulated. Base command maximum 0.60 m/s, yaw 0.9 rad/s; lift and extension 0.20 m/s. The arm uses the physical 0.52 m travel, and the lift, extension, wrist and gripper targets are effort-limited. Contacts from both actual rubber tip geoms determine a hold.
+- The real robot has differential-drive wheels. The simulated base uses the permitted force-limited planar translation/yaw abstraction; its native wheels, collision geometry and mass remain, but wheel torque, traction and tipping are not simulated. Base target maximum 0.255 m/s and yaw 0.65 rad/s with smooth acceleration and braking; lift target 0.135 m/s and extension 0.195 m/s. The arm uses the physical 0.52 m travel, and the lift, extension, wrist and gripper targets are effort-limited. Contacts from both actual rubber tip geoms determine a hold.
 - All interactive tables, shelf support, cartons and scanner housings have collision geometry. Checkout is a non-contact optical reading zone: while a carton remains bilaterally gripped, the scan action holds it inside the reader window for a 48 ms monitored dwell. Upper shelf planks, lips and backboard are physical; separate display stock and signage are noninteractive. No human or moving shopper is animated. The reference scripts use actual carton centroids for approach, the external model interface does not. Test seeds 0–15; no learning or training.
 - Simulated RGB views use the manufacturer model’s native D435i head, navigation and D405 wrist camera mounts. D435i pixels are rotated 90° counterclockwise for upright display (480×640); nav and wrist remain 640×480. The API returns those RGB images, public ticket/manifest panels and proprioception only. The episode clock advances while commands run and pauses while the caller thinks.
 
@@ -42,6 +42,8 @@ On Ubuntu, `ffmpeg`, Mesa EGL and a software GL driver are needed just for video
 
 ## Results
 
+The results below are retained from the previous 85 s revision pending the fresh 135 s matrix; the archived visual evidence is also historical.
+
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
@@ -64,6 +66,6 @@ See [REPRO.md](REPRO.md) for native-state replay, full-state recordings, the pai
 - See [NOTES.md](NOTES.md) for failed iterations and limits; prospective human reviewers should record their actual review separately.
 
 
-## Fixed new robot-revision evidence
+## Previous Stretch 3 revision archive
 
 [Winning clip](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-win.mp4) · [Losing clip](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-loss.mp4) · [17 complete recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-recordings.zip) · [Source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-source.bundle) · [Exact camera parity audit](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-camera-parity.json) · [Seed0 swept clearance](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-clearance-seed0.json) · [Guard-off causal witness](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-shortcut-guard-off.json) · [Actual paid scanner close-up](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-checkout-at-paid-scan.png) · [Physical checkout and box measurements](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/market-checkout-scale.json) · [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-realism-v2-20270101/game2sim-market-stretch3-realism-v2-20270101-SHA256SUMS.txt) · [Fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-stretch3-realism-v2-20270101). All media are tied to the exact evaluated runtime `02c7fc2f322342b0e96f4eef5d5fde832d55972a`. No account is required.

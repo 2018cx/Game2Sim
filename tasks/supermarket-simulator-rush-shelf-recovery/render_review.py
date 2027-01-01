@@ -7,14 +7,20 @@ from env.render import draw_dashboard,event_caption,WIDTH,HEIGHT,IN_W,IN_H,FPS
 
 def playback_rows(path, plan):
     """Return the exact model-backed pose rows selected for review playback."""
-    event_times=[]; first_grip=None
+    critical_times=set(); first_grip=None; first_stock=False
     with gzip.open(path,'rt') as src:
         for ix,line in enumerate(src):
             r=json.loads(line)
-            if first_grip is None and any(e["event"]=="grip_contact" for e in r["events"]):
-                first_grip=ix
-            event_times.extend(e["t"] for e in r["events"]
-                               if e["event"] in ("checkout_paid","round_complete","urgent_customer_left"))
+            for e in r["events"]:
+                event=e["event"]
+                if event=="grip_contact" and first_grip is None:
+                    first_grip=ix
+                    critical_times.add(e["t"])
+                if event=="shelf_stocked" and not first_stock:
+                    first_stock=True
+                    critical_times.add(e["t"])
+                if event in ("checkout_paid","round_complete","urgent_customer_left"):
+                    critical_times.add(e["t"])
     mandatory=set() if first_grip is None else {max(0,first_grip-1),first_grip}
     last_caption="Replenish, then use the register"
     next_idx=0
@@ -27,11 +33,15 @@ def playback_rows(path, plan):
                     last_caption=caption
                     if event["event"] in ("urgent_customer_left","round_complete"):
                         terminal=caption
-            if idx<next_idx and idx not in mandatory and not terminal:
+            # Every native sample for two seconds before important events, and
+            # a short aftermath. The native video FPS is the state logging FPS.
+            # Include window entry even if an accelerated stride would skip it.
+            normal_rate=any(t-2.0<=row["t"]<=t+.24 for t in critical_times)
+            if idx<next_idx and idx not in mandatory and not normal_rate and not terminal:
                 continue
-            speed=5 if any(abs(row["t"]-t)<.5 for t in event_times) else 55
+            speed=1 if normal_rate else 55
             hold=2 if plan=="bulk_first" and speed==55 else 1
-            yield row,speed,hold,last_caption,terminal
+            yield row,0 if terminal else speed,hold,last_caption,terminal
             if terminal:
                 return
             next_idx=idx+speed*hold

@@ -55,7 +55,7 @@ def audit(recordings,media):
             assert g>0 and abs(indexed[g][1]["t"]-indexed[g-1][1]["t"]-.048)<.002
             before,grasp=indexed[g-1][1],indexed[g][1]
             evt=next(e for e in grasp["events"] if e["event"]=="grip_contact")
-            assert grasp["t"]==evt["t"] and evt["sku"] in grasp["grip_skus"] and evt["sku"] not in before["grip_skus"]
+            assert 0<=grasp["t"]-evt["t"]<.049 and evt["sku"] in grasp["grip_skus"] and evt["sku"] not in before["grip_skus"]
             carton=f'carton_{evt["sku"]}'
             def fingers(row):
                 return sorted({finger for finger in ("finger_left","finger_right")

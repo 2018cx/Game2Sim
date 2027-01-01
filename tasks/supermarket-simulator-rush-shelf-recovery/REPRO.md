@@ -31,7 +31,7 @@ python audit_visual_clearance.py "$MARKET_FULL_RECORDINGS" clearance.json --stri
 python verify_camera_parity.py "$MARKET_FULL_RECORDINGS" media camera-parity.json
 ```
 
-Both clips record nominal accelerated sampling rates (5× near terminal/checkout events, otherwise 55×), keep the immediately preceding native sample and the first bilateral grasp sample, and hold the final result on screen. For exact timing, the accompanying `.frames.json` maps each selected actual simulation tick to its encoded video frame index. It also contains the uncompressed wrist API RGB and fitted inset SHA-256 digests.
+The calibrated revision replays native samples at 1× starting two seconds before the first grasp, first placement, checkout receipts and terminal event, uses nominal 55× sampling on longer filler segments, and holds the final result on screen. The earlier published clip retained different speed settings. For exact timing, the accompanying `.frames.json` maps each selected actual simulation tick to its encoded video frame index. It also contains the uncompressed wrist API RGB and fitted inset SHA-256 digests.
 
 The exact image tool can also be smoke-tested directly:
 

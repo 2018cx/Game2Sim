@@ -21,6 +21,30 @@ OPEN=.036
 CLOSED=.000
 LIFT_OFFSET=.115
 FRAME_STRIDE=6  # 20.8 snapshots/s
+# Margin below the official SE3 base/lift profile (0.30 and 0.15 m/s).
+BASE_TRANSLATION_TARGET=.255
+BASE_TRANSLATION_ACCEL=.25
+BASE_YAW_ACCEL=.70
+DRIVE_RAMP_FRACTION=.22
+BASE_YAW_TARGET=.650
+LIFT_TARGET=.135
+ARM_EXTENSION_TARGET=.195
+
+
+def smooth_drive_fraction(s):
+    """Integrate a half-cosine acceleration ramp, plateau and matching soft stop."""
+    ramp=DRIVE_RAMP_FRACTION
+    if s<ramp:
+        return (s-ramp/math.pi*math.sin(math.pi*s/ramp))/(2*(1-ramp))
+    if s>1-ramp:
+        return 1-smooth_drive_fraction(1-s)
+    return (s-ramp/2)/(1-ramp)
+
+
+def drive_seconds(displacement, speed_cap, acceleration_cap):
+    ramp=DRIVE_RAMP_FRACTION
+    return max(displacement/((1-ramp)*speed_cap),
+               math.sqrt(math.pi*displacement/(2*ramp*(1-ramp)*acceleration_cap)))
 
 
 class Market:
@@ -152,7 +176,10 @@ class Market:
         if action!="wait":
             self.rule.record("action",action=action)
         for step in range(1,count+1):
-            self.ctrl[:]=start+(target-start)*min(1,step/count)
+            progress=min(1,step/count)
+            if action=="drive":
+                progress=smooth_drive_fraction(progress)
+            self.ctrl[:]=start+(target-start)*progress
             self.data.ctrl[self.ctrl_indices]=self.ctrl
             self.mj.mj_step(self.model,self.data)
             self.steps+=1
@@ -171,7 +198,8 @@ class Market:
         goal[:2]=[x,y]
         if yaw is not None:
             goal[2]=self.ctrl[2]+math.atan2(math.sin(yaw-self.ctrl[2]),math.cos(yaw-self.ctrl[2]))
-        t=max(math.hypot(x-self.ctrl[0],y-self.ctrl[1])/.6,abs(goal[2]-self.ctrl[2])/.9)+.5
+        t=max(drive_seconds(math.hypot(x-self.ctrl[0],y-self.ctrl[1]),BASE_TRANSLATION_TARGET,BASE_TRANSLATION_ACCEL),
+              drive_seconds(abs(goal[2]-self.ctrl[2]),BASE_YAW_TARGET,BASE_YAW_ACCEL))+.35
         self.advance(goal,t,"drive",(x,y,goal[2]),"head")
 
     def arm_to(self,extension,z,action="reach"):
@@ -181,7 +209,7 @@ class Market:
             raise ValueError("unknown arm action")
         goal=self.ctrl.copy()
         goal[3:5]=[z-LIFT_OFFSET,extension]
-        t=max(abs(goal[3]-self.ctrl[3])/.20,abs(goal[4]-self.ctrl[4])/.20)+.55
+        t=max(abs(goal[3]-self.ctrl[3])/LIFT_TARGET,abs(goal[4]-self.ctrl[4])/ARM_EXTENSION_TARGET)+.55
         self.advance(goal,t,action,(extension,z),"wrist")
 
     def grip(self,closed):

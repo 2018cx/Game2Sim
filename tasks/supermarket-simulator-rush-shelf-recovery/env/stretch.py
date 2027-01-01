@@ -15,7 +15,7 @@ def assemble(root):
     base.remove(base.find('freejoint'))
     # A force-limited planar base is permitted by Game2Sim robot.md; no drivetrain claim.
     for k,(name,kind,axis,damp) in enumerate([
-        ('base_x','slide','1 0 0','150'),('base_y','slide','0 1 0','150'),('base_yaw','hinge','0 0 1','20')]):
+        ('base_x','slide','1 0 0','150'),('base_y','slide','0 1 0','150'),('base_yaw','hinge','0 0 1','6')]):
         base.insert(k,ET.Element('joint',name=name,type=kind,axis=axis,damping=damp,limited='false'))
     # Wheels remain collision shapes, but do not drive this simplified planar base.
     for node in base.iter('geom'):
@@ -31,7 +31,7 @@ def assemble(root):
     for tag in ('contact','tendon','equality','sensor'):
         root.append(deepcopy(robot.find(tag)))
     actuator=root.find('actuator')
-    for name,kp,kv,force in [('base_x',6000,150,200),('base_y',6000,150,200),('base_yaw',500,30,35)]:
+    for name,kp,kv,force in [('base_x',6000,150,58),('base_y',6000,150,58),('base_yaw',500,30,6.5)]:
         actuator.append(ET.Element('position',name=name+'_cmd',joint=name,kp=str(kp),kv=str(kv),
                                    forcelimited='true',forcerange=f'-{force} {force}'))
     # Force-limited versions of stock joint controllers; use physical telescope coupling.
@@ -39,14 +39,15 @@ def assemble(root):
         if child.get('name') in ('left_wheel_vel','right_wheel_vel'):
             continue
         actuator.append(deepcopy(child))
-    settings={'lift':(2500,100,70),'arm':(2000,100,56),'wrist_yaw':(80,8,5),
-              'wrist_pitch':(80,8,5),'wrist_roll':(80,8,5),'gripper':(1000,20,35),
-              'head_pan':(25,5,4),'head_tilt':(25,5,4)}
+    # Vendor guarded-motion forces are reference allowances, not servo calibration.
+    settings={'lift':(2500,100,-55.8,38.1),'arm':(2000,100,-39.5,56.3),'wrist_yaw':(80,8,-4.5,4.5),
+              'wrist_pitch':(80,8,-5,5),'wrist_roll':(80,8,-5,5),'gripper':(1000,20,-35,35),
+              'head_pan':(25,5,-4,4),'head_tilt':(25,5,-4,4)}
     for a in actuator:
         if a.get('name') in settings:
-            kp,kv,f=settings[a.get('name')]
+            kp,kv,lo,hi=settings[a.get('name')]
             a.set('kp',str(kp)); a.set('kv',str(kv))
-            a.set('forcerange',f'-{f} {f}'); a.set('forcelimited','true')
+            a.set('forcerange',f'{lo} {hi}'); a.set('forcelimited','true')
     root.find('option').set('cone','elliptic')
     root.find('option').set('impratio','10')
     root.find('option').set('noslip_iterations','3')

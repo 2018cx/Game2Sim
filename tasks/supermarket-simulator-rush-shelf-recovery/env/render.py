@@ -35,7 +35,8 @@ def draw_dashboard(im, inset, frame, plan, seed, rate, latest, terminal, Font):
         d.text((x,y),title,fill=color,font=Font.load_default(size=size))
     d.rounded_rectangle((22,19,682,156),radius=12,fill=(17,30,31),outline=(82,103,102),width=2)
     msg(39,30,"RUSH SHELF RECOVERY  /  SIMULATION",25)
-    msg(39,67,f"Seed {seed:02d}  |  {plan.replace('_',' ')}  |  {rate}x playback",22,(184,211,204))
+    playback="result held" if rate==0 else f"{rate}x playback"
+    msg(39,67,f"Seed {seed:02d}  |  {plan.replace('_',' ')}  |  {playback}",22,(184,211,204))
     msg(39,99,f"Clock {frame['t']:05.1f} s    Receipts ${frame['score_cents']/100:.2f}    Stock {len(frame['stocked'])}/6",23)
     red="PAID" if 0 in frame["paid"] else f"DUE {URGENT_DEADLINE:.0f}s"
     purple="PAID" if 5 in frame["paid"] else "WAITING"
