@@ -2,6 +2,7 @@
 from env.rules import STANDARD, URGENT
 from env.scene import PACKS, SCAN, RX, SX, YROWS
 from env.market import GRIP_Z, SAFE_Z, STOW
+import math
 
 
 def nothing(m):
@@ -9,40 +10,50 @@ def nothing(m):
         m.wait(6.0)
 
 
+EXT=.22
+# Open and loaded fingertip centers vary slightly along the telescope direction.
+RAD=.422 + EXT
 def at(m,p,down,act):
     if m.rule.over:
         return
-    return m.arm_to(p[0]-m.ctrl[0],p[1]-m.ctrl[1],down,act)
-
+    m.arm_to(EXT,down,act)
 
 def stow(m):
-    m.arm_to(*STOW,"lift")
-
+    m.arm_to(0.,SAFE_Z,"lift")
 
 def station(m,p):
     stow(m)
-    bx=(-.79 if p[0]<-1.0 else .79 if p[0]>1.0 else p[0])
-    m.drive(bx,min(p[1],1.77))
-
+    yaw=-math.pi/2 if p[0]<-1.0 else math.pi/2 if p[0]>1.0 else math.pi
+    # Local -Y is the published robot's extension direction. Offset the
+    # base for the actual fingertip center and align to the rack.
+    c,s=math.cos(yaw),math.sin(yaw)
+    bx=p[0]-(-.021*c+RAD*s)
+    by=p[1]-(-.021*s-RAD*c)
+    # First turn in the center of the aisle, then approach the charted station.
+    if abs(math.atan2(math.sin(yaw-m.ctrl[2]),math.cos(yaw-m.ctrl[2])))>.1:
+        m.drive(0.,float(m.ctrl[1]))
+        m.drive(0.,float(m.ctrl[1]),yaw)
+    m.drive(bx,by,yaw)
 
 def pickup(m,p):
+    # Geometry-aware reference policy only: locate the nearest carton.
+    # The independent model tools expose no object truth.
+    p=tuple(m.xyz(min(range(6), key=lambda i: math.dist(m.xyz(i)[:2],p)))[:2])
     station(m,p)
-    at(m,p,SAFE_Z,"reach")
+    m.arm_to(0.,GRIP_Z,"reach")
     at(m,p,GRIP_Z,"reach")
     m.grip(True)
     at(m,p,SAFE_Z,"lift")
     stow(m)
-
 
 def place(m,p):
     station(m,p)
     at(m,p,SAFE_Z,"reach")
     at(m,p,GRIP_Z,"place")
     m.grip(False)
-    m.wait(.27)
-    at(m,p,SAFE_Z,"lift")
+    m.wait(.35)
+    m.arm_to(0.,GRIP_Z,"reach")
     stow(m)
-
 
 def receiving_hint(m,i):
     # Public shipping-manifest order and nominal rack centers, not object poses.

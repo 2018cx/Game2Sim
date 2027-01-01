@@ -81,13 +81,13 @@ def render(recording,seed,plan,output):
                         if event["event"] in ("urgent_customer_left","round_complete"):
                             terminal=caption
             last=idx+1
-            rate=1 if any(abs(row["t"]-t)<=2 for t in moments) else 5
+            rate=5 if any(abs(row["t"]-t)<=.5 for t in moments) else 30
             firstcam.data.qpos[:]=row["qpos"]
             firstcam.data.qvel[:]=row["qvel"]
             firstcam.data.ctrl[:]=row["ctrl"]
             firstcam.mj.mj_forward(firstcam.model,firstcam.data)
-            scene=firstcam.image(row["camera"],WIDTH,HEIGHT)
-            second.update_scene(firstcam.data,camera="wrist")
+            scene=firstcam.image("overview",WIDTH,HEIGHT)
+            second.update_scene(firstcam.data,camera=firstcam.cam_ids["wrist"],scene_option=firstcam.visual_option)
             im=draw_dashboard(scene,second.render(),row,plan,seed,rate,latest,terminal,ImageFont)
             if idx==0:
                 im.save(output.with_suffix(".png"))

@@ -6,7 +6,7 @@ import sys
 
 from env.market import Market
 
-CAMERAS={"N","S","E","W","DOWN","wrist"}
+CAMERAS={"head","nav","wrist"}
 
 
 def number(x):
@@ -29,19 +29,19 @@ def call(sim,message):
         raise ValueError("tool arguments must be an object")
     if op=="observe":
         fields(args,(),("camera",))
-        cam=args.get("camera","N")
+        cam=args.get("camera","head")
     else:
         if sim.rule.over:
             raise ValueError("episode already ended")
-        cam=args.get("camera","N")
+        cam=args.get("camera","head")
         if cam not in CAMERAS:
             raise ValueError("choose one of the documented on-robot cameras")
         if op=="drive":
-            fields(args,("x_m","y_m"),("camera",))
-            sim.drive(number(args["x_m"]),number(args["y_m"]))
-        elif op=="mast":
-            fields(args,("x_m","y_m","z_m","mode"),("camera",))
-            sim.arm_to(number(args["x_m"]),number(args["y_m"]),number(args["z_m"]),args["mode"])
+            fields(args,("x_m","y_m"),("yaw_rad","camera"))
+            sim.drive(number(args["x_m"]),number(args["y_m"]),number(args["yaw_rad"]) if "yaw_rad" in args else None)
+        elif op=="arm":
+            fields(args,("extension_m","z_m","mode"),("camera",))
+            sim.arm_to(number(args["extension_m"]),number(args["z_m"]),args["mode"])
         elif op=="gripper":
             fields(args,("closed",),("camera",))
             if type(args["closed"]) is not bool:

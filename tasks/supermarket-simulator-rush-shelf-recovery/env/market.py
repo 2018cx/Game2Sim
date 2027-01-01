@@ -10,13 +10,17 @@ from env.detect import in_scan_zone, shelf_contact
 from env.rules import MarketRules
 from env.scene import build_layout, world
 
-DT=.004
-N_JOINTS=("base_x","base_y","arm_x","arm_y","lift","finger_l","finger_r")
+DT=.008
+N_JOINTS=("base_x","base_y","base_yaw","joint_lift","joint_arm_l0","joint_arm_l1","joint_arm_l2","joint_arm_l3","joint_wrist_yaw","joint_wrist_pitch","joint_wrist_roll","joint_gripper_slide","joint_gripper_finger_left_open","joint_gripper_finger_right_open","joint_head_pan","joint_head_tilt")
+ACTUATORS=("base_x_cmd","base_y_cmd","base_yaw_cmd","lift","arm","wrist_yaw","wrist_pitch","wrist_roll","gripper","head_pan","head_tilt")
 N_CTRL=len(N_JOINTS)
 SAFE_Z=1.12
-GRIP_Z=.801
-STOW=(0.,0.,SAFE_Z)
-FRAME_STRIDE=12  # 20.8 snapshots/s
+GRIP_Z=.785
+STOW=(0.,SAFE_Z)
+OPEN=.036
+CLOSED=.000
+LIFT_OFFSET=.115
+FRAME_STRIDE=6  # 20.8 snapshots/s
 
 
 class Market:
@@ -32,13 +36,13 @@ class Market:
         self.data=mujoco.MjData(self.model)
         self.geoms={i:mujoco.mj_id2name(self.model,mujoco.mjtObj.mjOBJ_GEOM,i) for i in range(self.model.ngeom)}
         self.rule=MarketRules(tuple(rules_off))
-        self.ctrl=np.array([*self.layout["base"],0,0,SAFE_Z,0,0],dtype=float)
-        self.ctrl_indices=[self.model.actuator(f"{n}_cmd").id for n in N_JOINTS]
+        self.ctrl=np.array([*self.layout["base"],0,SAFE_Z-LIFT_OFFSET,0,0,0,0,OPEN,0,-.45],dtype=float)
+        self.ctrl_indices=[self.model.actuator(n).id for n in ACTUATORS]
         self.qpos_indices=[self.model.jnt_qposadr[self.model.joint(n).id] for n in N_JOINTS]
         self.cartons=[self.model.body(f"sku_{i}").id for i in range(6)]
         self.carton_qadr=[self.model.jnt_qposadr[self.model.joint(f"free_{i}").id] for i in range(6)]
         self.carton_vadr=[self.model.jnt_dofadr[self.model.joint(f"free_{i}").id] for i in range(6)]
-        self.data.qpos[self.qpos_indices]=self.ctrl
+        self.data.qpos[self.qpos_indices]=[*self.ctrl[:4],0,0,0,0,0,0,0,OPEN,OPEN*10,OPEN*10,0,-.45]
         self.data.ctrl[self.ctrl_indices]=self.ctrl
         for _ in range(125):
             mujoco.mj_step(self.model,self.data)
@@ -48,14 +52,16 @@ class Market:
         self.recording=recording
         self.action="reset"
         self.arg=[]
-        self.camera_choice="N"
-        self.cam_ids={n:self.model.camera(n).id for n in ("N","S","E","W","DOWN","wrist","overview")}
+        self.camera_choice="head"
+        self.cam_ids={n:self.model.camera(k).id for n,k in {"head":"d435i_camera_rgb","nav":"nav_camera_rgb","wrist":"d405_rgb","overview":"overview"}.items()}
         self.event_cursor=0
         self.shelf_dwell={}
         self.scan_dwell={}
         self.scan_latched=set()
         self.last_hold=set()
         self.renderer=None
+        self.visual_option=mujoco.MjvOption()
+        self.visual_option.geomgroup[3]=0
         self.write_frame()
 
     def xyz(self, sku):
@@ -67,7 +73,7 @@ class Market:
 
     @property
     def arm(self):
-        return self.data.qpos[self.qpos_indices[2:5]].copy()
+        return self.np.array([sum(self.data.qpos[self.qpos_indices[4:8]]),self.data.qpos[self.qpos_indices[3]]+LIFT_OFFSET])
 
     def contacts(self):
         pairs=set()
@@ -91,13 +97,13 @@ class Market:
             key=(i,slot)
             if slot==i and i not in self.rule.stocked:
                 self.shelf_dwell[key]=self.shelf_dwell.get(key,0)+1
-                if self.shelf_dwell[key]>=10:
+                if self.shelf_dwell[key]>=5:
                     self.rule.stock(i,slot)
             else:
                 self.shelf_dwell[(i,i)]=0
             if self.action=="scan" and in_scan_zone(p,i in holding):
                 self.scan_dwell[i]=self.scan_dwell.get(i,0)+1
-                if self.scan_dwell[i]>=5 and i not in self.scan_latched:
+                if self.scan_dwell[i]>=3 and i not in self.scan_latched:
                     self.scan_latched.add(i)
                     self.rule.scan(i)
             else:
@@ -158,56 +164,59 @@ class Market:
             if self.rule.over:
                 break
 
-    def drive(self,x,y):
-        limited=(-1.01<=x<=1.01 and -2.30<=y<=1.98)
-        if not limited:
-            raise ValueError("drive target is outside the shop's actuated aisle")
-        dx,dy=x-self.ctrl[0],y-self.ctrl[1]
-        cam=("E" if dx>0 else "W") if abs(dx)>abs(dy) else ("N" if dy>0 else "S")
-        t=max(abs(dx),abs(dy))/.96+.16
-        self.advance([x,y,*self.ctrl[2:]],t,"drive",(x,y),cam)
+    def drive(self,x,y,yaw=None):
+        if not(-1.01<=x<=1.01 and -2.30<=y<=1.98):
+            raise ValueError("drive target is outside the shop aisle")
+        goal=self.ctrl.copy()
+        goal[:2]=[x,y]
+        if yaw is not None:
+            goal[2]=self.ctrl[2]+math.atan2(math.sin(yaw-self.ctrl[2]),math.cos(yaw-self.ctrl[2]))
+        t=max(math.hypot(x-self.ctrl[0],y-self.ctrl[1])/.6,abs(goal[2]-self.ctrl[2])/.9)+.5
+        self.advance(goal,t,"drive",(x,y,goal[2]),"head")
 
-    def arm_to(self,x,y,z,action="reach"):
-        if not(-.80<=x<=.80 and -.63<=y<=.63 and .765<=z<=1.30):
-            raise ValueError("mast target outside the reachable volume")
+    def arm_to(self,extension,z,action="reach"):
+        if not(0<=extension<=.52 and .765<=z<=1.30):
+            raise ValueError("arm target outside the reachable volume")
         if action not in ("reach","lift","place","scan"):
-            raise ValueError("unknown mast action")
-        delta=max(abs(a-b) for a,b in zip((x,y,z),self.ctrl[2:5]))
-        cam=("E" if x>0 else "W") if abs(x)>.32 else ("N" if y>=0 else "S")
-        self.advance([*self.ctrl[:2],x,y,z,*self.ctrl[5:]],delta/.64+.20,action,(x,y,z),cam)
+            raise ValueError("unknown arm action")
+        goal=self.ctrl.copy()
+        goal[3:5]=[z-LIFT_OFFSET,extension]
+        t=max(abs(goal[3]-self.ctrl[3])/.20,abs(goal[4]-self.ctrl[4])/.20)+.55
+        self.advance(goal,t,action,(extension,z),"wrist")
 
     def grip(self,closed):
-        state=.075 if closed else 0.
-        self.advance([*self.ctrl[:5],state,state],.36,"grasp" if closed else "release")
+        goal=self.ctrl.copy()
+        goal[8]=CLOSED if closed else OPEN
+        self.advance(goal,.65,"grasp" if closed else "release","", "wrist")
 
     def wait(self,seconds):
         if not .02<=seconds<=6.0:
             raise ValueError("wait must be .02–6 seconds")
         self.advance(self.ctrl,seconds,"wait")
 
-    def image(self,camera="N", width=640, height=480):
+    def image(self,camera="head", width=640, height=480):
         if camera not in self.cam_ids:
             raise ValueError("use a documented camera")
         if self.renderer is None or (self.renderer.width,self.renderer.height)!=(width,height):
             if self.renderer:
                 self.renderer.close()
             self.renderer=self.mj.Renderer(self.model,height=height,width=width)
-        self.renderer.update_scene(self.data,camera=camera)
+        self.renderer.update_scene(self.data,camera=self.cam_ids[camera],scene_option=self.visual_option)
         return self.renderer.render().copy()
 
-    def observe(self,camera="N"):
+    def observe(self,camera="head"):
         from io import BytesIO
         import base64
         from PIL import Image
         from env.rules import URGENT_DEADLINE
         from env.scene import COLOR_NAMES
-        if camera not in {"N","E","S","W","DOWN","wrist"}:
+        if camera not in {"head","nav","wrist"}:
             raise ValueError("overview is not available to the agent")
         encoded=BytesIO()
         Image.fromarray(self.image(camera)).save(encoded,format="PNG")
         return {"camera":camera,"png_b64":base64.b64encode(encoded.getvalue()).decode("ascii"),
-                "proprioception":{"base_xy_m":self.base.round(4).tolist(),"mast_xyz_m":self.arm.round(4).tolist(),
-                                  "jaw_commands_m":self.ctrl[5:].round(4).tolist()},
+                "proprioception":{"base_xy_m":self.base.round(4).tolist(),"base_yaw_rad":float(self.data.qpos[self.qpos_indices[2]]),"extension_lift_m":self.arm.round(4).tolist(),
+                                  "joint_positions":self.data.qpos[self.qpos_indices].round(4).tolist()},
                 "receiving_manifest":[COLOR_NAMES[i] for i in self.manifest],
                 "register":{"clock_s":round(self.rule.seconds,3),"urgent_deadline_s":URGENT_DEADLINE,
                             "urgent_ticket":"red","standard_ticket":"purple","stock_placements":len(self.rule.stocked),

@@ -126,51 +126,9 @@ def world(seed):
                             (.004,.031,.001),(.98,.96,.89,1),visual))
         body.append(box(f"sku_band_{i}",(0,-.046,.005),(.040,.001,.019),(.92,.92,.83,1),visual))
         body.append('</body>')
-    bx,by=layout["base"]
-    body.append(f'''<body name="base" pos="0 0 0">
-        <joint name="base_x" type="slide" axis="1 0 0" damping="90" range="-1.02 1.02" limited="true"/>
-        <joint name="base_y" type="slide" axis="0 1 0" damping="90" range="-2.34 2" limited="true"/>
-        <geom name="chassis" type="box" pos="0 0 .155" size=".27 .25 .055" rgba=".24 .34 .42 1" mass="10"/>
-        <geom name="mast" type="box" pos="0 .12 .58" size=".06 .055 .38" rgba=".34 .45 .52 1" mass="1.8" contype="0" conaffinity="0"/>
-        <camera name="N" pos="0 -.03 1.48" xyaxes="1 0 0 0 .52 .854" fovy="65"/>
-        <camera name="S" pos="0 -.13 1.48" xyaxes="-1 0 0 0 -.52 .854" fovy="65"/>
-        <camera name="E" pos=".115 -.075 1.48" xyaxes="0 -1 0 .52 0 .854" fovy="65"/>
-        <camera name="W" pos="-.115 -.075 1.48" xyaxes="0 1 0 -.52 0 .854" fovy="65"/>
-        <camera name="DOWN" pos="0 0 1.55" xyaxes="1 0 0 0 1 0" fovy="86"/>
-        <body name="armx"><joint name="arm_x" type="slide" axis="1 0 0" damping="12" range="-.81 .81" limited="true"/>
-         <inertial pos="0 0 .96" mass=".65" diaginertia=".012 .012 .012"/>
-         <body name="army"><joint name="arm_y" type="slide" axis="0 1 0" damping="12" range="-.64 .64" limited="true"/>
-          <inertial pos="0 0 .96" mass=".65" diaginertia=".012 .012 .012"/>
-          <body name="palm">
-           <joint name="lift" type="slide" axis="0 0 1" damping="16" range=".75 1.31" limited="true"/>
-           <geom name="grip_beam" type="box" pos="0 0 .103" size=".107 .04 .021" rgba=".23 .39 .43 1" mass=".40"/>
-           <geom name="visual_link" type="box" pos="0 0 .168" size=".024 .027 .049" rgba=".30 .46 .52 1" mass=".14" contype="0" conaffinity="0"/>
-           <camera name="wrist" pos="0 -.145 .17" xyaxes="1 0 0 0 .74 .67" fovy="69"/>
-           <body name="left" pos="-.114 0 0">
-            <joint name="finger_l" type="slide" axis="1 0 0" damping="3.8" range="0 .080" limited="true"/>
-            <geom name="finger_left" type="box" pos="0 0 0" size=".013 .038 .049" friction="2.2 .012 .001" rgba=".20 .23 .24 1" mass=".08"/>
-           </body>
-           <body name="right" pos=".114 0 0">
-            <joint name="finger_r" type="slide" axis="-1 0 0" damping="3.8" range="0 .080" limited="true"/>
-            <geom name="finger_right" type="box" pos="0 0 0" size=".013 .038 .049" friction="2.2 .012 .001" rgba=".20 .23 .24 1" mass=".08"/>
-           </body>
-          </body>
-         </body>
-        </body>
-    </body>''')
-    for j,(x,y) in enumerate([(-.24,-.20),(-.24,.20),(.24,-.20),(.24,.20)]):
-        wheel=box(f"wheel_visual_{j}",(x,y,.077),(.057,.058,.077),(.11,.14,.16,1),visual)
-        body[-1]=body[-1].replace('<geom name="mast"',wheel+'<geom name="mast"',1)
-    acts=[]
-    # Force limits are per linear actuator (newtons); the idealized base is not a traction model.
-    for name,gain,rng,force in [("base_x",3200,(-1.02,1.02),280),("base_y",3200,(-2.34,2),280),
-                                 ("arm_x",1200,(-.81,.81),60),("arm_y",1200,(-.64,.64),60),
-                                 ("lift",2900,(.75,1.31),65),("finger_l",550,(0,.08),22),("finger_r",550,(0,.08),22)]:
-        acts.append(f'<position name="{name}_cmd" joint="{name}" kp="{gain}" ctrlrange="{numbers(rng)}" '
-                    f'forcelimited="true" forcerange="{-force} {force}"/>')
     content=''.join(body)
-    return f'''<mujoco model="Rush Shelf Recovery">
-      <compiler angle="radian"/><option timestep=".004" integrator="implicitfast" gravity="0 0 -9.81"/>
+    xml = f'''<mujoco model="Rush Shelf Recovery">
+      <compiler angle="radian"/><option timestep=".008" integrator="implicitfast" gravity="0 0 -9.81"/>
       <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048"/><headlight ambient=".28 .28 .28" diffuse=".39 .39 .39" specular=".14 .14 .14"/></visual>
       <asset>{scene_assets()[0]}</asset>
       <default><geom condim="4" friction=".9 .01 .001" solimp=".92 .99 .001" solref=".015 1"/></default>
@@ -180,6 +138,9 @@ def world(seed):
        <camera name="overview" pos="3.15 -3.95 5.25" xyaxes=".779 .627 0 -.48 .596 .644" fovy="51"/>
        {content}
       </worldbody>
-      <actuator>{''.join(acts)}</actuator>
-      <keyframe><key name="initial" ctrl="{bx} {by} 0 0 1.16 0 0"/></keyframe>
+      <actuator/>
     </mujoco>'''
+
+    import xml.etree.ElementTree as ET
+    from env.stretch import assemble
+    return assemble(ET.fromstring(xml))
