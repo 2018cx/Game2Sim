@@ -55,7 +55,7 @@ class Workshop:
             self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
                       force=(87 if j<4 else 12),maxVelocity=2.1,positionGain=.40,velocityGain=1.)
     def jaws(self,q):
-        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.16,positionGain=.35)
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.05,positionGain=.35)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -106,13 +106,31 @@ class Workshop:
             self.stock[i]=self.spawn("spare"+str(i),"filter",quality,(a,b,PAD_TOP+.0235))
         self.fix_lid()
         for name in ("left","right","submit"):self.button(name,*self.xy[name])
+        # Physical lower mounting flanges connect the two existing retainer
+        # towers with the surrounding housing support, rather than isolated UI
+        # buttons. Centers, spring bodies, press travel and scoring are unchanged.
+        x,y=self.xy["box"]
+        for side in (-1,1):
+            mount=self.solid((x+side*.104,y,.026),(.019,.028,.026),(.20,.25,.27,1))
+            self.call("changeVisualShape",mount,-1,textureUniqueId=brushed)
+        # A fixed diagnostic pedestal encloses and supports the separate TEST
+        # spring control. It is an authored service-station adaptation, not a
+        # claim that the source vehicle has this button.
+        x,y=self.xy["submit"]
+        pedestal=self.solid((x,y,.014),(.052,.047,.014),(.19,.22,.24,1))
+        self.call("changeVisualShape",pedestal,-1,textureUniqueId=brushed)
         # Authentic Franka Emika Panda model shipped by PyBullet (7 revolute arm joints,
         # 2 prismatic fingers). It alone drives every manipulation. No proxy gripper.
         import pybullet_data
         path=Path(pybullet_data.getDataPath())/"franka_panda"/"panda.urdf"
         self.tool=self.call("loadURDF",str(path),BASE,useFixedBase=True,
                             baseOrientation=p.getQuaternionFromEuler((0,0,-math.pi/2)),
-                            flags=p.URDF_USE_INERTIA_FROM_FILE)
+                            flags=(p.URDF_USE_INERTIA_FROM_FILE | p.URDF_USE_SELF_COLLISION |
+                                   p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT))
+        # Panda link6 and fixed hand link8 are joined by fixed flange link7;
+        # their published collision meshes overlap by design, so exclude this
+        # rigid-assembly pair only. Other articulated self contacts remain on.
+        self.call("setCollisionFilterPair",self.tool,self.tool,6,8,enableCollision=0)
         self.orientation=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
         self.lower=[];self.upper=[]
         for j in ARM_JOINTS+FINGERS:
@@ -212,7 +230,7 @@ class Workshop:
     def grip(self,closed):
         if self.game.completed or self.game.timed_out:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
-        self.jaws(CLOSED if closed else OPEN);self.step(110)
+        self.jaws(CLOSED if closed else OPEN);self.step(240)
     def wait(self,s):
         if self.game.completed or self.game.timed_out:return
         if not math.isfinite(s) or not 0<=s<=60:raise ValueError("wait")

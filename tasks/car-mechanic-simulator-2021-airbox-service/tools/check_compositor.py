@@ -1,5 +1,5 @@
 '''Exact pre-encode compositor audit at real grasp and just before it.''' 
-import argparse, base64, contextlib, gzip, hashlib, io, json, sys
+import argparse, base64, contextlib, gzip, hashlib, io, json, math, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import tools.media as media
@@ -7,7 +7,7 @@ from env.trial import run as original_run
 from PIL import Image,ImageOps
 import numpy as np
 p=argparse.ArgumentParser();p.add_argument('recording',type=Path);args=p.parse_args()
-rows={round(r['t'],4):r for r in (json.loads(s) for s in gzip.open(args.recording,'rt'))};ticks=(14.,14.5)
+rows={round(r['t'],4):r for r in (json.loads(s) for s in gzip.open(args.recording,'rt'))};first=next(t for t,r in rows.items() if r['held']==['lid']);held=math.ceil(first*2)/2;ticks=(held-.5,held)
 assert not rows[ticks[0]]['held'] and rows[ticks[1]]['held']==['lid']
 current=None;captures={};insets={};expected={};record_sha=hashlib.sha256(args.recording.read_bytes()).hexdigest()
 def sha(data):return hashlib.sha256(data).hexdigest()

@@ -20,3 +20,13 @@ def qualifying_spare(a):return repair(a,True)
 def under_condition_spare(a):return repair(a,False)
 def submit_untouched(a):press(a,"submit");return "Tried to submit without servicing."
 def nothing(a):a.wait(60);return "Idle."
+
+def premature_assembly(a):
+    """Supplemental causal control: install good spare, omit lid and locks."""
+    press(a,"left");press(a,"right")
+    transfer(a,a.lid,"park",PAD_TOP+.017)
+    transfer(a,a.old,"scrap",PAD_TOP+.024)
+    i=next(i for i,v in enumerate(a.conditions) if v>=80)
+    transfer(a,a.stock[i],"box",PAD_TOP+.024)
+    press(a,"submit")
+    return "Supplemental probe: qualifying spare fitted, open housing submitted."

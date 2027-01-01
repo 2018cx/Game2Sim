@@ -31,7 +31,7 @@ class Game:
         return True
 
     def submit(self,condition,closed):
-        if not closed or condition is None or not all(self.locked.values()):
+        if condition is None or ((not closed or not all(self.locked.values())) and "job_assembly" not in self.off):
             self.emit("incomplete_assembly_submission")
             return
         if condition<MINIMUM and "job_minimum" not in self.off:

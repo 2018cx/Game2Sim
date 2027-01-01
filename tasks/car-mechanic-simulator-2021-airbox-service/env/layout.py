@@ -1,4 +1,6 @@
 import random
+import math
+from itertools import combinations
 PAD_TOP=.052
 HOVER=.35
 START=(0.,-.16,HOVER)
@@ -23,6 +25,13 @@ def coordinates(seed):
 def describe(seed):
     p,c=coordinates(seed)
     problems=[]
+    # Coarse deterministic geometry envelope; dynamic IK and contact are
+    # evaluated by actual physical trials. Fixed base has no passages/doors.
+    ext={k:(.085,.081) if k in ("box","park","scrap","spare0","spare1") else (.052,.047) if k=="submit" else (.035,.035) for k in p}
     for k,(x,y) in p.items():
-        if abs(x)>.7 or abs(y)>.5:problems.append(k)
+        hx,hy=ext[k]
+        if abs(x)+hx>.86 or abs(y)+hy>.64:problems.append(k+": outside work floor")
+        if any(math.dist((x,y,z),(0,.28,0))>.855 for z in (.081,HOVER)):problems.append(k+": outside nominal radial reach")
+    for a,b in combinations(p,2):
+        if all(abs(p[a][i]-p[b][i]) < ext[a][i]+ext[b][i] for i in range(2)):problems.append(a+" overlaps "+b)
     return {"objects":4,"left_spare_condition":c[0],"problems":problems,"layout":{"pads":p,"conditions":c}}

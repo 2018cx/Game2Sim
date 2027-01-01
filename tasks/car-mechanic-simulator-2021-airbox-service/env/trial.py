@@ -5,8 +5,10 @@ from policies import plans
 
 def run(plan,seed,rules_off=(),recording=None,frame_sink=None):
     from env.workshop import Workshop
-    if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR") and plan=="qualifying_spare" and not rules_off:
-        recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"win-{seed}.jsonl.gz"
+    if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR"):
+        tag=({"qualifying_spare":"win","under_condition_spare":"lose","submit_untouched":"shortcut"}.get(plan,plan))
+        if rules_off:tag+="_rule_off" if set(rules_off)=={"job_minimum"} else "_off_"+"_".join(sorted(rules_off))
+        recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"{tag}-{seed}.jsonl.gz"
     a=Workshop(seed,rules_off,recording,frame_sink)
     try:
         notes=getattr(plans,plan)(a)
