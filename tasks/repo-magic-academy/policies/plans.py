@@ -1,8 +1,8 @@
 """The plans. Each one gets a game, see haul.env.Haul, and plays it to the end.
 
-All of them drive the same robot with the same skills, and they handle things with the same care. The first two bring the
-same goods to the same docks. They differ in one decision: where and when they close the hand around something that
-moves by itself.
+All of them drive the same robot with the same skills, and they handle things with the same care. `wait_until_it_rests`
+and `reach_where_it_was` want the same goods for the same docks. They differ in one decision: where and when they close
+the hand around something that moves by itself. `looks_but_never_waits` stands between them.
 """
 
 from haul.places.academy_player import WEST, Player
@@ -29,6 +29,11 @@ def one_dock(env):
     OneDock(env).play()
 
 
+def looks_but_never_waits(env):
+    """Between the plan that wins and the one that loses: it looks where a thing is now, and never waits until it rests."""
+    LooksButNeverWaits(env).play()
+
+
 class WhereItWas(Player):
     """Does not wait, and does not look again at where a thing is now."""
 
@@ -41,6 +46,16 @@ class WhereItWas(Player):
 
     def _closes_at(self, row, place):
         return self._hands(row, place)
+
+
+class LooksButNeverWaits(Player):
+    """Looks at the thing again before the hand closes, and does not ask when it will rest."""
+
+    def _goes_to(self, row):
+        return self.env.thing(row)
+
+    def _closes_at(self, row, place):
+        return self._hands(row, self.env.thing(row))
 
 
 class OneDock(Player):

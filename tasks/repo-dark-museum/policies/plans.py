@@ -1,7 +1,8 @@
 """The plans. Each one gets a game, see haul.env.Haul, and plays it to the end.
 
-The first two drive the same robot with the same skills, and they handle things and mind the Listener with the same
-care. They differ in one decision: what to do about the laser beams.
+All of them drive the same robot with the same skills, and they handle things and mind the Listener with the same care.
+`wait_for_the_gap` and `straight_through` differ in one decision: what to do about the laser beams.
+`around_but_never_waits` stands between them.
 """
 
 from haul.places.museum_player import Player
@@ -28,12 +29,25 @@ def one_dock(env):
     OneDock(env).play()
 
 
+def around_but_never_waits(env):
+    """Between the plan that wins and the one that loses: it drives around the beams that stay lit, and never waits for the others."""
+    AroundButNeverWaits(env).play()
+
+
 class StraightThrough(Player):
     """Knows nothing of beams. All else is as in the plan that wins, also what it does about the Listener."""
 
     def __init__(self, env):
         super().__init__(env)
         self.lasers = []
+
+
+class AroundButNeverWaits(Player):
+    """Knows only the beams that never go out."""
+
+    def __init__(self, env):
+        super().__init__(env)
+        self.lasers = [laser for laser in self.lasers if not laser.on]
 
 
 class OneDock(Player):
