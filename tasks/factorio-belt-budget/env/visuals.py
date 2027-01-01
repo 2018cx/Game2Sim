@@ -1,5 +1,6 @@
 """Original industrial geometry. Decorative geometry is not used by scoring."""
 import math
+from pathlib import Path
 import pybullet as p
 
 SLATE = (.14,.21,.27,1)
@@ -133,12 +134,12 @@ def decorate_floor(call, xy, concrete, brushed):
 
 def part_shape(call,kind):
     """Same grippable steel shuttle envelope; distinct top pieces and silhouettes."""
+    if kind in ("ore","coal"):
+        path=Path(__file__).with_name("models")/(kind+".obj")
+        return call("createVisualShape",p.GEOM_MESH,fileName=str(path),meshScale=(.7667,.7778,1.))
     tint={"coal":(.16,.19,.21,1),"ore":(.53,.32,.18,1),"plate":(.68,.75,.82,1),
           "gear":(.41,.47,.48,1),"belt":(.79,.49,.125,1)}[kind]
-    un=[box((0,0,-.016),(.030,.026,.007),SLATE),
-        box((-.027,0,0),(.003,.025,.019),STEEL),
-        box((.027,0,0),(.003,.025,.019),STEEL),
-        box((0,-.023,-.009),(.025,.002,.004),tint)]
+    un=[cylinder((0,0,-.005),.029,.034,SLATE),cylinder((0,0,-.019),.030,.008,STEEL)]
     if kind in ("ore","coal"):
         for x,y,d in ((-.010,-.008,.88),(.009,.007,1.),(-.007,.014,.59),(.010,-.013,.60)):
             un += [box((x,y,.006*d),(.014*d,.013*d,.014*d),tint,.39+6*x)]
@@ -161,16 +162,24 @@ def part_shape(call,kind):
                box((0,0,.011),(.019,.012,.004),BLACK)]
         for y in (-.01,-.005,0,.005,.01):
             un += [box((0,y,.015),(.019,.0015,.0013),STEEL)]
+    # Carrier base fits the native 80 mm hand opening even if the
+    # workpiece rotates. Scale both visual and physical carrier envelope.
+    un=[(t,(c[0]*.7667,c[1]*.7778,c[2]),(h[0]*.7667,h[1]*.7778,h[2]),
+         r*.7722,l,col,ori) for t,c,h,r,l,col,ori in un]
     return shape(call,un)
 
 def decorate_panda(call, xy, concrete, brushed):
     """Compact original processing cell; all service hatches in arm reach."""
     from env.layout import SELECTOR
-    floor=visual(call,[box((0,0,-.071),(2.1,1.6,.030),(.22,.27,.30,1))])
+    floor=visual(call,[box((0,0,-.071),(3.1,2.6,.030),(.22,.27,.30,1))])
     call("changeVisualShape",floor,-1,textureUniqueId=concrete)
     # Rear modular industrial wall and original machine bank behind reach.
     visual(call,[box((-.85,.0,.24),(.045,1.08,.29),SLATE),
-        box((-.80,.0,.52),(.035,1.08,.020),STEEL)])
+        box((-.80,.0,.52),(.035,1.08,.020),STEEL),
+        box((-.95,0,.90),(.04,1.60,.90),(.30,.35,.37,1)),
+        box((.17,1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
+        box((.17,1.30,.36),(1.13,.02,.035),BRASS),
+        box((.17,1.30,1.41),(1.13,.025,.02),STEEL)])
     for y,label in ((-.70,"FURNACE"),(0.,"GEAR"),(.70,"BELT")):
         machine=visual(call,[box((-.57,y,.16),(.16,.25,.165),RUST if y<0 else SLATE),
            box((-.56,y,.333),(.17,.255,.012),STEEL),

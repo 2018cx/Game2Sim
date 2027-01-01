@@ -16,11 +16,15 @@ class Panda:
         self.call=call
         self.body=call("loadURDF",path,useFixedBase=True)
         self.scratch=p.connect(p.DIRECT)
-        self.ik=p.loadURDF(path,useFixedBase=True,physicsClientId=self.scratch)
+        self.ik=p.loadURDF(path,useFixedBase=True,
+             flags=p.URDF_IGNORE_VISUAL_SHAPES|p.URDF_IGNORE_COLLISION_SHAPES,
+             physicsClientId=self.scratch)
         self.ll=[call("getJointInfo",self.body,j)[8] for j in MOVABLE]
         self.ul=[call("getJointInfo",self.body,j)[9] for j in MOVABLE]
+        # Each native finger slide gets the same opening/closing
+        # position target. No robot or workpiece weld/gear constraint.
         for finger in FINGERS:
-            call("changeDynamics",self.body,finger,lateralFriction=2.0,spinningFriction=.04,
+            call("changeDynamics",self.body,finger,lateralFriction=1.0,spinningFriction=.015,frictionAnchor=0,
                  restitution=0.,contactStiffness=8000,contactDamping=80)
     def close(self):
         p.disconnect(self.scratch)
@@ -42,12 +46,14 @@ class Panda:
         for j,v in zip(MOVABLE,[*q,OPEN,OPEN]): self.call("resetJointState",self.body,j,v)
         self.set(q); self.jaws(OPEN)
     def set(self,q):
-        self.call("setJointMotorControlArray",self.body,ARM,p.POSITION_CONTROL,
-           targetPositions=q,forces=[87.,87.,87.,87.,12.,12.,12.],positionGains=[.25]*7,velocityGains=[1.]*7)
+        for j,desired in enumerate(q):
+            self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,
+                targetPosition=desired,force=87. if j<4 else 12.,
+                maxVelocity=1.9,positionGain=.25,velocityGain=1.)
     def jaws(self,q):
         for j in FINGERS:
             self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,targetPosition=q,
-                 force=22,maxVelocity=.25,positionGain=.4,velocityGain=1.)
+                 force=16,maxVelocity=.2,positionGain=.4,velocityGain=1.)
     def position(self):
         return self.call("getLinkState",self.body,TCP,computeForwardKinematics=1)[4]
     def joints(self): return self.call("getJointStates",self.body,MOVABLE)

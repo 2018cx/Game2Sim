@@ -90,8 +90,9 @@ class Factory:
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
         decorate_panda(self.call,self.xy,self.concrete,self.brushed)
         self._selector()
+        self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
         self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
-        self.part_collision = self.call("createCollisionShape",p.GEOM_BOX,halfExtents=(.030,.027,TOKEN_Z))
+        self.part_collision = self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.023,height=2*TOKEN_Z)
         self.robot=Panda(self.call)
         self.tool=self.robot.body
         self.robot.reset(START)
@@ -127,7 +128,9 @@ class Factory:
         x,y = self.xy[pad]
         b = self.call("createMultiBody", .06,self.part_collision,self.part_looks[kind],
                       (x,y,PAD_TOP+TOKEN_Z+.0008),p.getQuaternionFromEuler((0,0,math.atan2(y,x))))
-        self.call("changeDynamics",b,-1,lateralFriction=1.45, spinningFriction=.04,
+        if kind in ("ore","coal"):
+            self.call("changeVisualShape",b,-1,textureUniqueId=self.mineral_palette)
+        self.call("changeDynamics",b,-1,lateralFriction=1.0, spinningFriction=.015,frictionAnchor=0,
                   rollingFriction=.02, restitution=0, contactStiffness=8000,contactDamping=80)
         self.items[b] = {"name": f"{kind}-{self.counter:02}", "kind":kind, "origin":pad}
         return b
@@ -220,8 +223,8 @@ class Factory:
             q=self.robot.solve(point)
             actual=[s[0] for s in self.robot.joints()[:7]]
             self.robot.set(q)
-            dt=max(abs(v-w) for v,w in zip(q,actual))/2.0
-            self._step(max(28,round((dt+.06)*HZ)))
+            dt=max(abs(v-w) for v,w in zip(q,actual))/1.9
+            self._step(max(28,round((dt+.10)*HZ)))
         self._step(30)
         self.goal=xyz
 

@@ -2,16 +2,37 @@
 from env.layout import HOVER, PAD_TOP, TOKEN_Z, SELECTOR
 
 def transfer(sim, body, port):
-    x,y,z = sim.pos(body)
-    a,b = sim.xy[port]
-    sim.move(x,y,HOVER)
-    sim.move(x,y,z)
-    sim.grip(True)
-    sim.move(x,y,HOVER)
-    sim.move(a,b,HOVER)
-    sim.move(a,b,PAD_TOP+TOKEN_Z+.001)
-    sim.grip(False)
-    sim.move(a,b,HOVER)
+    # Same closed-loop contact transfer for each material and condition.
+    # A narrow diagonal-safe carrier can be released without wedging.
+    a,b=sim.xy[port]
+    name=sim.items[body]["name"]
+    def still_same():
+        # Bullet may recycle a consumed body ID for the next output.
+        return body in sim.items and sim.items[body]["name"]==name
+    for attempt in range(3):
+        if not still_same() or sim.game.completed:
+            return
+        x,y,z = sim.pos(body)
+        sim.move(x,y,HOVER)
+        sim.move(x,y,max(.035,z))
+        sim.grip(True)
+        sim.move(x,y,HOVER)
+        sim.move(a,b,HOVER)
+        sim.move(a,b,PAD_TOP+TOKEN_Z+.015)
+        sim.grip(False)
+        sim.wait(.20)
+        sim.move(a,b,HOVER)
+        sim.wait(.10)
+        if not still_same() or sim.game.completed:
+            return
+        # Rejected raw deliveries remain physical and do not get consumed;
+        # a measured unique attempt suffices, not repeated wrong contacts.
+        if any(e["event"]=="unprocessed_delivery" and e["item"]==name and e["port"]==port
+               for e in sim.game.events):
+            return
+    if still_same() and not sim.game.timed_out:
+        raise RuntimeError(f"physical transport could not settle item at {port}")
+
 
 def find(sim, material, origin, wait=True):
     for attempt in range(12 if wait else 1):
