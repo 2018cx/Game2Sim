@@ -39,7 +39,7 @@ python skills/game2sim/scripts/check_task.py tasks/house-flipper-2-utility-room
 | Shortcut | `shortcut` | 0/16 | 0 | 48.34 | 0 | 0 |
 <!-- /results -->
 
-[Native images and full evidence](evidence/README.md). Winning and losing plans share the same motor actions; only finish choice changes. Shortcut passes near wall without contact or collecting rubbish; current work-order checks reject it. Rule-off relaxes only target color, leaving full contact work.
+[Win replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-win.mp4) · [Loss replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-20270101/house-panda-loss.mp4) · [Native images and complete recordings](evidence/README.md). Winning and losing plans share the same motor actions; only finish choice changes. Shortcut passes near wall without contact or collecting rubbish; current work-order checks reject it. Rule-off relaxes only target color, leaving full contact work.
 
 ## Work record
 
