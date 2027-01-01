@@ -1,0 +1,896 @@
+{
+  "lose-00.jsonl.gz": {
+    "sampled_native_frames": 2815,
+    "last_sample_t_s": 135.0,
+    "last_action": "drive",
+    "stock": [
+      0,
+      1
+    ],
+    "paid": [],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24636589031471057,
+        39.312
+      ],
+      "base_yaw": [
+        0.5959389,
+        95.472
+      ],
+      "lift": [
+        0.1233799,
+        48.624
+      ],
+      "extension": [
+        0.1318158,
+        107.04
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24636589031471057,
+        39.312
+      ],
+      "base_yaw": [
+        0.5959389,
+        95.472
+      ],
+      "lift": [
+        0.1233799,
+        48.624
+      ],
+      "extension": [
+        0.1318158,
+        107.04
+      ]
+    }
+  },
+  "win-00.jsonl.gz": {
+    "sampled_native_frames": 9541,
+    "last_sample_t_s": 457.84,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.249651882484651,
+        83.184
+      ],
+      "base_yaw": [
+        0.5959519,
+        278.64
+      ],
+      "lift": [
+        0.1234501,
+        229.392
+      ],
+      "extension": [
+        0.13182899999999997,
+        455.232
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.249651882484651,
+        83.184
+      ],
+      "base_yaw": [
+        0.5959519,
+        278.64
+      ],
+      "lift": [
+        0.1234501,
+        229.392
+      ],
+      "extension": [
+        0.13182899999999997,
+        455.232
+      ]
+    }
+  },
+  "win-01.jsonl.gz": {
+    "sampled_native_frames": 9402,
+    "last_sample_t_s": 451.2,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965248170096369,
+        82.56
+      ],
+      "base_yaw": [
+        0.5959532,
+        337.008
+      ],
+      "lift": [
+        0.1234483,
+        170.976
+      ],
+      "extension": [
+        0.1318344,
+        348.0
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965248170096369,
+        82.56
+      ],
+      "base_yaw": [
+        0.5959532,
+        337.008
+      ],
+      "lift": [
+        0.1234483,
+        170.976
+      ],
+      "extension": [
+        0.1318344,
+        348.0
+      ]
+    }
+  },
+  "win-02.jsonl.gz": {
+    "sampled_native_frames": 9441,
+    "last_sample_t_s": 453.072,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965617686830824,
+        90.624
+      ],
+      "base_yaw": [
+        0.5959518,
+        165.312
+      ],
+      "lift": [
+        0.1234564,
+        357.408
+      ],
+      "extension": [
+        0.1318113,
+        414.144
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965617686830824,
+        90.624
+      ],
+      "base_yaw": [
+        0.5959518,
+        165.312
+      ],
+      "lift": [
+        0.1234564,
+        357.408
+      ],
+      "extension": [
+        0.1318113,
+        414.144
+      ]
+    }
+  },
+  "win-03.jsonl.gz": {
+    "sampled_native_frames": 9194,
+    "last_sample_t_s": 441.2,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24966606393839352,
+        80.4
+      ],
+      "base_yaw": [
+        0.5959521,
+        331.056
+      ],
+      "lift": [
+        0.1234501,
+        227.088
+      ],
+      "extension": [
+        0.1318348,
+        342.048
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24966606393839352,
+        80.4
+      ],
+      "base_yaw": [
+        0.5959521,
+        331.056
+      ],
+      "lift": [
+        0.1234501,
+        227.088
+      ],
+      "extension": [
+        0.1318348,
+        342.048
+      ]
+    }
+  },
+  "win-04.jsonl.gz": {
+    "sampled_native_frames": 9718,
+    "last_sample_t_s": 466.368,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965258157034947,
+        83.424
+      ],
+      "base_yaw": [
+        0.5959517,
+        220.896
+      ],
+      "lift": [
+        0.1234561,
+        359.712
+      ],
+      "extension": [
+        0.131802,
+        463.776
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965258157034947,
+        83.424
+      ],
+      "base_yaw": [
+        0.5959517,
+        220.896
+      ],
+      "lift": [
+        0.1234561,
+        359.712
+      ],
+      "extension": [
+        0.131802,
+        463.776
+      ]
+    }
+  },
+  "win-05.jsonl.gz": {
+    "sampled_native_frames": 9438,
+    "last_sample_t_s": 452.928,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.2499624870935637,
+        129.072
+      ],
+      "base_yaw": [
+        0.5959532,
+        342.192
+      ],
+      "lift": [
+        0.1233958,
+        355.344
+      ],
+      "extension": [
+        0.1318163,
+        43.872
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965547778258343,
+        80.064
+      ],
+      "base_yaw": [
+        0.5959532,
+        342.192
+      ],
+      "lift": [
+        0.1233958,
+        355.344
+      ],
+      "extension": [
+        0.1318163,
+        43.872
+      ]
+    }
+  },
+  "win-06.jsonl.gz": {
+    "sampled_native_frames": 9576,
+    "last_sample_t_s": 459.552,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965417948053664,
+        86.64
+      ],
+      "base_yaw": [
+        0.5959521,
+        339.888
+      ],
+      "lift": [
+        0.1233918,
+        293.088
+      ],
+      "extension": [
+        0.1318291,
+        291.456
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965417948053664,
+        86.64
+      ],
+      "base_yaw": [
+        0.5959521,
+        339.888
+      ],
+      "lift": [
+        0.1233918,
+        293.088
+      ],
+      "extension": [
+        0.1318291,
+        291.456
+      ]
+    }
+  },
+  "win-07.jsonl.gz": {
+    "sampled_native_frames": 9668,
+    "last_sample_t_s": 463.968,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24964015178222032,
+        79.824
+      ],
+      "base_yaw": [
+        0.5959529,
+        218.352
+      ],
+      "lift": [
+        0.1234477,
+        166.656
+      ],
+      "extension": [
+        0.131802,
+        461.376
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24964015178222032,
+        79.824
+      ],
+      "base_yaw": [
+        0.5959529,
+        218.352
+      ],
+      "lift": [
+        0.1234477,
+        166.656
+      ],
+      "extension": [
+        0.131802,
+        461.376
+      ]
+    }
+  },
+  "win-08.jsonl.gz": {
+    "sampled_native_frames": 9713,
+    "last_sample_t_s": 466.112,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24963515831278654,
+        80.064
+      ],
+      "base_yaw": [
+        0.5959534,
+        406.08
+      ],
+      "lift": [
+        0.1234304,
+        107.04
+      ],
+      "extension": [
+        0.1318491,
+        463.488
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24963515831278654,
+        80.064
+      ],
+      "base_yaw": [
+        0.5959534,
+        406.08
+      ],
+      "lift": [
+        0.1234304,
+        107.04
+      ],
+      "extension": [
+        0.1318491,
+        463.488
+      ]
+    }
+  },
+  "win-09.jsonl.gz": {
+    "sampled_native_frames": 9596,
+    "last_sample_t_s": 460.512,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965207711405085,
+        78.864
+      ],
+      "base_yaw": [
+        0.5959521,
+        335.808
+      ],
+      "lift": [
+        0.1234488,
+        166.752
+      ],
+      "extension": [
+        0.1318412,
+        346.8
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965207711405085,
+        78.864
+      ],
+      "base_yaw": [
+        0.5959521,
+        335.808
+      ],
+      "lift": [
+        0.1234488,
+        166.752
+      ],
+      "extension": [
+        0.1318412,
+        346.8
+      ]
+    }
+  },
+  "win-10.jsonl.gz": {
+    "sampled_native_frames": 9567,
+    "last_sample_t_s": 459.088,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.2496547786968637,
+        86.112
+      ],
+      "base_yaw": [
+        0.5959532,
+        339.408
+      ],
+      "lift": [
+        0.1234001,
+        421.776
+      ],
+      "extension": [
+        0.1318292,
+        456.48
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.2496547786968637,
+        86.112
+      ],
+      "base_yaw": [
+        0.5959532,
+        339.408
+      ],
+      "lift": [
+        0.1234001,
+        421.776
+      ],
+      "extension": [
+        0.1318292,
+        456.48
+      ]
+    }
+  },
+  "win-11.jsonl.gz": {
+    "sampled_native_frames": 9314,
+    "last_sample_t_s": 446.944,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965547778258343,
+        79.344
+      ],
+      "base_yaw": [
+        0.5959534,
+        395.136
+      ],
+      "lift": [
+        0.1234592,
+        409.632
+      ],
+      "extension": [
+        0.13184590000000002,
+        444.336
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965547778258343,
+        79.344
+      ],
+      "base_yaw": [
+        0.5959534,
+        395.136
+      ],
+      "lift": [
+        0.1234592,
+        409.632
+      ],
+      "extension": [
+        0.13184590000000002,
+        444.336
+      ]
+    }
+  },
+  "win-12.jsonl.gz": {
+    "sampled_native_frames": 9760,
+    "last_sample_t_s": 468.368,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.2496473832529594,
+        80.592
+      ],
+      "base_yaw": [
+        0.5959514,
+        31.632
+      ],
+      "lift": [
+        0.1231298,
+        234.096
+      ],
+      "extension": [
+        0.1318348,
+        465.744
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.2496473832529594,
+        80.592
+      ],
+      "base_yaw": [
+        0.5959514,
+        31.632
+      ],
+      "lift": [
+        0.1231298,
+        234.096
+      ],
+      "extension": [
+        0.1318348,
+        465.744
+      ]
+    }
+  },
+  "win-13.jsonl.gz": {
+    "sampled_native_frames": 9478,
+    "last_sample_t_s": 454.832,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.2496553779131946,
+        79.824
+      ],
+      "base_yaw": [
+        0.5959529,
+        218.16
+      ],
+      "lift": [
+        0.1234517,
+        234.96
+      ],
+      "extension": [
+        0.1318349,
+        452.208
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.2496553779131946,
+        79.824
+      ],
+      "base_yaw": [
+        0.5959529,
+        218.16
+      ],
+      "lift": [
+        0.1234517,
+        234.96
+      ],
+      "extension": [
+        0.1318349,
+        452.208
+      ]
+    }
+  },
+  "win-14.jsonl.gz": {
+    "sampled_native_frames": 9678,
+    "last_sample_t_s": 464.416,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.24965557765197235,
+        90.816
+      ],
+      "base_yaw": [
+        0.5959529,
+        222.24
+      ],
+      "lift": [
+        0.1234001,
+        427.104
+      ],
+      "extension": [
+        0.1318292,
+        461.808
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.24965557765197235,
+        90.816
+      ],
+      "base_yaw": [
+        0.5959529,
+        222.24
+      ],
+      "lift": [
+        0.1234001,
+        427.104
+      ],
+      "extension": [
+        0.1318292,
+        461.808
+      ]
+    }
+  },
+  "win-15.jsonl.gz": {
+    "sampled_native_frames": 9631,
+    "last_sample_t_s": 462.192,
+    "last_action": "scan",
+    "stock": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "paid": [
+      0,
+      5
+    ],
+    "peak_speed_and_time": {
+      "base_translation": [
+        0.2496436727574925,
+        86.784
+      ],
+      "base_yaw": [
+        0.5959534,
+        402.384
+      ],
+      "lift": [
+        0.1234483,
+        175.248
+      ],
+      "extension": [
+        0.1318103,
+        290.208
+      ]
+    },
+    "peak_loaded_speed_and_time": {
+      "base_translation": [
+        0.2496436727574925,
+        86.784
+      ],
+      "base_yaw": [
+        0.5959534,
+        402.384
+      ],
+      "lift": [
+        0.1234483,
+        175.248
+      ],
+      "extension": [
+        0.1318103,
+        290.208
+      ]
+    }
+  }
+}
