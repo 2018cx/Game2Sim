@@ -35,9 +35,9 @@ def world(seed):
         for j,dy in enumerate((-.57,.57)):decor(f"curtain_{x}_{j}",(x*.938,.65+dy,1.39),(.055,.12,.52),(.33,.35,.29,1))
     for room,x in ROOM_X.items():
         side=1 if x>0 else -1
-        decor(f"room_wall_half_{room}",(side*.99,1.99,1.10),(.038,.40,1.10),(.60,.58,.52,1))
-        decor(f"door_post_{room}",(side*.99,-.22,1.01),(.04,.052,1.01),(.38,.27,.18,1))
-        decor(f"door_lintel_{room}",(side*.99,.77,1.96),(.04,1.,.05),(.38,.27,.18,1))
+        decor(f"room_wall_half_{room}",(side*1.42,1.99,1.10),(.038,.40,1.10),(.60,.58,.52,1))
+        decor(f"door_post_{room}",(side*1.42,-.22,1.01),(.04,.052,1.01),(.38,.27,.18,1))
+        decor(f"door_lintel_{room}",(side*1.42,.77,1.96),(.04,1.,.05),(.38,.27,.18,1))
         for i,y in enumerate(ROOM_Y):
             body.append(box(f"furniture_top_{room}_{i}",(x,y,TOP-.035),(.205,.23,.035),(.44,.30,.20,1)))
             body.append(box(f"table_top_{room}_{i}",(x,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
