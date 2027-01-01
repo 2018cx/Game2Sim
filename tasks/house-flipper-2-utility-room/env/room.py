@@ -25,7 +25,7 @@ LIGHT={"lightDirection":(-1,-1.5,3),"lightAmbientCoeff":.43,"lightDiffuseCoeff":
 class Room:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.seed=seed;self.layout=layout(seed)
-        self.game=Game(self.layout["request"],rules_off);self.steps=0;self.action={"tool":"reset"}
+        self.game=Game(self.layout["request"],rules_off);self.steps=0;self.action={"tool":"reset"};self.jaws_commanded_closed=False
         self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Dwell(8);self.press=Dwell(8);self.stroke=Stroke()
         self.parts={};self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
@@ -297,7 +297,13 @@ class Room:
         x,y,z=xyz
         bx,by=self.layout["submit"]
         bin_contact=.346<=x<=.474 and -.195<=y<=.157 and z<=.095
-        return y>=.176 or bin_contact or (z<=.150 and math.hypot(x-bx,y-by)<=.085)
+        # A closed-hand descent into the visible tool-rack row is a support
+        # contact too. The final commanded TCP target and public jaw command
+        # determine this cap; no test state or inferred correct tool is used.
+        target=self.action.get("target_m",())
+        rack_return=(self.jaws_commanded_closed and len(target)==3 and target[2]<=.090
+                     and -.378<=x<=.239 and -.151<=y<=-.052 and z<=.111)
+        return y>=.176 or bin_contact or rack_return or (z<=.150 and math.hypot(x-bx,y-by)<=.085)
     def waypoint(self,q,normal_ticks):
         slow=self.contact_zone(self.tcp()) or self.contact_zone(q)
         self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
@@ -330,6 +336,7 @@ class Room:
         self.waypoint(q,60)
     def grip(self,closed):
         if self.game.ended:return
+        self.jaws_commanded_closed=bool(closed)
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(math.ceil((OPEN-CLOSED)/HAND_MAX_MPS*HZ)+28)
     def wait(self,s):
         if self.game.ended:return
