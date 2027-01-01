@@ -9,3 +9,6 @@
 | Runtime | PyBullet 3.2.7, Pillow 11.3.0, NumPy 2.2.6 | Pinned Python dependencies, upstream licenses. |
 
 Prior immutable media and current native stills are distinguished in [evidence/README.md](evidence/README.md).
+
+
+The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-house-panda-realism-v2-20270101) tagged at `5372ccb620ab75dfd6cc8b719037e8ba3f7f0108`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-panda-realism-v2-20270101/game2sim-house-panda-realism-v2-20270101-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
