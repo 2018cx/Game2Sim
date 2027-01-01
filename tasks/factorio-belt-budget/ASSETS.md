@@ -15,3 +15,6 @@ Previous revision's pinned public media: [fixed public release](https://github.c
 
 
 The older robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-factorio-panda-20270101) tagged at `d803d6076e7cdbe5e6849e16f70cb37421b717a3`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101/game2sim-factorio-panda-20270101-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
+
+
+The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-factorio-panda-20270101-realism-v2) tagged at `915fe93a632741b34e9fa8bb3062744afb3451f8`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-20270101-realism-v2/game2sim-factorio-panda-20270101-realism-v2-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
