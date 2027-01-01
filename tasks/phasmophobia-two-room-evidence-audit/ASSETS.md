@@ -13,3 +13,5 @@ The current room and camera revision uses [v3 evidence](https://github.com/2018c
 
 
 The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-ghost-tidybot-20270101-v3) tagged at `489e8e3edb4c8b88598457a77207bebdac747ced`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-tidybot-20270101-v3/game2sim-ghost-tidybot-20270101-v3-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
+
+The media-only [v4 pacing archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-ghost-tidybot-20270101-v4-pace) supersedes the preview pacing, not any original state capture, simulator code or physical result.
