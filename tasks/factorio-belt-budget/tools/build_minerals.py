@@ -30,7 +30,7 @@ for kind in ("ore","coal"):
     # Axisymmetric cylindrical carrier, easy to release in any yaw.
     n=24; radius=.029
     v=[(radius*math.cos(i*math.tau/n),radius*math.sin(i*math.tau/n),z)
-       for z in (-.023,.012) for i in range(n)]
+       for z in (-.023,.020) for i in range(n)]
     fs=[tuple(reversed(range(n))),tuple(range(n,2*n))]
     fs.extend((i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n))
     add(v,fs,["steel","slate"]+["slate"]*n)
@@ -43,8 +43,8 @@ for kind in ("ore","coal"):
             for i in range(n):
                 theta=2*math.pi*i/n+rot+rng.uniform(-.13,.13)+(ring*.20)
                 radial=rng.uniform(.74,1.13)*(1 if ring==0 else .70)
-                verts.append((cx+sx*radial*math.cos(theta),cy+sy*radial*math.sin(theta),(.011 if ring==0 else .016+sz*.10)+rng.uniform(-.003,.003)))
-        verts.append((cx+rng.uniform(-.003,.003),cy+rng.uniform(-.003,.003),.023))
+                verts.append((cx+sx*radial*math.cos(theta),cy+sy*radial*math.sin(theta),(.018 if ring==0 else .023+sz*.13)+rng.uniform(-.003,.003)))
+        verts.append((cx+rng.uniform(-.003,.003),cy+rng.uniform(-.003,.003),.029))
         faces=[]
         for i in range(n):
             j=(i+1)%n;a,b=1+i,1+j;c,d=1+n+i,1+n+j

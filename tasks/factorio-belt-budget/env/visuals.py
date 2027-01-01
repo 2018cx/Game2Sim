@@ -134,26 +134,26 @@ def decorate_floor(call, xy, concrete, brushed):
 
 def part_primitives(kind):
     """Original material-display tops on the common smooth gripper fixture."""
-    un = [cylinder((0,0,-.005),.029,.034,SLATE),cylinder((0,0,-.019),.030,.008,STEEL)]
+    un = [cylinder((0,0,-.0015),.029,.043,SLATE),cylinder((0,0,-.019),.030,.008,STEEL)]
     if kind=="plate":
         for i in range(3):
             off=(i-1)*.003
-            un += [box((off,0,.0135+.0036*i),(.022,.018,.0014),(.69+i*.062,.76+i*.052,.82+i*.048,1)),
-                   box((off,-.0178,.0135+.0036*i),(.022,.0007,.0014),(.32,.40,.46,1))]
+            un += [box((off,0,.0208+.0023*i),(.022,.018,.00085),(.69+i*.062,.76+i*.052,.82+i*.048,1)),
+                   box((off,-.0178,.0208+.0023*i),(.022,.0007,.00085),(.32,.40,.46,1))]
     elif kind=="gear":
-        un += [cylinder((0,0,.010),.018,.021,STEEL),
-               cylinder((0,0,.0207),.008,.0008,BLACK)]
+        un += [cylinder((0,0,.0209),.018,.0104,STEEL),
+               cylinder((0,0,.0262),.008,.0008,BLACK)]
         for i in range(10):
             theta=i*math.tau/10
-            un += [box((.020*math.cos(theta),.020*math.sin(theta),.016),
+            un += [box((.020*math.cos(theta),.020*math.sin(theta),.022),
                         (.005,.0038,.0045),(.67,.74,.76,1),theta)]
     elif kind=="belt":
-        un += [box((0,0,.013),(.023,.017,.002),(.48,.32,.13,1)),
-               box((0,0,.016),(.020,.013,.0012),BLACK)]
+        un += [box((0,0,.020),(.023,.017,.002),(.48,.32,.13,1)),
+               box((0,0,.023),(.020,.013,.0012),BLACK)]
         for x in (-.022,.022):
-            un += [box((x,0,.018),(.0027,.017,.0025),(.95,.69,.19,1))]
+            un += [box((x,0,.025),(.0027,.017,.0025),(.95,.69,.19,1))]
         for y in (-.012,-.006,0,.006,.012):
-            un += [box((0,y,.018),(.019,.00145,.0017),(.53,.60,.63,1))]
+            un += [box((0,y,.025),(.019,.00145,.0017),(.53,.60,.63,1))]
     else:
         raise ValueError(kind)
     # Match the original native 46 mm carrier and do not widen the grasp bands.
