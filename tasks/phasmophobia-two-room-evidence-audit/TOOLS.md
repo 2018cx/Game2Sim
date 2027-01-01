@@ -7,3 +7,5 @@ From task directory, install pinned requirements, run `python env/fetch_robot.py
 - `{"tool":"wait","args":{"seconds":3}}`; `{"tool":"submit","args":{"ghost":"Shade"}}`. Submit cannot create evidence.
 - Receiving stand x=-1.40, y marks -2.00,-1.43,-.86. Public kit list ordered by marks. Room A x=-1.40; B x=+1.40. Tables nominal y=.12,.70,1.28 for thermometer/EMF/book. Raised dock top z=.830; horizontal native jaw center for grasp/release near .881. Approach from aisle about .16 m before closing; withdraw horizontally before lifting away.
 - Probe survey volume near (room x,.12,.97), based on actual held instrument; after setup retreat to hall near x=0. Signature shortlist: Shade freezing/EMF5/writing; Myling cold non-freezing/EMF5/writing; Revenant freezing/EMF2/writing. Acquired readings only (abstract modeled fictional sensors, not actual thermal/EM field simulation).
+
+The investigation clock advances only while physics is stepped by a simulation tool. Observation, model thinking and JSONL transport do not consume simulated time.
