@@ -32,3 +32,24 @@ class Physics(unittest.TestCase):
    pickup(a,a.tools["cloth"]);sweep(a,"stain0",False);self.assertFalse(a.game.stains)
    sweep(a,"stain0");self.assertEqual(a.game.stains,{0})
   finally:a.close()
+
+ def test_named_robot_and_no_contact_submit(self):
+  from env.room import Room,ARM,FINGERS,EE
+  import pybullet as p
+  a=Room(101)
+  try:
+   names=[a.call("getJointInfo",a.hand,i)[1].decode("ascii") for i in ARM]
+   self.assertEqual(names,["panda_joint"+str(i+1) for i in ARM])
+   self.assertEqual([a.call("getJointInfo",a.hand,i)[2] for i in ARM],[p.JOINT_REVOLUTE]*7)
+   self.assertEqual([a.call("getJointInfo",a.hand,i)[2] for i in FINGERS],[p.JOINT_PRISMATIC]*2)
+   self.assertEqual(a.call("getJointInfo",a.hand,EE)[12].decode("ascii"),"panda_grasptarget")
+   x,y=a.layout["submit"];a.move(x,y,.16);a.wait(.2)
+   self.assertFalse(a.game.ended)
+   self.assertGreater(a.call("getJointState",a.button,0)[0],-.007)
+   from policies.plans import submit
+   submit(a)
+   self.assertTrue(a.game.ended)
+   self.assertLess(a.call("getJointState",a.button,0)[0],-.007)
+   self.assertTrue(any(e["event"]=="submit_button" for e in a.game.events))
+   self.assertFalse(a.game.completed)
+  finally:a.close()

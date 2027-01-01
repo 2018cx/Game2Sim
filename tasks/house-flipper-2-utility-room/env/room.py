@@ -41,12 +41,12 @@ class Room:
         return self.call("calculateInverseKinematics",self.hand,EE,q,ORIENT,maxNumIterations=120,residualThreshold=1e-5)[:7]
     def arm(self,q):
         target=self.ik(q)
-        for j,v in enumerate(target):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=2.0,positionGain=.3,velocityGain=1)
+        for j,v in enumerate(target):self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=1.5,positionGain=.35,velocityGain=1)
     def jaws(self,q):
         for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.2,positionGain=.45,velocityGain=1)
     def store(self,tag,xyz,half,color,mass=.06):
         b=self.solid(xyz,half,color,mass)
-        self.call("changeDynamics",b,-1,lateralFriction=1.65,spinningFriction=.03,restitution=0,contactStiffness=8000,contactDamping=80)
+        self.call("changeDynamics",b,-1,lateralFriction=2.2,spinningFriction=.03,restitution=0,contactStiffness=8000,contactDamping=80)
         tex=self.call("loadTexture",str(Path(__file__).resolve().parent/"materials"/(tag+".png")))
         self.call("changeVisualShape",b,-1,rgbaColor=(1,1,1,1),textureUniqueId=tex)
         self.parts[b]=tag;return b
@@ -133,7 +133,7 @@ class Room:
         for j,q in enumerate(target):self.call("resetJointState",self.hand,j,q)
         for j in FINGERS:
             self.call("resetJointState",self.hand,j,OPEN)
-            self.call("changeDynamics",self.hand,j,lateralFriction=2.2,spinningFriction=.04,contactStiffness=8000,contactDamping=80)
+            self.call("changeDynamics",self.hand,j,lateralFriction=3.0,spinningFriction=.04,contactStiffness=8000,contactDamping=80)
         self.arm(START);self.jaws(OPEN)
     def scratch(self):
         raw=self.call("getContactPoints");grip={};supports=set();button=False
@@ -201,7 +201,11 @@ class Room:
         start=self.tcp();n=max(2,int(d*25)+1)
         for i in range(1,n+1):
             self.arm(tuple(a+(b-a)*i/n for a,b in zip(start,q)));self.step(12)
-        self.arm(q);self.step(55)
+        # Let the joint-level controller settle to the final physical TCP.
+        self.arm(q);self.step(48)
+        for _ in range(4):
+            if math.dist(self.tcp(),q)<.0025:break
+            self.arm(q);self.step(16)
     def grip(self,closed):
         if self.game.ended:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.jaws(CLOSED if closed else OPEN);self.step(125)
@@ -214,10 +218,10 @@ class Room:
             # Rigid camera mounting relative to the articulated gripper.
             pose=self.call("getLinkState",self.hand,EE,computeForwardKinematics=True)
             a,q=pose[4],pose[5]
-            eye=p.multiplyTransforms(a,q,(-.105,.045,-.115),(0,0,0,1))[0]
-            target=p.multiplyTransforms(a,q,(.055,0,.018),(0,0,0,1))[0]
+            eye=p.multiplyTransforms(a,q,(-.18,.13,-.08),(0,0,0,1))[0]
+            target=p.multiplyTransforms(a,q,(.07,0,.04),(0,0,0,1))[0]
             up=p.rotateVector(q,(0,0,-1))
-            return eye,target,63,up
+            return eye,target,76,up
         if kind=="overview":return (.90,-1.13,1.30),(0,-.03,.25),48,(0,0,1)
         return (-.88,-.95,1.10),(0,-.06,.24),53,(0,0,1)
     def rgb(self,w,h,view="overview",shadow=1):

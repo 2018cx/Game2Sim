@@ -1,28 +1,59 @@
 from env.layout import HOVER,COLORS
+import math
+
+def gripped(a,b):
+    return b in a.scratch()[1] and math.dist(a.pos(b),a.tcp())<.075
+
 def pickup(a,b):
-    x,y,z=a.pos(b);a.move(x,y,HOVER);a.move(x,y,z);a.grip(True);a.move(x,y,HOVER)
+    # Reference controller observes object pose, retries only actual missed grasps.
+    # This does not create constraints, move an object, or increment work-order state.
+    for lift in (.006,.013,.002):
+        if a.game.ended:return False
+        a.grip(False)
+        x,y,z=a.pos(b)
+        if not(-.515<x<.515 and -.19<y<.23):return False
+        a.move(x,y,.16);a.move(x,y,max(.024,z+lift));a.grip(True);a.wait(.08)
+        a.move(x,y,.16)
+        if gripped(a,b):
+            a.move(x,y,HOVER)
+            if gripped(a,b):return True
+        a.grip(False);a.move(x,y,HOVER);a.wait(.1)
+    return False
+
 def put(a,x,y,z):
-    a.move(x,y,HOVER);a.move(x,y,z);a.grip(False);a.wait(.1);a.move(x,y,HOVER)
+    a.move(x,y,HOVER);a.move(x,y,.16);a.move(x,y,z);a.wait(.08);a.grip(False);a.wait(.20);a.move(x,y,HOVER)
+
 def submit(a):
     x,y=a.layout["submit"];a.move(x,y,HOVER);a.grip(True)
     for z in (.12,.10,.095,.091,.089):
         a.move(x,y,z);a.wait(.15)
+
 def sweep(a,tag,contact=True):
     x,z=a.layout["patches"][tag]
-    a.move(x-.045,.125,HOVER);a.move(x-.045,.125,z)
-    a.move(x-.045,.195 if contact else .125,z)
-    for dx in (-.035,0,.035,.045):a.move(x+dx,.195 if contact else .125,z)
-    a.move(x+.045,.125,z);a.move(x+.045,.125,HOVER)
+    a.move(x-.048,.125,HOVER);a.move(x-.048,.125,z)
+    y=.199 if contact else .125
+    a.move(x-.048,y,z)
+    for dx in (-.045,-.025,.005,.035,.048):
+        a.move(x+dx,y,z)
+        if contact:a.wait(.12)
+    a.move(x+.048,.125,z);a.move(x+.048,.125,HOVER)
+
 def work(a,correct):
     for i,b in a.trash.items():
-        pickup(a,b);x,y=a.layout["slots"][i];put(a,x,y,.063)
-    pickup(a,a.tools["cloth"])
-    for i in range(3):sweep(a,"stain"+str(i))
-    put(a,*a.layout["tools"]["cloth"],.025)
-    color=a.game.request if correct else next(c for c in COLORS if c!=a.game.request)
-    pickup(a,a.tools[color])
-    for i in range(4):sweep(a,"paint"+str(i))
-    put(a,*a.layout["tools"][color],.025)
+        for _ in range(2):
+            if pickup(a,b):
+                x,y=a.layout["slots"][i];put(a,x,y,.065)
+            if i in a.game.trash:break
+    for name,tags in [("cloth",["stain"+str(i) for i in range(3)]),
+                      (a.game.request if correct else next(c for c in COLORS if c!=a.game.request),["paint"+str(i) for i in range(4)])]:
+        b=a.tools[name];pickup(a,b)
+        for tag in tags:
+            i=int(tag[-1])
+            for _ in range(2):
+                if not gripped(a,b) and not pickup(a,b):continue
+                sweep(a,tag)
+                if (tag.startswith("stain") and i in a.game.stains) or (tag.startswith("paint") and a.game.paint.get(i)==name):break
+        if gripped(a,b):put(a,*a.layout["tools"][name],.029)
     submit(a);return "Completed physical work sequence; submitted color checked."
 def win(a):return work(a,True)
 def lose(a):return work(a,False)

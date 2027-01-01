@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 def video(seed,mode,record=None):
  out=subprocess.Popen(["ffmpeg","-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size","1280x720","-framerate","24","-i","-","-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-preset","fast","-crf","23","-movflags","+faststart",f"evidence/{mode}-{seed}.mp4"],stdin=subprocess.PIPE)
  font={n:ImageFont.load_default(n) for n in (16,20,22,30)}
- last=[None];stills=[False]
+ last=[None]
  def render(a,s):
   terminal=any(x["event"]=="trial_end" for x in s["events"])
   if last[0] is not None and not terminal and s["t"]-last[0]<.4999:return
@@ -27,8 +27,6 @@ def video(seed,mode,record=None):
   d.text((866,641),f"SCORE {a.game.score}/100",font=font[22],fill=(151,219,178))
   if terminal:
    d.text((866,673),"ORDER ACCEPTED" if a.game.completed else "REJECTED: WRONG FINISH",font=font[20],fill=(151,219,178) if a.game.completed else (250,166,105))
-  if mode=="win" and len(a.game.stains)==2 and not stills[0]:
-   Image.frombytes("RGBA",(1024,620),a.rgb(1024,620,"wrist")).convert("RGB").save("evidence/stroke.png");stills[0]=True
   for _ in range(36 if terminal else max(1,round(12*elapsed))):out.stdin.write(im.tobytes())
  try:r=run(mode,seed,recording=record,frame_sink=render)
  finally:out.stdin.close();assert out.wait()==0
