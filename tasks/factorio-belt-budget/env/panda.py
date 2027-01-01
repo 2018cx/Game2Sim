@@ -18,7 +18,7 @@ class Panda:
         path=pybullet_data.getDataPath()+"/franka_panda/panda.urdf"
         self.call=call
         self.body=call("loadURDF",path,useFixedBase=True,
-                       flags=p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
+                       flags=p.URDF_USE_INERTIA_FROM_FILE|p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
         # The URDF attaches link 8 rigidly through link 7 to link 6. Their
         # native collision meshes intentionally intersect; leave every
         # other non-parent link pair enabled.
