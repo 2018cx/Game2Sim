@@ -33,6 +33,15 @@ def renderer(output,seed,plan):
     camera = np.array(p.computeProjectionMatrixFOV(37,1216/532,.04,6.)).reshape(4,4,order="F")
     view = np.array(p.computeViewMatrix((0,-.14,2.7),(0,0,0),(0,1,0))).reshape(4,4,order="F")
     last_paint=[-1.0]
+    def view_pixels(sim,w,h,name):
+        eye,target,fov=sim.camera(name)
+        v=p.computeViewMatrix(eye,target,(0,1,0))
+        q=p.computeProjectionMatrixFOV(fov,w/h,.04,6.)
+        _,_,rgba,_,_=sim.call("getCameraImage",w,h,v,q,renderer=p.ER_TINY_RENDERER,shadow=0,
+                             lightDirection=(-1,-2,4),lightColor=(1,.97,.91),lightAmbientCoeff=.62,
+                             lightDiffuseCoeff=.70,flags=p.ER_NO_SEGMENTATION_MASK)
+        return rgba.tobytes()
+
     def render(sim,state):
         terminal=any(x["event"]=="trial_end" for x in state["events"])
         near_event = state["t"] < 2.5 or state["t"] > (75.0 if plan=="reserve_plates" else 66.0)
@@ -52,7 +61,7 @@ def renderer(output,seed,plan):
             tempo=1
         dr.text((690,54),f"Seed {seed}   |   simulated {state['t']:.1f} s   |   playback {tempo}x",font=fonts[18],fill=(209,220,230))
         z=float(state["source_score"])
-        main=Image.frombytes("RGBA",(456,200),sim.rgb(456,200)).convert("RGB")
+        main=Image.frombytes("RGBA",(456,200),view_pixels(sim,456,200,"overview")).convert("RGB")
         im.paste(main.resize((1216,532),Image.Resampling.LANCZOS),(32,95))
         dr=ImageDraw.Draw(im)
         for name,label in LABELS.items():
@@ -64,7 +73,7 @@ def renderer(output,seed,plan):
             dr.text((px,py),label,font=fonts[14],fill=(233,239,243),anchor="mm")
         dr.rounded_rectangle((941,103,1234,305),6,fill=(18,30,41),outline=(43,204,185),width=2)
         dr.text((952,111),"WRIST CAMERA",font=fonts[14],fill=(108,229,202))
-        wrist=Image.frombytes("RGBA",(204,117),sim.rgb(204,117,"wrist")).convert("RGB")
+        wrist=Image.frombytes("RGBA",(204,117),view_pixels(sim,204,117,"wrist")).convert("RGB")
         im.paste(wrist.resize((272,156),Image.Resampling.LANCZOS),(951,137))
         dr=ImageDraw.Draw(im)
         action=state["action"]
