@@ -1,0 +1,2 @@
+# Work record
+Development seed 9001 produced an actual 54.008 s success, with acquired samples 5.66 C and 16.87 C, the three physical placements, and a Shade evidence triple. This was a separate calibration/pilot rather than an evaluation seed. No original game capture or human gameplay claimed. Uses the actual executed pinned MuJoCo environment and original geometry. Ghost signatures, sensor gate, deterministic timing and finite shortlist are clearly marked simulations/adaptations. The original commercial game remains unaffiliated. See RULES for source attribution.
