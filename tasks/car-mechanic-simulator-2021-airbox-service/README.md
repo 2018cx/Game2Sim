@@ -44,7 +44,7 @@ The supported function interface is `env.trial:run(plan, seed, rules_off)`; othe
 | Shortcut | `submit_untouched` | 0/16 | 0 | 6.88 | 0 | 0 |
 <!-- /results -->
 
-Fresh robot-revision evidence: [whole workshop](evidence/shop.png), [handled-object close-up](evidence/handled-object.png), [robot manipulating the housing](evidence/handling.png), [robot activating the retainer](evidence/working.png), [model-facing actual observation](evidence/model-facing.png), [overview](evidence/overview.png), and [latch controls](evidence/latch.png), [engine bay with intake and open filter](evidence/engine-bay.png), and [alternate vehicle context](evidence/vehicle-context.png). Replays and state archives are regenerated from the Panda revision and identified by their separate release manifest. Earlier gantry evidence remains historical, not evidence of this robot.
+Fresh v2 native robot evidence: [whole workshop](evidence/shop.png), [handled-object close-up](evidence/handled-object.png), [robot manipulating the housing](evidence/handling.png), [robot activating the retainer](evidence/working.png), [model-facing actual observation](evidence/model-facing.png), [overview](evidence/overview.png), and [latch controls](evidence/latch.png), [engine bay with intake and open filter](evidence/engine-bay.png), and [alternate vehicle context](evidence/vehicle-context.png). The wrist inset in both videos is decoded directly from the native API JPEG at the same simulated timestamp, with the optical aspect ratio maintained. The [native camera manifest](evidence/model-camera-manifest.json) binds the original JPEGs and decoded still pixels; [pre-encode compositor audit](evidence/preencode-compositor-audit.json) matches actual pregrasp/grasp pixels with two negative controls. [Render/contact alignment](evidence/contact-visual-audit-seed81.json), [recorded-path geometry sweep](evidence/recorded-sweep-audit.json) and [independent 64-trial audit](evidence/physical-trial-audit.json) include the remaining discrepancies and limits. Earlier gantry and Panda-v1 media remain historical, not evidence of the v2 revision.
  
 Source-game gameplay comparison is not independently performed; part order and condition semantics are source-referenced. No actual car maintenance, deployed policy or pressure/airflow certification claimed.
 
@@ -52,10 +52,12 @@ Source-game gameplay comparison is not independently performed; part order and c
 
 [Development notes](NOTES.md). GPT-6.2 Sol assisted original task implementation and reproducible evidence. No claimed hours of personal game play or physical repair work.
 
-Exact evaluated Panda runtime commit: `86e732b`. The unmodified upstream Panda asset inventory is pinned in [PANDA_ASSETS.json](PANDA_ASSETS.json). The previous published gantry revision is preserved in its own Git and media history.
+Exact evaluated Panda-v2 runtime commit: `8a0c421e48c48e2c8bad729f22fc73377378e33e`. The unmodified upstream Panda asset inventory is pinned in [PANDA_ASSETS.json](PANDA_ASSETS.json). The previous published gantry revision is preserved in its own Git and media history.
 
-## Fixed replay archive
+## Historical Panda-v1 replay archive
+
+These earlier downloads are preserved for reproducibility only. They are not the v2 evidence. The v2 archive is prepared separately; fixed public links will be added at publication.
 
 - [Winning replay (720p)](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-win-81.mp4) and [losing replay (720p)](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-lose-81.mp4).
 - [Full native recordings, all 16 seeds plus the losing exemplar](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-recordings.tar.gz), [source bundle](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-source.bundle), [independent evidence audit](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/airbox-panda-audit.json), and [SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-20270101/car-panda-SHA256SUMS.txt).
-- [Versioned public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-car-panda-20270101) is tagged at the exact evaluated runtime. No account is needed.
+- [Versioned public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-car-panda-20270101) is tagged at the earlier v1 runtime. No account is needed.

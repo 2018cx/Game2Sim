@@ -1,0 +1,102 @@
+{
+  "source_bundle_references_exact_runtime": true,
+  "seed81_all_fields_match_original64": true,
+  "clean_replayed_controls": [
+    {
+      "condition": "win",
+      "seed": "0",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "76.767",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "85861f0b88"
+    },
+    {
+      "condition": "win",
+      "seed": "81",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "76.95",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "161565222a"
+    },
+    {
+      "condition": "lose",
+      "seed": "0",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "78.108",
+      "source_score": "0",
+      "benchmark_score": "88.888889",
+      "start": "85861f0b88"
+    },
+    {
+      "condition": "lose",
+      "seed": "81",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "78.233",
+      "source_score": "0",
+      "benchmark_score": "88.888889",
+      "start": "161565222a"
+    },
+    {
+      "condition": "lose_rule_off",
+      "seed": "0",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "75.517",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "85861f0b88"
+    },
+    {
+      "condition": "lose_rule_off",
+      "seed": "81",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "1",
+      "timed_out": "0",
+      "seconds": "75.567",
+      "source_score": "1",
+      "benchmark_score": "100.0",
+      "start": "161565222a"
+    },
+    {
+      "condition": "shortcut",
+      "seed": "0",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "6.992",
+      "source_score": "0",
+      "benchmark_score": "0.0",
+      "start": "85861f0b88"
+    },
+    {
+      "condition": "shortcut",
+      "seed": "81",
+      "code": "2c3eaa80ec",
+      "commit": "8a0c421",
+      "completed": "0",
+      "timed_out": "0",
+      "seconds": "6.867",
+      "source_score": "0",
+      "benchmark_score": "0.0",
+      "start": "161565222a"
+    }
+  ]
+}

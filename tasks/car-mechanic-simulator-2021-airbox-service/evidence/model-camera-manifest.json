@@ -1,0 +1,23 @@
+{
+  "seed": 81,
+  "sim_s": 15.941666666666666,
+  "held": "lid",
+  "api_images": {
+    "wrist": {
+      "jpg_sha256": "064e54bbf0819c34f1e344f8163d3a9c6f7077ec94dff7d7e072fe1bdcd7b8ff",
+      "decoded_rgb_sha256": "dbcffdd65cdcf8338cf3397108ad4da83530327daf2346ec4bed31d5b96e9c39",
+      "size": [
+        512,
+        320
+      ]
+    },
+    "overview": {
+      "jpg_sha256": "457bd50b33dc06dcc863a968faf5021ead3557369ef20b72d24997c4013140df",
+      "decoded_rgb_sha256": "4b431b194c73dcc815e95541237d08c8539ce94fd8a69cb266d04150d24ea892",
+      "size": [
+        512,
+        320
+      ]
+    }
+  }
+}

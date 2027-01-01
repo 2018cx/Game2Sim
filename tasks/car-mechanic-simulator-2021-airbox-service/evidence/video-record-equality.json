@@ -1,0 +1,27 @@
+{
+  "official_winning_record_byte_equal_after_decompression": true,
+  "videorecords": {
+    "win": {
+      "record_file": "win-81.jsonl.gz",
+      "sha256_gzip": "72a7a9234181bca083bbd235e048f042ea737d760a0b04c2955fd20f313f495c",
+      "sha256_raw_states": "42b95e8f92852cd843a991fe191a72bb4989381f3a58f40529c4901a36d5074c",
+      "state_frames": 1548,
+      "terminal_event_matches_official": true,
+      "all_events_equal_official": true,
+      "sim_seconds": 76.95,
+      "source_score": 1,
+      "benchmark_score": 100.0
+    },
+    "lose": {
+      "record_file": "lose-81.jsonl.gz",
+      "sha256_gzip": "a943aaa10adf00d238a00ebb5dfdfd369e7355f5498e5e77a0ca2b0f8252fefa",
+      "sha256_raw_states": "81d6106df633dc04ba12cb49d8fd0f5adde917b9c062ede816cfe5dd3179a055",
+      "state_frames": 1575,
+      "terminal_event_matches_official": true,
+      "all_events_equal_official": true,
+      "sim_seconds": 78.2333,
+      "source_score": 0,
+      "benchmark_score": 88.88888888888889
+    }
+  }
+}

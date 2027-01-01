@@ -1,0 +1,136 @@
+{
+  "method": "recorded poses, stride 4 (~5 Hz), offline proxy geometry; sampled only",
+  "sampled_frames": 6129,
+  "records": 16,
+  "penetration_events_over_1mm": 0,
+  "results": [
+    {
+      "record": "win-81.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 387,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-82.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 386,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-83.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 378,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-84.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 387,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-85.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 381,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-86.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 381,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-87.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 379,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-88.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 380,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-89.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 381,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-90.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 380,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-91.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 386,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-92.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 387,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-93.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 387,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-94.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 389,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-95.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 377,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    },
+    {
+      "record": "win-96.jsonl.gz",
+      "stride": 4,
+      "sampled_frames": 383,
+      "visible_proxies": 154,
+      "penetrations_over_1mm": {},
+      "worst": {}
+    }
+  ]
+}

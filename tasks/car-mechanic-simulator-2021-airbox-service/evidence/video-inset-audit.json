@@ -1,0 +1,28 @@
+{
+  "seed": 81,
+  "initial_sim_time_s": 0,
+  "checked_still_equal_RGB": true,
+  "raw_resized_api_rgb_sha256": "85285cff10b3110731c01b8464acc62501c6d0b1e6b253de8f5c70aa299bfc9e",
+  "inset_rect_xywh": [
+    954,
+    132,
+    266,
+    166
+  ],
+  "video_first_frame_decoded_vs_api": {
+    "win": {
+      "duration_s": 78.5,
+      "fps": "24/1",
+      "RGB_mae_0_255": 2.176623788386629,
+      "RGB_PSNR_dB": 38.40196090343164,
+      "file_sha256": "72bc235a7981256710ce8140bf2f4ee2b7cd07a087b327ad21d3b32647af3625"
+    },
+    "lose": {
+      "duration_s": 80.0,
+      "fps": "24/1",
+      "RGB_mae_0_255": 2.1819986713772384,
+      "RGB_PSNR_dB": 38.38543025077839,
+      "file_sha256": "426402f0cd468917b74cd87eda833040aa9049012ea8a857760f0b7369cbbbe7"
+    }
+  }
+}

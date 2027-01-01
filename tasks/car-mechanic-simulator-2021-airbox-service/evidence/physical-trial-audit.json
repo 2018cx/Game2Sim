@@ -1,0 +1,96 @@
+{
+  "code": "2c3eaa80ec",
+  "commit": "8a0c421",
+  "counts": {
+    "win": 16,
+    "lose": 0,
+    "lose_rule_off": 16,
+    "shortcut": 0
+  },
+  "recordings": {
+    "win-81.jsonl.gz": {
+      "sha256": "72a7a9234181bca083bbd235e048f042ea737d760a0b04c2955fd20f313f495c",
+      "frames": 1548,
+      "seconds": 76.95
+    },
+    "win-82.jsonl.gz": {
+      "sha256": "bcb94fca23ca9173760ffd9c575bf9468df0772f8a4b3e1ec9e5bd9b4c1ae5de",
+      "frames": 1544,
+      "seconds": 76.783
+    },
+    "win-83.jsonl.gz": {
+      "sha256": "bb2294b64dca420dc4c99c45efc9c307fc6075c6cefff4aaea47ec0b7016006e",
+      "frames": 1512,
+      "seconds": 75.283
+    },
+    "win-84.jsonl.gz": {
+      "sha256": "abf1d618cfa97e729128f4c284297134a8518d6a3bd5ce2d8d4655ba48eae544",
+      "frames": 1545,
+      "seconds": 76.9
+    },
+    "win-85.jsonl.gz": {
+      "sha256": "7d941295a651df79cd7810f1bf24e8631eb4a5aba20e6ccccdeebccd2b532a83",
+      "frames": 1522,
+      "seconds": 75.667
+    },
+    "win-86.jsonl.gz": {
+      "sha256": "cc5d88ef3e7f3190ff5cb6f4eba537c1ba25364cd86add25c4898493c6b7be6e",
+      "frames": 1524,
+      "seconds": 75.667
+    },
+    "win-87.jsonl.gz": {
+      "sha256": "53deb5a5684592218ca50a8aa9161c8b8f2a4360cd382fc2c2d13274bfe09f1c",
+      "frames": 1514,
+      "seconds": 75.417
+    },
+    "win-88.jsonl.gz": {
+      "sha256": "3d25822753db48b9c51ef0224b9d890333f45235e11a96060763234942a4eaac",
+      "frames": 1518,
+      "seconds": 75.517
+    },
+    "win-89.jsonl.gz": {
+      "sha256": "e46fa2ec05de2b7fd7a6f06bbadb452e7e4173cced0214478fd375aae8563d01",
+      "frames": 1524,
+      "seconds": 75.783
+    },
+    "win-90.jsonl.gz": {
+      "sha256": "764bef07c9947e7757b7e8612b05fafd3e7555d092a1aa59fb401a50edb770bb",
+      "frames": 1519,
+      "seconds": 75.517
+    },
+    "win-91.jsonl.gz": {
+      "sha256": "a51bda6258ac28ec8ada196033a380e2d63e7f54596edca5f0629289d45b950d",
+      "frames": 1543,
+      "seconds": 76.717
+    },
+    "win-92.jsonl.gz": {
+      "sha256": "d15bb0c5cbaa05cf32eea7a6d4d4a1ce2f3b0d760dc6d33a2725066425fcb7d4",
+      "frames": 1547,
+      "seconds": 76.9
+    },
+    "win-93.jsonl.gz": {
+      "sha256": "c0af5fa992f11c9fc77bba35edff9c8897ed2a41d27e6b5d623fc1f623be6af8",
+      "frames": 1547,
+      "seconds": 76.933
+    },
+    "win-94.jsonl.gz": {
+      "sha256": "5e6bbfdacfe598fb710a9f69d4c8f7b8eff59847973ab8273004317791473ca5",
+      "frames": 1555,
+      "seconds": 77.267
+    },
+    "win-95.jsonl.gz": {
+      "sha256": "170838da57a83ec19f29a7636f3f60588b48b169a2a06a86d6bbbb2c70a4d91d",
+      "frames": 1505,
+      "seconds": 74.817
+    },
+    "win-96.jsonl.gz": {
+      "sha256": "b000a36b31ef074393a54303a92381d277dbd1d0137887ac96b090bfe8639851",
+      "frames": 1531,
+      "seconds": 76.117
+    }
+  },
+  "win_times": [
+    74.817,
+    77.267
+  ]
+}

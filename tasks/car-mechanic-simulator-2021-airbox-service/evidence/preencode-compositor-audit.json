@@ -1,0 +1,47 @@
+{
+  "source_recording_sha256": "72a7a9234181bca083bbd235e048f042ea737d760a0b04c2955fd20f313f495c",
+  "actual_compositor_at_pregrasp_and_grasp": {
+    "14.0": {
+      "seed": 81,
+      "plan": "qualifying_spare",
+      "actual_tick_seconds": 14.0,
+      "held": [],
+      "actual_native_JPEG_sha256": "bfb8242a5ca3ee65f4bb426e3297e14a21638ca0ffcb396b8e745514d4802c2c",
+      "native_decoded_RGB_sha256": "6fb0ac57e61e125f8e39c8589f446ac5444bcc9f8617b3c4334710afbc3b9f2e",
+      "expected_canvas_sha256": "9d8db382852b89ff7cf4632eebc6295e6b02d9d9c822139d883feb896045a5fe",
+      "uniform_size": [
+        266,
+        166
+      ],
+      "recorded_pose_verified": true,
+      "composite": "9d8db382852b89ff7cf4632eebc6295e6b02d9d9c822139d883feb896045a5fe",
+      "swapped_actual_tick_rejected": true,
+      "swapped_actual_tick_RGB_MAE": 5.140113719482742,
+      "nonuniform_stretch_rejected": true,
+      "nonuniform_stretch_RGB_MAE": 15.01558812569867,
+      "exact_canvas_RGB_equal": true
+    },
+    "14.5": {
+      "seed": 81,
+      "plan": "qualifying_spare",
+      "actual_tick_seconds": 14.5,
+      "held": [
+        "lid"
+      ],
+      "actual_native_JPEG_sha256": "db201609d2f5ccdfd65967fbf097d4fc522cd09d4041ac19535cad14c702942e",
+      "native_decoded_RGB_sha256": "6255ea3fb7a27c1355f172454f4bd7386867ea8a871f5fbf70ce1958a9798f95",
+      "expected_canvas_sha256": "26cc970ac61b3be8ed8285428bb2ad3824181986f085bae79ad0f30895dd1234",
+      "uniform_size": [
+        266,
+        166
+      ],
+      "recorded_pose_verified": true,
+      "composite": "26cc970ac61b3be8ed8285428bb2ad3824181986f085bae79ad0f30895dd1234",
+      "swapped_actual_tick_rejected": true,
+      "swapped_actual_tick_RGB_MAE": 5.140113719482742,
+      "nonuniform_stretch_rejected": true,
+      "nonuniform_stretch_RGB_MAE": 15.043217543714377,
+      "exact_canvas_RGB_equal": true
+    }
+  }
+}
