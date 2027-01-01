@@ -27,5 +27,5 @@
 ## Team
 
 - AI-assisted simulator/provenance/verification work; any human authors' actual roles and evidence review will be documented before submission.
-- First demonstration video: after the reproducibility trials.
+- First demonstration video: 1 January 2027, from the recorded seed-0 trial.
 - No special staff assistance requested besides confirming the task scope and the customer-clock adaptation.
