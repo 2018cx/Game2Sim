@@ -185,9 +185,8 @@ def shop(call,xy,conditions,concrete,brushed):
     # Engine-bay cross section and generic workshop environment, not game art.
     for x in (-.78,.78):
         visual(call,[box((x,0,.025),(.023,.60,.025),STEEL),
-                     box((x,0,.38),(.019,.62,.018),LIGHT),
-                     box((x,-.59,.19),(.026,.026,.19),STEEL),
-                     box((x,.59,.19),(.026,.026,.19),STEEL)])
+                     box((x,-.59,.06),(.026,.026,.055),STEEL),
+                     box((x,.59,.06),(.026,.026,.055),STEEL)])
     for x in (-.67,.0,.67):
         visual(call,[box((x,.55,.37),(.023,.016,.14),STEEL),
                      box((x,.52,.505),(.16,.045,.015),LIGHT),

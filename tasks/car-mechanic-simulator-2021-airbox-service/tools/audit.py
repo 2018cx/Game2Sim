@@ -32,7 +32,7 @@ for r in rows:
   assert ss[-1]["source_score"]==1 and ss[-1]["benchmark_score"]==100
   assert ss[-1]["events"][-1]["event"]=="trial_end"
   assert any(x["held"] for x in ss) and any(x["contacts"] for x in ss)
-  assert all(len(x["joints"])==5 and len(x["button_joints"])==3 for x in ss)
+  assert all(len(x["joints"])==9 and len(x["button_joints"])==3 for x in ss)
   proof[f.name]={"sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"frames":len(ss),"seconds":float(r["seconds"])}
 assert len(by)==4 and all(set(v)==set(range(81,97)) for v in by.values())
 for s in range(81,97):assert len({v[s]["start"] for v in by.values()})==1

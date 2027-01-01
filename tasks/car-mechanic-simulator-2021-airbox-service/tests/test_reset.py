@@ -22,11 +22,25 @@ class Physics(unittest.TestCase):
    a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
    self.assertGreater(a.pos(a.lid)[2],.24)
   finally:a.close()
+ def test_articulated_robot(self):
+  from env.workshop import Workshop,ARM_JOINTS,FINGERS,EE
+  import pybullet as p,math
+  a=Workshop(81)
+  try:
+   self.assertEqual(a.call("getJointInfo",a.tool,EE)[12],b"panda_grasptarget")
+   for j in ARM_JOINTS:self.assertEqual(a.call("getJointInfo",a.tool,j)[2],p.JOINT_REVOLUTE)
+   for j in FINGERS:self.assertEqual(a.call("getJointInfo",a.tool,j)[2],p.JOINT_PRISMATIC)
+   old=a.joints()[:7];base=a.pos(a.tool)
+   x,y=a.xy["left"];a.move(x,y,HOVER)
+   self.assertGreater(sum(abs(q-r) for q,r in zip(old,a.joints())),.1)
+   self.assertLess(math.dist(a.ee(),(x,y,HOVER)),.014)
+   self.assertEqual(base,a.pos(a.tool))
+  finally:a.close()
  def test_hover_not_press(self):
   from env.workshop import Workshop
   a=Workshop(81)
   try:
-   x,y=a.xy["left"];a.move(x+.027,y,HOVER);a.grip(True);a.wait(.3)
+   x,y=a.xy["left"];a.move(x,y,HOVER);a.grip(True);a.wait(.3)
    self.assertTrue(a.game.locked["left"]);self.assertEqual(a.game.score,0)
   finally:a.close()
  def test_camera_contract(self):

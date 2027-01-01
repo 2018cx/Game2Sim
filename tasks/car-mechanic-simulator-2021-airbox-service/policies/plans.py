@@ -1,7 +1,7 @@
 from env.layout import HOVER,PAD_TOP
 def press(a,tag):
     x,y=a.xy[tag]
-    a.move(x+.027,y,HOVER);a.grip(True);a.move(x+.027,y,.105);a.wait(.2);a.move(x+.027,y,HOVER);a.grip(False)
+    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
 def transfer(a,b,tag,z):
     x,y,h=a.pos(b);u,v=a.xy[tag]
     a.move(x,y,HOVER);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,HOVER)

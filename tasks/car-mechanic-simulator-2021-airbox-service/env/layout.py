@@ -1,17 +1,17 @@
 import random
 PAD_TOP=.052
-HOVER=.29
-START=(0.,0.,HOVER)
-X_LIMIT=.80
+HOVER=.35
+START=(0.,-.16,HOVER)
+X_LIMIT=.65
 Y_LIMIT=.58
-Z_LIMIT=.40
+Z_LIMIT=.48
 
 def coordinates(seed):
     r=random.Random(seed)
     x,y=r.uniform(-.025,.025),r.uniform(-.025,.025)
     slots={"box":(round(x,3),round(y-.25,3)),
-           "park":(-.57,.15),"scrap":(-.26,.34),
-           "spare0":(.20,.29),"spare1":(.50,.29),"submit":(.57,-.27)}
+           "park":(-.45,-.09),"scrap":(-.27,.10),
+           "spare0":(.27,.10),"spare1":(.45,-.09),"submit":(.43,-.27)}
     for k in slots:
         if k!="box":
             a,b=slots[k];slots[k]=(round(a+r.uniform(-.017,.017),3),round(b+r.uniform(-.017,.017),3))

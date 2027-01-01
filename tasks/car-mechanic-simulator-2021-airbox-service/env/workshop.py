@@ -1,4 +1,4 @@
-"""Physical gantry, grippable lid and filters, mechanically locked cover."""
+"""Physical Franka Emika Panda, grippable lid and filters, mechanically locked cover."""
 import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
@@ -9,15 +9,20 @@ from env.visuals import *
 
 HZ=240
 STEP=1/HZ
-OPEN=.066
-CLOSED=-.017
+OPEN=.040
+CLOSED=.0
+ARM_JOINTS=tuple(range(7))
+FINGERS=(9,10)
+EE=11
+BASE=(0.,.28,0.)
+HOME=(0.,-.4,0.,-2.25,0.,1.95,.785)
 
 class Workshop:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.xy,self.conditions=coordinates(seed)
         self.seed=seed;self.game=Game(rules_off)
         self.steps=0;self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
-        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable()
+        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.world()
@@ -37,11 +42,20 @@ class Workshop:
         c,v=self.geom(half,color)
         return self.call("createMultiBody",mass,c,v,xyz)
     def pos(self,b):return self.call("getBasePositionAndOrientation",b)[0]
-    def joints(self):return [s[0] for s in self.call("getJointStates",self.tool,range(5))]
+    def joints(self):return [s[0] for s in self.call("getJointStates",self.tool,ARM_JOINTS+FINGERS)]
+    def ee(self):return self.call("getLinkState",self.tool,EE,computeForwardKinematics=True)[4]
+    def ik(self,xyz):
+        current=self.joints()
+        return self.call("calculateInverseKinematics",self.tool,EE,xyz,self.orientation,
+                         lowerLimits=self.lower,upperLimits=self.upper,jointRanges=self.ranges,
+                         restPoses=current,maxNumIterations=150,residualThreshold=.00003)[:7]
     def arm(self,xyz):
-        for j,q in enumerate(xyz):self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=220,maxVelocity=1.65 if j<2 else .8,positionGain=.25)
+        target=self.ik(xyz)
+        for j,q in enumerate(target):
+            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
+                      force=(87 if j<4 else 12),maxVelocity=2.1,positionGain=.40,velocityGain=1.)
     def jaws(self,q):
-        for j in (3,4):self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=12,maxVelocity=.3,positionGain=.35)
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.16,positionGain=.35)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -88,18 +102,25 @@ class Workshop:
             self.stock[i]=self.spawn("spare"+str(i),"filter",quality,(a,b,PAD_TOP+.0235))
         self.fix_lid()
         for name in ("left","right","submit"):self.button(name,*self.xy[name])
-        c,v=self.geom((.07,.048,.020),STEEL,(0,0,.082))
-        jc,jv=self.geom((.008,.024,.017),(.13,.69,.65,1))
-        bridge=shape(self.call,[box((0,0,.39),(.012,.60,.012),LIGHT)])
-        carriage=shape(self.call,[box((0,0,.38),(.032,.026,.018),STEEL)])
-        self.tool=self.call("createMultiBody",baseMass=0,linkMasses=[2,1.7,1.2,.12,.12],
-            linkCollisionShapeIndices=[-1,-1,c,jc,jc],linkVisualShapeIndices=[bridge,carriage,v,jv,jv],
-            linkPositions=[(0,0,0)]*3+[(-.044,0,0),(.044,0,0)],linkOrientations=[(0,0,0,1)]*5,
-            linkInertialFramePositions=[(0,0,0)]*5,linkInertialFrameOrientations=[(0,0,0,1)]*5,
-            linkParentIndices=[0,1,2,3,3],linkJointTypes=[p.JOINT_PRISMATIC]*5,
-            linkJointAxis=[(1,0,0),(0,1,0),(0,0,1),(-1,0,0),(1,0,0)])
-        for j,q in enumerate((*START,OPEN,OPEN)):self.call("resetJointState",self.tool,j,q)
-        for j in (3,4):self.call("changeDynamics",self.tool,j,lateralFriction=1.9,spinningFriction=.03,contactStiffness=8000,contactDamping=80)
+        # Authentic Franka Emika Panda model shipped by PyBullet (7 revolute arm joints,
+        # 2 prismatic fingers). It alone drives every manipulation. No proxy gripper.
+        import pybullet_data
+        path=Path(pybullet_data.getDataPath())/"franka_panda"/"panda.urdf"
+        self.tool=self.call("loadURDF",str(path),BASE,useFixedBase=True,
+                            baseOrientation=p.getQuaternionFromEuler((0,0,-math.pi/2)),
+                            flags=p.URDF_USE_INERTIA_FROM_FILE)
+        self.orientation=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
+        self.lower=[];self.upper=[]
+        for j in ARM_JOINTS+FINGERS:
+            k=self.call("getJointInfo",self.tool,j)
+            self.lower.append(k[8]);self.upper.append(k[9])
+        self.ranges=[b-a for a,b in zip(self.lower,self.upper)]
+        for j,q in zip(ARM_JOINTS,HOME):self.call("resetJointState",self.tool,j,q)
+        for j in FINGERS:
+            self.call("resetJointState",self.tool,j,OPEN)
+            self.call("changeDynamics",self.tool,j,lateralFriction=2.0,spinningFriction=.02,contactStiffness=8000,contactDamping=80)
+        for _ in range(3):
+            for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.tool,j,q)
         self.arm(START);self.jaws(OPEN)
     def fix_lid(self):
         if self.lid_constraint is None:
@@ -122,21 +143,26 @@ class Workshop:
             a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9]
             if n<=.03:continue
             if b==self.tool:a,b,ja,jb=b,a,jb,ja
-            if a==self.tool and ja in (3,4):
+            if a==self.tool and ja in FINGERS:
                 if b in self.parts:grips.setdefault(b,set()).add(ja)
                 for tag,v in self.buttons.items():
                     if b==v and jb==0 and n>.12 and self.call("getJointState",v,0)[0]<-.008:
                         pressed.add(tag)
             if b in self.parts:a,b=b,a
             if a in self.parts and b in list(self.pads.values())+self.rims:supports.add((a,b))
-        held={b for b,j in grips.items() if j=={3,4}}
+        held={b for b,j in grips.items() if j==set(FINGERS)}
         # Stable supports require slow motion, physical normal load, and no bilateral grip.
         clean={(b,s) for b,s in supports if b not in held and
               math.sqrt(sum(x*x for x in self.call("getBaseVelocity",b)[0]))<.06}
         return raw,held,clean,pressed
     def process(self):
         raw,held,supports,buttons=self.scratch()
+        for tag,b in self.buttons.items():
+            if self.call("getJointState",b,0)[0]>-.004 and math.dist(self.ee(),(*self.xy[tag],.096))>.085:
+                self.press_held.discard(tag)
         for tag in self.press.update(buttons):
+            if tag in self.press_held:continue
+            self.press_held.add(tag)
             q=self.call("getJointState",self.buttons[tag],0)[0]
             self.game.emit("control_pressed",control=tag,deflection_m=round(-q,5),contact_s=round(16*STEP,4))
             if tag=="submit":
@@ -171,8 +197,14 @@ class Workshop:
         q=[float(v) for v in (x,y,z)]
         if not all(math.isfinite(v) for v in q) or not(abs(q[0])<=X_LIMIT and abs(q[1])<=Y_LIMIT and .035<=q[2]<=Z_LIMIT):raise ValueError("outside workspace")
         self.action={"tool":"move","target_m":q};self.game.emit("command",**self.action)
-        d=max(abs(a-b)/(1.55 if j<2 else .76) for j,(a,b) in enumerate(zip(self.joints(),q)))
-        self.arm(q);self.step(round((d+.14)*HZ))
+        start=self.ee();distance=math.dist(start,q)
+        # Interpolate Cartesian waypoints; the arm follows by bounded joint motors
+        # with physics active throughout (no per-action joint/base resets).
+        n=max(1,math.ceil(distance/.025))
+        for k in range(1,n+1):
+            v=[a+(b-a)*k/n for a,b in zip(start,q)]
+            self.arm(v);self.step(30)
+        self.arm(q);self.step(60)
     def grip(self,closed):
         if self.game.completed or self.game.timed_out:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
@@ -183,11 +215,14 @@ class Workshop:
         self.action={"tool":"wait","seconds":s};self.game.emit("command",**self.action);self.step(round(s*HZ))
     def camera(self,kind):
         if kind=="wrist":
-            x,y,z=self.joints()[:3];return (x+.16,y-.21,z+.11),(x,y,max(.025,z-.09)),65
-        if kind=="shop":return (.98,.9,1.44),(0,-.04,.08),53
-        return (0,-.12,1.95),(0,0,0),40
+            x,y,z=self.ee();return (x+.16,y-.21,z+.11),(x,y,max(.025,z-.09)),65
+        if kind=="shop":return (1.15,1.28,1.43),(0,-.08,.21),65
+        if kind=="work":return (.86,.74,.97),(0,-.08,.25),58
+        if kind=="object":
+            x,y=self.xy["box"];return (x+.34,y-.31,.47),(x,y,.10),38
+        return (0,-.23,1.95),(0,0,0),45
     def rgb(self,w,h,view="overview",shadow=1):
-        eye,target,fov=self.camera(view);v=p.computeViewMatrix(eye,target,(0,0,1) if view=="shop" else (0,1,0))
+        eye,target,fov=self.camera(view);v=p.computeViewMatrix(eye,target,(0,0,1) if view in ("shop","work","object") else (0,1,0))
         proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6)
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-2,4),lightAmbientCoeff=.62,lightDiffuseCoeff=.7,flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
@@ -197,17 +232,17 @@ class Workshop:
         for view in ("overview","wrist"):
             f=io.BytesIO();Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(f,"JPEG",quality=84)
             images[view]=base64.b64encode(f.getvalue()).decode()
-        return {"images_jpeg_base64":images,"gantry_xyz_m":[round(x,3) for x in self.joints()[:3]],
+        return {"images_jpeg_base64":images,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"panda_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
                 "minimum_pct":80,"clips_locked":self.game.locked,"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
         def name(b):
-            if b==self.tool:return "gantry"
+            if b==self.tool:return "franka_panda"
             if b in self.parts:return self.parts[b]["name"]
             return next((k for k,v in self.buttons.items() if b==v),f"static:{b}")
-        state={"t":round(self.steps*STEP,4),"action":self.action,"joints":self.call("getJointStates",self.tool,range(5)),
+        state={"t":round(self.steps*STEP,4),"action":self.action,"joints":self.call("getJointStates",self.tool,ARM_JOINTS+FINGERS),
                "poses":{a["name"]:self.call("getBasePositionAndOrientation",b) for b,a in self.parts.items()},
                "velocities":{a["name"]:self.call("getBaseVelocity",b) for b,a in self.parts.items()},
                "held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.tool or c[2]==self.tool],
