@@ -1,8 +1,9 @@
-# Model interface
-Run from task directory: `MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python -m env.agent --seed 0`. One JSON request and response per line. Responses return base64 PNG, measured actuator state, journal and public list of kit items in receiving order. No hidden ghost, location or simulator state.
-- `{"tool":"observe","args":{"camera":"N"}}`: cameras N/S/E/W/DOWN/wrist.
-- `{"tool":"drive","args":{"x_m":0.7,"y_m":0.6}}`: absolute base target in meters, x[-1.01,1.01], y[-2.30,1.98].
-- `{"tool":"mast","args":{"x_m":0.60,"y_m":0.0,"z_m":0.97,"mode":"scan"}}`: relative XY/world Z, modes reach/lift/place/scan, x±0.8, y±0.63, z[0.765,1.30]. Scan intent plus actual held probe and spatial dwell yields a survey reading; submit does not generate evidence.
-- `{"tool":"gripper","args":{"closed":true}}`; `{"tool":"wait","args":{"seconds":3}}`; `{"tool":"submit","args":{"ghost":"Shade"}}`.
-- Staging rack x~-1.40, y marks -2.00,-1.43,-.86. Public kit manifest ordered by these marks. Room A x=-1.40; B x=+1.40. They each have nominal tables at y=.12,.70,1.28 for thermometer/EMF/book. Support surface z=.730; jaw center for grasp/place z≈.801. Thermometer survey zone near (room x,.12,.97). Retreat to hall near x=0 after placing all tools. No exact device offsets exposed.
-- Shortlist signatures in RULES: Shade freezing/EMF5/writing; Myling cold not freezing/EMF5/writing; Revenant freezing/EMF2/writing. Use acquired readings; before them the case is underdetermined.
+# Model interface (native TidyBot)
+From task directory, install pinned requirements, run `python env/fetch_robot.py` to obtain the native MIT meshes, then `MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 python -m env.agent --seed 0`. Requests and responses are JSONL.
+- `{"tool":"observe","args":{"camera":"base"}}`: only real model cameras `base` and `wrist` available to policy. Reviewer-only overview unavailable to the tool.
+- `{"tool":"drive","args":{"x_m":0.7,"y_m":0.6}}`: absolute base target in meters, x[-1.01,1.01], y[-2.30,1.98]. Native omni-base follows position commands and turns to face the target side; its rate and effort are bounded. This is model-native planar abstraction, not literal wheel dynamics.
+- `{"tool":"mast","args":{"x_m":0.60,"y_m":0.0,"z_m":0.97,"mode":"scan"}}`: retained API name for Cartesian desired *native Kinova pinch site*, relative global XY/world Z. Modes reach/lift/place/scan; x±0.8, y±0.63, z[0.765,1.30]. Inverse kinematics returns native seven-joint control targets, never rewrites the physical robot during motion. Targets beyond reachable pose fail instead of teleporting.
+- `{"tool":"gripper","args":{"closed":true}}`: native compliant Robotiq gripper tendon control; no weld/attachment. Actual left/right pad contacts gate survey.
+- `{"tool":"wait","args":{"seconds":3}}`; `{"tool":"submit","args":{"ghost":"Shade"}}`. Submit cannot create evidence.
+- Receiving stand x=-1.40, y marks -2.00,-1.43,-.86. Public kit list ordered by marks. Room A x=-1.40; B x=+1.40. Tables nominal y=.12,.70,1.28 for thermometer/EMF/book. Raised dock top z=.830; horizontal native jaw center for grasp/release near .881. Approach from aisle about .16 m before closing; withdraw horizontally before lifting away.
+- Probe survey volume near (room x,.12,.97), based on actual held instrument; after setup retreat to hall near x=0. Signature shortlist: Shade freezing/EMF5/writing; Myling cold non-freezing/EMF5/writing; Revenant freezing/EMF2/writing. Acquired readings only (abstract modeled fictional sensors, not actual thermal/EM field simulation).

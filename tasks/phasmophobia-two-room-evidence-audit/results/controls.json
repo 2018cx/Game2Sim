@@ -3,13 +3,13 @@
     "kind": "new_seed",
     "seed": 1001,
     "result": true,
-    "seconds": 54.136
+    "seconds": 91.332
   },
   {
     "kind": "new_seed",
     "seed": 1002,
     "result": true,
-    "seconds": 51.368
+    "seconds": 92.724
   },
   {
     "kind": "guess_gate_off",

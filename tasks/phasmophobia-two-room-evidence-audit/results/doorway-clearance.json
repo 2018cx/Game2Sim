@@ -1,0 +1,138 @@
+[
+  {
+    "record": "loss-00.jsonl.gz",
+    "sampled_frames": 1957,
+    "stride": 1,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-00.jsonl.gz",
+    "sampled_frames": 1873,
+    "stride": 1,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-01.jsonl.gz",
+    "sampled_frames": 655,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-02.jsonl.gz",
+    "sampled_frames": 655,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-03.jsonl.gz",
+    "sampled_frames": 634,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-04.jsonl.gz",
+    "sampled_frames": 633,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-05.jsonl.gz",
+    "sampled_frames": 624,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-06.jsonl.gz",
+    "sampled_frames": 628,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-07.jsonl.gz",
+    "sampled_frames": 628,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-08.jsonl.gz",
+    "sampled_frames": 657,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-09.jsonl.gz",
+    "sampled_frames": 651,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-10.jsonl.gz",
+    "sampled_frames": 650,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-11.jsonl.gz",
+    "sampled_frames": 653,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-12.jsonl.gz",
+    "sampled_frames": 652,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-13.jsonl.gz",
+    "sampled_frames": 624,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-14.jsonl.gz",
+    "sampled_frames": 655,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  },
+  {
+    "record": "win-15.jsonl.gz",
+    "sampled_frames": 656,
+    "stride": 3,
+    "exact_candidate_checks": 0,
+    "min_clearance_capped_m": 0.1,
+    "overlap_count": 0
+  }
+]
