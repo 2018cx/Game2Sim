@@ -1,11 +1,18 @@
 """Entrypoint for the upstream trial runner and optional full-state capture."""
 import argparse
 import json
+import os
+from pathlib import Path
 
 from env.scene import describe
 
 
 def run(plan, seed, rules_off=(), recording=None):
+    if recording is None and os.environ.get("MARKET_FULL_RECORDINGS"):
+        root=Path(os.environ["MARKET_FULL_RECORDINGS"])
+        if plan=="urgent_first" or (plan=="bulk_first" and seed==0 and not rules_off):
+            fname=f"{'win' if plan=='urgent_first' else 'lose'}-{seed:02d}.jsonl.gz"
+            recording=root/fname
     from env.market import Market, output
     from policies import plans
     with output(recording) as writer:
