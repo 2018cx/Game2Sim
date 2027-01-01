@@ -52,3 +52,14 @@ class Physics(unittest.TestCase):
    b=a.observe();self.assertNotIn("poses",b);self.assertEqual(set(b["inventory_condition_pct"].values()),{48,92})
    for i in b["images_jpeg_base64"].values():Image.open(io.BytesIO(base64.b64decode(i))).verify()
   finally:a.close()
+
+ def test_contact_rate_ceiling(self):
+  from env.workshop import Workshop,HARDWARE_SPEED
+  from policies.plans import press
+  a=Workshop(81)
+  try:
+   press(a,"left");self.assertFalse(a.game.locked["left"])
+   m=a.speed_audit();self.assertGreater(m["measured_solver_ticks_including_settle"],100)
+   self.assertEqual(m["beyond_manufacturer_limits_counts"],[0]*9)
+   self.assertTrue(all(v<=h+1e-9 for v,h in zip(m["actual_joint_speed_peak_rad_or_m_s"],HARDWARE_SPEED)))
+  finally:a.close()

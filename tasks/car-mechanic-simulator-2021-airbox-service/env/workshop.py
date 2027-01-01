@@ -9,8 +9,14 @@ from env.visuals import *
 
 HZ=240
 STEP=1/HZ
-OPEN=.040
-CLOSED=.0
+OPEN=.039
+CLOSED=.001
+HARDWARE_SPEED=(2.175,)*4+(2.610,)*3+(.05,)*2
+ARM_NATIVE_MAX=2.10
+ARM_COMMAND_MAX=1.90
+CONTACT_NATIVE_MAX=.049
+FINGER_COMMAND_MAX=.047
+FINGER_FORCE=16.0
 ARM_JOINTS=tuple(range(7))
 FINGERS=(9,10)
 EE=11
@@ -21,7 +27,7 @@ class Workshop:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.xy,self.conditions=coordinates(seed)
         self.seed=seed;self.game=Game(rules_off)
-        self.steps=0;self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
+        self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*9;self.speed_when=[0]*9;self.speed_beyond=[0]*9;self.speed_outliers=[];self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
@@ -31,7 +37,24 @@ class Workshop:
                     "poses":{a["name"]:[round(x,3) for x in self.pos(b)] for b,a in self.parts.items()}}
         self.frame()
 
-    def call(self,n,*a,**k):return getattr(p,n)(*a,physicsClientId=self.id,**k)
+    def call(self,n,*a,**k):
+        result=getattr(p,n)(*a,physicsClientId=self.id,**k)
+        # Native post-solver measurement at every physics tick, including settling.
+        # This is observational only: no joint position/velocity overwrite.
+        if n=="stepSimulation" and hasattr(self,"tool"):
+            self.speed_ticks+=1
+            for i,state in enumerate(p.getJointStates(self.tool,ARM_JOINTS+FINGERS,physicsClientId=self.id)):
+                speed=abs(state[1]);self.speed_beyond[i]+=speed>HARDWARE_SPEED[i]+1e-9
+                if speed>HARDWARE_SPEED[i]+1e-9 and len(self.speed_outliers)<200:
+                    self.speed_outliers.append({"joint":(ARM_JOINTS+FINGERS)[i],"tick":self.speed_ticks,"time":self.steps*STEP,"speed":speed,"q":state[0],"action":self.action,"eef":self.ee(),"contacts":[(x[1],x[2],x[3],x[4],x[8],x[9]) for x in p.getContactPoints(bodyA=self.tool,physicsClientId=self.id)]})
+                if speed>self.speed_peak[i]:self.speed_peak[i]=speed;self.speed_when[i]=self.speed_ticks
+        return result
+    def speed_audit(self):
+        return {"measured_solver_ticks_including_settle":self.speed_ticks,
+                "actual_joint_speed_peak_rad_or_m_s":list(self.speed_peak),
+                "peak_tick_each_joint":list(self.speed_when),
+                "beyond_manufacturer_limits_counts":list(self.speed_beyond),
+                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"outlier_samples":list(self.speed_outliers)}
     def close(self):
         if self.record:self.record.close()
         self.call("disconnect")
@@ -53,9 +76,30 @@ class Workshop:
         target=self.ik(xyz)
         for j,q in enumerate(target):
             self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
-                      force=(87 if j<4 else 12),maxVelocity=2.1,positionGain=.40,velocityGain=1.)
+                      force=(87 if j<4 else 12),maxVelocity=ARM_COMMAND_MAX,positionGain=.25,velocityGain=1.)
+        return target
+    def set_native_ceiling(self,value):
+        if self.native_ceiling!=value:
+            self.call("changeDynamics",self.tool,-1,maxJointVelocity=value);self.native_ceiling=value
+    def button_contact_zone(self,xyz):
+        # Fixed workstation control envelope, not hidden part state or a
+        # task-success signal. A low-speed interlock remains active through
+        # approach, sustained contact, and retraction past the clearance.
+        x,y,z=xyz
+        return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit")))
+    def motion_waypoint(self,xyz,settle=30):
+        slow=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
+        self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
+        current=self.joints()[:7];target=self.arm(xyz)
+        n=settle
+        if slow:
+            # The native Bullet cap is articulated-wide, so near buttons the
+            # arm travels more slowly as well. Reserve physically sufficient
+            # motion time rather than changing targets or snapping state.
+            n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
+        self.step(n)
     def jaws(self,q):
-        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=.05,positionGain=.35)
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -131,6 +175,14 @@ class Workshop:
         # their published collision meshes overlap by design, so exclude this
         # rigid-assembly pair only. Other articulated self contacts remain on.
         self.call("setCollisionFilterPair",self.tool,self.tool,6,8,enableCollision=0)
+        # Native articulated velocity ceiling bounds coupled arm solver dynamics.
+        self.call("changeDynamics",self.tool,-1,maxJointVelocity=ARM_NATIVE_MAX)
+        self.native_ceiling=ARM_NATIVE_MAX
+        # Physical synchronization of only the two opposed native sliders; no
+        # task objects are constrained to either finger or to the robot.
+        self.finger_sync=self.call("createConstraint",self.tool,FINGERS[0],self.tool,FINGERS[1],
+                    p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
+        self.call("changeConstraint",self.finger_sync,gearRatio=-1,erp=.1,maxForce=20)
         self.orientation=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
         self.lower=[];self.upper=[]
         for j in ARM_JOINTS+FINGERS:
@@ -140,7 +192,7 @@ class Workshop:
         for j,q in zip(ARM_JOINTS,HOME):self.call("resetJointState",self.tool,j,q)
         for j in FINGERS:
             self.call("resetJointState",self.tool,j,OPEN)
-            self.call("changeDynamics",self.tool,j,lateralFriction=2.0,spinningFriction=.02,contactStiffness=8000,contactDamping=80)
+            self.call("changeDynamics",self.tool,j,lateralFriction=2.0,spinningFriction=.02,frictionAnchor=0,restitution=0.,contactStiffness=8000,contactDamping=80)
         for _ in range(3):
             for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.tool,j,q)
         self.arm(START);self.jaws(OPEN)
@@ -225,12 +277,16 @@ class Workshop:
         n=max(1,math.ceil(distance/.025))
         for k in range(1,n+1):
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
-            self.arm(v);self.step(30)
-        self.arm(q);self.step(60)
+            self.motion_waypoint(v,30)
+        self.motion_waypoint(q,60)
     def grip(self,closed):
         if self.game.completed or self.game.timed_out:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
-        self.jaws(CLOSED if closed else OPEN);self.step(240)
+        # During a stationary jaw command a conservative native articulated
+        # rate ceiling also bounds contact-induced finger transients. Restore
+        # ordinary arm speed only outside the fixed contact envelope.
+        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(240)
+        if not self.button_contact_zone(self.ee()):self.set_native_ceiling(ARM_NATIVE_MAX)
     def wait(self,s):
         if self.game.completed or self.game.timed_out:return
         if not math.isfinite(s) or not 0<=s<=60:raise ValueError("wait")

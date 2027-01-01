@@ -14,7 +14,11 @@ def run(plan,seed,rules_off=(),recording=None,frame_sink=None):
         notes=getattr(plans,plan)(a)
         if not a.game.timed_out:a.game.emit("trial_end",completed=a.game.completed)
         a.frame(final=True)
-        return {"completed":a.game.completed,"timed_out":a.game.timed_out,"seconds":round(a.game.t,4),"source_score":int(a.game.completed),"benchmark_score":a.game.score,"start":a.start,"events":a.game.events,"notes":notes}
+        audit=a.speed_audit();audit.update(seed=seed,plan=plan,rules_off=list(rules_off),completed=a.game.completed,benchmark_score=a.game.score)
+        if os.environ.get("GAME2SIM_RATE_AUDIT_DIR"):
+            key=plan+("_off_"+"_".join(sorted(rules_off)) if rules_off else "")
+            Path(os.environ["GAME2SIM_RATE_AUDIT_DIR"],f"{key}-{seed}.json").write_text(json.dumps(audit,indent=2)+"\n")
+        return {"completed":a.game.completed,"timed_out":a.game.timed_out,"seconds":round(a.game.t,4),"source_score":int(a.game.completed),"benchmark_score":a.game.score,"start":a.start,"events":a.game.events,"notes":notes,"rate_audit":audit}
     finally:a.close()
 
 def serve(seed):

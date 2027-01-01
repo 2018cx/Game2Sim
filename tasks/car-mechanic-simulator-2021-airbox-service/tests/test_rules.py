@@ -15,3 +15,8 @@ class Rules(unittest.TestCase):
   g=Game();g.emit("old_removed");score=g.score;g.emit("old_removed");self.assertEqual(g.score,score)
  def test_timeout(self):
   g=Game();g.tick(160);self.assertTrue(g.timed_out)
+
+ def test_assembly_guard_off_isolated(self):
+  g=Game(("job_assembly",));g.submit(48,False);self.assertFalse(g.completed)
+  g=Game(("job_assembly",));g.submit(None,False);self.assertFalse(g.completed)
+  g=Game(("job_assembly",));g.submit(92,False);self.assertTrue(g.completed)
