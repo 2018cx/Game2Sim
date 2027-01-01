@@ -15,7 +15,7 @@ def run(plan, seed, rules_off=(), recording=None, frame_sink=None):
         notes = getattr(plans,plan)(sim)
         # Stable cause for terminal traces; never mark budget loss as timeout.
         sim.game.emit("trial_end", completed=sim.game.completed, notes=notes)
-        sim._record_frame()
+        sim._record_frame(final=True)
         return {"completed":sim.game.completed,"timed_out":sim.game.timed_out,
                 "seconds":round(sim.game.t,4),"source_score":sim.game.produced["belt"],
                 "benchmark_score":sim.game.score,"start":sim.start,"events":sim.game.events,

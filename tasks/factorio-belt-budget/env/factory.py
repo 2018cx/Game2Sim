@@ -229,7 +229,7 @@ class Factory:
         self.game.emit("command",**self.action)
         self._step(round(seconds*HZ))
 
-    def _record_frame(self, raw=None, held=None):
+    def _record_frame(self, raw=None, held=None, final=False):
         if self.record is None and self.frame_sink is None:
             return
         if raw is None or held is None:
@@ -260,7 +260,7 @@ class Factory:
         self.mask_n = len(self.game.events)
         if self.record is not None:
             self.record.write(json.dumps(block,separators=(",",":"))+"\n")
-        if self.frame_sink is not None and self.steps%24==0:
+        if self.frame_sink is not None and (final or self.steps%24==0):
             self.frame_sink(self,block)
 
     def rgb(self, w, h, view="overview"):
