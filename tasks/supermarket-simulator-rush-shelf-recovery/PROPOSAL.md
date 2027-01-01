@@ -26,6 +26,6 @@
 
 ## Team
 
-- AI-assisted simulator/provenance/verification work; any human authors' actual roles and evidence review will be documented before submission.
+- Xiao Cui (@2018cx): task scope and project direction. AI-assisted simulator implementation, provenance and local verification; no personal human replay claimed.
 - First demonstration video: 1 January 2027, from the recorded seed-0 trial.
 - No special staff assistance requested besides confirming the task scope and the customer-clock adaptation.
