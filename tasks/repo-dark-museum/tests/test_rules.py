@@ -17,7 +17,7 @@ from haul.house import PLATFORM
 from haul.house import solids
 from haul.perils import Noise
 from haul.places import can_be_off, house_of
-from haul.places.museum import OFF, ON, Lasers, lasers, start_of
+from haul.places.museum import OFF, ON, Lasers, _furnished, lasers, start_of
 from haul.places.museum_listener import Listener
 from haul.rules import DELICATE, GLASS, NORMAL, loss, strength
 from haul.turns import Pose
@@ -34,7 +34,9 @@ def places(house):
 
 class Seeds(unittest.TestCase):
     def test_the_same_seed_gives_the_same_house(self):
-        self.assertEqual(places(house_of(3)), places(house_of(3)))
+        first = places(house_of(3))
+        _furnished.cache_clear()  # so the museum is really built again
+        self.assertEqual(first, places(house_of(3)))
 
     def test_rooms_goods_and_goals_are_the_same_for_every_seed(self):
         for seed in (1, 2, 7, 100):

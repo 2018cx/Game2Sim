@@ -20,8 +20,8 @@ def briefing(house: House, tier: str, paused: bool, max_calls: int) -> str:
         "them.",
         "",
         "HOW A GAME GOES",
-        f"The house holds valuables worth ${sum(v.worth for v in house.valuables):,}. Most of them "
-        "stand on furniture, some on the floor, and any room can have some. You start in your truck, with a cart in front of you."
+        f"The house holds valuables worth ${sum(v.worth for v in house.valuables):,}. They stand on "
+        "furniture, and any room can have some. You start in your truck, with a cart in front of you."
         + (f" There are {len(house.exits)} extraction rooms, to be done one after another." if several else ""),
         "1. Collect valuables. They are safest in the cart: nothing there can be damaged.",
         "2. Find " + ("an" if several else "the") + f" extraction room. It has a platform in its middle, {2 * PLATFORM:g} m wide and with a "
@@ -45,7 +45,7 @@ def briefing(house: House, tier: str, paused: bool, max_calls: int) -> str:
         "",
         "THE HOUSE",
         f"All rooms are squares of {ROOM:g} by {ROOM:g} m. Doorways are {doorway():g} m wide and in the "
-        f"middle of a side. The way between a doorway and the middle of its room is {'free in most rooms' if narrow() else 'always free'}. "
+        "middle of a side. Between a doorway and the middle of its room there is no furniture. "
         "Places are given as [x, y] in metres on a map; 0 degrees is along x, and 90 degrees along "
         "y. The map grows with the rooms that you have been in. It shows neither furniture nor "
         "valuables.",

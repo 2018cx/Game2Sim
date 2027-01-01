@@ -1,7 +1,7 @@
 """The goods of the school of magic: what they look like, what of them is solid, where a hand holds them.
 
-Names, values, masses and toughness are those that such things have in the original, but for the masses
-of the besom and of the cube, which a hand could not carry. The models are our own. Every thing stands
+Names, values, masses and toughness are those that such things have in the original, but for the names of
+the besom, the book and the flask, and the masses of the besom and of the cube. The models are our own. Every thing stands
 on z = 0, also those that hang in the air as soon as somebody lets go of them.
 """
 
@@ -516,7 +516,7 @@ def _kinds() -> dict[str, Kind]:
         (crystal_ball, "small", (5500, 7500), 1.5, STURDY),
         (floating_flask, "small", (2000, 3000), 0.65, GLASS),
         (hourglass, "medium", (5500, 7500), 1.0, NORMAL),
-        (star_wand, "medium", (4500, 5000), 0.5, NORMAL),
+        (star_wand, "medium", (4500, 5000), 0.5, STURDY),
         (goblin_head, "medium", (2000, 3000), 3.0, NORMAL),
         (poison_chalice, "small", (2000, 3000), 2.0, NORMAL),
         (love_potion, "small", (2000, 3000), 1.0, THIN),

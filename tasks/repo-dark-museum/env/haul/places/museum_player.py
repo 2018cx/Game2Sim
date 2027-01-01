@@ -143,7 +143,7 @@ class Player(Before):
         return super().fetch(row)
 
     def stow(self, row: int) -> bool:
-        """What comes down in the cart can be heard."""
+        """What falls beside the cart can be heard."""
         env, until, told = self.env, self.env.game.time + WAITS, False
         while not env.game.outcome and env.held == row and env.game.time < until and self._is_around(env.cart.at[:2], LOUD["light"] + 0.5, 14.0):
             if not told:

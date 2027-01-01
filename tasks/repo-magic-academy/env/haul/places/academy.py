@@ -12,7 +12,7 @@ lava break up the floors.
                               truck
 
 The greenhouse has a pit in one half, the hall with the bridge three, and the hall for duels a pool of lava.
-Names, values and toughness of the goods are those of the original. All else here is our own.
+Values and toughness of the goods are those of the original. All else here is our own.
 """
 
 from __future__ import annotations

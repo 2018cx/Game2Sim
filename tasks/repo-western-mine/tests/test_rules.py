@@ -34,6 +34,9 @@ class Seeds(unittest.TestCase):
     def test_the_same_seed_gives_the_same_house(self):
         self.assertEqual(places(house_of(3)), places(house_of(3)))
 
+    def test_other_seeds_lay_the_ore_differently(self):
+        self.assertNotEqual(places(house_of(1)), places(HOUSE))
+
     def test_rooms_goods_and_goals_are_the_same_for_every_seed(self):
         for seed in (1, 2, 7, 100):
             other = house_of(seed)

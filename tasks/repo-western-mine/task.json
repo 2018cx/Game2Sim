@@ -1,7 +1,7 @@
 {
   "id": "repo-western-mine",
   "game": "R.E.P.O.",
-  "part": "Send ore over a chasm in a mine wagon, and follow it through a tunnel that a charging iron horse watches",
+  "part": "Send ore over a chasm in a mine wagon, and drive around through a tunnel where a mechanical horse charges",
   "ability": "Awareness of others",
   "robot": {"base": "wheeled", "hand": "gripper", "robots": 1},
   "simulator": "Isaac Sim 5.1.0 with Isaac Lab 2.3.2",

@@ -14,7 +14,7 @@ import numpy as np
 
 from haul.paint import paint
 from haul.places import museum_fine as fine
-from haul.rules import DELICATE, GLASS, NORMAL, THIN, Toughness
+from haul.rules import DELICATE, GLASS, NORMAL, STURDY, THIN, Toughness
 from haul.shapes import Box, Mesh, Model, Part, block, cylinder, ellipsoid, join, merged, moved, ring, rounded_block, scaled, tube, upright
 from haul.things import DARK, EMERALD, GOLD, SILVER, URANIUM, Hold, Kind, ball, full, hollow, smooth, stack
 
@@ -622,7 +622,7 @@ def _kinds() -> dict[str, Kind]:
         (banana_bow, "small", (850, 1100), 0.8, NORMAL),
         (cubic_tower, "small", (850, 1100), 0.65, NORMAL),
         (plane, "medium", (1200, 2000), 0.5, NORMAL),
-        (ladybug, "medium", (1200, 2000), 2.0, NORMAL),
+        (ladybug, "medium", (1200, 2000), 2.0, STURDY),
         (gumball, "medium", (5500, 7500), 2.0, NORMAL),
         (cubic_sculpture, "medium", (4500, 5000), 3.0, THIN),
         (pacifier, "medium", (3500, 4500), 3.0, NORMAL),

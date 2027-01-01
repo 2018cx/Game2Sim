@@ -14,7 +14,7 @@ def nothing(env):
 
 
 def wait_for_the_gap(env):
-    """Wins: it waits in front of beams until they are out for long enough, and drives around those that stay lit."""
+    """Wins: it waits in front of beams until there is enough time to get through, and drives around those that stay lit."""
     Player(env).play()
 
 

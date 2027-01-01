@@ -20,7 +20,7 @@ def wait_until_it_rests(env):
 
 
 def reach_where_it_was(env):
-    """Loses: the same script, which takes these goods for ordinary ones. It closes its hand where each of them was when the game began."""
+    """Loses: the same script, but it never looks again. It closes its hand where each of these goods was when the game began."""
     WhereItWas(env).play()
 
 

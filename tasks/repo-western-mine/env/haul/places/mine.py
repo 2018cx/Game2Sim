@@ -55,7 +55,7 @@ PLAYERS = {
 CAN_BE_OFF = {"horse_charges": "the horse takes no notice of anybody and stays at its end of the tunnel"}
 TELLS = [
     "This is an old gold mine with a chasm across it. The ore is heavy: 2 to 3 kg a piece.",
-    "A wagon stands on rails that lead over the chasm. Pressing the amber button at either end of the rails sends it to the other end. Amber lamps light up and a bell rings for 3 s, then it drives at about 1 m/s.",
+    "A wagon stands on rails that lead over the chasm. Two amber buttons stand beside the rails, one on each side of the chasm. Pressing either one sends the wagon to the other end. Amber lamps light up for 3 s, then it drives at about 1 m/s.",
     "Things in the wagon are as safe as in the cart. One of the platforms lies at the end of the rails: what is in the wagon when it stands there counts as lying on the platform.",
     "The wagon weighs 80 kg. Whoever stands on the rails in front of it is run over, which costs 35 health, and is pushed along, maybe into the chasm.",
     "Neither the robot nor the cart can cross the chasm, because there is nothing but rails over it. Whoever drives into it falls, and the game is over. The other side can be reached through the tunnel.",
