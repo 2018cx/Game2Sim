@@ -1,10 +1,16 @@
 # Work record
 
+## Maintainer-requested native articulated revision
+
+Proposal #45 asked for an actual named robot and four native views. The Cartesian prototype remains only in history; this revision uses the unmodified Franka Panda model, seven revolute arm motors, native 9/10 finger contacts, a real hard-limited 14 mm selector and same contact-gated game rules. Motion resets only an independent non-scoring IK scratch world, never the live robot; live motors physically execute joint-angle targets and the actual part remains friction-held. During debugging the initial press path could lift an unbounded button. A URDF mechanical travel stop and two-stage descent removed that failure without changing the 9 mm acceptance threshold. The complete individual pilot initially delivered all four belts. The expanded pilot revealed release sticking on a late plate and an ore transfer. A narrower rectangle and internal robot gear coupling did not fully remove the problems. The final round carrier, no constraints, ordinary contact friction (lateral coefficient 1.0, friction-anchor mode off), and finite 16 N closing motors resolved the observed release failures. The reference physically reattempts unsuccessful contact transfers at most three times, checking immutable item identity because Bullet can recycle a body ID on recipe replacement. Actual successful targeted win45 and expected loss44 were then replayed before the complete official rerun. No altered score, ingredient count, or success predicate used in these physical-debug attempts. Additional original rough mineral meshes, texture palette and workshop walls address visual realism; actual recipe output bodies are generated only by real recipe-completion events. No game-play equivalence, trained model, human or hardware result claimed.
+
+## Historical Cartesian prototype
+
 - Own choice: one static Cartesian gantry rather than a wheeled platform. The footprint fits a work-cell rather than a game map and holds the tested planning decision constant. Three Cartesian joints and two independently force-limited parallel jaws are simulated; no fixed attachment constraint or pose snapping is used.
 - Dependency feasibility: tried Python 3.12 with PyBullet, but a compatible binary wheel was not available in the build environment and native build lacked clang++. Pin Python 3.11 for clean CI reproduction.
 - Skill checks: compare same-seed allocation policies, remove exactly the direct plate ingredient, then try a raw-ore shipping shortcut with and without the typed delivery guard. Record actual camera views and full 20 Hz replay traces separately from the lightweight official event traces.
 - Initial build, implementation, test automation and documentation used GPT-6.2 Sol assistance. No learned-policy, physical-hardware, or original-game playthrough trial was performed.
-- No project-maintainer input or independent official review had been received during the local build.
+- No maintainer feedback had been received during the initial prototype; this revision responds to issue #45. Independent acceptance remains pending.
 
 - Finished scene: original industrial floor, rails, gantry, sheet-metal machine housings, station faceplates and embedded stencil labels. The scene uses one directional TinyRenderer light with shadows. Standardized material carrier sides are the fixed grip fixture; ore, plate stacks, gears and belts are visibly distinct. No game art or commercial texture. Non-interactive surrounding hardware is outside the motion range.
 

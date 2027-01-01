@@ -30,9 +30,10 @@ def renderer(output,seed,plan):
                         "-pixel_format","rgb24","-video_size",f"{W}x{H}","-framerate","24","-i","-",
                         "-an","-c:v","libx264","-threads","2","-pix_fmt","yuv420p","-preset","fast",
                         "-crf","23","-movflags","+faststart",str(output)],stdin=subprocess.PIPE)
-    camera = np.array(p.computeProjectionMatrixFOV(37,1216/532,.04,6.)).reshape(4,4,order="F")
-    view = np.array(p.computeViewMatrix((0,-.14,2.7),(0,0,0),(0,1,0))).reshape(4,4,order="F")
+    camera = np.array(p.computeProjectionMatrixFOV(47,1216/532,.04,6.)).reshape(4,4,order="F")
+    view = np.array(p.computeViewMatrix((.32,-.04,2.),(.32,0,0),(0,1,0))).reshape(4,4,order="F")
     last_paint=[-1.0]
+    seen_products=set()
     def view_pixels(sim,w,h,name):
         eye,target,fov=sim.camera(name)
         v=p.computeViewMatrix(eye,target,(0,1,0))
@@ -43,8 +44,24 @@ def renderer(output,seed,plan):
         return rgba.tobytes()
 
     def render(sim,state):
+        if plan=="reserve_plates":
+            for body,obj in list(sim.items.items()):
+                kind=obj["kind"]
+                if kind not in ("plate","gear","belt") or kind in seen_products or body in sim._contacts()[1]:
+                    continue
+                x,y,z=sim.pos(body)
+                # A native camera screenshot of this actual output body
+                # on its recipe tray, not a separately staged material set.
+                ww,hh=1280,720
+                eye=(x+.25,y-.26,z+.30);target=(x,y,z)
+                _,_,rgba,_,_=sim.call("getCameraImage",ww,hh,p.computeViewMatrix(eye,target,(0,0,1)),
+                    p.computeProjectionMatrixFOV(43,ww/hh,.04,6.),renderer=p.ER_TINY_RENDERER,
+                    shadow=1,lightDirection=(-1,-2,4),lightColor=(1,.97,.91),
+                    lightAmbientCoeff=.62,lightDiffuseCoeff=.70,flags=p.ER_NO_SEGMENTATION_MASK)
+                Image.frombytes("RGBA",(ww,hh),rgba.tobytes()).convert("RGB").save(output.parent/f"factorio-panda-product-{kind}.png")
+                seen_products.add(kind)
         terminal=any(x["event"]=="trial_end" for x in state["events"])
-        near_event = state["t"] < 2.5 or state["t"] > (75.0 if plan=="reserve_plates" else 66.0)
+        near_event = state["t"] < 2.5 or state["t"] > (94.0 if plan=="reserve_plates" else 84.0)
         cadence = .25 if near_event else 1.0
         if not terminal and state["t"]-last_paint[0]<cadence-1e-5:
             return
@@ -66,7 +83,7 @@ def renderer(output,seed,plan):
         dr=ImageDraw.Draw(im)
         for name,label in LABELS.items():
             x,y = sim.xy[name]
-            projected=camera @ view @ np.array([x,y-.08,PAD_TOP,1])
+            projected=camera @ view @ np.array([x,y-.035,PAD_TOP,1])
             px=int((projected[0]/projected[3]+1)*608)+32
             py=int((1-projected[1]/projected[3])*266)+95
             dr.rounded_rectangle((px-40,py-10,px+40,py+9),radius=3,fill=(24,35,45))

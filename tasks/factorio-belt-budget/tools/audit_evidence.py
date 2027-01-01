@@ -53,7 +53,7 @@ def main():
             assert snapshots[-1]["benchmark_score"]==100 and snapshots[-1]["source_score"]==4
             assert all(snapshots[j]["t"]<=snapshots[j+1]["t"] for j in range(len(snapshots)-1))
             assert snapshots[-1]["events"][-1]["event"]=="trial_end"
-            assert all(len(s["joints_m"])==5 and len(s["joint_motor_N"])==5 for s in snapshots)
+            assert all(len(s["joint_rad_or_m"])==9 and len(s["joint_motor_Nm_or_N"])==9 for s in snapshots)
             assert any(s["held"] for s in snapshots) and any(s["contacts"] for s in snapshots)
             assert max(-s["selector_joint_m"] for s in snapshots)>.009
             assert all({"overview","wrist","shop"}==set(s["camera"]) for s in snapshots)
@@ -67,7 +67,12 @@ def main():
             assert counts["delivered"]==4
         else:
             assert cond=="shortcut" and made=={} and counts["delivered"]==0
-            assert counts["unprocessed_delivery"]==4
+            # A rejected part remains physical; continued settling may re-arm
+            # the detector and log another contact, but exactly four unique
+            # typed delivery targets must each have been attempted.
+            rejects=[e for e in ts if e["event"]=="unprocessed_delivery"]
+            assert len({e["item"] for e in rejects})==4
+            assert {e["port"] for e in rejects}=={f"ship{i}" for i in range(4)}
     assert len(rows)==64 and all(set(g)==seeds for g in by_cond.values())
     assert len({x["start"] for rs in by_cond.values() for x in rs.values()})==16
     for seed in seeds:

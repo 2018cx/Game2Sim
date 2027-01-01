@@ -83,3 +83,20 @@ class PhysicalTest(unittest.TestCase):
             self.assertGreater(a.call("getJointState",a.selector,0)[0],-.002)
         finally:
             a.close()
+
+    def test_named_articulated_arm(self):
+        import pybullet as p
+        from env.factory import Factory
+        from env.panda import ARM,FINGERS
+        a=Factory(41)
+        try:
+            self.assertEqual(a.call("getBodyInfo",a.tool)[1],b"panda")
+            self.assertTrue(all(a.call("getJointInfo",a.tool,j)[2]==p.JOINT_REVOLUTE for j in ARM))
+            self.assertTrue(all(a.call("getJointInfo",a.tool,j)[2]==p.JOINT_PRISMATIC for j in FINGERS))
+            q0=[q[0] for q in a.robot.joints()]
+            x,y=a.xy["ore0"]
+            a.move(x,y,HOVER)
+            q1=[q[0] for q in a.robot.joints()]
+            self.assertGreater(sum(abs(x-y) for x,y in zip(q0[:7],q1[:7])),.2)
+            self.assertEqual(a.call("getNumConstraints"),0)
+        finally:a.close()
