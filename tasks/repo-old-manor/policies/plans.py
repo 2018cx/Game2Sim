@@ -1,7 +1,7 @@
 """The plans. Each one gets a game, see haul.env.Haul, and plays it to the end.
 
-All of them drive the same robot with the same skills, and they handle things with the same care. The first two differ in
-one decision: how far they push a big thing onto a platform.
+All of them drive the same robot with the same skills, and they handle things with the same care. `all_the_way_in` and
+`stop_at_the_count` differ in one decision: how far they push a big thing onto a platform.
 """
 
 from haul.house import PLATFORM

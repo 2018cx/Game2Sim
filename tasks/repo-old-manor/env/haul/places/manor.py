@@ -78,8 +78,6 @@ MOMENTS = {
     "fallen over": Moment("It has fallen over. Nobody can set it up again", 0.8, 3.0, 1.0, 2),
 }
 
-NO_LAMP = (0, 0, 0)
-
 
 def _paper(code: str) -> Paint:
     """Wallpaper whose pattern is pressed into it."""

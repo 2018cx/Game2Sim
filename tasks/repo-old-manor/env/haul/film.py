@@ -375,9 +375,12 @@ class Film:
             done = self._is_done(i, time, k)
             amount = self._taken[k] if done else self._worth(i, time, self._on_platform(i, k))
             carried = self._worth(i, time, self.rows["in_cart"][i].astype(bool) & ~self._on_platform(i, k)) if k == coming and not done else 0.0
-            draw.text((a, top - 10), names[k].upper(), font=self._fit(draw, names[k].upper(), wide, (15, 14, 13, 12)), fill=WHITE, anchor="ls")
-            if count < 3:
-                draw.text((a + wide, top - 10), f"WANTS {dollars(goal)}", font=font(13), fill=GREY, anchor="rs")
+            name, beside = names[k].upper(), 0.0
+            if count < 3:  # beside a long name there is no room for the whole word
+                wish = f"{'WANTS' if draw.textlength(name, font=font(15)) < 0.4 * wide else 'of'} {dollars(goal)}"
+                beside = draw.textlength(wish, font=font(13)) + 10
+                draw.text((a + wide, top - 10), wish, font=font(13), fill=GREY, anchor="rs")
+            draw.text((a, top - 10), name, font=self._fit(draw, name, wide - beside, (15, 14, 13, 12)), fill=WHITE, anchor="ls")
             draw.rounded_rectangle((a, top, a + wide, bottom), 8, fill=FAINT)
             for much, colour in ((amount + carried, GOLD), (amount, GREEN)):
                 if much > 0:
