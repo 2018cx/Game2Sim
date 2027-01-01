@@ -12,16 +12,16 @@ The robot must open both retainers, remove the enclosing cover and worn filter, 
 
 ## Environment
 
-PyBullet 3.2.7 DIRECT (CPU-only); Python 3.11, numpy and Pillow pinned. An original stationary industrial fixture on an original partial-vehicle engine-bay fixture in a textured enclosed workshop (raised hood, wheel/fender assembly, intake duct and cabinets) is manipulated by a five-axis Cartesian gantry with independently force-limited parallel jaws. The housing encloses the filter, the lid rests on real rigid supports, and its mechanical latch constraint prevents forced lifting until both retainers release. Grasp is friction-only and unsupported components fall under gravity. Contact detection uses 60 Hz for four samples. Reassembly activates the retainer constraint only if the lid is physically in position.
+PyBullet 3.2.7 DIRECT (CPU-only); Python 3.11, numpy and Pillow pinned. An original stationary industrial fixture on an original partial-vehicle engine-bay fixture in a textured enclosed workshop (raised hood, wheel/fender assembly, intake duct and cabinets) is manipulated by the fixed-base **Franka Emika Panda**, using the unmodified named URDF/mesh assets bundled with PyBullet 3.2.7, seven revolute arm joints and two independently force-limited Panda Hand fingers. The housing encloses the filter, the lid rests on real rigid supports, and its mechanical latch constraint prevents forced lifting until both retainers release. Grasp is friction-only and unsupported components fall under gravity. Contact detection uses 60 Hz for four samples. A pressed control cannot fire again until the finger clears the control and the control returns, preventing multiple presses from contact bounce during one sustained press. Reassembly activates the retainer constraint only if the lid is physically in position.
 
-Random seeds 81–96 shift fixture, spare, parking, scrap and TEST coordinates and swap the two labeled spare conditions. The reference policy sees position to test feasibility. The policy-facing interface exposes only two camera pictures, gantry XYZ proprioception, the in-game-like spare condition inspection panel, locked states, clock, progress and order outcome. It does not return exact part positions, object IDs or hidden seed.
+Random seeds 81–96 shift fixture, spare, parking, scrap and TEST coordinates and swap the two labeled spare conditions. The reference policy sees position to test feasibility. The policy-facing interface exposes only two camera pictures, measured end-effector XYZ and all nine real movable-joint positions, the in-game-like spare condition inspection panel, locked states, clock, progress and order outcome. It does not return exact part positions, object IDs or hidden seed.
 
 From the task folder launch `python -m env.trial --serve --seed 81`; JSONL request tools:
 - `{"tool":"observe"}`: returns current public display, including two Base64 JPEGs.
-- `{"tool":"move","x_m":0.1,"y_m":-0.2,"z_m":0.29}`: motor-controlled target, limits ±0.80, ±0.58, z 0.035–0.40 m.
+- `{"tool":"move","x_m":0.1,"y_m":-0.2,"z_m":0.29}`: motor-controlled target, limits ±0.65, ±0.58, z 0.035–0.48 m (command bounds, not a guarantee of IK reachability). The reference controller interpolates Cartesian waypoints with orientation held downward, solves Panda IK, and drives bounded joint position motors; all motion and contact occurs during simulation stepping.
 - `{"tool":"grasp"}` or `{"tool":"release"}`: force-limited jaws.
 - `{"tool":"wait","seconds":0.4}` or `{"tool":"quit"}`.
-- The two yellow retainers are beside the airbox, nominal center (0,−0.25), x offset ±0.157 m. Physically close empty jaws, position the left jaw over the observed button, press down to tool z about 0.105 m, and lift. The TEST control at nominal (0.57,−0.27) uses the same physical skill. Spare trays nominally (0.20,0.29) and (0.50,0.29), lid parking (−0.57,0.15), old-filter tray (−0.26,0.34). Positions vary by seed. The upper resting grip for the lid is about 34 mm above its body center, on the collision-backed handle, to avoid contacting the parking pad.
+- The two yellow retainers are beside the airbox, nominal center (0,−0.25), x offset ±0.157 m. Physically close empty jaws, center the closed Panda fingers above the observed button, press down to tool z about 0.081 m, and lift. The TEST control at nominal (0.43,−0.27) uses the same physical skill. Spare trays nominally (0.27,0.10) and (0.45,−0.09), lid parking (−0.45,−0.09), old-filter tray (−0.27,0.10). Positions vary by seed. The Panda is mounted at (0,0.28,0), so the trays sit within its reach. The upper resting grip for the lid is about 34 mm above its body center, on the collision-backed handle, to avoid contacting the parking pad.
 
 ## Run it
 
@@ -38,18 +38,18 @@ The supported function interface is `env.trial:run(plan, seed, rules_off)`; othe
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `qualifying_spare` | 16/16 | 0 | 24.1 | 1 | 100 |
-| Losing plan | `under_condition_spare` | 0/16 | 0 | 25.21 | 0 | 88.89 |
-| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 24.08 | 1 | 100 |
-| Shortcut | `submit_untouched` | 0/16 | 0 | 2.41 | 0 | 0 |
+| Winning plan | `qualifying_spare` | 16/16 | 0 | 76.14 | 1 | 100 |
+| Losing plan | `under_condition_spare` | 0/16 | 0 | 78.64 | 0 | 88.89 |
+| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 75.95 | 1 | 100 |
+| Shortcut | `submit_untouched` | 0/16 | 0 | 6.88 | 0 | 0 |
 <!-- /results -->
 
-Videos: [passing service](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-win-81.mp4), [identical service with failing stock](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-lose-81.mp4). [Full recordings: every declared seed plus failure](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-recordings.tar.gz), [SHA256 manifest](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-manifest.json).
-
-[Actual shop view](evidence/shop.png), [overview](evidence/overview.png), [wrist](evidence/wrist.png), [measured clip press](evidence/latch.png). Source-game gameplay comparison is not independently performed; part order and condition semantics are source-referenced. No actual car maintenance, deployed policy or pressure/airflow certification claimed.
+Fresh robot-revision evidence: [whole workshop](evidence/shop.png), [handled-object close-up](evidence/handled-object.png), [robot manipulating the housing](evidence/handling.png), [robot activating the retainer](evidence/working.png), [model-facing actual observation](evidence/model-facing.png), [overview](evidence/overview.png), and [latch controls](evidence/latch.png), [engine bay with intake and open filter](evidence/engine-bay.png), and [alternate vehicle context](evidence/vehicle-context.png). Replays and state archives are regenerated from the Panda revision and identified by their separate release manifest. Earlier gantry evidence remains historical, not evidence of this robot.
+ 
+Source-game gameplay comparison is not independently performed; part order and condition semantics are source-referenced. No actual car maintenance, deployed policy or pressure/airflow certification claimed.
 
 ## Work record
 
 [Development notes](NOTES.md). GPT-6.2 Sol assisted original task implementation and reproducible evidence. No claimed hours of personal game play or physical repair work.
 
-Exact evaluated runtime source is available as an [immutable Git bundle](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-source.bundle) (prerequisite upstream 3c397d0, evaluated commit e7908bdc). All published artifacts are covered by the [SHA-256 manifest](https://huggingface.co/datasets/daodandaodan/game2sim-robot-task-media/resolve/f53a518622b18ca781be139fc2b3ceb3f8fcd3b0/airbox-SHA256SUMS.txt).
+Exact evaluated Panda runtime commit: `86e732b`. The unmodified upstream Panda asset inventory is pinned in [PANDA_ASSETS.json](PANDA_ASSETS.json). The previous published gantry revision is preserved in its own Git and media history.

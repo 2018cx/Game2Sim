@@ -1,3 +1,3 @@
-# Recorded physical evidence
+# Franka Emika Panda evidence
 
-Actual simulator screenshots and replay links in the README. Every recorded state sample contains gantry joints, component poses and velocities, measured contact positions and normals, button joints, clip status, score, camera poses and event sequences; samples at 20 Hz plus rule changes. Both videos are real replay cameras with state overlays. Source game footage was not downloaded or copied.
+Native captures from the actual simulator: whole workshop, object close-up, arm pressing a retainer, arm lifting the gripped cover, and exact model-facing observation. Every recorded state sample contains seven Panda arm joint states, both finger states, part poses and velocities, measured contacts, button deflection, clip status, score, camera pose and event sequence at 20 Hz plus rule changes. Both videos are actual replay cameras with informational state overlays. No source-game footage was copied. The wrist view is a virtual link-following view, not a calibrated hardware camera.
