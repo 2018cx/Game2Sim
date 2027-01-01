@@ -39,7 +39,7 @@ def food_face(i):
         xx=68+(j%2)*14
         yy=84+(j//2)*13
         d.ellipse((xx,yy,xx+9,yy+8),fill=ink)
-    textcenter(d,(80,140),"PANTRY   250 g",15,cream)
+    textcenter(d,(80,140),"PANTRY    95 g",15,cream)
     return img
 
 
@@ -78,13 +78,41 @@ def tile_texture():
     rng=random.Random(79)
     for tile in range(4):
         x,y=(tile%2)*128,(tile//2)*128
-        base=(205+2*tile,204+tile,194+tile)
+        base=(172+2*tile,171+tile,158+2*tile)
         d.rectangle((x+2,y+2,x+125,y+125),fill=base)
-        for _ in range(240):
+        for _ in range(570):
             loc=(x+rng.randint(4,123),y+rng.randint(4,123))
-            tone=rng.randint(-13,12)
+            tone=rng.randint(-17,15)
             d.point(loc,fill=tuple(v+tone for v in base))
+        for _ in range(5):
+            sx,sy=(x+rng.randint(12,112),y+rng.randint(8,119))
+            d.line((sx,sy,sx+rng.randint(2,11),sy+rng.randint(-2,2)),
+                   fill=tuple(v-12 for v in base))
     return png(img)
+
+
+def finish(name):
+    """Seeded, original textured laminate/wall/metal; neither scanned nor PBR."""
+    tones={"laminate":(76,95,89),"painted_wall":(188,187,173),
+           "powder_coat":(94,109,104),"rubber_mat":(43,50,47)}
+    base=tones[name]
+    rng=random.Random(name)
+    im=Image.new("RGB",(256,256),base); d=ImageDraw.Draw(im)
+    for _ in range(8100):
+        x,y=rng.randrange(256),rng.randrange(256)
+        v=rng.randint(-14,13)
+        d.point((x,y),fill=tuple(max(0,min(255,n+v)) for n in base))
+    if name in ("laminate","powder_coat"):
+        for _ in range(80):
+            x,y=rng.randrange(248),rng.randrange(256); n=rng.randint(4,14)
+            d.line((x,y,min(x+rng.randint(2,21),255),y),fill=tuple(nc+n for nc in base))
+    if name=="rubber_mat":
+        for y in range(4,256,14):
+            for x in range(3,256,19):
+                off=(7 if y%28==4 else 0)
+                d.rounded_rectangle((x+off,y,x+off+9,y+3),radius=1,
+                                    fill=tuple(n+13 for n in base))
+    return png(im)
 
 
 @lru_cache(maxsize=1)
@@ -95,7 +123,11 @@ def scene_assets():
            "sign_register":sign("CHECKOUT","REGISTER 01"),
            "sign_lcd":sign("READY","SCAN ITEM",tone=(15,39,36))}
     assets={"shop_tiles.png":tile_texture()}
-    mjcf=['<texture name="shop_tiles" type="2d" file="shop_tiles.png"/><material name="tiles" texture="shop_tiles" texrepeat="9 9" reflectance=".025" shininess=".25"/>']
+    mjcf=['<texture name="shop_tiles" type="2d" file="shop_tiles.png"/><material name="tiles" texture="shop_tiles" texrepeat="9 9" reflectance=".015" specular=".15" shininess=".17"/>']
+    for name in ("laminate","painted_wall","powder_coat","rubber_mat"):
+        assets[name+".png"]=finish(name)
+        mjcf.append(f'<texture name="{name}_tex" type="2d" file="{name}.png"/>'
+                    f'<material name="{name}" texture="{name}_tex" texrepeat="2 2" specular=".12" shininess=".18"/>')
     for key,img in specs.items():
         assets[key+".png"]=ascii_cube(img)
         mjcf.append(f'<texture name="{key}_tex" type="cube" file="{key}.png" gridsize="2 3" gridlayout="RLUDFB"/>'

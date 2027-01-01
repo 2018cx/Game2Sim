@@ -53,21 +53,33 @@ def world(seed):
     body=[]
     visual='contype="0" conaffinity="0" group="2"'
     body.append('<geom name="floor" type="plane" size="4 5 .1" material="tiles"/>')
-    body.append(box("north_wall",(0,2.95,.82),(2.13,.04,.82),(.76,.79,.73,1)))
+    finish=lambda name: f' material="{name}"'
+    body.append(box("north_wall",(0,2.95,.82),(2.13,.04,.82),(1,1,1,1),finish("painted_wall")))
+    # Close only the far wall; an open-top/front cutaway still reveals the actual scene.
+    body.append(box("rear_upper_wall",(0,2.95,2.14),(2.13,.04,.50),(1,1,1,1),visual+finish("painted_wall")))
+    body.append(box("rear_crown_channel",(0,2.89,2.62),(2.13,.045,.033),(.66,.68,.65,1),visual))
+    body.append(box("rear_wall_baseboard",(0,2.89,.12),(2.11,.015,.09),(.39,.42,.37,1),visual))
+    body.append(box("checkout_mat",(0,1.88,.0007),(.51,.43,.0007),(1,1,1,1),visual+finish("rubber_mat")))
     for side in (-1,1):
-        body.append(box(f"side_{side}",(2.15*side,.25,.80),(.04,2.75,.8),(.82,.84,.79,1)))
+        body.append(box(f"side_{side}",(2.15*side,.25,.80),(.04,2.75,.8),(1,1,1,1),finish("painted_wall")))
         for y in (-1.9, 0, 1.6):
             body.append(box(f"trim_{side}_{y}",(2.10*side,y,.33),(.014,.20,.33),(.22,.37,.42,1),visual))
     for y in (-1.74, 0.15, 2.05):
-        body.append(box(f"ceiling_led_{y}",(0,y,2.64),(.79,.039,.024),(.97,.99,.95,1),visual))
-        body.append(box(f"overhead_duct_{y}",(-1.92,y,2.48),(.085,.33,.045),(.60,.63,.59,1),visual))
+        # Suspended batten is supported by the cutaway structural cross-rail.
+        body.append(box(f"cross_rail_{y}",(0,y,2.68),(2.13,.037,.034),(.58,.62,.57,1),visual))
+        for side in (-1,1):
+            body.append(box(f"wall_lamp_angle_{y}_{side}",(2.10*side,y,2.63),(.04,.092,.085),(.52,.55,.51,1),visual))
+            body.append(box(f"batten_bracket_{y}_{side}",(.67*side,y,2.611),(.03,.043,.051),(.37,.41,.37,1),visual))
+        body.append(box(f"ceiling_led_shell_{y}",(0,y,2.56),(.79,.054,.026),(.45,.51,.46,1),visual))
+        body.append(box(f"ceiling_led_lens_{y}",(0,y,2.53),(.755,.046,.008),(.91,.93,.84,1),visual))
     body.append(box("north_tiles",(0,2.902,.42),(2.08,.020,.36),(.48,.54,.49,1),visual))
     body.append(box("door_panel",(-1.44,2.870,1.07),(.42,.023,1.02),(.38,.42,.39,1),visual))
     body.append(box("door_window",(-1.44,2.843,1.45),(.26,.004,.31),(.39,.52,.53,1),visual))
     body.append(box("door_handle",(-1.14,2.822,1.0),(.045,.025,.015),(.69,.71,.68,1),visual))
-    body.append(box("checkout_banner",(.35,2.874,1.94),(.57,.018,.21),(1,1,1,1),visual+' material="sign_register"'))
-    body.append(box("checkout_fascia",(.17,2.52,.41),(.83,.08,.36),(.26,.39,.38,1),visual))
-    body.append(box("checkout_belt",(.15,2.50,.77),(.83,.09,.027),(.13,.15,.14,1),visual))
+    body.append(box("checkout_sign_frame",(.35,2.890,1.94),(.588,.019,.225),(.25,.31,.28,1),visual))
+    body.append(box("checkout_banner",(.35,2.867,1.94),(.57,.012,.21),(1,1,1,1),visual+' material="sign_register"'))
+    body.append(box("checkout_fascia",(.17,2.52,.41),(.83,.08,.36),(1,1,1,1),visual+finish("laminate")))
+    body.append(box("checkout_belt",(.15,2.50,.77),(.83,.09,.027),(1,1,1,1),visual+finish("rubber_mat")))
     body.append(box("cash_drawer",(.81,2.44,.80),(.11,.09,.040),(.25,.29,.27,1),visual))
     body.append(box("register_lcd",(.78,2.45,.98),(.13,.026,.075),(1,1,1,1),visual+' material="sign_lcd"'))
     body.append(box("lcd_post",(.78,2.48,.865),(.03,.027,.08),(.25,.28,.27,1),visual))
@@ -76,9 +88,9 @@ def world(seed):
         stock=side=="shelf"
         back=x+(.247 if stock else -.247)
         lip=x+(-.197 if stock else .197)
-        body.append(box(f"{side}_backboard",(back,-.21,1.12),(.023,1.73,.87),(.65,.68,.63,1)))
+        body.append(box(f"{side}_backboard",(back,-.21,1.12),(.023,1.73,.87),(1,1,1,1),finish("powder_coat")))
         for z in (.385,1.43,1.85):
-            body.append(box(f"{side}_plank_{z}",(x,-.21,z),(.228,1.74,.029),(.40,.45,.43,1)))
+            body.append(box(f"{side}_plank_{z}",(x,-.21,z),(.228,1.74,.029),(1,1,1,1),finish("powder_coat")))
             body.append(box(f"{side}_lip_{z}",(lip,-.21,z+.02),(.014,1.74,.032),(.71,.72,.67,1)))
         for col,y in enumerate((-1.91,-1.36,-.79,-.21,.37,.95,1.51)):
             body.append(box(f"{side}_stile_{col}",(back-.03 if stock else back+.03,y,1.02),
@@ -90,28 +102,28 @@ def world(seed):
             for k in (0,1):
                 if stock:
                     # Original background stock on a separate decorative display shelf.
-                    body.append(box(f"decor_sku_{i}_{k}",(x+.06,y+(k*2-1)*.09,1.525),
+                    body.append(box(f"decor_sku_{i}_{k}",(x+.06,y+(k*2-1)*.09,1.534),
                                     (.059,.050,.075),(1,1,1,1),visual+f' material="product_{i}"'))
                 else:
-                    body.append(box(f"shipping_crate_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.52),
+                    body.append(box(f"shipping_crate_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.522),
                                     (.076,.062,.063),(.59,.43,.30,1),visual))
-                    body.append(box(f"shipping_tape_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.584),
+                    body.append(box(f"shipping_tape_{i}_{k}",(x-.05,y+(k*2-1)*.088,1.587),
                                     (.068,.012,.002),(.75,.63,.43,1),visual))
     for kind,x in [("receiving",RX),("shelf",SX)]:
         for i,y in enumerate(YROWS):
-            body.append(box(f"{kind}_top_{i}",(x,y,TOP-.038),(.20,.23,.038),(.29,.36,.38,1)))
-            body.append(box(f"{kind}_pedestal_{i}",(x,y,.30),(.16,.193,.30),(.49,.52,.48,1)))
+            body.append(box(f"{kind}_top_{i}",(x,y,TOP-.038),(.20,.23,.038),(1,1,1,1),finish("laminate")))
+            body.append(box(f"{kind}_pedestal_{i}",(x,y,.30),(.16,.193,.30),(1,1,1,1),finish("powder_coat")))
             rgb=COLORS[i] if kind=="shelf" else (.45,.50,.51)
             body.append(box(f"{kind}_label_{i}",(x+(.19 if x<0 else -.19),y,TOP+.003),
                             (.034,.132,.003),(*rgb,1),visual))
             if kind=="shelf":
                 body.append(box(f"shelf_border_{i}",(x+.20,y,TOP+.125),(.02,.23,.125),(.63,.68,.63,1)))
-                body.append(box(f"shelf_price_card_{i}",(x-.204,y,TOP-.022),(.012,.114,.048),(1,1,1,1),visual+f' material="tag_{i}"'))
+                body.append(box(f"shelf_price_card_{i}",(x-.162,y,.550),(.002,.114,.037),(1,1,1,1),visual+f' material="tag_{i}"'))
                 for strip in range(i+1):
                     body.append(box(f"shelf_mark_{i}_{strip}",(x-.10,y+(strip-(i/2))*.037,TOP+.005),
                                     (.026,.009,.002),(.10,.13,.14,1),visual))
     for n,(px,py) in PACKS.items():
-        body.append(box(f"pack_table_{n}",(px,py,TOP-.038),(.19,.22,.038),(.29,.35,.38,1)))
+        body.append(box(f"pack_table_{n}",(px,py,TOP-.038),(.19,.22,.038),(1,1,1,1),finish("laminate")))
         body.append(box(f"pack_post_{n}",(px,py,.30),(.15,.18,.30),(.46,.50,.48,1)))
         body.append(box(f"pack_label_{n}",(px,py-.12,TOP+.004),(.14,.035,.004),(*COLORS[n],1),visual))
     body.append(box("scanner_pedestal",(SCAN[0],2.45,.36),(.107,.12,.36),(.28,.40,.45,1)))
@@ -129,12 +141,13 @@ def world(seed):
     content=''.join(body)
     xml = f'''<mujoco model="Rush Shelf Recovery">
       <compiler angle="radian"/><option timestep=".008" integrator="implicitfast" gravity="0 0 -9.81"/>
-      <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048"/><headlight ambient=".28 .28 .28" diffuse=".39 .39 .39" specular=".14 .14 .14"/></visual>
+      <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048" offsamples="4"/><headlight active="0"/></visual>
       <asset>{scene_assets()[0]}</asset>
       <default><geom condim="4" friction=".9 .01 .001" solimp=".92 .99 .001" solref=".015 1"/></default>
       <worldbody>
-       <light pos="-.4 -1.7 5" dir=".2 .45 -1" directional="true" diffuse=".56 .56 .54" castshadow="true"/>
-       <light pos="1 2.1 3" dir="-.1 -.2 -1" directional="true" diffuse=".23 .25 .27"/>
+       <light name="receiving_batten" pos="0 -1.74 2.506" dir="0 .12 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".63 .61 .55" specular=".05 .05 .05" castshadow="false"/>
+       <light name="aisle_batten" pos="0 .15 2.506" dir="0 0 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".71 .70 .64" specular=".06 .06 .06" castshadow="true"/>
+       <light name="checkout_batten" pos="0 2.05 2.506" dir="0 .10 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".72 .70 .64" specular=".05 .05 .05" castshadow="false"/>
        <camera name="overview" pos="0 -5.5 6.0" xyaxes="1 0 0 0 .71 .704" fovy="54"/>
        {content}
       </worldbody>

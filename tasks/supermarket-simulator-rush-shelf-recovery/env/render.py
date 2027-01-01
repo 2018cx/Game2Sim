@@ -61,59 +61,16 @@ def event_caption(e):
 
 
 def render(recording,seed,plan,output):
-    from PIL import ImageFont
-    frames=load(recording)
-    if len(frames)<2:
-        raise ValueError("recording ended before the scene could be played")
+    # Keep the documented older CLI and the review CLI on the exact same
+    # recorded poses and model-visible camera/render path.
+    from render_review import play
     output=Path(output)
     output.parent.mkdir(exist_ok=True,parents=True)
-    moments=[e["t"] for row in frames for e in row["events"]
-             if e["event"] in ("checkout_paid","urgent_customer_left","round_complete")]
-    firstcam=Market(seed)
-    second=firstcam.mj.Renderer(firstcam.model,height=IN_H,width=IN_W,max_geom=1000)
-    command=["ffmpeg","-hide_banner","-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24",
-             "-video_size",f"{WIDTH}x{HEIGHT}","-framerate",FPS,"-i","-","-an","-c:v","libx264","-preset","veryfast",
-             "-crf","24","-pix_fmt","yuv420p","-threads","2","-movflags","+faststart",str(output)]
-    writer=subprocess.Popen(command,stdin=subprocess.PIPE)
-    latest="Replenish, then use the register"
-    idx=last=0
+    m=Market(seed)
     try:
-        while True:
-            row=frames[idx]
-            terminal=None
-            for item in frames[last:idx+1]:
-                for event in item["events"]:
-                    caption=event_caption(event)
-                    if caption:
-                        latest=caption
-                        if event["event"] in ("urgent_customer_left","round_complete"):
-                            terminal=caption
-            last=idx+1
-            stride=1 if any(abs(row["t"]-t)<=.5 for t in moments) else 6
-            rate=5*stride
-            firstcam.data.qpos[:]=row["qpos"]
-            firstcam.data.qvel[:]=row["qvel"]
-            firstcam.data.ctrl[:]=row["ctrl"]
-            firstcam.mj.mj_forward(firstcam.model,firstcam.data)
-            scene=firstcam.image("overview",WIDTH,HEIGHT)
-            second.update_scene(firstcam.data,camera=firstcam.cam_ids["wrist"],scene_option=firstcam.visual_option)
-            im=draw_dashboard(scene,second.render(),row,plan,seed,rate,latest,terminal,ImageFont)
-            if idx==0:
-                im.save(output.with_suffix(".png"))
-            blob=im.tobytes()
-            writer.stdin.write(blob)
-            if idx==len(frames)-1:
-                for _ in range(42):
-                    writer.stdin.write(blob)
-                break
-            idx=min(len(frames)-1,idx+stride)
+        play(m,recording,output,plan,seed)
     finally:
-        writer.stdin.close()
-        bad=writer.wait()
-        firstcam.close()
-        second.close()
-    if bad:
-        raise RuntimeError(f"ffmpeg exited with status {bad}")
+        m.close()
 
 
 def main():

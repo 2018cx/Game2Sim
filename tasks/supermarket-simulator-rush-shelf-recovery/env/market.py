@@ -204,6 +204,15 @@ class Market:
         self.renderer.update_scene(self.data,camera=self.cam_ids[camera],scene_option=self.visual_option)
         return self.renderer.render().copy()
 
+    def camera_rgb(self,camera="head"):
+        """Exact camera pixels used by observe and the native video inset."""
+        if camera not in {"head","nav","wrist"}:
+            raise ValueError("overview is not available to the agent")
+        raw=self.image(camera,640,480)
+        # Native D435i's camera-right basis points up. Rotate delivered pixels
+        # 90 degrees counterclockwise, retaining every ray and the native mount.
+        return self.np.rot90(raw,k=1).copy() if camera=="head" else raw
+
     def observe(self,camera="head"):
         from io import BytesIO
         import base64
@@ -213,7 +222,7 @@ class Market:
         if camera not in {"head","nav","wrist"}:
             raise ValueError("overview is not available to the agent")
         encoded=BytesIO()
-        Image.fromarray(self.image(camera)).save(encoded,format="PNG")
+        Image.fromarray(self.camera_rgb(camera)).save(encoded,format="PNG")
         return {"camera":camera,"png_b64":base64.b64encode(encoded.getvalue()).decode("ascii"),
                 "proprioception":{"base_xy_m":self.base.round(4).tolist(),"base_yaw_rad":float(self.data.qpos[self.qpos_indices[2]]),"extension_lift_m":self.arm.round(4).tolist(),
                                   "joint_positions":self.data.qpos[self.qpos_indices].round(4).tolist()},
