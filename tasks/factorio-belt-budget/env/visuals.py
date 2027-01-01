@@ -162,3 +162,38 @@ def part_shape(call,kind):
         for y in (-.01,-.005,0,.005,.01):
             un += [box((0,y,.015),(.019,.0015,.0013),STEEL)]
     return shape(call,un)
+
+def decorate_panda(call, xy, concrete, brushed):
+    """Compact original processing cell; all service hatches in arm reach."""
+    from env.layout import SELECTOR
+    floor=visual(call,[box((0,0,-.071),(2.1,1.6,.030),(.22,.27,.30,1))])
+    call("changeVisualShape",floor,-1,textureUniqueId=concrete)
+    # Rear modular industrial wall and original machine bank behind reach.
+    visual(call,[box((-.85,.0,.24),(.045,1.08,.29),SLATE),
+        box((-.80,.0,.52),(.035,1.08,.020),STEEL)])
+    for y,label in ((-.70,"FURNACE"),(0.,"GEAR"),(.70,"BELT")):
+        machine=visual(call,[box((-.57,y,.16),(.16,.25,.165),RUST if y<0 else SLATE),
+           box((-.56,y,.333),(.17,.255,.012),STEEL),
+           box((-.397,y,.19),(.008,.18,.084),BLACK),
+           box((-.39,y,.29),(.006,.19,.012),LIGHT),
+           box((-.39,y+.203,.31),(.009,.018,.014),LIME)])
+        call("changeVisualShape",machine,-1,textureUniqueId=brushed)
+        for i in range(8):
+            visual(call,[box((-.386,y-.15+i*.043,.19),(.006,.008,.065),STEEL)])
+        stencil(call,label,(-.57,y,.348),.008)
+    # Power isolation strip and numbered work hatches, all visible.
+    for x,y in xy.values():
+        visual(call,[box((x,y,.029),(.058,.058,.004),BLACK),
+            box((x-.047,y,.038),(.004,.047,.002),STEEL),
+            box((x+.047,y,.038),(.004,.047,.002),STEEL),
+            box((x,y-.047,.038),(.047,.004,.002),STEEL),
+            box((x,y+.047,.038),(.047,.004,.002),STEEL)])
+    labels={"fuel":"COAL","ore":"ORE","plate_out":"PLATE","gear_in":"GEAR IN",
+        "gear_out":"GEAR","belt_plate":"PLATE IN","belt_gear":"GEAR IN",
+        "belt_out0":"BELT","belt_out1":"BELT","coal":"COAL"}
+    for name,(x,y) in xy.items():
+        label=labels.get(name,"SHIP" if name.startswith("ship") else "ORE")
+        stencil(call,label,(x,y-.054,.043),.0021)
+    stencil(call,"SELECT",(*SELECTOR[:1],SELECTOR[1]-.044,.045),.003)
+    for i in range(12):
+        visual(call,[box((-.06+i*.070,-.756,.001),(.025,.012,.002),BRASS)])

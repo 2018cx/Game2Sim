@@ -25,11 +25,12 @@ def find(sim, material, origin, wait=True):
 def configure(sim):
     # Close empty jaw and depress the physical selector with the left jaw.
     x,y=SELECTOR
-    sim.move(x+.027,y,HOVER)
+    sim.move(x,y,HOVER)
     sim.grip(True)
-    sim.move(x+.027,y,.092)
+    sim.move(x,y,.10)
+    sim.move(x,y,.080)
     sim.wait(.2)
-    sim.move(x+.027,y,HOVER)
+    sim.move(x,y,HOVER)
     sim.grip(False)
     if not sim.game.belt_configured:
         raise RuntimeError("physical recipe selector did not engage")

@@ -1,7 +1,6 @@
-"""One Bullet world per trial, with friction-only prismatic parallel jaws.
+"""Native Panda and friction-only fingers in one live Bullet world.
 
-Only material transformation creates or destroys objects after reset. Every
-policy, including the shortcut, controls the same five force-limited joints.
+Only material transformation creates/destroys carried objects after reset.
 """
 import base64
 import gzip
@@ -15,12 +14,11 @@ import pybullet as p
 from env.detect import SettledContacts
 from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, SELECTOR, X_LIMIT, Y_LIMIT, Z_LIMIT
 from env.rules import Game
-from env.visuals import decorate_floor, part_shape, shape, box, SLATE, STEEL, LIGHT
+from env.visuals import decorate_panda, part_shape, shape, box, SLATE, STEEL, LIGHT
+from env.panda import Panda, FINGERS, MOVABLE, OPEN, CLOSED
 
 HZ = 240
 STEP = 1 / HZ
-OPEN = 0.066
-CLOSED = -0.017
 PORT_COLORS = {
     "fuel": (.69,.45,.23,1), "ore": (.76,.39,.21,1), "plate_out": (.66,.73,.83,1),
     "gear_in": (.24,.52,.72,1), "gear_out": (.25,.60,.83,1),
@@ -53,7 +51,7 @@ class Factory:
             "selector_xyz_m": [*SELECTOR,.072],
             "products": {a["name"]: [round(x, 3) for x in self.pos(b)]
                          for b, a in sorted(self.items.items())},
-            "joints_m": [round(x, 3) for x in self.joints()],
+            "panda_start_joint_rad_or_m": [round(q[0],5) for q in self.robot.joints()],
         }
         self._record_frame()
 
@@ -64,6 +62,7 @@ class Factory:
         if self.record:
             self.record.close()
             self.record = None
+        self.robot.close()
         self.call("disconnect")
 
     def _box_shapes(self, half, color, shift=(0.,0.,0.)):
@@ -85,47 +84,18 @@ class Factory:
         self.concrete=self.call("loadTexture",str(matpath/"concrete.png"))
         self.brushed=self.call("loadTexture",str(matpath/"brushed-steel.png"))
         self.call("changeVisualShape",floor,-1,textureUniqueId=self.concrete)
-        # Original, inert plant framing, not copied scenery.
-        for y in (-.75,.75):
-            self._box((0,y,.019),(1.27,.021,.019),(.20,.22,.27,1))
-            for x in (-1.24,1.24):
-                self._box((x,y,.19),(.027,.027,.19),(.31,.40,.46,1))
         for tag,(x,y) in self.xy.items():
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
-            self.call("changeDynamics",self.pads[tag],-1,lateralFriction=0.9)
-        decorate_floor(self.call,self.xy,self.concrete,self.brushed)
+            self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
+        decorate_panda(self.call,self.xy,self.concrete,self.brushed)
         self._selector()
         self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
         self.part_collision = self.call("createCollisionShape",p.GEOM_BOX,halfExtents=(.030,.027,TOKEN_Z))
-        c,v = self._box_shapes((.072,.049,.021),(.15,.50,.60,1),shift=(0,0,.082))
-        jc,jv = self._box_shapes((.008,.024,.017),(.12,.82,.78,1))
-        bridge = shape(self.call,[box((0,0,.366),(.012,.734,.012),STEEL),
-                                  box((0,-.727,.371),(.042,.025,.014),SLATE),
-                                  box((0,.727,.371),(.042,.025,.014),SLATE),
-                                  box((0,0,.379),(.009,.731,.0015),LIGHT)])
-        carriage = shape(self.call,[box((0,0,.356),(.035,.027,.018),SLATE)])
-        # Joints 0...2 are metric translation; 3 and 4 are independently
-        # force-controlled claws. No weld or object pose reset in the task.
-        self.tool = self.call("createMultiBody",
-            baseMass=0,
-            linkMasses=[2,1.7,1.2,.12,.12],
-            linkCollisionShapeIndices=[-1,-1,c,jc,jc],
-            linkVisualShapeIndices=[bridge,carriage,v,jv,jv],
-            linkPositions=[(0,0,0)]*3+[(-.044,0,0),(.044,0,0)],
-            linkOrientations=[(0,0,0,1)]*5,
-            linkInertialFramePositions=[(0,0,0)]*5,
-            linkInertialFrameOrientations=[(0,0,0,1)]*5,
-            linkParentIndices=[0,1,2,3,3],
-            linkJointTypes=[p.JOINT_PRISMATIC]*5,
-            linkJointAxis=[(1,0,0),(0,1,0),(0,0,1),(-1,0,0),(1,0,0)])
-        for j,q in enumerate((*START,OPEN,OPEN)):
-            self.call("resetJointState",self.tool,j,q,0)
-        for finger in (3,4):
-            self.call("changeDynamics",self.tool,finger,lateralFriction=1.9, spinningFriction=.03,
-                      restitution=0, contactStiffness=8000,contactDamping=80)
-        self._set_arm(START)
-        self._set_jaws(OPEN)
+        self.robot=Panda(self.call)
+        self.tool=self.robot.body
+        self.robot.reset(START)
+        self.goal=START
         self._spawn("coal","coal")
         for i in range(6):
             self._spawn("ore",f"ore{i}")
@@ -134,13 +104,8 @@ class Factory:
         x,y=SELECTOR
         self._box((x,y,.024),(.035,.033,.024),(.24,.31,.32,1))
         self._box((x,y-.004,.056),(.024,.023,.008),(.22,.25,.26,1))
-        c=self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.016,height=.012)
-        v=self.call("createVisualShape",p.GEOM_CYLINDER,radius=.016,length=.012,rgbaColor=(.84,.55,.08,1))
-        self.selector=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.083),
-                linkMasses=[.05],linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],
-                linkPositions=[(0,0,0)],linkOrientations=[(0,0,0,1)],
-                linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],
-                linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
+        self.selector=self.call("loadURDF",str(Path(__file__).with_name("selector.urdf")),
+                                    basePosition=(x,y,.083),useFixedBase=True)
         self.call("setJointMotorControl2",self.selector,0,p.POSITION_CONTROL,targetPosition=0.,
                   force=2.2, maxVelocity=.35, positionGain=.28,velocityGain=1.)
 
@@ -148,8 +113,8 @@ class Factory:
         if self.game.belt_configured:
             return
         q=self.call("getJointState",self.selector,0)[0]
-        hit=any(c[9]>.12 and ((c[1]==self.tool and c[2]==self.selector and c[3] in (3,4) and c[4]==0)
-                   or (c[2]==self.tool and c[1]==self.selector and c[4] in (3,4) and c[3]==0))
+        hit=any(c[9]>.12 and ((c[1]==self.tool and c[2]==self.selector and c[3] in FINGERS and c[4]==0)
+                   or (c[2]==self.tool and c[1]==self.selector and c[4] in FINGERS and c[3]==0))
                 for c in raw)
         self.press_samples=self.press_samples+1 if hit and q<-.009 else 0
         if self.press_samples>=4:
@@ -161,28 +126,20 @@ class Factory:
         self.counter += 1
         x,y = self.xy[pad]
         b = self.call("createMultiBody", .06,self.part_collision,self.part_looks[kind],
-                      (x,y,PAD_TOP+TOKEN_Z+.0008))
+                      (x,y,PAD_TOP+TOKEN_Z+.0008),p.getQuaternionFromEuler((0,0,math.atan2(y,x))))
         self.call("changeDynamics",b,-1,lateralFriction=1.45, spinningFriction=.04,
                   rollingFriction=.02, restitution=0, contactStiffness=8000,contactDamping=80)
         self.items[b] = {"name": f"{kind}-{self.counter:02}", "kind":kind, "origin":pad}
         return b
 
-    def _set_arm(self, xyz):
-        for j,q in enumerate(xyz):
-            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
-                      force=220 if j==2 else 185, maxVelocity=1.75 if j<2 else .85,
-                      positionGain=.25,velocityGain=1.)
-
     def _set_jaws(self,q):
-        for j in (3,4):
-            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
-                      force=12,maxVelocity=.3,positionGain=.35,velocityGain=1.)
+        self.robot.jaws(q)
 
     def pos(self,b):
         return self.call("getBasePositionAndOrientation",b)[0]
 
     def joints(self):
-        return [s[0] for s in self.call("getJointStates",self.tool,range(5))]
+        return list(self.robot.position())+[s[0] for s in self.robot.joints()[-2:]]
 
     def _contacts(self):
         pad_names = {v:k for k,v in self.pads.items() if k in PORTS}
@@ -195,14 +152,14 @@ class Factory:
                 continue
             if b==self.tool:
                 a,b,ja,jb=b,a,jb,ja
-            if a==self.tool and ja in (3,4) and b in self.items:
+            if a==self.tool and ja in FINGERS and b in self.items:
                 grip.setdefault(b,set()).add(ja)
                 continue
             if a in pad_names:
                 a,b=b,a
             if a in self.items and b in pad_names:
                 pairs.append((a,pad_names[b]))
-        held = {b for b,j in grip.items() if j=={3,4}}
+        held = {b for b,j in grip.items() if j==set(FINGERS)}
         readings = [(b,s,math.sqrt(sum(x*x for x in self.call("getBaseVelocity",b)[0])), b in held,True)
                     for b,s in sorted(set(pairs))]
         return raw,held,readings
@@ -248,12 +205,25 @@ class Factory:
             raise ValueError("out-of-workspace coordinates")
         if self.game.completed or self.game.timed_out:
             return
-        current = self.joints()[:3]
-        dt = max(abs(a-b)/(1.65 if j<2 else .82) for j,(a,b) in enumerate(zip(current,xyz)))
-        self.action = {"tool":"move","target_m":xyz}
+        current=self.robot.position()
+        self.action={"tool":"move","target_m":xyz}
         self.game.emit("command", **self.action)
-        self._set_arm(xyz)
-        self._step(round((dt+.14)*HZ))
+        # Cartesian waypoints are mapped to seven physical revolute-joint
+        # targets using an isolated IK model, never resetting the live arm.
+        a0,a1=math.atan2(current[1],current[0]),math.atan2(y,x)
+        r0,r1=math.hypot(*current[:2]),math.hypot(x,y)
+        distance=math.dist(current,xyz)
+        n=max(1,math.ceil(max(distance/.12,abs(a1-a0)/.21)))
+        for i in range(1,n+1):
+            t=i/n; a=(1-t)*a0+t*a1; r=(1-t)*r0+t*r1
+            point=(r*math.cos(a),r*math.sin(a),(1-t)*current[2]+t*z)
+            q=self.robot.solve(point)
+            actual=[s[0] for s in self.robot.joints()[:7]]
+            self.robot.set(q)
+            dt=max(abs(v-w) for v,w in zip(q,actual))/2.0
+            self._step(max(28,round((dt+.06)*HZ)))
+        self._step(30)
+        self.goal=xyz
 
     def grip(self, closed):
         if self.game.completed or self.game.timed_out:
@@ -279,17 +249,17 @@ class Factory:
             raw,held,_ = self._contacts()
         def label(b):
             if b==self.tool:
-                return "gantry"
+                return "franka_panda"
             if b==self.selector:
                 return "recipe_selector"
             if b in self.items:
                 return self.items[b]["name"]
             return next((f"pad:{n}" for n,k in self.pads.items() if k==b),f"static:{b}")
-        xyz = self.call("getJointStates",self.tool,range(5))
+        xyz = self.robot.joints()
         block = {"t":round(self.steps*STEP,4),"action":self.action,
-                 "joints_m":[round(s[0],5) for s in xyz],
-                 "joint_vel_m_s":[round(s[1],5) for s in xyz],
-                 "joint_motor_N":[round(s[3],5) for s in xyz],
+                 "joint_rad_or_m":[round(s[0],5) for s in xyz],
+                 "joint_velocity_rad_or_m_s":[round(s[1],5) for s in xyz],
+                 "joint_motor_Nm_or_N":[round(s[3],5) for s in xyz],
                  "held":[label(b) for b in sorted(held)],
                  "pieces":{a["name"]:{"kind":a["kind"],"pose":self.call("getBasePositionAndOrientation",b),
                              "velocity":self.call("getBaseVelocity",b)}
@@ -313,20 +283,18 @@ class Factory:
 
     def camera(self, view):
         if view=="wrist":
-            x,y,z=self.joints()[:3]
-            # Rigid mount offset from the translating bridge; the oblique
-            # axis points below the jaws, not through the carriage beam.
-            eye=(x+.17,y-.23,z+.10)
-            target=(x,y,max(.025,z-.08))
+            pos,ori=self.call("getLinkState",self.tool,11,computeForwardKinematics=1)[4:6]
+            eye=p.multiplyTransforms(pos,ori,(.13,0,-.10),(0,0,0,1))[0]
+            target=p.multiplyTransforms(pos,ori,(0,0,.04),(0,0,0,1))[0]
             fov=65
         elif view=="shop":
-            eye=(1.49,-1.53,1.24)
-            target=(-.16,.04,.095)
-            fov=51
+            eye=(1.25,-1.26,1.08)
+            target=(.25,.0,.15)
+            fov=55
         else:
-            eye=(0,-.14,2.7)
-            target=(0,0,0)
-            fov=37
+            eye=(.32,-.04,2.)
+            target=(.32,0,0)
+            fov=47
         return eye,target,fov
 
     def rgb(self, w, h, view="overview"):
@@ -348,7 +316,8 @@ class Factory:
             buf=io.BytesIO()
             Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(buf,"JPEG",quality=83)
             images[view]=base64.b64encode(buf.getvalue()).decode("ascii")
-        return {"images_jpeg_base64":images,"gantry_xyz_m":[round(v,3) for v in self.joints()[:3]],
+        return {"images_jpeg_base64":images,"panda_tcp_xyz_m":[round(v,3) for v in self.joints()[:3]],
+                "panda_joint_rad_or_m":[round(s[0],4) for s in self.robot.joints()],
                 "elapsed_s":round(self.game.t,2),"clock_limit_s":210,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
                 "quota":4, "belt_recipe_configured":self.game.belt_configured,

@@ -1,0 +1,53 @@
+"""Franka Panda: pinned PyBullet model, 7 revolute joints and native fingers."""
+import math
+import pybullet as p
+import pybullet_data
+
+FINGERS=(9,10)
+TCP=11
+HOME=(0,-.55,0,-2.25,0,1.75,.785)
+MOVABLE=tuple(range(7))+FINGERS
+ARM=tuple(range(7))
+OPEN=.039
+CLOSED=.001
+class Panda:
+    def __init__(self, call):
+        path=pybullet_data.getDataPath()+"/franka_panda/panda.urdf"
+        self.call=call
+        self.body=call("loadURDF",path,useFixedBase=True)
+        self.scratch=p.connect(p.DIRECT)
+        self.ik=p.loadURDF(path,useFixedBase=True,physicsClientId=self.scratch)
+        self.ll=[call("getJointInfo",self.body,j)[8] for j in MOVABLE]
+        self.ul=[call("getJointInfo",self.body,j)[9] for j in MOVABLE]
+        for finger in FINGERS:
+            call("changeDynamics",self.body,finger,lateralFriction=2.0,spinningFriction=.04,
+                 restitution=0.,contactStiffness=8000,contactDamping=80)
+    def close(self):
+        p.disconnect(self.scratch)
+    def solve(self, xyz, yaw=None):
+        a=math.atan2(xyz[1],xyz[0]) if yaw is None else yaw
+        q0=[a,-.4,0,-2.4,0,2.1,.785]+[OPEN,OPEN]
+        for j,v in zip(MOVABLE,q0): p.resetJointState(self.ik,j,v,physicsClientId=self.scratch)
+        orient=p.getQuaternionFromEuler((math.pi,0,a))
+        for _ in range(3):
+            q=p.calculateInverseKinematics(self.ik,TCP,xyz,orient,lowerLimits=self.ll,
+                upperLimits=self.ul,jointRanges=[u-l for u,l in zip(self.ul,self.ll)],
+                restPoses=q0,maxNumIterations=140,residualThreshold=.00001,physicsClientId=self.scratch)
+            for j,v in zip(MOVABLE,q): p.resetJointState(self.ik,j,v,physicsClientId=self.scratch)
+        pos=p.getLinkState(self.ik,TCP,physicsClientId=self.scratch)[4]
+        if math.dist(pos,xyz)>.008: raise ValueError(f"unreachable Cartesian target: {xyz}, error {math.dist(pos,xyz):.3f}")
+        return q[:7]
+    def reset(self,xyz):
+        q=self.solve(xyz)
+        for j,v in zip(MOVABLE,[*q,OPEN,OPEN]): self.call("resetJointState",self.body,j,v)
+        self.set(q); self.jaws(OPEN)
+    def set(self,q):
+        self.call("setJointMotorControlArray",self.body,ARM,p.POSITION_CONTROL,
+           targetPositions=q,forces=[87.,87.,87.,87.,12.,12.,12.],positionGains=[.25]*7,velocityGains=[1.]*7)
+    def jaws(self,q):
+        for j in FINGERS:
+            self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,targetPosition=q,
+                 force=22,maxVelocity=.25,positionGain=.4,velocityGain=1.)
+    def position(self):
+        return self.call("getLinkState",self.body,TCP,computeForwardKinematics=1)[4]
+    def joints(self): return self.call("getJointStates",self.body,MOVABLE)
