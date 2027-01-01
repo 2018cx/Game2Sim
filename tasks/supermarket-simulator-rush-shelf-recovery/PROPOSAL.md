@@ -29,3 +29,5 @@
 - Xiao Cui (@2018cx): task scope and project direction. AI-assisted simulator implementation, provenance and local verification; no personal human replay claimed.
 - First demonstration video: 1 January 2027, from the recorded seed-0 trial.
 - No special staff assistance requested besides confirming the task scope and the customer-clock adaptation.
+
+Revision note: the original proposal's ideal Cartesian mast was superseded by the manufacturer-provided Hello Robot Stretch 3 with its actual telescoping arm, lift, dexterous wrist and SG3 articulated gripper. The goal, five-stock minimum, six-carton workflow and two strategy treatments remain. The modeled deadline is now 85 seconds and global cutoff 420 seconds for the more realistic named robot.

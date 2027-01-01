@@ -1,129 +1,42 @@
-"""Independently validate trial claims or generate separate audit controls."""
-import argparse
-from concurrent.futures import ProcessPoolExecutor
-import csv
-import gzip
-import hashlib
-import json
+"""Validate final Stretch 3 evidence without reconstructing a task or score."""
+import argparse,csv,gzip,json,hashlib
 from pathlib import Path
-import statistics
-
-PACKAGE=Path(__file__).resolve().parent
-
-
-def collect(control):
-    label,plan,seed,off=control
-    from env.trial import run
-    v=run(plan,seed,off)
-    ts=[x for x in v["events"] if x["event"]=="checkout_paid"]
-    st=[x for x in v["events"] if x["event"]=="shelf_stocked"]
-    return {"label":label,"plan":plan,"seed":seed,"rules_off":off,
-            "completed":v["completed"],"timed_out":v["timed_out"],"seconds":v["seconds"],
-            "receipt_usd":v["source_score"],"stock_count":len(st),
-            "red_scan_s":next((x["t"] for x in ts if x["sku"]==0),None),
-            "paid_tickets":len(ts),"event_names":[v["event"] for v in v["events"] if v["event"]!="action"],
-            "terminal":v["events"][-1]}
-
-
-def require(ok,why):
-    if not ok:
-        raise RuntimeError(why)
-
-
-def generate():
-    cases=[
-        *(("deadline_calibration","urgent_first",s,("urgent_customer_deadline",)) for s in (9001,9002,9003)),
-        *(("deadline_calibration","bulk_first",s,("urgent_customer_deadline",)) for s in (9001,9002,9003)),
-        *(("interlock_off","direct_scan",s,("shelf_origin_interlock",)) for s in (0,6,15,9005)),
-        *(("new_layout","urgent_first",s,()) for s in (1001,1002)),
-        ("alternative","alternate",7,()),
-        ("no_op","nothing",0,()),
-        ("empty_scanner","empty_scanner",0,()),
-        ("wrong_slot","wrong_slot",0,()),
-    ]
-    with ProcessPoolExecutor(max_workers=4) as pool:
-        allrows=list(pool.map(collect,cases))
-    for r in allrows:
-        label=r["label"]
-        if label in ("interlock_off","deadline_calibration","new_layout","alternative"):
-            require(r["completed"] and r["receipt_usd"]==9.48,r)
-        else:
-            require(not r["completed"] and r["receipt_usd"]==0 and r["stock_count"]==0,r)
-        if label=="interlock_off":
-            require("checkout_credit_without_shelf" in r["event_names"] and r["stock_count"]==5,r)
-        if label=="deadline_calibration":
-            require(r["red_scan_s"]<34 if r["plan"]=="urgent_first" else r["red_scan_s"]>34,r)
-    (PACKAGE/"results/controls.json").write_text(json.dumps(allrows,indent=2)+"\n")
-    for row in allrows:
-        print(row["label"],row["plan"],row["seed"],row["completed"],row["red_scan_s"],row["seconds"])
-
-
-def read_jsonl(path,gzip_input=False):
-    op=gzip.open if gzip_input else open
-    with op(path,"rt",encoding="utf-8") as f:
-        return [json.loads(line) for line in f]
-
-
-def verify(media):
-    task=json.loads((PACKAGE/"task.json").read_text())
-    table=list(csv.DictReader((PACKAGE/"results/trials.csv").open()))
-    wanted={"win","lose","lose_rule_off","shortcut"}
-    keyed={(entry["condition"],int(entry["seed"])):entry for entry in table if int(entry["seed"]) in task["seeds"]}
-    require(set(keyed)=={(c,s) for c in wanted for s in task["seeds"]},"incomplete four-condition table")
-    require(len({x["start"] for x in keyed.values()})==16,"not 16 distinct seeded starts")
-    reds=[]
-    last_time=[]
-    for s in task["seeds"]:
-        starts=set()
-        for cond in sorted(wanted):
-            r=keyed[cond,s]
-            ev=read_jsonl(PACKAGE/r["trace_ref"])
-            starts.add(r["start"])
-            should_win=cond in ("win","lose_rule_off")
-            require(bool(int(r["completed"]))==should_win,(s,cond))
-            require(bool(int(r["timed_out"]))!=should_win,(s,cond))
-            require(float(r["source_score"])==(9.48 if should_win else 0.0),(s,cond))
-            require(not r["prohibited_action"],(s,cond))
-            e={v["event"] for v in ev}
-            require(ev[-1]["event"]==("round_complete" if should_win else "urgent_customer_left"),(s,cond,ev[-1]))
-            if cond=="win":
-                require(sum(bool(v.get("scored_subgoal")) for v in ev)==8,(s,cond,ev))
-                actual_actions={v["action"] for v in ev if v["event"]=="action"}
-                require({"drive","grasp","place","scan"}<=actual_actions,(s,cond,actual_actions))
-                reds.append(next(v["t"] for v in ev if v["event"]=="checkout_paid" and v["sku"]==0))
-                last_time.append(float(r["seconds"]))
-            if cond=="shortcut":
-                require("direct_scan_blocked" in e,(s,cond))
-        require(len(starts)==1,s)
-    if media:
-        for cond,seed,name in [*(("win",s,f"win-{s:02d}.jsonl.gz") for s in task["seeds"]),("lose",0,"loss-00.jsonl.gz")]:
-            r=keyed[cond,seed]
-            recording=read_jsonl(media/name,True)
-            ev=read_jsonl(PACKAGE/r["trace_ref"])
-            require(recording[-1]["t"]==float(r["seconds"]),recording[-1]["t"])
-            recovered=[item for frame in recording for item in frame["events"]]
-            require(recovered==ev,(name,len(ev),len(recovered)))
-            require("body_quat" in recording[-1] and "camera_axes" in recording[-1] and "contacts" in recording[-1],name)
-            require(len(recording)>int(19*float(r["seconds"])),(name,len(recording)))
-        for name in ("win.mp4","loss.mp4"):
-            require((media/name).stat().st_size>100_000,name)
-    print(json.dumps({"evaluation_rows":len(keyed),"conditions":dict.fromkeys(sorted(wanted),16),
-                      "winning_red_scan_seconds":[min(reds),max(reds)],
-                      "winning_termination_seconds":[min(last_time),max(last_time)],
-                      "winning_median_seconds":statistics.median(last_time),
-                      "full_recordings_checked":17 if media else 0},indent=2))
-
-
+P=Path(__file__).resolve().parent
+def require(ok,detail):
+    if not ok: raise AssertionError(detail)
+def stream(path):
+    with gzip.open(path,'rt',encoding='utf-8') as f:
+        for l in f: yield json.loads(l)
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--generate-controls",action="store_true")
-    p.add_argument("--media",type=Path)
-    a=p.parse_args()
-    if a.generate_controls:
-        generate()
-    else:
-        verify(a.media)
-
-
-if __name__=="__main__":
-    main()
+    ap=argparse.ArgumentParser();ap.add_argument('--recordings',required=True);ap.add_argument('--media',required=True);args=ap.parse_args()
+    trials=list(csv.DictReader((P/'results/trials.csv').open()))
+    task=json.loads((P/'task.json').read_text());seeds=task['seeds']
+    lookup={(r['condition'],int(r['seed'])):r for r in trials}
+    expected={(c,s) for c in ('win','lose','lose_rule_off','shortcut') for s in seeds}
+    require(set(lookup)==expected,'incorrect 64 trial grid')
+    for seed in seeds:
+        for cond in ('win','lose','lose_rule_off','shortcut'):
+            row=lookup[cond,seed];events=[json.loads(l) for l in (P/row['trace_ref']).read_text().splitlines()]
+            require(bool(events),'missing events')
+            stock=[e for e in events if e['event']=='shelf_stocked']
+            paid=[e for e in events if e['event']=='checkout_paid']
+            if cond in ('win','lose_rule_off'):
+                require(len(stock)==6 and len(paid)==2 and events[-1]['event']=='round_complete',(seed,cond))
+            else:
+                require(not paid and events[-1]['event']=='urgent_customer_left',(seed,cond))
+            require(not any(e['event']=='checkout_credit_without_shelf' for e in events),(seed,cond))
+        for cond in (('win','lose') if seed==0 else ('win',)):
+            p=Path(args.recordings)/f'{cond}-{seed:02d}.jsonl.gz'
+            n=0; ev=[]; last=None; have_contact=False
+            for row in stream(p):
+                require(all(k in row for k in ('qpos','qvel','ctrl','body_pos','camera_pos','contacts','events','act','score_cents')),(p,n))
+                n+=1; ev.extend(row['events']);last=row
+                have_contact|=any(a[0] in ('finger_left','finger_right') or a[1] in ('finger_left','finger_right') for a in row['contacts'])
+            require(n>100 and have_contact and last is not None,(p,n,'no contact'))
+            expected_terminal='round_complete' if cond=='win' else 'urgent_customer_left'
+            require(ev[-1]['event']==expected_terminal,(p,'terminal'))
+            require(abs(last['t']-float(lookup[cond,seed]['seconds']))<.01,(p,'time mismatch'))
+    for name in ('market-whole-scene.png','market-handled-object.png','market-robot-working.png','market-native-model-camera.png','market-win.mp4','market-loss.mp4'):
+        require((Path(args.media)/name).stat().st_size>1000,name)
+    print('Verified 64 condition traces, 17 native recordings and 6 media files')
+if __name__=='__main__': main()

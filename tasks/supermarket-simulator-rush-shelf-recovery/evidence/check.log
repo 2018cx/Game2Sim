@@ -1,0 +1,21 @@
+supermarket-simulator-rush-shelf-recovery
+
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `urgent_first` | 16/16 | 0 | 262.82 | 9.48 |  |
+| Losing plan | `bulk_first` | 0/16 | 16 | 85 | 0 |  |
+| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 275 | 9.48 |  |
+| Shortcut | `direct_scan` | 0/16 | 16 | 85 | 0 |  |
+
+PASS  The winning plan completes every trial, and the losing plan none
+PASS  With the tested rule off, the losing plan completes the trials it lost
+PASS  The shortcut scores no more than the winning plan
+
+ended    win: round_complete × 16
+ended    lose: urgent_customer_left × 16
+ended    lose_rule_off: round_complete × 16
+ended    shortcut: urgent_customer_left × 16
+tests    Ran 12 tests in 0.007s, OK (skipped=4)
+note     some tests were skipped, which is right only where the simulator is missing
+
+The folder is ready for a review.
