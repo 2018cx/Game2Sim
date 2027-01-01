@@ -17,6 +17,7 @@ def main():
         Image.frombytes("RGBA",(w,h),rgba).convert("RGB").save(a.output/name)
     try:
         custom("whole-scene.png",(1.59,-1.61,1.42),(-.06,.02,.33),47)
+        custom("scene-lighting.png",(1.62,-1.84,1.58),(-.25,.05,.68),57)
         snap("overview.png","overview")
         configure(s)
         b=find(s,"ore","ore3",False);x,y,z=s.pos(b)

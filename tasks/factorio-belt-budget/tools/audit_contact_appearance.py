@@ -84,7 +84,7 @@ def main():
     direction=np.c_[np.cos(t),np.sin(t),np.zeros(n)]
     tangent=np.c_[-np.sin(t),np.cos(t),np.zeros(n)]
     origin=tangent*rng.uniform(-.018,.018,(n,1))
-    origin[:,2]=rng.uniform(-.018,.010,n)
+    origin[:,2]=rng.uniform(-.018,.016,n)
     side=(origin+.12*direction,origin-.12*direction)
     direction=rng.normal(size=(n,3)); direction/=np.linalg.norm(direction,axis=1,keepdims=True)
     origin=rng.uniform(-.012,.012,(n,3))
