@@ -124,6 +124,7 @@ def scene_assets():
            "sign_lcd":sign("READY","SCAN ITEM",tone=(15,39,36))}
     assets={"shop_tiles.png":tile_texture()}
     mjcf=['<texture name="shop_tiles" type="2d" file="shop_tiles.png"/><material name="tiles" texture="shop_tiles" texrepeat="9 9" reflectance=".015" specular=".15" shininess=".17"/>']
+    mjcf.append('<material name="luminaire_lens" emission=".68" rgba=".86 .89 .82 1" specular=".15"/>')
     for name in ("laminate","painted_wall","powder_coat","rubber_mat"):
         assets[name+".png"]=finish(name)
         mjcf.append(f'<texture name="{name}_tex" type="2d" file="{name}.png"/>'

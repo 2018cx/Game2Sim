@@ -21,7 +21,7 @@ from env.market import Market
 NAMED_DECOR = re.compile(
     r"^(checkout_(fascia|belt|sign_frame|banner|front_gasket)$|cash_drawer$|register_lcd$|lcd_post$|"
     r"shipping_crate_|shipping_tape_|decor_sku_|side_.*_rail_|rear_(upper_wall|crown_channel|wall_baseboard)$|"
-    r"(cross_rail|wall_lamp_angle|batten_bracket|ceiling_led_shell|ceiling_led_lens)_|"
+    r"(side_upper_panel|wall_fill_shell|wall_fill_lens|cross_rail|wall_lamp_angle|batten_bracket|ceiling_led_shell|ceiling_led_lens)_|"
     r"door_(panel|window|handle)$|trim_|.*_banner$|.*_stile_|shelf_price_card_)"
 )
 

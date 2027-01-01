@@ -64,6 +64,13 @@ def world(seed):
         body.append(box(f"side_{side}",(2.15*side,.25,.80),(.04,2.75,.8),(1,1,1,1),finish("painted_wall")))
         for y in (-1.9, 0, 1.6):
             body.append(box(f"trim_{side}_{y}",(2.10*side,y,.33),(.014,.20,.33),(.22,.37,.42,1),visual))
+    for side in (-1,1):
+        # Visible isolating panel and wall strip up-light support behind the upper shelves.
+        x=side*2.15
+        body.append(box(f"side_upper_panel_{side}",(x,.25,2.14),(.04,2.75,.54),(1,1,1,1),visual+finish("painted_wall")))
+        body.append(box(f"wall_fill_shell_{side}",(x-side*.095,.92,2.28),(.057,.77,.038),(.46,.53,.49,1),visual))
+        body.append(box(f"wall_fill_lens_{side}",(x-side*.125,.92,2.24),
+                        (.039,.72,.008),(.84,.85,.81,1),visual+finish("luminaire_lens")))
     for y in (-1.74, 0.15, 2.05):
         # Suspended batten is supported by the cutaway structural cross-rail.
         body.append(box(f"cross_rail_{y}",(0,y,2.68),(2.13,.037,.034),(.58,.62,.57,1),visual))
@@ -71,7 +78,7 @@ def world(seed):
             body.append(box(f"wall_lamp_angle_{y}_{side}",(2.10*side,y,2.63),(.04,.092,.085),(.52,.55,.51,1),visual))
             body.append(box(f"batten_bracket_{y}_{side}",(.67*side,y,2.611),(.03,.043,.051),(.37,.41,.37,1),visual))
         body.append(box(f"ceiling_led_shell_{y}",(0,y,2.56),(.79,.054,.026),(.45,.51,.46,1),visual))
-        body.append(box(f"ceiling_led_lens_{y}",(0,y,2.53),(.755,.046,.008),(.91,.93,.84,1),visual))
+        body.append(box(f"ceiling_led_lens_{y}",(0,y,2.53),(.755,.046,.008),(.91,.93,.84,1),visual+finish("luminaire_lens")))
     body.append(box("north_tiles",(0,2.902,.42),(2.08,.020,.36),(.48,.54,.49,1),visual))
     body.append(box("door_panel",(-1.44,2.870,1.07),(.42,.023,1.02),(.38,.42,.39,1),visual))
     body.append(box("door_window",(-1.44,2.843,1.45),(.26,.004,.31),(.39,.52,.53,1),visual))
@@ -145,9 +152,11 @@ def world(seed):
       <asset>{scene_assets()[0]}</asset>
       <default><geom condim="4" friction=".9 .01 .001" solimp=".92 .99 .001" solref=".015 1"/></default>
       <worldbody>
-       <light name="receiving_batten" pos="0 -1.74 2.506" dir="0 .12 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".63 .61 .55" specular=".05 .05 .05" castshadow="false"/>
-       <light name="aisle_batten" pos="0 .15 2.506" dir="0 0 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".71 .70 .64" specular=".06 .06 .06" castshadow="true"/>
-       <light name="checkout_batten" pos="0 2.05 2.506" dir="0 .10 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .06 .06" diffuse=".72 .70 .64" specular=".05 .05 .05" castshadow="false"/>
+       <light name="receiving_batten" pos="0 -1.74 2.506" dir="0 .12 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .045 .035" diffuse=".88 .86 .80" specular=".05 .05 .05" castshadow="false"/>
+       <light name="aisle_batten" pos="0 .15 2.506" dir="0 0 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .045 .035" diffuse=".85 .84 .79" specular=".06 .06 .06" castshadow="true"/>
+       <light name="checkout_batten" pos="0 2.05 2.506" dir="0 .10 -1" directional="false" cutoff="76" exponent="1" attenuation="1 .045 .035" diffuse=".93 .91 .85" specular=".05 .05 .05" castshadow="false"/>
+       <light name="left_wall_strip" pos="-2.028 .92 2.229" dir=".8 .12 -.72" directional="false" cutoff="70" exponent="1" attenuation="1 .06 .04" diffuse=".46 .47 .47" specular=".025 .025 .025" castshadow="false"/>
+       <light name="right_wall_strip" pos="2.028 .92 2.229" dir="-.8 .12 -.72" directional="false" cutoff="70" exponent="1" attenuation="1 .06 .04" diffuse=".46 .47 .47" specular=".025 .025 .025" castshadow="false"/>
        <camera name="overview" pos="0 -5.5 6.0" xyaxes="1 0 0 0 .71 .704" fovy="54"/>
        {content}
       </worldbody>
