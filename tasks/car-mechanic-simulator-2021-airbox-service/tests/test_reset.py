@@ -1,0 +1,40 @@
+import importlib.util,unittest
+from env.layout import coordinates,describe,HOVER
+class Layout(unittest.TestCase):
+ def test_160_layouts(self):
+  self.assertEqual(coordinates(81),coordinates(81))
+  self.assertNotEqual(coordinates(81),coordinates(82))
+  self.assertTrue(all(not describe(s)["problems"] for s in range(160)))
+@unittest.skipUnless(importlib.util.find_spec("pybullet"),"physics dependency not installed")
+class Physics(unittest.TestCase):
+ def test_retainer_physical_guard(self):
+  from env.workshop import Workshop
+  from policies.plans import press
+  a=Workshop(81)
+  try:
+   x,y,z=a.pos(a.lid)
+   a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
+   self.assertIsNotNone(a.lid_constraint)
+   self.assertLess(a.pos(a.lid)[2],.135)
+   a.grip(False);a.move(x,y,HOVER);press(a,"left")
+   self.assertIsNotNone(a.lid_constraint)
+   press(a,"right");self.assertIsNone(a.lid_constraint)
+   a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
+   self.assertGreater(a.pos(a.lid)[2],.24)
+  finally:a.close()
+ def test_hover_not_press(self):
+  from env.workshop import Workshop
+  a=Workshop(81)
+  try:
+   x,y=a.xy["left"];a.move(x+.027,y,HOVER);a.grip(True);a.wait(.3)
+   self.assertTrue(a.game.locked["left"]);self.assertEqual(a.game.score,0)
+  finally:a.close()
+ def test_camera_contract(self):
+  from env.workshop import Workshop
+  import base64,io
+  from PIL import Image
+  a=Workshop(81)
+  try:
+   b=a.observe();self.assertNotIn("poses",b);self.assertEqual(set(b["inventory_condition_pct"].values()),{48,92})
+   for i in b["images_jpeg_base64"].values():Image.open(io.BytesIO(base64.b64decode(i))).verify()
+  finally:a.close()
