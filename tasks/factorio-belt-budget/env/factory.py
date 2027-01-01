@@ -282,7 +282,7 @@ class Factory:
         self.mask_n = len(self.game.events)
         if self.record is not None:
             self.record.write(json.dumps(block,separators=(",",":"))+"\n")
-        if self.frame_sink is not None and (final or self.steps%60==0):
+        if self.frame_sink is not None and (final or self.steps%getattr(self.frame_sink,"capture_stride",60)==0):
             self.frame_sink(self,block)
 
     def camera(self, view):

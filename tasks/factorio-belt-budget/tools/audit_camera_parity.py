@@ -156,6 +156,13 @@ def published_start(mp4):
     manifest=mp4.with_suffix(".camera.jsonl")
     lines=[json.loads(line) for line in manifest.read_text().splitlines()]
     first=lines[0]
+    marker=str(mp4.name)
+    from tools.replay_media import event_windows
+    condition="win" if "-win-" in marker else "lose"
+    windows=event_windows(condition,SEED)
+    for left,right in windows:
+        assert any(abs(k["sim_s"]-left)<1e-4 and k["time_scale"]==1 for k in lines)
+        assert all(k["time_scale"]==1 for k in lines if left<=k["sim_s"]<=right)
     assert first["seed"]==SEED and first["plan"]==PLAN and first["sim_tick_240hz"]==0
     for left,right in zip(lines,lines[1:]):
         assert left["video_start_frame"]+left["video_frames"]==right["video_start_frame"]

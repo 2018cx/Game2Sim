@@ -61,7 +61,7 @@ class Panda:
     def jaws(self,q):
         for j in FINGERS:
             self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,targetPosition=q,
-                 force=16,maxVelocity=.2,positionGain=.4,velocityGain=1.)
+                 force=FINGER_FORCE,maxVelocity=MAX_FINGER_SPEED,positionGain=.4,velocityGain=1.)
     def position(self):
         return self.call("getLinkState",self.body,TCP,computeForwardKinematics=1)[4]
     def joints(self): return self.call("getJointStates",self.body,MOVABLE)

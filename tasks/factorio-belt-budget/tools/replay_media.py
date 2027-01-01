@@ -4,6 +4,7 @@ import base64
 import io
 import hashlib
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -64,7 +65,7 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
         terminal=any(x["event"]=="trial_end" for x in state["events"])
         t=state["t"]
         near_event=any(lo<=t<=hi for lo,hi in windows)
-        cadence=.25 if mode=="full" or near_event else 4
+        cadence=(.10 if near_event else (.25 if mode=="full" else 4))
         if not terminal and last_paint[0]>=0 and t-last_paint[0]<cadence-1e-5:
             return
         if pending is not None and t>pending[0]:
@@ -76,7 +77,7 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
         dr.text((32,42),"Finite-batch belt line",font=fonts[32],fill=(243,247,250))
         dr.text((690,26),("RESERVE TWO PLATES" if plan=="reserve_plates"
                           else "SPEND ALL SIX PLATES ON GEARS"),font=fonts[20],fill=(246,196,92))
-        tempo=1 if terminal else (2 if near_event else (8 if mode=="compact" else 3))
+        tempo=1 if terminal or near_event else (8 if mode=="compact" else 3)
         time_label="finished" if terminal else f"playback ×{tempo}"
         dr.text((690,54),f"Seed {seed}   |   simulated {t:.2f} s   |   {time_label}",font=fonts[18],fill=(209,220,230))
         z=float(state["source_score"])
@@ -99,7 +100,7 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
         dr.text((32,525),"INPUTS: ore and coal in grippable carriers   |   OUTPUTS: plate, gear, and yellow-sided belt carriers",
                 font=fonts[20],fill=(209,220,230))
         if mode=="compact":
-            dr.text((32,555),"Continuous trial timeline. Model views sampled every 0.25–4 s and held between native captures.",
+            dr.text((32,555),"Continuous timeline: exact model views at 10 Hz around the key events, sparse sampling during acceleration.",
                     font=fonts[16],fill=(158,177,196))
         action=state["action"]
         a=action["tool"] if isinstance(action,dict) else action
@@ -120,6 +121,7 @@ def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
         out.stdin.close()
         if out.wait()!=0:
             raise RuntimeError("video encoder failed")
+    render.capture_stride=24  # 10 native views per simulated second near key events.
     return render,finish
 
 def event_windows(condition,seed):
@@ -127,18 +129,11 @@ def event_windows(condition,seed):
     path=Path(__file__).resolve().parents[1]/"results"/"traces"/f"{condition}-{seed}-0.jsonl"
     events=[json.loads(line) for line in path.read_text().splitlines()]
     wanted=[next(e["t"] for e in events if e["event"]=="selector_pressed")]
-    wanted += [next(e["t"] for e in events if e["event"]=="loaded" and e["material"]=="ore")]
-    for material in ("plate","gear","belt"):
-        made=[e["t"] for e in events if e["event"]=="recipe_finished" and e["material"]==material]
-        if made:
-            wanted.append(made[0])
-            if condition=="lose" and material=="gear":
-                wanted.append(made[-1])
-    shipped=[e["t"] for e in events if e["event"]=="delivered"]
-    if shipped:
-        wanted.append(shipped[0])
+    wanted.append(next(e["t"] for e in events if e["event"]=="loaded" and e["material"]=="ore"))
+    if condition=="win":
+        wanted.append(next(e["t"] for e in events if e["event"]=="recipe_finished" and e["material"]=="belt"))
     wanted.append(events[-1]["t"])
-    return [(max(0,t-.6),t+.4) for t in wanted]
+    return [(max(0,math.floor((t-2)*10)/10),t+.5) for t in wanted]
 
 
 def main():
@@ -152,7 +147,7 @@ def main():
     a=ap.parse_args()
     plan={"win":"reserve_plates","lose":"all_gears"}[a.condition]
     timing=a.video.with_suffix(".camera.jsonl") if a.video else None
-    windows=event_windows(a.condition,a.seed) if a.video and a.mode=="compact" else ()
+    windows=event_windows(a.condition,a.seed) if a.video else ()
     sink,end=(None,lambda:None) if not a.video else renderer(a.video,a.seed,plan,timing,a.mode,windows)
     try:
         result=run(plan,a.seed,recording=a.trajectory,frame_sink=sink)
