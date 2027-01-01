@@ -272,9 +272,15 @@ class Factory:
     def rgb(self, w, h, view="overview"):
         if view=="wrist":
             x,y,z=self.joints()[:3]
-            eye=(x,y-.20,z+.28)
-            target=(x,y,0)
-            fov=62
+            # Rigid mount offset from the translating bridge; the oblique
+            # axis points below the jaws, not through the carriage beam.
+            eye=(x+.17,y-.23,z+.10)
+            target=(x,y,max(.025,z-.08))
+            fov=65
+        elif view=="shop":
+            eye=(1.49,-1.53,1.24)
+            target=(-.16,.04,.095)
+            fov=51
         else:
             eye=(0,-.14,2.7)
             target=(0,0,0)
