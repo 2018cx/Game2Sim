@@ -132,41 +132,41 @@ def decorate_floor(call, xy, concrete, brushed):
                      box((x,y+.059,.038),(.060,.005,.0017),color),
                      box((x,y-.059,.038),(.060,.005,.0017),color)])
 
+def part_primitives(kind):
+    """Original material-display tops on the common smooth gripper fixture."""
+    un = [cylinder((0,0,-.005),.029,.034,SLATE),cylinder((0,0,-.019),.030,.008,STEEL)]
+    if kind=="plate":
+        for i in range(3):
+            off=(i-1)*.003
+            un += [box((off,0,.0135+.0036*i),(.022,.018,.0014),(.69+i*.062,.76+i*.052,.82+i*.048,1)),
+                   box((off,-.0178,.0135+.0036*i),(.022,.0007,.0014),(.32,.40,.46,1))]
+    elif kind=="gear":
+        un += [cylinder((0,0,.010),.018,.021,STEEL),
+               cylinder((0,0,.0207),.008,.0008,BLACK)]
+        for i in range(10):
+            theta=i*math.tau/10
+            un += [box((.020*math.cos(theta),.020*math.sin(theta),.016),
+                        (.005,.0038,.0045),(.67,.74,.76,1),theta)]
+    elif kind=="belt":
+        un += [box((0,0,.013),(.023,.017,.002),(.48,.32,.13,1)),
+               box((0,0,.016),(.020,.013,.0012),BLACK)]
+        for x in (-.022,.022):
+            un += [box((x,0,.018),(.0027,.017,.0025),(.95,.69,.19,1))]
+        for y in (-.012,-.006,0,.006,.012):
+            un += [box((0,y,.018),(.019,.00145,.0017),(.53,.60,.63,1))]
+    else:
+        raise ValueError(kind)
+    # Match the original native 46 mm carrier and do not widen the grasp bands.
+    return [(t,(c[0]*.7667,c[1]*.7778,c[2]),(h[0]*.7667,h[1]*.7778,h[2]),
+             r*.7722,l,col,ori) for t,c,h,r,l,col,ori in un]
+
+
 def part_shape(call,kind):
-    """Same grippable steel shuttle envelope; distinct top pieces and silhouettes."""
     if kind in ("ore","coal"):
         path=Path(__file__).with_name("models")/(kind+".obj")
         return call("createVisualShape",p.GEOM_MESH,fileName=str(path),meshScale=(.7667,.7778,1.))
-    tint={"coal":(.16,.19,.21,1),"ore":(.53,.32,.18,1),"plate":(.68,.75,.82,1),
-          "gear":(.41,.47,.48,1),"belt":(.79,.49,.125,1)}[kind]
-    un=[cylinder((0,0,-.005),.029,.034,SLATE),cylinder((0,0,-.019),.030,.008,STEEL)]
-    if kind in ("ore","coal"):
-        for x,y,d in ((-.010,-.008,.88),(.009,.007,1.),(-.007,.014,.59),(.010,-.013,.60)):
-            un += [box((x,y,.006*d),(.014*d,.013*d,.014*d),tint,.39+6*x)]
-        # Distinct highlight facets make the original broken mineral visible.
-        glint=tuple(c*.71+.18 for c in tint[:3])+(1,)
-        un += [box((.001,-.006,.015),(.010,.005,.006),glint,.31)]
-    elif kind=="plate":
-        for i in range(3):
-            un += [box((i*.002-.003,0,-.004+.008*i),(.023,.019,.0032),tint),
-                   box((i*.002-.003,-.0185,-.004+.008*i),(.022,.001,.0032),LIGHT)]
-    elif kind=="gear":
-        un += [cylinder((0,0,.007),.018,.020,tint),
-               cylinder((0,0,.017),.008,.003,BLACK)]
-        for i in range(10):
-            theta=i*math.tau/10
-            un += [box((.020*math.cos(theta),.020*math.sin(theta),.006),
-                        (.005,.004,.010),tint,theta)]
-    else:
-        un += [box((0,0,.001),(.023,.017,.009),BRASS),
-               box((0,0,.011),(.019,.012,.004),BLACK)]
-        for y in (-.01,-.005,0,.005,.01):
-            un += [box((0,y,.015),(.019,.0015,.0013),STEEL)]
-    # Carrier base fits the native 80 mm hand opening even if the
-    # workpiece rotates. Scale both visual and physical carrier envelope.
-    un=[(t,(c[0]*.7667,c[1]*.7778,c[2]),(h[0]*.7667,h[1]*.7778,h[2]),
-         r*.7722,l,col,ori) for t,c,h,r,l,col,ori in un]
-    return shape(call,un)
+    return shape(call,part_primitives(kind))
+
 
 def decorate_panda(call, xy, concrete, brushed):
     """Compact original processing cell; all service hatches in arm reach."""
@@ -180,6 +180,12 @@ def decorate_panda(call, xy, concrete, brushed):
         box((.17,1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
         box((.17,1.30,.36),(1.13,.02,.035),BRASS),
         box((.17,1.30,1.41),(1.13,.025,.02),STEEL)])
+    # Visible diffuse shop fixtures and cable rail: above every supported reach.
+    for x,y in ((-.22,-.69),(.42,-.69)):
+        visual(call,[box((x,y,1.48),(.31,.078,.020),SLATE),
+                     box((x,y,1.455),(.285,.058,.009),(.93,.93,.85,1)),
+                     box((x-.25,y,1.59),(.003,.003,.091),BLACK),
+                     box((x+.25,y,1.59),(.003,.003,.091),BLACK)])
     for y,label in ((-.70,"FURNACE"),(0.,"GEAR"),(.70,"BELT")):
         machine=visual(call,[box((-.57,y,.16),(.16,.25,.165),RUST if y<0 else SLATE),
            box((-.56,y,.333),(.17,.255,.012),STEEL),
@@ -189,7 +195,16 @@ def decorate_panda(call, xy, concrete, brushed):
         call("changeVisualShape",machine,-1,textureUniqueId=brushed)
         for i in range(8):
             visual(call,[box((-.386,y-.15+i*.043,.19),(.006,.008,.065),STEEL)])
-        stencil(call,label,(-.57,y,.348),.008)
+        # Dark panel seam, four screw heads, and side hood give the
+        # machine bank recognizable workshop construction without touchable props.
+        visual(call,[box((-.563,y,.347),(.142,.209,.0014),(.23,.29,.32,1)),
+                     box((-.405,y,.328),(.013,.210,.008),STEEL),
+                     box((-.411,y,.327),(.004,.203,.006),BLACK),
+                     box((-.422,y-.193,.103),(.026,.014,.006),BRASS)])
+        for xx in (-.703,-.432):
+            for yy in (y-.220,y+.220):
+                visual(call,[cylinder((xx,yy,.348),.006,.005,LIGHT)])
+        stencil(call,label,(-.57,y,.355),.008)
     # Power isolation strip and numbered work hatches, all visible.
     for x,y in xy.values():
         visual(call,[box((x,y,.029),(.058,.058,.004),BLACK),

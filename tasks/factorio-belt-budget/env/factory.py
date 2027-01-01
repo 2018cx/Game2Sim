@@ -88,6 +88,7 @@ class Factory:
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
+            self.call("changeVisualShape",self.pads[tag],-1,textureUniqueId=self.brushed)
         decorate_panda(self.call,self.xy,self.concrete,self.brushed)
         self._selector()
         self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
@@ -287,8 +288,8 @@ class Factory:
     def camera(self, view):
         if view=="wrist":
             pos,ori=self.call("getLinkState",self.tool,11,computeForwardKinematics=1)[4:6]
-            eye=p.multiplyTransforms(pos,ori,(.13,0,-.10),(0,0,0,1))[0]
-            target=p.multiplyTransforms(pos,ori,(0,0,.04),(0,0,0,1))[0]
+            eye=p.multiplyTransforms(pos,ori,(.15,.025,-.10),(0,0,0,1))[0]
+            target=p.multiplyTransforms(pos,ori,(0,0,.073),(0,0,0,1))[0]
             fov=65
         elif view=="shop":
             eye=(1.25,-1.26,1.08)
@@ -300,15 +301,18 @@ class Factory:
             fov=47
         return eye,target,fov
 
-    def rgb(self, w, h, view="overview"):
-        eye,target,fov=self.camera(view)
-        v=p.computeViewMatrix(eye,target,(0,1,0))
-        proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6.)
-        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,
+    def render_rgb(self, width, height, eye, target, fov, up=(0,1,0)):
+        """One renderer/light path for model frames and presentation closeups."""
+        view=p.computeViewMatrix(eye,target,up)
+        proj=p.computeProjectionMatrixFOV(fov,width/height,.04,6.)
+        _,_,rgba,_,_=self.call("getCameraImage",width,height,view,proj,renderer=p.ER_TINY_RENDERER,
                                 shadow=1,lightDirection=(-1,-2,4),lightColor=(1,.97,.91),
-                                lightAmbientCoeff=.62,lightDiffuseCoeff=.70,
+                                lightAmbientCoeff=.51,lightDiffuseCoeff=.76,
                                 flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
+
+    def rgb(self, w, h, view="overview"):
+        return self.render_rgb(w,h,*self.camera(view))
 
     def observe(self):
         from PIL import Image
