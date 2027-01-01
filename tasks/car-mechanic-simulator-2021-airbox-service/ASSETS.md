@@ -20,3 +20,6 @@ The new robot-revision media are available in the [fixed public archive](https:/
 V3 adds physical original retainer-mount flanges and TEST pedestal to the existing generic fixture; unmodified pinned Panda assets retained. The exact prior v1/v2 URLs are preserved only as historical media. V3 source and media are staged separately; final fixed version links added on publication.
 
 V4 changes only the articulated controller, native contact-speed governor, and per-tick evidence; original procedural fixture/visual assets and pinned Panda URDF remain identical. Earlier V1–V3 media remain historical; V4 exact source and recordings are in a separately versioned archive after publication.
+
+
+The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-car-panda-rate-v4-20270101) tagged at `bfd4236a38fa3d33b372be15c5d71c0b29eb6577`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-panda-rate-v4-20270101/game2sim-car-panda-rate-v4-20270101-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
