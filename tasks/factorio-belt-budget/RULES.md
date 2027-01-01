@@ -15,7 +15,7 @@
 ## Kept, changed, left out
 
 - **Kept:** Factorio base-game recipe stoichiometry, irreversible allocation to the wrong intermediate for this finite scenario, base crafting times and output item accounting.
-- **Changed:** Replaced inventory/UI actions with embodied gantry transfers and contact-detected sockets. Identical-sized manufactured tokens are symbolic physical surrogates, not Wube's models. Two always-ready crafting cells run at the nominal recipe times; they are not replicas of Factorio's powered assembling machines. The graph and finite resource allocation are authentic; the 3D layout, load/unload work, quota and ceiling are our experimental design.
+- **Changed:** Replaced inventory/UI actions with embodied gantry transfers and contact-detected sockets. Cast shuttles with original distinct coal, ore, plate, gear and belt visuals are standardized physical surrogates, not Wube's models. Two always-ready crafting cells run at the nominal recipe times; they are not replicas of Factorio's powered assembling machines. The graph and finite resource allocation are authentic; the 3D layout, load/unload work, quota and ceiling are our experimental design.
 - **Left out:** World traversal/mining, crafting new machines, native inserter/conveyor network, power grid, combat, recipes outside this subgraph, quality and recycling. The robot delivers transport-belt items; the benchmark is not conveyor commissioning.
 
 ## Scoring, start, and end

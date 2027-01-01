@@ -14,15 +14,12 @@ import pybullet as p
 from env.detect import SettledContacts
 from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, X_LIMIT, Y_LIMIT, Z_LIMIT
 from env.rules import Game
+from env.visuals import decorate_floor, part_shape, shape, box, SLATE, STEEL, LIGHT
 
 HZ = 240
 STEP = 1 / HZ
 OPEN = 0.066
 CLOSED = -0.017
-COLORS = {
-    "coal": (.20, .20, .22, 1), "ore": (.54, .37, .22, 1), "plate": (.73, .81, .90, 1),
-    "gear": (.39, .54, .64, 1), "belt": (.97, .66, .15, 1),
-}
 PORT_COLORS = {
     "fuel": (.69,.45,.23,1), "ore": (.76,.39,.21,1), "plate_out": (.66,.73,.83,1),
     "gear_in": (.24,.52,.72,1), "gear_out": (.25,.60,.83,1),
@@ -90,15 +87,23 @@ class Factory:
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=0.9)
+        decorate_floor(self.call,self.xy)
+        self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
+        self.part_collision = self.call("createCollisionShape",p.GEOM_BOX,halfExtents=(.030,.027,TOKEN_Z))
         c,v = self._box_shapes((.072,.049,.021),(.15,.50,.60,1),shift=(0,0,.082))
         jc,jv = self._box_shapes((.008,.024,.017),(.12,.82,.78,1))
+        bridge = shape(self.call,[box((0,0,.366),(.012,.734,.012),STEEL),
+                                  box((0,-.727,.371),(.042,.025,.014),SLATE),
+                                  box((0,.727,.371),(.042,.025,.014),SLATE),
+                                  box((0,0,.379),(.009,.731,.0015),LIGHT)])
+        carriage = shape(self.call,[box((0,0,.356),(.035,.027,.018),SLATE)])
         # Joints 0...2 are metric translation; 3 and 4 are independently
         # force-controlled claws. No weld or object pose reset in the task.
         self.tool = self.call("createMultiBody",
             baseMass=0,
             linkMasses=[2,1.7,1.2,.12,.12],
             linkCollisionShapeIndices=[-1,-1,c,jc,jc],
-            linkVisualShapeIndices=[-1,-1,v,jv,jv],
+            linkVisualShapeIndices=[bridge,carriage,v,jv,jv],
             linkPositions=[(0,0,0)]*3+[(-.044,0,0),(.044,0,0)],
             linkOrientations=[(0,0,0,1)]*5,
             linkInertialFramePositions=[(0,0,0)]*5,
@@ -120,7 +125,8 @@ class Factory:
     def _spawn(self, kind, pad):
         self.counter += 1
         x,y = self.xy[pad]
-        b = self._box((x,y,PAD_TOP+TOKEN_Z+.0008),(.030,.027,TOKEN_Z),COLORS[kind],mass=.06)
+        b = self.call("createMultiBody", .06,self.part_collision,self.part_looks[kind],
+                      (x,y,PAD_TOP+TOKEN_Z+.0008))
         self.call("changeDynamics",b,-1,lateralFriction=1.45, spinningFriction=.04,
                   rollingFriction=.02, restitution=0, contactStiffness=8000,contactDamping=80)
         self.items[b] = {"name": f"{kind}-{self.counter:02}", "kind":kind, "origin":pad}
@@ -276,6 +282,8 @@ class Factory:
         v=p.computeViewMatrix(eye,target,(0,1,0))
         proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6.)
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,
+                                shadow=1,lightDirection=(-1,-2,4),lightColor=(1,.97,.91),
+                                lightAmbientCoeff=.62,lightDiffuseCoeff=.70,
                                 flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
 
