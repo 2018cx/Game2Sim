@@ -1,0 +1,38 @@
+# House Flipper 2: clean and repaint a utility room
+
+An original utility-room work order: collect three empty discarded packages, remove three wall stains, and apply the requested paint finish (sage or ochre) to four marked wall sections. The same work performed with the other finish is rejected. This evaluates contact-based multi-step handling and task-specific finish selection, not a graphical menu imitation.
+
+- Task ID: `house-flipper-2-utility-room`.
+- Proposal: [#67](https://github.com/primorLee/Game2Sim/issues/67).
+- Contributor: Xiao Cui (@2018cx); AI-assisted implementation and testing, no unperformed human checks claimed.
+- Ability: careful handling / work order reasoning. **10 scored subgoals, five action kinds:** grasp, lift/transport, place, scrub, paint; physical submit.
+- Source and all authored values: [RULES.md](RULES.md). No claims of original-game star score, mission geometry or original gameplay replay.
+
+## Environment
+
+PyBullet 3.2.7 CPU DIRECT, Python 3.11. Fixed-base cartesian gantry replaces the game character; 3 positional axes and two friction jaws, 240 Hz dynamics/60 Hz contact detector. All units meters, seconds, newtons. A model sees a 512×320 real overview and wrist RGB JPEG plus gantry proprioception, visible work-order finish and progress/timer; no hidden labels or privileged pose list. The scripted reference uses simulator layout/poses as an oracle for repeatable controls, not a claim of pixel-only model performance.
+
+Tools: send JSON lines to `python -m env.trial --serve --seed 101` in the task folder. `{"tool":"move","x_m":0.1,"y_m":0.2,"z_m":0.3}`, `{"tool":"grasp"}`, `{"tool":"release"}`, `{"tool":"wait","seconds":0.5}`, `{"tool":"observe"}` and `{"tool":"quit"}`. Moves are bounded position commands; the simulator determines actual joints, grasp, contact, and progress. A new policy function may be added in `policies/plans.py`; `run_trials.py ... --try <function>` leaves the evidence table unchanged.
+
+Seeds 101–116 are the fixed reported set; position jitter and requested finish vary; 0–99 are separate layout/held-out controls. Original work order has 3 trash + 3 stains + 4 paint surfaces; added 100-second watchdog. Source completion binary and benchmark progress both reported separately. No game economy, paint fluid, cloth chemistry, continuous wall coverage or customer NPC simulated. All visual assets are original.
+
+## Run it
+
+From the repository root:
+```bash
+python -m pip install -r tasks/house-flipper-2-utility-room/env/requirements.txt
+python skills/game2sim/scripts/run_trials.py tasks/house-flipper-2-utility-room --try nothing --seeds 101
+python skills/game2sim/scripts/run_trials.py tasks/house-flipper-2-utility-room --replay --seeds 101
+python skills/game2sim/scripts/check_task.py tasks/house-flipper-2-utility-room
+```
+
+## Results
+
+<!-- results -->
+<!-- /results -->
+
+See [evidence](evidence/README.md) for immutable public videos, images, recordings and source bundle. Winning and losing plans share the same motor actions; only finish choice changes. Shortcut passes near wall without contact or collecting rubbish; current work-order checks reject it. Rule-off relaxes only target color, leaving full contact work.
+
+## Work record
+
+See [NOTES.md](NOTES.md) for two actual failures and remedies, visual upgrades and limitations. AI assisted code, tests, geometry, evidence; human hours not recorded; no source-game replay or trained policy claimed.
