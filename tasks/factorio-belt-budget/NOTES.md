@@ -8,6 +8,16 @@ Proposal #45 asked for an actual named robot and four native views. The Cartesia
 
 The fixed-view and wrist panes now use the same 512×320 JPEGs as the observation API, the same lighting, and undistorted aspect ratios; no labels cover the workpieces. Physical contact dimensions, masses, actuation, and scoring are unchanged. New yellow rails and transverse slats distinguish the belt; stepped layers distinguish the metal plates, and radially separated teeth distinguish the gear. Original pendants, hatch seams, fasteners, and brushed tray material contextualize the experimental factory cell. The input/output lifecycle remains a physical handling benchmark around a discrete recipe scheduler, not a model of smelting or machining internals.
 
+## Panda motor and geometry checks
+
+The fixed-base controller uses the earlier [Franka Emika Robot / Panda](https://frankarobotics.github.io/docs/robot_specifications.html#limits-for-franka-emika-robot-fer), not the newer FR3. Its 87 Nm / 12 Nm peak motor caps match the manufacturer's first-four / last-three joint groups; its 1.90 rad/s joint-command cap is below the official respective 2.175 / 2.610 rad/s limits. [The official arm datasheet](https://download.franka.de/Datasheet-EN.pdf) specifies a 3 kg payload and 855 mm maximum reach. This task moves only 60 g and bounds nominal radial pickup sites to 0.645 m plus jitter. It does not model hardware jerk or position-dependent limits.
+
+[The original Hand manual, p. 164](https://download.franka.de/Product-Manual-Franka-Emika-Robot_EN_10_2021.pdf#page=164) specifies 80 mm travel, 50 mm/s per finger and 70 N continuous grip. Our simulated 78 mm open span clears the 46 mm carrier; the prismatic finger motors are each limited to 50 mm/s and 16 N. Each command reserves 0.85 simulated seconds for the full 38 mm stroke and settling. At modeled friction coefficient 1.0 the nominal upper friction capacity is `2 × 16 N = 32 N`, compared with `2 × 0.06 kg × 9.81 m/s² ≈ 1.18 N` required for a twofold static margin. This is a design capacity, not force available on every frame; the traces measure actual contacts. No real hardware outcome is claimed.
+
+The pinned URDF's link indices 6 and 8 are tied by two fixed joints and have invariant overlapping collision shells. The sole additional pair-level filter suppresses those two fixed shells. Default direct-parent filtering remains in effect; independently changing nonadjacent links retain self-contact. A folded positive pose activates the native engine, while the same exact pose loaded without self-collision has no active self contacts.
+
+Simulation time advances only with action execution; external policy thinking time is paused. The mechanical comparison uses the same skills under all conditions and does not extrapolate to real-world completion times.
+
 ## Historical Cartesian prototype
 
 - Own choice: one static Cartesian gantry rather than a wheeled platform. The footprint fits a work-cell rather than a game map and holds the tested planning decision constant. Three Cartesian joints and two independently force-limited parallel jaws are simulated; no fixed attachment constraint or pose snapping is used.

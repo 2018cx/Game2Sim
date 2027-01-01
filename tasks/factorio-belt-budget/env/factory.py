@@ -235,7 +235,7 @@ class Factory:
         self.action = {"tool":"grasp" if closed else "release"}
         self.game.emit("command", **self.action)
         self._set_jaws(CLOSED if closed else OPEN)
-        self._step(110)
+        self._step(204)  # 0.85 s permits the full 38 mm stroke at 50 mm/s.
 
     def wait(self, seconds):
         if self.game.completed or self.game.timed_out:

@@ -2,6 +2,7 @@
 import argparse
 import base64
 import io
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -13,7 +14,7 @@ from env.trial import run
 
 W,H = 1280,720
 
-def renderer(output,seed,plan):
+def renderer(output,seed,plan,camera_manifest=None,mode="full",windows=()):
     from PIL import Image,ImageDraw,ImageFont
     fonts={}
     for size in (14,16,18,20,23,27,32):
@@ -24,7 +25,29 @@ def renderer(output,seed,plan):
                         "-crf","23","-movflags","+faststart",str(output)],stdin=subprocess.PIPE)
     last_paint=[-1.0]
     seen_products=set()
+    emitted_frames=0
+    manifest=camera_manifest.open('w') if camera_manifest else None
+    pending=None
+
+    def flush(until=None):
+        nonlocal pending,emitted_frames
+        if pending is None:
+            return
+        last,pixels,tempo,terminal,panes,tick=pending
+        repeats=36 if until is None else max(1,round(24*(until-last)/tempo))
+        if manifest:
+            print(json.dumps({"seed":seed,"plan":plan,"mode":mode,"sim_tick_240hz":tick,
+                              "sim_s":last,"sim_span_end_s":last if until is None else until,
+                              "time_scale":tempo,"terminal":terminal,"video_start_frame":emitted_frames,
+                              "video_frames":repeats,"fps":24,"panes":panes},
+                              separators=(",",":")),file=manifest)
+        for _ in range(repeats):
+            out.stdin.write(pixels)
+        emitted_frames+=repeats
+        pending=None
+
     def render(sim,state):
+        nonlocal pending
         if plan=="reserve_plates":
             for body,obj in list(sim.items.items()):
                 kind=obj["kind"]
@@ -39,33 +62,45 @@ def renderer(output,seed,plan):
                 Image.frombytes("RGBA",(ww,hh),rgb).convert("RGB").save(output.parent/f"factorio-panda-product-{kind}.png")
                 seen_products.add(kind)
         terminal=any(x["event"]=="trial_end" for x in state["events"])
-        near_event = state["t"] < 2.5 or state["t"] > (94.0 if plan=="reserve_plates" else 84.0)
-        cadence = .25
-        if not terminal and state["t"]-last_paint[0]<cadence-1e-5:
+        t=state["t"]
+        near_event=any(lo<=t<=hi for lo,hi in windows)
+        cadence=.25 if mode=="full" or near_event else 4
+        if not terminal and last_paint[0]>=0 and t-last_paint[0]<cadence-1e-5:
             return
-        elapsed = state["t"]-last_paint[0] if last_paint[0]>=0 else cadence
-        last_paint[0]=state["t"]
+        if pending is not None and t>pending[0]:
+            flush(t)
+        last_paint[0]=t
         im=Image.new("RGB",(W,H),(16,25,35))
         dr=ImageDraw.Draw(im)
         dr.text((32,18),"GAME2SIM / FACTORIO",font=fonts[16],fill=(108,229,202))
         dr.text((32,42),"Finite-batch belt line",font=fonts[32],fill=(243,247,250))
         dr.text((690,26),("RESERVE TWO PLATES" if plan=="reserve_plates"
                           else "SPEND ALL SIX PLATES ON GEARS"),font=fonts[20],fill=(246,196,92))
-        tempo=3
-        if terminal or near_event:
-            tempo=1
-        dr.text((690,54),f"Seed {seed}   |   simulated {state['t']:.1f} s   |   playback {tempo}x",font=fonts[18],fill=(209,220,230))
+        tempo=1 if terminal else (2 if near_event else (8 if mode=="compact" else 3))
+        time_label="finished" if terminal else f"playback ×{tempo}"
+        dr.text((690,54),f"Seed {seed}   |   simulated {t:.2f} s   |   {time_label}",font=fonts[18],fill=(209,220,230))
         z=float(state["source_score"])
         # Decode the exact two JPEGs the model receives, retaining native aspect.
         # No viewport-only labels or lighting can obscure or change the input.
         observations=sim.observe()["images_jpeg_base64"]
+        panes={}
         for x,view,label in ((32,"overview","FIXED OVERVIEW · MODEL INPUT"),(640,"wrist","WRIST · MODEL INPUT")):
             dr.text((x, 90),label,font=fonts[16],fill=(108,229,202))
-            jpeg=Image.open(io.BytesIO(base64.b64decode(observations[view]))).convert("RGB")
-            im.paste(jpeg.resize((608,380),Image.Resampling.LANCZOS),(x,116))
+            source=base64.b64decode(observations[view])
+            jpeg=Image.open(io.BytesIO(source)).convert("RGB")
+            inset=jpeg.resize((608,380),Image.Resampling.LANCZOS)
+            im.paste(inset,(x,116))
+            if manifest:
+                panes[view]={"rect_xywh":[x,116,608,380],"source_wh":list(jpeg.size),
+                             "api_jpeg_sha256":hashlib.sha256(source).hexdigest(),
+                             "decoded_rgb_sha256":hashlib.sha256(jpeg.tobytes()).hexdigest(),
+                             "inset_rgb_sha256":hashlib.sha256(inset.tobytes()).hexdigest()}
         dr=ImageDraw.Draw(im)
         dr.text((32,525),"INPUTS: ore and coal in grippable carriers   |   OUTPUTS: plate, gear, and yellow-sided belt carriers",
                 font=fonts[20],fill=(209,220,230))
+        if mode=="compact":
+            dr.text((32,555),"Continuous trial timeline. Model views sampled every 0.25–4 s and held between native captures.",
+                    font=fonts[16],fill=(158,177,196))
         action=state["action"]
         a=action["tool"] if isinstance(action,dict) else action
         dr.text((32,642),f"PLATES {sim.game.produced['plate']}  /  GEARS {sim.game.produced['gear']}  /  BELTS CRAFTED {int(z)}",font=fonts[20],fill=(217,227,237))
@@ -77,24 +112,48 @@ def renderer(output,seed,plan):
                     fill=(105,223,169) if sim.game.completed else (248,171,109))
         elif budget:
             dr.text((777,674),"NO DIRECT IRON PLATE LEFT",font=fonts[18],fill=(248,171,109))
-        pixels=im.tobytes()
-        for _ in range(36 if terminal else max(1,round(24*elapsed/tempo))):
-            out.stdin.write(pixels)
+        pending=(t,im.tobytes(),tempo,terminal,panes,sim.steps)
     def finish():
+        flush()
+        if manifest:
+            manifest.close()
         out.stdin.close()
         if out.wait()!=0:
             raise RuntimeError("video encoder failed")
     return render,finish
+
+def event_windows(condition,seed):
+    """Densify mechanically meaningful parts of the locked official replay."""
+    path=Path(__file__).resolve().parents[1]/"results"/"traces"/f"{condition}-{seed}-0.jsonl"
+    events=[json.loads(line) for line in path.read_text().splitlines()]
+    wanted=[next(e["t"] for e in events if e["event"]=="selector_pressed")]
+    wanted += [next(e["t"] for e in events if e["event"]=="loaded" and e["material"]=="ore")]
+    for material in ("plate","gear","belt"):
+        made=[e["t"] for e in events if e["event"]=="recipe_finished" and e["material"]==material]
+        if made:
+            wanted.append(made[0])
+            if condition=="lose" and material=="gear":
+                wanted.append(made[-1])
+    shipped=[e["t"] for e in events if e["event"]=="delivered"]
+    if shipped:
+        wanted.append(shipped[0])
+    wanted.append(events[-1]["t"])
+    return [(max(0,t-.6),t+.4) for t in wanted]
+
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--seed",type=int,required=True)
     ap.add_argument("--condition",choices=("win","lose"),required=True)
     ap.add_argument("--video",type=Path)
+    ap.add_argument("--mode",choices=("full","compact"),default="full",
+                    help="compact preserves the entire timeline with up to four seconds between native frames")
     ap.add_argument("--trajectory",type=Path,required=True)
     a=ap.parse_args()
     plan={"win":"reserve_plates","lose":"all_gears"}[a.condition]
-    sink,end=(None,lambda:None) if not a.video else renderer(a.video,a.seed,plan)
+    timing=a.video.with_suffix(".camera.jsonl") if a.video else None
+    windows=event_windows(a.condition,a.seed) if a.video and a.mode=="compact" else ()
+    sink,end=(None,lambda:None) if not a.video else renderer(a.video,a.seed,plan,timing,a.mode,windows)
     try:
         result=run(plan,a.seed,recording=a.trajectory,frame_sink=sink)
     finally:

@@ -10,11 +10,19 @@ MOVABLE=tuple(range(7))+FINGERS
 ARM=tuple(range(7))
 OPEN=.039
 CLOSED=.001
+MAX_FINGER_SPEED=.05
+FINGER_FORCE=16.
+SELF_LINKS_6_8=(6,8)  # Authored fixed wrist shells, same rigid assembly.
 class Panda:
     def __init__(self, call):
         path=pybullet_data.getDataPath()+"/franka_panda/panda.urdf"
         self.call=call
-        self.body=call("loadURDF",path,useFixedBase=True)
+        self.body=call("loadURDF",path,useFixedBase=True,
+                       flags=p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
+        # The URDF attaches link 8 rigidly through link 7 to link 6. Their
+        # native collision meshes intentionally intersect; leave every
+        # other non-parent link pair enabled.
+        call("setCollisionFilterPair",self.body,self.body,*SELF_LINKS_6_8,0)
         self.scratch=p.connect(p.DIRECT)
         self.ik=p.loadURDF(path,useFixedBase=True,
              flags=p.URDF_IGNORE_VISUAL_SHAPES|p.URDF_IGNORE_COLLISION_SHAPES,
