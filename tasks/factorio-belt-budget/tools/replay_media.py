@@ -32,7 +32,15 @@ def renderer(output,seed,plan):
                         "-crf","23","-movflags","+faststart",str(output)],stdin=subprocess.PIPE)
     camera = np.array(p.computeProjectionMatrixFOV(37,1216/532,.04,6.)).reshape(4,4,order="F")
     view = np.array(p.computeViewMatrix((0,-.14,2.7),(0,0,0),(0,1,0))).reshape(4,4,order="F")
+    last_paint=[-1.0]
     def render(sim,state):
+        terminal=any(x["event"]=="trial_end" for x in state["events"])
+        near_event = state["t"] < 2.5 or state["t"] > (75.0 if plan=="reserve_plates" else 66.0)
+        cadence = .25 if near_event else 1.0
+        if not terminal and state["t"]-last_paint[0]<cadence-1e-5:
+            return
+        elapsed = state["t"]-last_paint[0] if last_paint[0]>=0 else cadence
+        last_paint[0]=state["t"]
         im=Image.new("RGB",(W,H),(16,25,35))
         dr=ImageDraw.Draw(im)
         dr.text((32,18),"GAME2SIM / FACTORIO",font=fonts[16],fill=(108,229,202))
@@ -40,8 +48,7 @@ def renderer(output,seed,plan):
         dr.text((690,26),("RESERVE TWO PLATES" if plan=="reserve_plates"
                           else "SPEND ALL SIX PLATES ON GEARS"),font=fonts[20],fill=(246,196,92))
         tempo=3
-        terminal=any(x["event"]=="trial_end" for x in state["events"])
-        if terminal or state["t"]>52:
+        if terminal or near_event:
             tempo=1
         dr.text((690,54),f"Seed {seed}   |   simulated {state['t']:.1f} s   |   playback {tempo}x",font=fonts[18],fill=(209,220,230))
         z=float(state["source_score"])
@@ -72,7 +79,7 @@ def renderer(output,seed,plan):
         elif budget:
             dr.text((777,674),"NO DIRECT IRON PLATE LEFT",font=fonts[18],fill=(248,171,109))
         pixels=im.tobytes()
-        for _ in range(36 if terminal else 6 if tempo==1 else 2):
+        for _ in range(36 if terminal else max(1,round(24*elapsed/tempo))):
             out.stdin.write(pixels)
     def finish():
         out.stdin.close()
