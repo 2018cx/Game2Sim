@@ -20,7 +20,7 @@ A contribution is one part of a video game, rebuilt as a robot task that others 
 
 ## 1. Claim one part of a game
 
-Check the [catalog](CATALOG.md), the [open issues](https://github.com/primorLee/Game2Sim/issues), and the folders in [`tasks/`](tasks). Then fork the repository on GitHub, and create a branch and the task folder. The ID is the catalog ID and the part you build:
+Check the [catalog](CATALOG.md), the [progress board](https://game2sim.com/progress/), and the folders in [`tasks/`](tasks). Then fork the repository on GitHub, and create a branch and the task folder. The ID is the catalog ID and the part you build:
 
 ```bash
 git clone https://github.com/<your-name>/Game2Sim.git
