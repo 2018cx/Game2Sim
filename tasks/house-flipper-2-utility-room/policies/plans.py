@@ -47,7 +47,7 @@ def work(a,correct,air_stain0=False):
         b=a.tools[name];pickup(a,b)
         for tag in tags:
             i=int(tag[-1])
-            for _ in range(2):
+            for _ in range(1 if air_stain0 and tag=="stain0" else 2):
                 if not gripped(a,b) and not pickup(a,b):continue
                 sweep(a,tag,contact=not (air_stain0 and tag=="stain0"))
                 if (tag.startswith("stain") and i in a.game.stains) or (tag.startswith("paint") and a.game.paint.get(i)==name):break
