@@ -1,6 +1,8 @@
 """Entrypoint for the upstream trial runner and optional full-state capture."""
 import argparse
 import json
+import os
+from pathlib import Path
 
 from env.scene import describe
 
@@ -8,6 +10,13 @@ from env.scene import describe
 def run(plan, seed, rules_off=(), recording=None):
     from env.physics import FieldRobot, output
     from policies import plans
+    # Optional state capture inside the official runner, with no effect on policy or dynamics.
+    # Only the benchmark's winning cases plus seed-zero wrong-room are media candidates.
+    capture_directory = os.environ.get("GAME2SIM_GHOST_RECORD_DIR")
+    if recording is None and capture_directory and not rules_off and 0 <= seed < 16:
+        if plan == "colder_room" or (plan == "warmer_room" and seed == 0):
+            label = "win" if plan == "colder_room" else "loss"
+            recording = Path(capture_directory) / f"{label}-{seed:02}.jsonl.gz"
     with output(recording) as writer:
         game=FieldRobot(seed,tuple(rules_off),recording=writer)
         try:

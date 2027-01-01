@@ -1,5 +1,5 @@
 """Render actual recorded native TidyBot state for extra review screenshots."""
-import argparse
+import argparse,base64,json
 from pathlib import Path
 from env.render import load
 from env.physics import FieldRobot
@@ -11,22 +11,32 @@ def render(record,out):
     assert 0 in row['grip_skus']  # instrument 0 is the thermometer
     m=FieldRobot(0)
     try:
-        m.data.qpos[:]=row['qpos'];m.data.qvel[:]=row['qvel'];m.data.ctrl[:]=row['ctrl'];m.update_displays(row['evidence']);m.mj.mj_forward(m.model,m.data)
-        Image.fromarray(m.image('base',640,480)).save(out/'ghost-tidybot-model-base-camera.png')
-        Image.fromarray(m.image('wrist',640,480)).save(out/'ghost-tidybot-model-camera.png')
+        def pose(r):
+            m.data.qpos[:]=r['qpos'];m.data.qvel[:]=r['qvel'];m.data.ctrl[:]=r['ctrl'];m.update_displays(r['evidence']);m.mj.mj_forward(m.model,m.data)
+        captures=[]
+        def api_png(r,camera,name):
+            pose(r);response=m.observe(camera)
+            path=out/f'ghost-tidybot-{name}.png'
+            path.write_bytes(base64.b64decode(response['png_b64']))
+            captures.append({'file':path.name,'t':r['t'],'camera':camera,'motion':r['act'],'view':'raw model API PNG','record':record.name})
+        api_png(row,'base','model-base-camera')
+        api_png(row,'wrist','model-camera')
+        # Additional raw native views, not a replacement for the genuine scan occlusion.
+        approach=min((r for r in rows if r['act']=='drive'),key=lambda r:abs(r['t']-36.576))
+        api_png(approach,'base','model-approach-base')
+        api_png(approach,'wrist','model-approach-wrist')
+        (out/'ghost-tidybot-native-stills.json').write_text(json.dumps(captures,indent=2)+'\n')
+        pose(row)
         Renderer=m.mj.Renderer(m.model,height=576,width=1024)
         camera=m.mj.MjvCamera();m.mj.mjv_defaultCamera(camera)
-        camera.lookat[:]=(-1.02,.12,.69);camera.distance=2.4;camera.elevation=-42.
-        # Review cameras only, not available on the model surface.
-        for az in (-125,-75,-35,25,75,125,175):
-            camera.azimuth=az;Renderer.update_scene(m.data,camera=camera)
-            Image.fromarray(Renderer.render()).save(out/f'work-angle-{az}.png')
-        # Same rendered physical state, unobstructed external review view.
-        working=Image.open(out/'work-angle--125.png')
+        camera.lookat[:]=(-1.02,.12,.69);camera.distance=2.4;camera.elevation=-42.;camera.azimuth=-125
+        Renderer.update_scene(m.data,camera=camera)
+        working=Image.fromarray(Renderer.render())
         working.save(out/'ghost-tidybot-robot-working.png')
         working.crop((380,45,870,370)).save(out/'ghost-tidybot-handled-object.png')
-        row=rows[0];m.data.qpos[:]=row['qpos'];m.data.qvel[:]=row['qvel'];m.data.ctrl[:]=row['ctrl'];m.update_displays(row['evidence']);m.mj.mj_forward(m.model,m.data)
-        camera.lookat[:]=(0,0,.4);camera.distance=7.4;camera.elevation=-75;camera.azimuth=90;Renderer.update_scene(m.data,camera=camera);Image.fromarray(Renderer.render()).save(out/'ghost-tidybot-whole-scene.png')
+        pose(rows[0]);camera.lookat[:]=(0,0,.4);camera.distance=7.4;camera.elevation=-75;camera.azimuth=90
+        Renderer.update_scene(m.data,camera=camera)
+        Image.fromarray(Renderer.render()).save(out/'ghost-tidybot-whole-scene.png')
         Renderer.close()
     finally:m.close()
 

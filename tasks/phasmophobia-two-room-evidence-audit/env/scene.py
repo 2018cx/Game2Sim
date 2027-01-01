@@ -24,39 +24,45 @@ def world(seed):
     def decor(name,pos,size,color,mat=None):
         body.append(box(name,pos,size,color,visual+(f' material="{mat}"' if mat else "")))
     body.append('<geom name="floor" type="plane" size="4 5 .1" material="wood"/>')
-    body.append(box("north_wall",(0,2.57,1.05),(2.28,.045,1.05),(.63,.62,.53,1)))
-    body.append(box("south_wall",(0,-2.67,1.05),(2.28,.045,1.05),(.61,.58,.50,1)))
+    body.append(box("north_wall",(0,2.57,1.05),(2.28,.045,1.05),(.63,.62,.53,1),'material="plasterA"'))
+    body.append(box("south_wall",(0,-2.67,1.05),(2.28,.045,1.05),(.61,.58,.50,1),'material="plasterB"'))
     for x in (-2.30,2.30):
-        body.append(box(f"outer_{x}",(x,0,1.05),(.045,2.65,1.05),(.65,.63,.55,1)))
-        decor(f"skirting_{x}",(x*.982,0,.085),(.019,2.57,.075),(.35,.24,.16,1))
-        decor(f"window_border_{x}",(x*.974,.65,1.39),(.035,.64,.48),(.40,.28,.18,1))
+        body.append(box(f"outer_{x}",(x,0,1.05),(.045,2.65,1.05),(.65,.63,.55,1),'material="plasterA"'))
+        decor(f"skirting_{x}",(x*.982,0,.085),(.019,2.57,.075),(.35,.24,.16,1),"skirtWood")
+        decor(f"window_border_{x}",(x*.974,.65,1.39),(.035,.64,.48),(.40,.28,.18,1),"skirtWood")
         decor(f"window_pane_{x}",(x*.960,.65,1.39),(.018,.54,.38),(.16,.28,.34,1))
         decor(f"mullion_{x}",(x*.950,.65,1.39),(.019,.025,.38),(.75,.69,.58,1))
         for j,dy in enumerate((-.57,.57)):decor(f"curtain_{x}_{j}",(x*.938,.65+dy,1.39),(.055,.12,.52),(.33,.35,.29,1))
     for room,x in ROOM_X.items():
         side=1 if x>0 else -1
-        decor(f"room_wall_half_{room}",(side*1.42,1.99,1.10),(.038,.40,1.10),(.60,.58,.52,1))
-        decor(f"door_post_{room}",(side*1.42,-.22,1.01),(.04,.052,1.01),(.38,.27,.18,1))
-        decor(f"door_lintel_{room}",(side*1.42,.77,1.96),(.04,1.,.05),(.38,.27,.18,1))
+        decor(f"room_wall_half_{room}",(side*1.42,1.99,1.10),(.038,.40,1.10),(.60,.58,.52,1),"plasterB")
+        decor(f"door_post_{room}",(side*1.42,-.22,1.01),(.04,.052,1.01),(.38,.27,.18,1),"skirtWood")
+        decor(f"door_lintel_{room}",(side*1.42,.77,1.96),(.04,1.,.05),(.38,.27,.18,1),"skirtWood")
         for i,y in enumerate(ROOM_Y):
-            body.append(box(f"furniture_top_{room}_{i}",(x,y,TOP-.035),(.205,.23,.035),(.44,.30,.20,1)))
+            body.append(box(f"furniture_top_{room}_{i}",(x,y,TOP-.035),(.205,.23,.035),(.44,.30,.20,1),'material="counterWood"'))
             body.append(box(f"table_top_{room}_{i}",(x,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
-            body.append(box(f"table_leg_{room}_{i}",(x,y,.32),(.155,.18,.32),(.39,.28,.20,1)))
-            decor(f"drawer_{room}_{i}",(x-side*.160,y,.48),(.010,.15,.055),(.52,.37,.25,1));decor(f"handle_{room}_{i}",(x-side*.177,y,.48),(.015,.05,.012),(.65,.62,.49,1))
-        decor(f"rug_{room}",(side*1.23,.76,.005),(.67,1,.005),(.43,.31,.27,1) if room=="B" else (.31,.38,.34,1))
-        decor(f"sofa_base_{room}",(side*1.91,1.78,.24),(.24,.42,.24),(.45,.39,.28,1))
-        decor(f"sofa_back_{room}",(side*2.14,1.78,.58),(.07,.42,.33),(.45,.39,.28,1))
-        decor(f"sofa_pad_{room}",(side*1.86,1.78,.50),(.242,.36,.065),(.62,.56,.43,1))
+            body.append(box(f"table_leg_{room}_{i}",(x,y,.32),(.155,.18,.32),(.39,.28,.20,1),'material="cabinet"'))
+            decor(f"drawer_{room}_{i}",(x-side*.160,y,.48),(.010,.15,.055),(.52,.37,.25,1),"cabinet");decor(f"handle_{room}_{i}",(x-side*.177,y,.48),(.015,.05,.012),(.65,.62,.49,1))
+        decor(f"rug_{room}",(side*1.23,.76,.005),(.67,1,.005),(.43,.31,.27,1) if room=="B" else (.31,.38,.34,1),"carpetB" if room=="B" else "carpetA")
+        decor(f"sofa_base_{room}",(side*1.91,1.78,.24),(.24,.42,.24),(.45,.39,.28,1),"upholstery")
+        decor(f"sofa_back_{room}",(side*2.14,1.78,.58),(.07,.42,.33),(.45,.39,.28,1),"upholstery")
+        decor(f"sofa_pad_{room}",(side*1.86,1.78,.50),(.242,.36,.065),(.62,.56,.43,1),"cushion")
         decor(f"room_sign_{room}",(side*2.18,.65,1.95),(.025,.31,.16),(1,1,1,1),"room"+room)
-        decor(f"lamp_base_{room}",(side*1.88,-.22,.46),(.11,.11,.03),(.30,.23,.17,1))
-        decor(f"lamp_stem_{room}",(side*1.88,-.22,.75),(.020,.02,.30),(.39,.33,.24,1))
-        decor(f"lamp_shade_{room}",(side*1.88,-.22,1.00),(.13,.13,.14),(.82,.70,.44,1))
+        # Grounded floor lamps: physical fixtures with no decorative/solid mismatch.
+        # The base cylinder touches z=0; the stem meets the base and shade.
+        lx=side*1.88
+        body.append(f'<geom name="lamp_base_{room}" type="cylinder" pos="{lx} -.22 .024" size=".123 .024" rgba=".26 .21 .16 1"/>')
+        body.append(f'<geom name="lamp_stem_{room}" type="cylinder" pos="{lx} -.22 .454" size=".015 .423" rgba=".37 .29 .21 1"/>')
+        body.append(f'<geom name="lamp_shade_{room}" type="cylinder" pos="{lx} -.22 .988" size=".116 .112" rgba=".82 .70 .44 1" material="linen"/>')
+        body.append(f'<light name="lamp_light_{room}" pos="{lx} -.22 .865" dir="{-.16*side} 0 -1" attenuation="1 .24 .60" cutoff="70" exponent="3" diffuse=".64 .44 .27" specular=".18 .13 .10" castshadow="false"/>')
+        # Daylight originates on the room side of the actual modelled windows.
+        body.append(f'<light name="window_light_{room}" pos="{side*2.145} .65 1.62" dir="{-side} -.05 -.42" attenuation="1 .12 .10" cutoff="75" exponent="2" diffuse=".62 .65 .71" specular=".18 .19 .21" castshadow="{"true" if room=="A" else "false"}"/>')
     decor("entry_rug",(0,-2.15,.006),(.52,.35,.006),(.35,.32,.27,1))
     decor("kit_sign",(-1.89,-1.42,1.40),(.02,.48,.20),(1,1,1,1),"station")
     for i,y in enumerate(STAGING_Y):
-        body.append(box(f"kit_furniture_{i}",(-1.4,y,TOP-.035),(.2,.23,.035),(.29,.31,.30,1)))
+        body.append(box(f"kit_furniture_{i}",(-1.4,y,TOP-.035),(.2,.23,.035),(.29,.31,.30,1),'material="staging"'))
         body.append(box(f"kit_top_{i}",(-1.4,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
-        body.append(box(f"kit_legs_{i}",(-1.4,y,.32),(.16,.18,.32),(.29,.31,.30,1)))
+        body.append(box(f"kit_legs_{i}",(-1.4,y,.32),(.16,.18,.32),(.29,.31,.30,1),'material="staging"'))
         decor(f"kit_brass_{i}",(-1.2,y,.55),(.008,.11,.022),(.70,.56,.29,1))
     for i,(x,y) in layout["receiving"].items():
         mat=("thermo","emf","book")[i]
@@ -109,8 +115,8 @@ def world(seed):
     content=''.join(body)
     return f"""<mujoco model="Two-room evidence audit"><compiler angle="radian"/>
     <option timestep=".004" integrator="implicitfast" gravity="0 0 -9.81"/>
-    <visual><global offwidth="1280" offheight="720"/><quality shadowsize="1024"/><headlight ambient=".30 .30 .30" diffuse=".47 .47 .47"/></visual>
+    <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048" offsamples="4"/><headlight ambient=".19 .19 .19" diffuse=".32 .32 .32"/></visual>
     <asset>{scene_assets()[0]}</asset><default><geom condim="4" friction=".9 .01 .001" solimp=".92 .99 .001" solref=".015 1"/></default>
-    <worldbody><light pos="0 -1.7 4" dir=".12 .38 -1" directional="true" diffuse=".58 .55 .49" castshadow="true"/><light pos="-.9 2 3" dir="0 -.3 -1" directional="true" diffuse=".31 .36 .40"/>
+    <worldbody>
     <camera name="overview" pos="3.4 -4.5 5.4" xyaxes=".79 .61 0 -.41 .53 .74" fovy="52"/>{content}</worldbody>
     <actuator>{''.join(acts)}</actuator></mujoco>"""
