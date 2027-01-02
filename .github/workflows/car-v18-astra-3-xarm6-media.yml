@@ -1,0 +1,22 @@
+name: Car exact native independent astra round3 xarm6 footage (v18)
+on:
+  push:
+    branches: [validation/game2sim-car-v18-astra-3-xarm6-media-20270102]
+permissions: {contents: write}
+jobs:
+  actual-native-model-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Pinned native scene and media dependencies
+        run: |
+          python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service-xarm6/env/requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Render verified exact actual full native model raw recording privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash ci/normal-order/render-model-actual-media.sh astra 3 xarm6 4a1f6b91fc 53321599931 v18
