@@ -194,6 +194,11 @@ def press(a,tag):
     hover=.25 if tag=="submit" else HOVER
     nominal=a.orientation
     try:
+        if tag=="submit":
+            # Route above and east of the closed panel before approaching
+            # the JOB terminal. The former straight diagonal could graze
+            # a closed bonnet at its physical lower travel stop.
+            a.move(.46,-.06,.43)
         if tag=="prop_release":
             # Enter outside the swept panel and cant the actual KUKA wrist
             # away from its outboard edge before the vertical pin press.
@@ -244,7 +249,7 @@ def transfer(a,b,tag,z):
             a.grip(False);continue
         # Physical support is below the part: a small release clearance
         # allows it to settle under gravity, without pressing into soft leaves.
-        a.move(u,v,z+d+(.010 if b==a.lid else .008))
+        a.move(u,v,z+d+(.018 if b==a.lid and tag=="park" else .010 if b==a.lid else .008))
         a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
         h=a.pos(b)[2]
         if a.near(b,tag,.019) and abs(h-z)<.010:return

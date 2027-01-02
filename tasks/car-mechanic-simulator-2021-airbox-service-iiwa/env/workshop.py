@@ -104,13 +104,17 @@ class Workshop:
             # Actual native proximity of hand/arm to the front-hinged
             # panel invokes the physical contact-rate ceiling through
             # withdrawal. This uses no score/part condition/goal state.
-            if z>.18 and y<self.xy["box"][1]-.045 and abs(x-self.xy["box"][0])<.26:
+            if z>.16 and abs(y-self.xy["box"][1])<.34 and abs(x-self.xy["box"][0])<.26:
                 if self.call("getClosestPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"],distance=.025):
                     return True
         # Keep the native low-speed contact protection at control surfaces.
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed
         # and manufacturer force/velocity audit remain active at every tick.
+        if z<=.150 and math.hypot(x-self.xy["park"][0],y-self.xy["park"][1])<=.080:
+            # The rigid enclosure is parked on a real support. Cap the
+            # native rate through its final low approach and release.
+            return True
         return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
     def motion_waypoint(self,xyz,settle=30):
         near=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
@@ -126,7 +130,27 @@ class Workshop:
             # arm travels more slowly as well. Reserve physically sufficient
             # motion time rather than changing targets or snapping state.
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
-        self.step(n)
+        # Native panel hard-stop safety reflex. A measured actual angular
+        # excursion toward its upper stop with a loaded arm contact causes
+        # physical unloading along the contact normal before the limit.
+        guard=(xyz[2]>.16 and abs(xyz[0]-self.xy["box"][0])<.28 and abs(xyz[1]-self.xy["box"][1])<.34)
+        if not guard:
+            self.step(n);return True
+        prev=self.mech.q("hood")
+        for _ in range(n):
+            self.step(1);q=self.mech.q("hood")
+            if ((q>1.975 and q>prev+1e-5) or (q<.003 and q<prev-1e-5)):
+                raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"]) if c[4]==0 and c[9]>.1]
+                if raw:
+                    v=[sum(c[9]*c[7][i] for c in raw) for i in range(3)];norm=math.sqrt(sum(k*k for k in v))
+                    if norm>1e-8:
+                        origin=self.ee();target=[u+.025*w/norm for u,w in zip(origin,v)]
+                        target[2]=max(.035,min(.48,target[2]))
+                        self.game.emit("native_panel_guard",actual_angle_rad=q,retreat_target_m=target)
+                        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.arm(target);self.jaws(OPEN);self.step(72)
+                        return False
+            prev=q
+        return True
     def jaws(self,q,effort_N=FINGER_FORCE):
         for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=effort_N,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
@@ -356,7 +380,7 @@ class Workshop:
         n=max(1,math.ceil(distance/.025))
         for k in range(1,n+1):
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
-            self.motion_waypoint(v,30)
+            if self.motion_waypoint(v,30) is False:return
         self.motion_waypoint(q,60)
     def grip(self,closed,effort_N=None):
         if self.game.completed or self.game.timed_out:return
