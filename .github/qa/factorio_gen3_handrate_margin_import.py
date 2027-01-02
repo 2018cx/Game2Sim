@@ -1,0 +1,66 @@
+"""Verify exact branch artifacts prior to aggregation or separate media proof."""
+from pathlib import Path
+import csv, hashlib, io, json, re, sys, tarfile
+root=Path(__file__).resolve().parents[2]
+task=root/'tasks/factorio-belt-budget-gen3'
+sys.path.insert(0,str(root/'skills/game2sim/scripts'))
+import trials
+from factorio_audit_review_b import audit_seed
+code='b2aa9cae67'
+source='4bb0fcd26b60fad5c4c1bdd56824ea855c0610ed'
+assert trials.code_of(task,trials.load_task(task))==code
+op,incoming=sys.argv[1:];incoming=Path(incoming)
+assert op in ('all','media')
+allrows=[];wins=[];motors=[]
+sha=lambda b:hashlib.sha256(b).hexdigest()
+expected={'win':(1,4,100,''),'lose':(0,0,0,''),'lose_rule_off':(1,4,100,''),'shortcut':(0,0,0,'unprocessed_delivery')}
+spans=[f'{i}-{i+1}' for i in range(41,57,2)] if op=='all' else ['41-42']
+for span in spans:
+ pre=f'factorio-gen3-handrate-margin-{span}'
+ m=json.loads((incoming/f'{pre}.manifest.json').read_text())
+ assert m['span']==span and m['source_commit']==source and m['runtime_digest']==code and m['native_wins']==2 and m['model_id']==task.name and m['rows']==8
+ low,high=map(int,span.split('-'))
+ with tarfile.open(incoming/f'{pre}.tar.gz','r:gz') as f:
+  members={j.name:j for j in f.getmembers()}
+  assert len(members)==len(f.getmembers()) and set(members)==set(m['files'])|{'manifest.json'}
+  assert all(j.isfile() and 0<j.size<20_000_000 for j in members.values())
+  assert json.loads(f.extractfile(members['manifest.json']).read())==m
+  for name,meta in m['files'].items():
+   assert name=='results/trials.csv' or name=='downloads/recordings/oem-applied-motor.jsonl' or re.fullmatch(r'results/traces/(win|lose|lose_rule_off|shortcut)-\d+-0\.jsonl|downloads/recordings/win-\d+\.jsonl\.gz',name)
+   raw=f.extractfile(members[name]).read()
+   assert meta=={'size':len(raw),'sha256':sha(raw)}
+   if name=='results/trials.csv':
+    rows=list(csv.DictReader(io.StringIO(raw.decode())))
+   elif name.endswith('oem-applied-motor.jsonl'):
+    motor=[json.loads(l) for l in raw.splitlines()]
+   elif op=='all' or name.endswith(('win-41.jsonl.gz','win-41-0.jsonl','lose-41-0.jsonl')):
+    file=task/name;file.parent.mkdir(parents=True,exist_ok=True);file.write_bytes(raw)
+ assert m['motor_audit']==motor and len(motor)==len(rows)==8
+ assert {(r['condition'],int(r['seed'])) for r in rows}=={(c,s) for c in expected for s in (low,high)}
+ for (seed,c),mm in zip(((seed,c) for seed in (low,high) for c in expected),motor):
+  row=next(r for r in rows if r['condition']==c and int(r['seed'])==seed)
+  assert row['code']==code and row['commit']==source[:7] and row['timed_out']=='0' and row['trial']=='0'
+  assert (int(row['completed']),float(row['source_score']),float(row['benchmark_score']),row['prohibited_action'])==expected[c]
+  assert (mm['seed'],int(mm['completed']),mm['source_score'],mm['benchmark_score'])==(seed,*expected[c][:3])
+  assert mm['force_overruns']==mm['speed_overruns']==[0]*7 and mm['finger_speed_overruns']==[0]*2 and mm['solver_ticks']==mm['arm_motion_ticks']+36 and mm['active_command_caps_Nm']==[39]*4+[9]*3
+  assert abs(mm['ended_sim_s']-float(row['seconds']))<=.001 and len({r['start'] for r in rows if int(r['seed'])==seed})==1
+  motors.append({**mm,'condition':c})
+  if c=='win' and (op=='all' or seed==41):
+   proof=audit_seed(task,'third',seed,task/row['trace_ref'],task/'downloads/recordings'/f'win-{seed}.jsonl.gz')
+   assert proof==next(entry['evidence'] for entry in m['wins'] if entry['seed']==seed)
+   wins.append(next(entry for entry in m['wins'] if entry['seed']==seed))
+ allrows.extend(rows)
+if op=='media':
+ rec=task/'downloads/recordings/win-41.jsonl.gz'; trace=task/'results/traces/win-41-0.jsonl'
+ print(sha(rec.read_bytes()),sha(trace.read_bytes()));sys.exit()
+trials.write_rows(task/'results/trials.csv',allrows)
+audit={'runtime_digest':code,'source_commit':source,'rows':len(allrows),'wins':len(wins),
+       'solver_ticks':sum(m['solver_ticks'] for m in motors),
+       'max_actual_motor_Nm':[max(m['max_motor_Nm'][i] for m in motors) for i in range(7)],
+       'max_actual_rad_s':[max(m['max_abs_rad_s'][i] for m in motors) for i in range(7)],
+       'max_actual_finger_m_s':[max(m['finger_max_abs_m_s'][i] for m in motors) for i in range(2)],
+       'trace_rows':motors,'review_b_wins':wins}
+assert len(allrows)==64 and len(wins)==16
+out=root/'gen3-handrate-margin-aggregate';out.mkdir(exist_ok=True)
+(out/'gen3-handrate-margin-motor-review-b.json').write_text(json.dumps(audit,indent=2)+'\n')
+print({k:v for k,v in audit.items() if k not in ('trace_rows','review_b_wins')})

@@ -1,0 +1,81 @@
+name: Factorio Gen3 OEM arm and 44mm/s hand margin exact aggregate and native win/loss media
+on:
+  push:
+    branches: [validation/game2sim-factorio-gen3-handrate-margin-evidence-20270102]
+permissions:
+  contents: write
+jobs:
+  evidence:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [all, win, lose]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact native dependencies
+        run: |
+          python -m pip install -r tasks/factorio-belt-budget-gen3/env/requirements.txt
+          if test "${{ matrix.mode }}" != all; then ffmpeg -version || (sudo apt-get update && sudo apt-get install -y ffmpeg); fi
+      - name: Stream remote exact physical shard evidence to this runner
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          dir=/tmp/gen3-handrate-margin-incoming; mkdir -p "$dir"
+          spans=41-42
+          if test "${{ matrix.mode }}" = all; then spans="41-42 43-44 45-46 47-48 49-50 51-52 53-54 55-56"; fi
+          for span in $spans; do
+            for ext in tar.gz manifest.json; do
+              name=factorio-gen3-handrate-margin-$span.$ext
+              id=
+              for i in {1..120}; do
+                id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -r --arg name "$name" '.assets[]|select(.name==$name)|.id')
+                if test -n "$id"; then break; fi
+                sleep 5
+              done
+              test -n "$id"
+              gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$dir/$name"
+            done
+          done
+      - name: Exact fresh 64/16 aggregate and strict check
+        if: matrix.mode == 'all'
+        run: |
+          set -euo pipefail
+          python .github/qa/factorio_gen3_handrate_margin_import.py all /tmp/gen3-handrate-margin-incoming
+          task=tasks/factorio-belt-budget-gen3
+          python skills/game2sim/scripts/check_task.py "$task" --strict --write | tee gen3-handrate-margin-aggregate/gen3-handrate-margin-strict.txt
+          tar -C "$task" -czf gen3-handrate-margin-aggregate/gen3-handrate-margin-recordings.tar.gz downloads/recordings
+          tar -C "$task" -czf gen3-handrate-margin-aggregate/gen3-handrate-margin-official-results.tar.gz results/trials.csv results/traces
+          sha256sum gen3-handrate-margin-aggregate/* > /tmp/gen3-handrate-margin-SHA256SUMS
+          cp /tmp/gen3-handrate-margin-SHA256SUMS gen3-handrate-margin-aggregate/
+      - name: Verify the authentic native trace and render complete recorded win or loss
+        if: matrix.mode != 'all'
+        run: |
+          set -euo pipefail
+          task=tasks/factorio-belt-budget-gen3; mode="${{ matrix.mode }}"
+          read raw_sha trace_sha < <(python .github/qa/factorio_gen3_handrate_margin_import.py media /tmp/gen3-handrate-margin-incoming)
+          if test "$mode" = lose; then
+            cp "$task/results/traces/lose-41-0.jsonl" /tmp/oem-official-lose-replay.jsonl
+            export GAME2SIM_OEM_LOSS_RAW="/tmp/lose-41.jsonl.gz" GAME2SIM_OEM_RECEIPT="/tmp/lose-41-native-motor.jsonl"
+            python .github/qa/factorio_gen3_handrate_margin_runner.py "$task" --again --only lose --seeds 41 --repeats 1
+            cmp /tmp/oem-official-lose-replay.jsonl "$task/results/traces/lose-41-0.jsonl"
+            raw=/tmp/lose-41.jsonl.gz; raw_sha=$(sha256sum "$raw" | cut -d' ' -f1)
+            trace_sha=$(sha256sum /tmp/oem-official-lose-replay.jsonl | cut -d' ' -f1)
+          else
+            raw="$task/downloads/recordings/win-41.jsonl.gz"
+          fi
+          python .github/qa/factorio_gen3_handrate_margin_media.py --condition "$mode" --task "$task" --raw "$raw" --trace "$task/results/traces/$mode-41-0.jsonl" --raw-sha "$raw_sha" --trace-sha "$trace_sha" --out "gen3-handrate-margin-$mode"
+          if test "$mode" = lose; then cp "$raw" /tmp/lose-41-native-motor.jsonl "gen3-handrate-margin-$mode/"; fi
+      - name: Stage immutable, uniquely named current proof
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          mode="${{ matrix.mode }}"
+          if test "$mode" = all; then src=gen3-handrate-margin-aggregate; else src="gen3-handrate-margin-$mode"; fi
+          mkdir -p /tmp/oem-out
+          for f in "$src"/*; do cp "$f" "/tmp/oem-out/factorio-gen3-handrate-margin-$mode-$(basename "$f")"; done
+          gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/oem-out/*
