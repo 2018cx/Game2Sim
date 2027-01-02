@@ -30,13 +30,13 @@ for c in args.trial or CONDS:
    if args.robot=='tidybot':
     peak_q=np.abs(game.data.qvel[game.native_v]).copy()
     peak_force=np.abs(game.data.actuator_force).copy()
-    vmax_target=np.zeros(10);current_target=np.r_[game.target_base,game.target_arm]
+    vmax_target=np.zeros(10);current_target=game.data.ctrl[game.native_a].copy()
     previous_audit=game.audit_arm_force
     def native_sample():
      previous_audit()
      np.maximum(peak_q,np.abs(game.data.qvel[game.native_v]),out=peak_q)
      np.maximum(peak_force,np.abs(game.data.actuator_force),out=peak_force)
-     target=np.r_[game.target_base,game.target_arm]
+     target=game.data.ctrl[game.native_a].copy()
      np.maximum(vmax_target,np.abs(target-current_target)/physics.DT,out=vmax_target)
      current_target[:]=target
     game.audit_arm_force=native_sample
