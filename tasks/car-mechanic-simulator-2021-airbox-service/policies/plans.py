@@ -1,30 +1,85 @@
 from env.layout import HOVER,PAD_TOP
 from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL
 
+def real_grip(a,tag):
+    # Genuine current native contact, not a synthetic attachment.
+    from env.workshop import FINGERS
+    raw=a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag])
+    normals={}
+    for c in raw:
+        if c[3] in FINGERS and c[4]==0 and c[9]>.05:
+            normals.setdefault(c[3],[]).append(c[7])
+    return a.opposed(normals) if hasattr(a,"opposed") else set(normals)==set(FINGERS)
+
+def engage(a,tag,position):
+    a.grip(False)
+    x,y,z=position
+    a.move(x,y,min(.475,max(.32,z+.048)))
+    a.move(x,y,z)
+    a.grip(True)
+    a.wait(.12)
+    return real_grip(a,tag)
+
 def bonnet(a,opening):
-    # Follow the actual known revolute arc using ordinary Cartesian move
-    # and the native jaw. There is no command that writes the hood angle.
-    q0=a.mech.q("hood");goal=HOOD_MAX-.045 if opening else .037
-    x,y,z=hood_handle_xyz(a.xy,q0)
-    a.move(x,y,min(.475,z+.065));a.move(x,y,z);a.grip(True)
-    n=max(1,int(abs(goal-q0)/.10)+1)
-    for j in range(1,n+1):
-        q=q0+(goal-q0)*j/n
-        a.move(*hood_handle_xyz(a.xy,q))
-    a.wait(.25);a.grip(False)
-    x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood"));a.move(x,y,min(.475,z+.065))
+    # Move from live hinge measurements, not an open-loop assumed angle.
+    # Stop at a safe interior goal as soon as actual event conditions hold.
+    reached=lambda q:q>=1.89 if opening else q<=.068
+    goal=1.92 if opening else .060
+    for attempt in range(3):
+        q=a.mech.q("hood")
+        engage(a,"hood",hood_handle_xyz(a.xy,q))
+        stall=0
+        for _ in range(42):
+            q=a.mech.q("hood")
+            if reached(q):
+                a.wait(.12)
+                if reached(a.mech.q("hood")) and real_grip(a,"hood"):break
+            if not real_grip(a,"hood"):
+                stall+=1
+                if stall>=2:break
+                engage(a,"hood",hood_handle_xyz(a.xy,q))
+            else:stall=0
+            new=q+max(-.075,min(.075,goal-q))
+            a.move(*hood_handle_xyz(a.xy,new))
+        if reached(a.mech.q("hood")):
+            # Contact event uses native actual state and consecutive samples.
+            a.wait(.16)
+            a.grip(False)
+            x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood"));a.move(x,y,min(.475,z+.055))
+            if reached(a.mech.q("hood")) and (a.hood_opened if opening else a.hood_closed_after_service):return
+        else:
+            a.grip(False)
+    raise RuntimeError("native bonnet grip/angle not achieved")
 
 def retainer(a,tag,pull):
-    # Native prismatic travel orthogonal to the opposing fingers' closing
-    # axis. Pull against the passive detent, not against a free carried item.
-    q0=a.mech.q(tag);q1=SLIDE_TRAVEL-.005 if pull else .004
-    x,y,z=retainer_handle_xyz(a.xy,tag,q0)
-    a.move(x,y,HOVER);a.move(x,y,z);a.grip(True)
-    n=max(1,int(abs(q1-q0)/.007)+1)
-    for i in range(1,n+1):
-        a.move(*retainer_handle_xyz(a.xy,tag,q0+(q1-q0)*i/n))
-    a.wait(.22);a.grip(False)
-    x,y,z=retainer_handle_xyz(a.xy,tag,a.mech.q(tag));a.move(x,y,HOVER)
+    # Read true guided travel, stop early within hard travel limits, and
+    # confirm actual state after release/retraction. Detent equilibrium
+    # remains physical, not a task command setting q.
+    reached=lambda q:q>=.0305 if pull else q<=.0065
+    goal=.0315 if pull else .0055
+    for attempt in range(3):
+        q=a.mech.q(tag)
+        engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+        stall=0
+        for _ in range(24):
+            q=a.mech.q(tag)
+            if reached(q):
+                a.wait(.12)
+                if reached(a.mech.q(tag)) and real_grip(a,tag):break
+            if not real_grip(a,tag):
+                stall+=1
+                if stall>=2:break
+                engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+            else:stall=0
+            new=q+max(-.003,min(.003,goal-q))
+            a.move(*retainer_handle_xyz(a.xy,tag,new))
+        if reached(a.mech.q(tag)):
+            a.wait(.16);a.grip(False)
+            x,y,z=retainer_handle_xyz(a.xy,tag,a.mech.q(tag));a.move(x,y,HOVER)
+            if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
+        else:
+            a.grip(False)
+    raise RuntimeError("native clip grip/travel not achieved: "+tag)
 
 def press(a,tag):
     if tag!="submit":raise ValueError("side retainers now require a native pull/reseat")

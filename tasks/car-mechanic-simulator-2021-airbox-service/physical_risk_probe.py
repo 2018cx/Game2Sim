@@ -41,5 +41,8 @@ try:
         assert not any(audit['beyond_manufacturer_limits_counts'])
         assert not any(audit['motor_effort_beyond_counts'])
         assert not any(audit['mechanisms']['mechanism_limit_violation_ticks'].values())
+except Exception:
+    report("failure-terminal")
+    raise
 finally:
     a.close()
