@@ -1,0 +1,79 @@
+name: Ghost v5b Tanglewood staged native validation
+on:
+  push:
+    branches: [validation/ghost-v5b-tanglewood-20270102-1514]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      matrix:
+        robot: [tidybot, stretch3, tiago]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install and verify exact candidate
+        run: |
+          R='${{ matrix.robot }}'
+          python -m pip install -r "$R/env/requirements.txt"
+          python ci/verify.py "$R"
+          case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
+          python "$R/env/$asset.py"
+      - name: Native seed zero winning smoke and hardware envelope
+        run: timeout 1950 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed 0 --trial win --out evidence
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5b-smoke-${{ matrix.robot }}
+          path: evidence/
+          if-no-files-found: ignore
+          retention-days: 5
+  matrix:
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        robot: [tidybot, stretch3, tiago]
+        seed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install and verify exact candidate
+        run: |
+          R='${{ matrix.robot }}'
+          python -m pip install -r "$R/env/requirements.txt"
+          python ci/verify.py "$R"
+          case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
+          python "$R/env/$asset.py"
+      - name: Exact four native controls and hardware envelope
+        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out evidence
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5b-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.json
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5b-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.jsonl.gz
+          if-no-files-found: ignore
+          retention-days: 5
