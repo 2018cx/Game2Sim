@@ -104,6 +104,14 @@ class Workshop:
             if z>.16 and abs(x-self.xy["box"][0])<.26 and abs(y-self.xy["box"][1])<.34:
                 if self.call("getClosestPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"],distance=.028):
                     return True
+        # The cylindrical JOB/prop switches can remain in contact with a
+        # closed articulated hand well above the old 125mm nominal plane.
+        # Keep the native low-speed envelope through actual proximity and
+        # spring-contact clearance, including withdrawal after a rejected
+        # request (same rule and physical switch for every order outcome).
+        if hasattr(self,"buttons") and z<.23 and any(math.hypot(x-a,y-b)<=.075 for a,b in (self.xy[k] for k in ("submit","prop_release"))):
+            if any(self.call("getClosestPoints",bodyA=self.tool,bodyB=b,distance=.035) for b in self.buttons.values()):
+                return True
         # Keep the native low-speed contact protection at control surfaces.
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed
