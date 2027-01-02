@@ -1,0 +1,47 @@
+name: Ghost PAL continuous safe aggregate exact native evidence audit
+on:
+  push:
+    branches: [validation/game2sim-pal-continuous-safe-aggregate-20270102]
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Download eight immutable full native raw shards and exact audit input
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-sync-aggregate && cd /tmp/pal-sync-aggregate
+          names=(tiago-continuous-safe-source.tar.gz tiago-native-model.zip tiago-continuous-safe-aggregate-runner.tar.gz)
+          for start in 0 2 4 6 8 10 12 14; do names+=("tiago-continuous-safe-native-seeds-$start-$((start+1)).tar"); done
+          for name in "${names[@]}"; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '17f8139955c6ef2065faef28b727463941a5aa23b158ec701e629de466368b17  tiago-continuous-safe-aggregate-runner.tar.gz' | sha256sum -c -
+      - name: Merge actual native evidence and independently verify all raw traces
+        working-directory: /tmp/pal-sync-aggregate
+        run: |
+          mkdir runner && tar -xzf tiago-continuous-safe-aggregate-runner.tar.gz -C runner
+          bash runner/tiago-continuous-safe-aggregate.sh
+      - name: Stage compact exact64 native evidence audit privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/pal-sync-aggregate/out/tiago-continuous-safe-aggregate-evidence.tar.gz
+      - name: Upload exact verified recordings to dedicated final draft, retain all staging backups
+        working-directory: /tmp/pal-sync-aggregate
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir publish
+          for start in 0 2 4 6 8 10 12 14; do
+            last=$((start+1))
+            destination=$(printf 'publish/tiago-continuous-safe-recordings-seeds-%02d-%02d.tar' "$start" "$last")
+            ln "tiago-continuous-safe-native-seeds-$start-$last.tar" "$destination"
+            cmp "tiago-continuous-safe-native-seeds-$start-$last.tar" "$destination"
+          done
+          ln out/tiago-continuous-safe-aggregate-evidence.tar.gz publish/tiago-continuous-safe-aggregate-evidence.tar.gz
+          gh release upload game2sim-ghost-three-robot-20270102 -R 2018cx/Game2Sim publish/*
