@@ -236,8 +236,15 @@ class Factory:
                 if self.call("getClosestPoints",self.tool,body,.007,linkIndexA=j,linkIndexB=0):
                     approach=True
                     break
+        # The wrist must clear the actual fixture and both coupled fingers must
+        # settle before restoring normal arm speed. A contact-free opening/lift
+        # transient can outlast the immediate collision by multiple native ticks.
+        current_speed=max(abs(s[1]) for s in self.robot.joints()[-2:])
+        near_low=any(z<=top+.025 and math.hypot(x-self.mechanism_handle(kind)[0],y-self.mechanism_handle(kind)[1])<=.105 for kind,top in (("hatch",.145),("drawer",.115)))
         if approach:
-            self.finger_slow_hold=8
+            self.finger_slow_hold=60
+        elif self.finger_slow_hold and (near_low or current_speed>.040):
+            self.finger_slow_hold=max(self.finger_slow_hold,20)
         elif self.finger_slow_hold:
             self.finger_slow_hold-=1
         self.robot.native_ceiling(CONTACT_NATIVE if self.finger_slow_hold else MAX_NATIVE)
@@ -255,7 +262,7 @@ class Factory:
             if self.game.completed or self.game.timed_out:
                 break
             self._supported_finger_control()
-            rate=.045 if self.finger_slow_hold else .66
+            rate=.043 if self.finger_slow_hold else .66
             u=min(1.,u+stride/HZ*rate/span)
             self.robot.set([a+u*(b-a) for a,b in zip(actual,q)])
             self._step(stride)
@@ -317,7 +324,7 @@ class Factory:
             point=(r*math.cos(a),r*math.sin(a),(1-t)*current[2]+t*z)
             q=self.robot.solve(point)
             actual=[s[0] for s in self.robot.joints()[:len(ARM)]]
-            if self._close_to_mechanism(self.robot.position()) or self._close_to_mechanism(point):
+            if self.finger_slow_hold or self._close_to_mechanism(self.robot.position()) or self._close_to_mechanism(point):
                 self._arm_contact_waypoint(actual,q)
             else:
                 self.robot.set(q)
@@ -332,7 +339,7 @@ class Factory:
         self.action = {"tool":"grasp" if closed else "release"}
         self.game.emit("command", **self.action)
         self._set_jaws(CLOSED if closed else OPEN)
-        self._step(216)  # 0.90 s allows full stroke at 47 mm/s plus settling.
+        self._step(234)  # 0.975s for the 44mm/s real jaw command plus settling.
 
     def wait(self, seconds):
         if self.game.completed or self.game.timed_out:

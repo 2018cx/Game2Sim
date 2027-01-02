@@ -1,7 +1,7 @@
-name: Factorio Panda and xArm6 exact native hand-rate matrix
+name: Factorio xArm6 exact contact-safe native hand-rate matrix c6602d
 on:
   push:
-    branches: [validation/game2sim-factorio-other-handrate-20270102]
+    branches: [validation/game2sim-factorio-xarm-settle-c6602d-20270102]
 permissions:
   contents: write
 jobs:
@@ -10,9 +10,9 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 8
       matrix:
-        model: [factorio-belt-budget, factorio-belt-budget-xarm6]
+        model: [factorio-belt-budget-xarm6]
         span: ['41-42','43-44','45-46','47-48','49-50','51-52','53-54','55-56']
     steps:
       - uses: actions/checkout@v7
@@ -24,7 +24,7 @@ jobs:
       - name: Fresh official actual native matrix with every-step arm and finger measurements
         env:
           GAME2SIM_MODEL: '${{ matrix.model }}'
-          GAME2SIM_OEM_CODE: "${{ matrix.model == 'factorio-belt-budget' && '7a58f43c13' || '4d1f5ad296' }}"
+          GAME2SIM_OEM_CODE: "c6602d7598"
         run: |
           T=tasks/${{ matrix.model }}
           if [ -d "$T/results" ]; then mv "$T/results" /tmp/old-factorio-results; fi
@@ -37,7 +37,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: diagnostic-${{ matrix.model }}-${{ matrix.span }}
+          name: diagnostic-c6602d-${{ matrix.model }}-${{ matrix.span }}
           path: |
             tasks/${{ matrix.model }}/results/
             tasks/${{ matrix.model }}/downloads/recordings/
@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [factorio-belt-budget, factorio-belt-budget-xarm6]
+        model: [factorio-belt-budget-xarm6]
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}

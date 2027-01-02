@@ -4,7 +4,7 @@ import csv,gzip,hashlib,json,os,subprocess,sys,tarfile
 root=Path(__file__).resolve().parents[2]
 model=os.environ['GAME2SIM_MODEL'];code=os.environ['GAME2SIM_OEM_CODE']
 role='first' if model=='factorio-belt-budget' else 'second'
-prefix='factorio-panda-handrate' if role=='first' else 'factorio-xarm6-handrate'
+prefix='factorio-panda-handrate' if role=='first' else 'factorio-xarm6-handrate-c6602d'
 narm=7 if role=='first' else 6
 folder=root/'tasks'/model
 sys.path.insert(0,str(root/'skills/game2sim/scripts'))
