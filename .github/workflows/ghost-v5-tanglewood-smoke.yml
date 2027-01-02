@@ -1,0 +1,50 @@
+name: Ghost v5 Tanglewood named-layout native pilot
+on:
+  push:
+    branches: [validation/ghost-v5-tanglewood-smoke-20270102-1510]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 73
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        robot: [tidybot, stretch3, tiago]
+        seed: [0]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install exact locked environment
+        run: python -m pip install -r "${{ matrix.robot }}/env/requirements.txt"
+      - name: Verify frozen source and manufacturer assets
+        run: |
+          R='${{ matrix.robot }}'
+          python ci/verify.py "$R"
+          case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
+          python "$R/env/$asset.py"
+      - name: Record one exact native winning reference
+        run: timeout 4050 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --trial win --out evidence
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5-tanglewood-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.json
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5-tanglewood-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.jsonl.gz
+          if-no-files-found: ignore
+          retention-days: 5
