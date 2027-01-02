@@ -1,0 +1,36 @@
+name: House native non-winning validation shards
+on:
+  push:
+    branches: [validation/game2sim-house-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {model: house-flipper-2-utility-room, span: '105-107', code: eac54acba4}
+          - {model: house-flipper-2-utility-room, span: '108-110', code: eac54acba4}
+          - {model: house-flipper-2-utility-room, span: '111-113', code: eac54acba4}
+          - {model: house-flipper-2-utility-room, span: '114-116', code: eac54acba4}
+          - {model: house-flipper-2-utility-room-iiwa, span: '109-111', code: 35e77b32d0}
+          - {model: house-flipper-2-utility-room-iiwa, span: '112-114', code: 35e77b32d0}
+          - {model: house-flipper-2-utility-room-iiwa, span: '115-116', code: 35e77b32d0}
+          - {model: house-flipper-2-utility-room-xarm6, span: '109-111', code: f040ee5615}
+          - {model: house-flipper-2-utility-room-xarm6, span: '112-114', code: f040ee5615}
+          - {model: house-flipper-2-utility-room-xarm6, span: '115-116', code: f040ee5615}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator and numerical dependencies
+        run: python -m pip install -r "tasks/${{ matrix.model }}/env/requirements.txt"
+      - name: Run official exact-source native trials
+        run: python .github/qa/house_native_shard.py '${{ matrix.model }}' '${{ matrix.span }}' '${{ matrix.code }}'
