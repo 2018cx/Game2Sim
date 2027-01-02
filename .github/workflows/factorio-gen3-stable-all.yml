@@ -1,0 +1,39 @@
+name: Factorio Kinova Gen3 stable drawer fresh exact native matrix
+on:
+  push:
+    branches: [validation/game2sim-factorio-gen3-stable-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        span: ['41-42','43-44','45-46','47-48','49-50','51-52','53-54','55-56']
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact native dependencies
+        run: python -m pip install -r tasks/factorio-belt-budget-gen3/env/requirements.txt
+      - name: Run actual fresh native matrix shard and independent Review B
+        run: python .github/qa/factorio_gen3_stable_all.py '${{ matrix.span }}' 'win,lose,lose_rule_off,shortcut'
+      - name: Stage verified actual raw outputs in draft release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim gen3-stable-ci-out/factorio-gen3-stable-${{ matrix.span }}.tar.gz gen3-stable-ci-out/factorio-gen3-stable-${{ matrix.span }}.manifest.json
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/factorio-belt-budget-gen3/env/requirements.txt
+      - name: Independent native unit tests
+        working-directory: tasks/factorio-belt-budget-gen3
+        run: python -m unittest discover -s tests -v

@@ -135,6 +135,8 @@ def configure(sim):
     sim.grip(False)
     if not sim.game.belt_configured:
         raise RuntimeError("physical recipe selector did not engage")
+    if sim.tray_pulled and sim.call("getJointState",sim.drawer,0)[0]<.109:
+        pull_output_drawer(sim)
 
 MECHANISM_HOVER=.16
 
@@ -150,19 +152,21 @@ def open_furnace(sim):
     if not sim.hatch_open:raise RuntimeError("fuel hatch did not physically open")
 
 def pull_output_drawer(sim):
-    import math
     px,py=sim.xy["plate_out"];n=math.hypot(px,py);ux,uy=px/n,py/n
-    for attempt in range(3):
-        if sim.tray_pulled:return
-        x,y,z=sim.mechanism_handle("drawer")
+    # Stable measured physical travel after release; a latched historical
+    # event is insufficient for actual product release.
+    for attempt in range(4):
         q=sim.call("getJointState",sim.drawer,0)[0]
-        distance=max(.02,.123-q)
+        if sim.tray_pulled and q>=.109:return
+        x,y,z=sim.mechanism_handle("drawer")
+        distance=max(.026,.148-q)
         sim.move(x,y,MECHANISM_HOVER);sim.move(x,y,z);sim.grip(True)
-        for j in range(1,5):
-            sim.move(x-distance*j/4*ux,y-distance*j/4*uy,z)
-        sim.grip(False)
-        sim.move(x-distance*ux,y-distance*uy,MECHANISM_HOVER)
-    if not sim.tray_pulled:raise RuntimeError("output drawer did not physically pull")
+        for j in range(1,6):
+            sim.move(x-distance*j/5*ux,y-distance*j/5*uy,z)
+        sim.wait(.20);sim.grip(False)
+        sim.move(x-distance*ux,y-distance*uy,MECHANISM_HOVER);sim.wait(.15)
+    if not sim.tray_pulled or sim.call("getJointState",sim.drawer,0)[0]<.109:
+        raise RuntimeError("output drawer did not remain physically open after release")
 
 def factory(sim, budget):
     open_furnace(sim)
@@ -170,6 +174,7 @@ def factory(sim, budget):
     configure(sim)
     transfer(sim,find(sim,"coal","coal",False),"fuel")
     for i in range(6):
+        pull_output_drawer(sim)
         transfer(sim,find(sim,"ore",f"ore{i}",False),"ore")
         dst="gear_in" if i<budget else "belt_plate"
         transfer(sim,find(sim,"plate","plate_out"),dst)
