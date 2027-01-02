@@ -1,7 +1,7 @@
 name: House fullmission native validation only
 on:
   push:
-    branches: [validation/game2sim-house-fullmission-20270102]
+    branches: [validation/game2sim-house-fullmission-xarmfix-20270102]
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       max-parallel: 12
       matrix:
-        model: [panda, iiwa, xarm6]
+        model: [xarm6]
         span: [0-3, 4-7, 8-11, 12-15]
     steps:
       - uses: actions/checkout@v7
@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test -d /tmp/house-native
-          tag=game2sim-house-fullmission-staging-20270102
+          tag=game2sim-house-fullmission-xarmfix-staging-20270102
           for retry in 1 2 3 4 5; do
             if test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true; then break; fi
             sleep 10

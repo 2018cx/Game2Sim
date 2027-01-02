@@ -10,7 +10,7 @@ def assembly(model):
     parse=lambda src: ET.parse(src,parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))).getroot()
     arm=parse(arm_path); hand=parse(panda_path)
     from env import visual_upgrade
-    visual_upgrade.recolor_iiwa_urdf(arm)
+    visual_upgrade.recolor_xarm_urdf(arm)
     def absolute(root,src):
         for e in root.iter('mesh'):
             s=e.attrib['filename'].removeprefix('package://')
@@ -19,6 +19,9 @@ def assembly(model):
             e.set('filename',str(path))
     absolute(arm,arm_path);absolute(hand,panda_path)
     if model=='xarm6':
+        from env.xarm_inertia import project_inertias
+        receipts=project_inertias(arm)
+        assert {v['link'] for v in receipts}=={'link2','link3'},receipts
         for tag in ('link','joint'):
             for e in arm.findall(tag):
                 if e.get('name') in ('world','world_joint'):arm.remove(e)
