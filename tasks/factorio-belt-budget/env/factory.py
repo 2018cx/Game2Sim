@@ -250,8 +250,9 @@ class Factory:
         self.items[b] = {"name": f"{kind}-{self.counter:02}", "kind":kind, "origin":pad}
         return b
 
-    def _set_jaws(self,q):
-        self.robot.jaws(q)
+    def _set_jaws(self,q,speed=None):
+        if speed is None:self.robot.jaws(q)
+        else:self.robot.jaws(q,speed)
 
     def pos(self,b):
         return self.call("getBasePositionAndOrientation",b)[0]
@@ -433,6 +434,16 @@ class Factory:
             return
         self.action = {"tool":"grasp" if closed else "release"}
         self.game.emit("command", **self.action)
+        # A centered conveyor stop leaves the fingers free to close around a
+        # tilted carrier. Native bilateral finger contact can transiently
+        # couple both slides when the first finger touches. Approach this real
+        # pickup with a slower physical command (not a higher audit ceiling).
+        x,y,z=self.robot.position()
+        cx,cy=self.xy["belt_out1"]
+        if closed and z<.105 and math.hypot(x-cx,y-cy)<.075:
+            self._set_jaws(CLOSED,.035)
+            self._step(300)
+            return
         self._set_jaws(CLOSED if closed else OPEN)
         self._step(216)  # 0.90 s allows full stroke at 47 mm/s plus settling.
 
