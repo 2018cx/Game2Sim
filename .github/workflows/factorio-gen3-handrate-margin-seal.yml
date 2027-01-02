@@ -1,0 +1,22 @@
+name: Stage exact qualified Gen3 evidence into final Factorio draft
+on:
+  push:
+    branches: [validation/game2sim-factorio-gen3-handrate-margin-seal-20270102]
+permissions:
+  contents: write
+jobs:
+  seal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Verify native exact evidence and copy to authorised unpublished draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python .github/qa/factorio_gen3_handrate_margin_transfer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: factorio-gen3-handrate-margin-final-receipt
+          path: gen3-handrate-margin-final-receipt.json
