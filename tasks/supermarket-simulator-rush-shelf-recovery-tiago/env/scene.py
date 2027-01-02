@@ -168,4 +168,6 @@ def world(seed):
     from env.decor_v4 import decorate
     from env.payment_terminal import add_terminal
     from env.tiago_collision import decompose_native_fingers
-    return add_terminal(decorate(decompose_native_fingers(assemble(ET.fromstring(xml)))))
+    from env.physical_volume import harden_scene
+    from env.day_mechanics import add_day_mechanics
+    return add_day_mechanics(harden_scene(add_terminal(decorate(decompose_native_fingers(assemble(ET.fromstring(xml)))))))

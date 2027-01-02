@@ -1,43 +1,40 @@
-# Scoped retail workflow and three distinct action kinds
-
+# Source correspondence: Supermarket Simulator, one adapted early business day
+Sources:
+- Nokta Games official Steam page, About This Game: https://store.steampowered.com/app/2670630/Supermarket_Simulator/ . Developer describes arranging merchandise, ordering/unpacking, stocking shelves, scanning purchases, cash/card payments, customer satisfaction and revenue/profit.
+- Public recorded first-game guide https://www.youtube.com/watch?v=jPNVI4kB1AQ, published chapters opening the store at 21:16 (https://www.youtube.com/watch?v=jPNVI4kB1AQ&t=1276s) and closing at 9PM 29:16 (https://www.youtube.com/watch?v=jPNVI4kB1AQ&t=1756s). Public video chapter metadata verified; video content inaccessible to current web tool, no claim its images were newly viewed or the original commercial game played. 
+- Original opening/closing mechanics corroborated by ordinary-game player discussion https://steamcommunity.com/app/2670630/discussions/0/591784958348198886/ . Scope is early small-shop business day, not advanced later expansions, shoplifting/security, deliveries, or multiplayer.
+ 
+Current selected simulation models a source-inspired whole business-day start-to-end rather than earlier checkout-only subepisode: closed 08:00, real opening sign contact, physical customer arrivals and departures, six actual supported stocking events, actual held scans and matching packed support before receipt, physical card confirmation, actual trading clock to21:00, physical close and ledger. Two authored customer bodies each 65 kg, actual force-driven movement and collisions. The day lasts 650 physical simulation seconds after opening; actual source game time is compressed rather than literal match. Adapted prices $3.99/$5.49, starter cost $5.70 and fixed overhead $0.50 are transparent authored values; actual receipts/net computed from physical transactions, not hardcoded outcome. Player performs both stocking and cashier work; shoppers' individual cart/product gathering represented by robot selected-stock fetch, as disclosed. Card-only configuration, not arbitrary score by action name.
+ 
 ## Kept, changed, left out
 
-This task adapts one grocery replenishment/checkout subepisode of [Supermarket Simulator](https://store.steampowered.com/app/2670630). The developer describes scanning items and taking cash/card payments. We implement card approval; a [recorded gameplay walkthrough](https://www.youtube.com/watch?v=or0GvkclUeU) also describes pressing the green checkout approval. Game-derived operations: navigate between replenishment and checkout stations, physically restock the labeled products, physically pass held merchandise through the reader, then physically press the card terminal green key. The finite six-SKU/two-ticket setup, expiry and interlock are explicit benchmark adaptations, not a claim of exact commercial replay. The shared fixed 155-second expiry accommodates the newly required physically actuated card confirmation, conservatively above the measured seed-zero legitimate payment paths (~112–128 s) while the bulk-first sequence must serve six shelves before checkout. The cutoff is identical for every model, seed and normal condition, never selected per trial.
-
-The source-linked inventory below covers only the replenishment-to-checkout cycle. The developer’s store description and public Restockers Update describe these activities. [Detailed sources and scoped comparison](SCOPED-ROUND-FIDELITY.md).
-
-| Player-facing element of the scoped cycle | What our robot environment represents | Classification | Source |
-|---|---|---|---|
-| Navigable aisles linking replenishment and cashier areas | One contiguous walkable store with an aisle and checkout | Kept | Store |
-| Inventory held in an organized storage rack | Distinct receiving locations on a rack | Kept | Store, Update |
-| Physical handling and movement of goods | Individual free cartons must be grasped and carried | Kept | Store, Update |
-| Unpacking reserved supply | Items start unpacked, ready for pickup | Changed | Store |
-| Variety of products identified separately | Six distinct labeled product SKUs | Kept | Update |
-| Goods on visible retail display shelves | Actual support geometry holds the placed items | Kept | Store |
-| Product labels associated with shelf locations | SKU labels and redundant marks identify each corresponding place | Kept | Update |
-| Put the designated product into its display location | Correct matching support contact required for stock credit | Kept | Store, Update |
-| A quantity of one product occupying a display shelf | One active carton per task SKU, plus separate non-task display decoration | Changed | Store, Update |
-| Shopper obtains available merchandise | Robot fetches the selected stocked item for the order; the availability order is explicit | Changed | Store |
-| Checkout service for waiting customers | Two public checkout tickets, one urgent, instead of animated shoppers | Changed | Store |
-| Individually scan merchandise | Physically carry a held item through the reader window | Kept | Store |
-| Dedicated cashier / register station | Separate scanner and checkout surfaces | Kept | Store, Update |
-| Handling cash or entering customer card payment | Physical green card-terminal approval after a held scan; cash and digit entry omitted | Changed | Store, Update |
-| Revenue accounting after cashier service | Fixed integer-cent receipt credits, rather than the game's dynamic totals | Changed | Store |
-| Completing the selected customer's transaction | Receipt credit and both orders completed are finite benchmark conditions | Changed | Store |
-| Keeping customers satisfied while restocking and serving checkout | Urgent ticket expiry is an explicitly adapted delay/quality proxy | Changed | Store |
-
-Kept 9, changed 8, left out as whole scoped elements 0; 13/17 = 76.47% weighted source correspondence. Exact finite 155s/two-ticket mechanics are disclosed adaptations, not a literal original-game run.
-
+| Player-facing element of one early store day | Our task | Class |
+|---|---|---|
+| Start with shop closed before business opens | Initial closed state and public 08:00; no customers served before opening | Kept |
+| Order/receive initial goods | Received cartons already available; starter expense counted, ordering UI omitted | Changed |
+| Handle physical merchandise | Actual individual free cartons and force/contact transport | Kept |
+| Unpack delivery cartons | Initial stock is already unpacked | Missing |
+| Separate grocery products | Six authored identifiable SKUs | Kept |
+| Set prices | Fixed scenario prices, player price-setting not implemented | Missing |
+| Restock designated shelf product location | Actual matching supported placement | Kept |
+| Open store by sign | Native real finger/contact/slide opening, same player-level operation | Kept |
+| Open-to-21:00 day clock | Actual normalized day-clock after opening, 650 physical seconds | Changed |
+| Customers arrive and queue | Two native weighted force-actuated characters arrive/exit rather than full crowd | Changed |
+| Customer selects available shelf goods | Robot fetches requested stocked item | Changed |
+| Scan merchandise | True native held item physically passes reader | Kept |
+| Cash or card payment | Physical card terminal confirmation; cash omitted | Changed |
+| Receipt/revenue accounting | Genuine accepted paid receipts and actual integer-cent gross | Kept |
+| Wait/customer satisfaction | Authored urgent customer patience155s after opening, departure forfeits receipt | Changed |
+| Restock during day | Physical shelf replenishment while open | Kept |
+| Close business at 21:00 | Physical close sign after end-of-day customer exit; no new customer intake, outstanding unpaid departure adapted | Changed |
+| Daily statistical closeout | Actual gross, cost, overhead/net and served/departed/stock counters; simplified fixed economics | Changed |
+| Navigable distinct shop storage and checkout areas | Actual shelves and connecting aisle/station/entrance | Kept |
+ 
+9 kept +8 changed +2 missing = 13/19 weighted match, 68.42%. This is source-derived scoped correspondence, not a claim exact commercial game map or exact game economy. Complete-day implementation is now materially stronger: actual physical opening and closing and real daily ledger, not renamed endpoints. Latest independent full-day Stretch and LEAP exploratory wins were observed, but their exact new hard-stop source is presently undergoing native qualification, so do not copy older matrix outcomes or identify it as accepted. Full source footage still not independently watched; state source evidence limitation explicitly.
+ 
 ## Rules
 
-1. The independently authored common 95g grocery cartons measure 110 × 60 × 110mm, plausible small boxed groceries and physically within all three named robot jaw openings. Correctly supported labeled shelf restocks count once per SKU as progress.
-2. A merchandise scan requires native opposing grip contact, actual held pose in the scan zone and the item previously stocked. Scanning creates a pending checkout transaction, not receipts.
-3. After removing merchandise from the hand, a passive spring-loaded terminal button must travel at least 8.5 mm while receiving ≥0.35 N contact normal force from an actual fingertip over ≥64 ms. A user/tool action label alone or a no-item press cannot create receipts. Confirmation accepts one previously scanned card receipt.
+Actual score grammar: six correct supported shelf placements plus both real held scans and actual paid receipts (10 subgoals), physically opening and closing store (2 further scored progress events). Non-grasp action kinds: drive, held optical scan, physical native press. Real customer arrival/exit are state constraints, not arbitrary points. 
 ## Scoring, start, and end
 
-4. Urgent ticket red must be paid before 155 simulated seconds, otherwise the customer departure ends the episode. The reference losing schedule puts the bulk restock first. Rule-off removes only the urgency cutoff, not scanning, card approval, contact nor stock constraints. The direct unstocked scan shortcut cannot create a pending receipt.
-5. The winner finishes at least five distinct stocked SKU events and both paid tickets. Game-like score is $3.99 red + $5.49 purple, exactly $9.48. No extra arbitrary score for pressing. At least nine subgoal events include at least five stock, two scans and two paid-card confirmations in a completed reference workflow. Physical action taxonomy: drive, held scanning, native button pressing (grasp/place excluded under new policy).
-
-A seed permutes six receiving-manifest carton locations, with the same physical initial state across its four conditions on each embodiment. The native recording and official trial table supply the exact source and measured outcome evidence; no precomputed outcome changes the live rule.
-
-All three robots use the same MuJoCo timestep `.008 s`, elliptic contact cone, impedance ratio50, and 20 no-slip solver iterations. These are shared numerical convergence settings for the existing physical material/geometry/contact model, not increased friction, dynamic attachments, or altered scoring.
+Correct-vs-bulk-first losing schedule changes only urgent patience rule in rule-off. Neither wrong nor shortcut is supposed to stop the day early; actual day closes with ledger even if missing one receipt. Full closing also checks both actual customer exits. No external real payment, no original game assets.

@@ -1,7 +1,7 @@
 {
   "id": "supermarket-simulator-rush-shelf-recovery",
   "game": "Supermarket Simulator",
-  "part": "Replenish a labeled shelf and physically serve an urgent checkout ticket",
+  "part": "One complete adapted early supermarket business day, from physical opening through stock and cashier service to physical closing and daily ledger",
   "ability": "Time pressure",
   "robot": {
     "base": "wheeled",

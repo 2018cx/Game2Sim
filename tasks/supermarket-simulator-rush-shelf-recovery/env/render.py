@@ -34,12 +34,14 @@ def draw_dashboard(im, inset, frame, plan, seed, rate, latest, terminal, Font):
     def msg(x,y,title,size=22,color=ink):
         d.text((x,y),title,fill=color,font=Font.load_default(size=size))
     d.rounded_rectangle((22,19,682,156),radius=12,fill=(17,30,31),outline=(82,103,102),width=2)
-    msg(39,30,"RUSH SHELF RECOVERY  /  SIMULATION",25)
+    msg(39,30,"SUPERMARKET  /  ONE BUSINESS DAY",25)
     playback="result held" if rate==0 else f"{rate}x playback"
     msg(39,67,f"Seed {seed:02d}  |  {plan.replace('_',' ')}  |  {playback}",22,(184,211,204))
-    msg(39,99,f"Clock {frame['t']:05.1f} s    Receipts ${frame['score_cents']/100:.2f}    Stock {len(frame['stocked'])}/6",23)
-    red="PAID" if 0 in frame["paid"] else f"DUE {URGENT_DEADLINE:.0f}s"
-    purple="PAID" if 5 in frame["paid"] else "WAITING"
+    day=frame["day_state"]
+    phase="CLOSED" if not day["open"] else "OPEN"
+    msg(39,99,f"{day['day_clock']} {phase}  |  Receipts USD {frame['score_cents']/100:.2f}  |  Stock {len(frame['stocked'])}/6",23)
+    red="PAID" if 0 in frame["paid"] else ("LEFT" if 0 in day["customer_departed"] else f"DUE {max(0.,URGENT_DEADLINE-day['day_elapsed_s']):.0f}s")
+    purple="PAID" if 5 in frame["paid"] else ("LEFT" if 5 in day["customer_departed"] else "WAITING")
     pending=frame.get("pending_ticket")
     suffix="" if pending is None else f" | Card {'red' if pending==0 else 'purple'} pending"
     msg(39,126,f"Red {red}    |    Purple {purple}"+suffix,18,(230,177,158) if 0 not in frame["paid"] else (161,224,177))
@@ -60,8 +62,16 @@ def event_caption(e):
            "card_terminal_pressed":lambda: "Native finger pressed green card terminal",
            "checkout_paid": lambda: f"Reader accepted {COLOR_NAMES[e['sku']]} ticket  +${e['cents']/100:.2f}",
            "direct_scan_blocked":lambda:"Reader rejected direct-from-receiving scan",
-           "urgent_customer_left":lambda:"FAIL: red ticket expired before checkout",
-           "round_complete":lambda:"PASS: both tickets paid; stock threshold met"}
+           "urgent_customer_left":lambda:"Red customer left unpaid; business day continues",
+           "store_opened":lambda:"Store physically opened at 08:00",
+           "customer_arrived":lambda:f"Customer arrived at register ({COLOR_NAMES[e['sku']]})",
+           "customer_exited":lambda:f"Customer physically exited ({COLOR_NAMES[e['sku']]})",
+           "store_closed":lambda:"Store physically closed at 21:00",
+           "day_ledger":lambda:f"Daily gross USD {e['gross_cents']/100:.2f}, net USD {e['net_cents']/100:.2f}",
+           "day_complete":lambda:"PASS: whole business day closed; ledger complete",
+           "day_closed_incomplete":lambda:"LOSS: business day closed with missing service",
+           "harness_time_limit":lambda:"LOSS: day watchdog expired",
+           "policy_stopped_without_completion":lambda:"LOSS: day ended without successful close"}
     return names[e["event"]]() if e["event"] in names else None
 
 

@@ -23,6 +23,12 @@ class NativeCardTerminal(unittest.TestCase):
         from env.market import Market
         m=Market(0)
         try:
+            # Synthetic rule-only fixture intentionally supplies a pending
+            # transaction, isolating the native no-contact negative test.
+            # Full physical arrival/stock/scan/payment are tested separately
+            # in actual native whole-day and floor-drop control trials.
+            self.assertTrue(m.rule.toggle_open())
+            m.rule.customer_ready.add(0)
             m.rule.stock(0,0); self.assertTrue(m.rule.scan(0))
             # The robot is initially far from the physical register. Even a
             # named press cannot move the passive key or create payout here.

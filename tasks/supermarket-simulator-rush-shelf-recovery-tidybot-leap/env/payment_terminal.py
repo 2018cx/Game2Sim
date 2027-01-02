@@ -64,7 +64,10 @@ class PaymentDetector:
             if self.count*self.period+1e-9>=DWELL_S:
                 self.latched=True
                 sim.rule.record('card_terminal_pressed',travel_m=round(self.peak,6),normal_contact_n=round(self.force_peak,5),contact_names=sorted(self.contact_names),dwell_s=round(self.count*self.period,4))
-                sim.rule.confirm_payment()
+                if sim.pack_ready():
+                    sim.rule.confirm_payment()
+                else:
+                    sim.rule.record("payment_blocked_without_packed_support")
         elif not pushed:
             self.count=0;self.peak=0.;self.force_peak=0.;self.contact_names=set()
             if travel<.002:self.latched=False

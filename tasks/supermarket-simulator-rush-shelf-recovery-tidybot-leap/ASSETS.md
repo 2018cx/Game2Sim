@@ -6,11 +6,6 @@
 - Published [Mink mobile Kinova/LEAP example](https://github.com/kevinzakka/mink/blob/3c915fb04c0fcaca32887fedf2709b41171714d9/examples/mobile_kinova_leap.py) documents this integration and the attachment transform. No Mink code or mesh is redistributed. The combined simulation is not represented as an off-the-shelf bundle.
 
 
-## Native evidence archive
 
-| Runtime download | Source | License / contents |
-|---|---|---|
-| `downloads/recordings/` | [Immutable native recording ZIP](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-leap-recordings.zip) (SHA-256 `23ce0713ab84e850f88fa8fe13f1f79e9fb41c6cfc35af5a7ac1ab8ee21598b6`) | Original task-generated state, contacts, controls and events; Apache-2.0. No game art or private data. |
-| Reviewer media | [Native exact-source video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-leap-win.mp4) and same-tag frame manifests and stills | Original task simulation output; Apache-2.0. Native robot meshes are obtained separately from the pinned upstream sources above under their original licenses. |
-
-Download the ZIP and extract it directly into `downloads/` to restore its `recordings/` paths. The member SHA-256 manifest is in [evidence/current-exact-summary.json](evidence/current-exact-summary.json).
+## Current exact media and provenance
+Original procedural shop scene, all task-authored materials and actual native simulation outputs are Apache-2.0; robot models fetched separately under their original documented licenses. The [fixed current release](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-three-robot-full-day-20270102) includes [16 full native winning recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-day-leap-53309586623-recordings.tar), [native full-level media](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-04-TidyBot-LEAP-reference-win.mp4), and the original native camera/frame SHA proof [for selected pictures](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-leap-selected-native-stills-proof.json). Previous historical checkout-only revisions remain available in their old release tags but do not qualify current results.

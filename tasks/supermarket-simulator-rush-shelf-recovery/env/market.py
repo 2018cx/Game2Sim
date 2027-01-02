@@ -7,7 +7,7 @@ from pathlib import Path
 
 from env.graphics import scene_assets
 from env.detect import in_scan_zone, shelf_contact
-from env.rules import MarketRules
+from env.day_rules import DayRules as MarketRules
 from env.payment_terminal import PaymentDetector
 from env.scene import build_layout, world
 
@@ -100,6 +100,8 @@ class Market:
         self.renderer=None
         self.visual_option=mujoco.MjvOption()
         self.visual_option.geomgroup[3]=0
+        from env.day_mechanics import DayMechanics
+        self.day=DayMechanics(self)
         self.write_frame()
 
     def xyz(self, sku):
@@ -121,6 +123,21 @@ class Market:
                 pairs.add((a,b))
                 pairs.add((b,a))
         return pairs
+
+    def pack_ready(self):
+        """Pending physical parcel must rest on its own real tray surface."""
+        from env.scene import PACKS
+        sku=self.rule.pending
+        if sku is None or sku not in PACKS or sku in self.last_hold:
+            return False
+        p=self.xyz(sku); v=self.data.qvel[self.carton_vadr[sku]:self.carton_vadr[sku]+3]
+        w,x,y,z=self.data.xquat[self.cartons[sku]]
+        up=(2*(x*z-w*y),2*(y*z+w*x),1-2*(x*x+y*y))
+        bottom=float(p[2])-sum(abs(float(k))*half for k,half in zip(up,(.055,.030,.055)))
+        target=PACKS[sku]
+        return (abs(float(p[0])-target[0])<.19 and abs(float(p[1])-target[1])<.22
+                and abs(bottom-.730)<.008 and float(self.np.linalg.norm(v))<.10
+                and (f"carton_{sku}",f"pack_table_{sku}") in self.contacts())
 
     def monitor(self):
         pairs=self.contacts()
@@ -195,6 +212,7 @@ class Market:
              "grip_skus":sorted(self.last_hold),"contacts":contacts,"stocked":sorted(self.rule.stocked),
              "paid":sorted(self.rule.paid),"pending_ticket":self.rule.pending,
              "card_button_travel_m":round(float(self.data.qpos[self.payment_detector.joint_qadr]),6),"score_cents":self.rule.receipts_cents,
+             "day_state":{"day_clock":self.rule.day_clock,"open":self.rule.opened and not self.rule.closed,"closed":self.rule.closed,"day_elapsed_s":round(self.rule.trading_seconds,3),"open_time_s":self.rule.open_time,"customer_ready":sorted(self.rule.customer_ready),"customer_exited":sorted(self.rule.customer_exited),"customer_departed":sorted(self.rule.departed),"day_sign_travel_m":round(float(self.data.qpos[self.day.dof]),6),"day_sign_peak_m":self.day.peak_travel,"day_sign_range_excursion_m":self.day.peak_excursion,"ledger":next((e for e in reversed(self.rule.events) if e["event"]=="day_ledger"),None)},
              "motor_audit":self.motor_audit(),"events":self.rule.events[self.event_cursor:]}
         self.event_cursor=len(self.rule.events)
         self.recording.write(json.dumps(row,separators=(",",":"))+"\n")
@@ -219,8 +237,10 @@ class Market:
                 progress=smooth_drive_fraction(progress)
             self.ctrl[:]=start+(target-start)*progress
             self.data.ctrl[self.ctrl_indices]=self.ctrl
+            self.day.step_before()
             self.mj.mj_step(self.model,self.data)
             self.steps+=1
+            self.day.monitor()
             self.update_motor_audit()
             self.rule.tick(self.steps*DT)
             if not self.rule.over and self.steps%2==0:
@@ -294,8 +314,8 @@ class Market:
                 "proprioception":{"base_xy_m":self.base.round(4).tolist(),"base_yaw_rad":float(self.data.qpos[self.qpos_indices[2]]),"extension_lift_m":self.arm.round(4).tolist(),
                                   "joint_positions":self.data.qpos[self.qpos_indices].round(4).tolist()},
                 "receiving_manifest":[COLOR_NAMES[i] for i in self.manifest],
-                "register":{"clock_s":round(self.rule.seconds,3),"urgent_deadline_s":URGENT_DEADLINE,
-                            "urgent_ticket":"red","standard_ticket":"purple","stock_placements":len(self.rule.stocked),
+                "register":{"clock_s":round(self.rule.seconds,3),"urgent_deadline_s":None if self.rule.open_time is None else self.rule.open_time+URGENT_DEADLINE,
+                            "urgent_ticket":"red","standard_ticket":"purple","stock_placements":len(self.rule.stocked),"day_clock":self.rule.day_clock,"store_open":self.rule.opened and not self.rule.closed,"customer_ready":sorted(self.rule.customer_ready),"customer_exited":sorted(self.rule.customer_exited),"customer_departed":sorted(self.rule.departed),"day_elapsed_s":round(self.rule.trading_seconds,3),"day_closed":self.rule.closed,"day_ledger":next((e for e in reversed(self.rule.events) if e["event"]=="day_ledger"),None),
                             "paid_tickets":["red" if x==0 else "purple" for x in sorted(self.rule.paid)],
                             "pending_payment":None if self.rule.pending is None else ("red" if self.rule.pending==0 else "purple"),
                             "card_button_travel_m":round(float(self.data.qpos[self.payment_detector.joint_qadr]),6),

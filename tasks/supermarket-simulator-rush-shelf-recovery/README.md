@@ -1,50 +1,37 @@
-# Supermarket Simulator: Rush Shelf Recovery · Hello Robot Stretch 3
-
-[Proposal #40](https://github.com/primorLee/Game2Sim/issues/40) · [PR #42](https://github.com/primorLee/Game2Sim/pull/42) · [Stanford TidyBot chassis + Kinova Gen3 + LEAP Hand](../supermarket-simulator-rush-shelf-recovery-tidybot-leap/README.md) · [PAL Robotics TIAGo](../supermarket-simulator-rush-shelf-recovery-tiago/README.md)
+# Supermarket Simulator — one adapted early business day · Hello Robot Stretch 3
 
 ## Task
-
-This is one adapted, finite replenishment and card checkout subepisode of the published [Supermarket Simulator](https://store.steampowered.com/app/2670630). The same six 95g, 110×60×110mm authored grocery cartons, identical seeded layout distribution, fixed 155-second urgent deadline, receipts and scoring rules apply to each independent named robot. Task stages: correctly replenish labeled shelves; bring the actual held product through the reader; leave goods in the pack tray; then physically press the green card terminal key to confirm the pending transaction. The card press uses actual passive spring travel and sustained native fingertip contact, not an action-name condition alone. Full success: at least five physical stock placements, two held scans and two card receipt approvals (at least nine scored progress events), $9.48. Counted action kinds: drive, held optical item scan, physical card terminal pressing. Grasping and putting down objects are **not** counted as separate action types.
-
-The three different arms/robot models are tested independently (not combined) using the same four conditions and 16 seeds. Plan order alone controls urgency: urgent-first, bulk-first, bulk-first with urgency alone disabled, direct unstocked scan shortcut. The shared 155s deadline is a documented adaptation required for the physical card transaction path, not an original-game timer claim.
+A source-grounded small-shop business day, from closed 08:00 to physically closed 21:00, not the earlier checkout subepisode. Real physical sign opening, 65kg native force-driven customer arrivals/exits and actual stock support, contact-based held optical scans, same pending carton genuinely supported on its matching tray, passive physical card confirmation, and actual closing daily ledger. At least five correct supported stock placements, two paid tickets, and whole-day physical close are required to complete. The native winning workflow ordinarily performs twelve scored subgoals (six stock, two held scans, two payments, actual open and close), distinct driving, scanning and native pressing; grasp and place not counted. Day length is explicit authors' normalized 650s, urgency155s from real opening, two customers/card-only compressed source adaptation. Source retail economics and fixed scenario cost differences documented in RULES.md.
 
 ## Environment
-
-Published named model: Hello Robot Stretch 3 (parallel-jaw gripper; telescoping arm). Physically simulated joints and torque/force-limited position control, opposite native fingertip contact, no weld/attachment, no pose writes for carton transfer; a force-limited planar chassis abstraction is explicitly documented, not a real hardware drive replay. [Rules](RULES.md), [source assets](ASSETS.md), [physical limits](NOTES.md), and [task tools](TOOLS.md). Original game meshes, graphics and audio are not redistributed. Native RGB cameras and all review media are generated from the same MuJoCo scene. Camera crop/renderer parity is documented in [REPRO](REPRO.md). Reference controller reads actual geometry only to plan approach; agent-facing tools expose native camera and proprioception, not hidden object target truth.
+Actual named Hello Robot Stretch 3 in MuJoCo 3.3.7. Native physical robot camera and review rendering use the same native simulation, original authored shop art and public model assets only. Physical day sign has actual passive spring travel, force contact and mechanical front/back retaining stops. Visible volumetric background fixtures have actual physical colliders. Background shelf display products fixed on supports (official not-decided background case, explicitly documented). Active boxes are closed cardboard, physical loose rigid bodies. Player packet and JSON schema in TOOLS.md. No real payment transaction or commercial game assets.
 
 ## Run it
-
-From repo root with Python 3.12:
+From repository root, Python3.12:
 ```bash
 T=tasks/supermarket-simulator-rush-shelf-recovery
 python -m pip install -r "$T/env/requirements.txt"
 (cd "$T" && python -m env.fetch_stretch)
-MARKET_FULL_RECORDINGS="$PWD/recordings" python skills/game2sim/scripts/run_trials.py "$T" --again
+python skills/game2sim/scripts/run_trials.py "$T" --again
 python skills/game2sim/scripts/check_task.py "$T" --strict
 python skills/game2sim/scripts/run_trials.py "$T" --replay --endings
 ```
+Capture actual complete native trajectory with MARKET_FULL_RECORDINGS set to an output directory. Full-day renderer consumes actual raw day-state data and only finishes on actual day_complete/day_closed_incomplete or watchdog, not intermediate customer-urgent departure. Current official full matrix and exact raw-bound media are linked below; historical checkout-subepisode evidence is not used.
 
 ## Results
 
 <!-- results -->
-| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
-|---|---|---|---|---|---|---|
-| Winning plan | `urgent_first` | 16/16 | 0 | 497.44 | 9.48 |  |
-| Losing plan | `bulk_first` | 0/16 | 16 | 155 | 0 |  |
-| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 529.65 | 9.48 |  |
-| Shortcut | `direct_scan` | 0/16 | 16 | 155 | 0 |  |
 <!-- /results -->
 
-<!-- final-native-evidence -->
-- [Full native recordings for every seed](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-recordings.zip); archive SHA-256 `6b31f4c00c4cfed0250df6c94f5ab16ca8637d7e5a59566cb9bca2244b149189`.
-- [Native win video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-win.mp4) — 25.440s, exact raw/native renderer and frame-hash proof: [verification](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-win-native-verification.json).
-- [Native loss video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-loss.mp4) — actual 155s urgency expiry and zero receipts; [verification](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-loss-native-verification.json).
-- [All 16 physical winning-trace audits](evidence/review-b-all-16-wins.json), [all 64 native motor-limit audits](evidence/native-motor-audit-all-64.json), [shared scene/rules across all 16 seeds](evidence/same-scene-rules-all-three-models.json), [current exact summary](evidence/current-exact-summary.json).
-- [Native aisle view](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-blind-wide-native.png), [native head pregrasp](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-blind-pregrasp-native-head.png), [native wrist pregrasp](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-blind-pregrasp-native-wrist.png), [native payment view](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-card-confirm-native-wrist.png). Every win contains six supported stock placements, two held scans and two paid receipts, for ten total scored subgoals (6 stock + 2 held scans + 2 paid receipts).
-<!-- /final-native-evidence -->
+The current exact full-day native source is independently verified. 16 seeds per condition (64 actual independent trials). The author watched all six reference/model clips and twelve current screenshots on 2 January 2027 and confirmed acceptable. Upstream reviewer acceptance is separate.
 
 ## Work record
+Xiao Cui (@2018cx), AI assisted implementation and verification; author human viewing and official reviewer assessment separate.
 
-Scoped the original replenishment and card-checkout round from published game descriptions and recorded play; authored shop geometry, labels and materials; adapted the pinned named robot model with physical contact and documented motor limits; built the three independent embodiment variants with identical scene and rules. The reference plans and audit tools retain full native state, contact, action, score and event evidence. The task tools expose native cameras and documented control actions. The exact source, official seed/plan outcomes, trajectory records and independent checks are the reproducible work record.
-
-Contributor: Xiao Cui (@2018cx). AI assisted implementation and tests; final reviewer acceptance is independent.
+## Current exact evidence
+- [Complete native win](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-01-Stretch-reference-win.mp4)
+- [All 16 raw WIN recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-day-stretch-53309586623-recordings.tar) (unpack; original gzip members and independent manifest).
+- [Independent full native verification](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-stretch-aggregate-receipt.json). The current folder stores the exact CSV and trace of every trial.
+- [Current native views](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-contact-sheet.jpg) and source frame bindings in results/native-stills-proof.json.
+- [Native reference loss](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-02-Stretch-reference-loss.mp4) · [Actual independent Sol full success](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-05-GPT-6.2-Sol-actual-success.mp4) · [Actual model Astra best incomplete](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-full-day-06-GPT-6.2-Astra-actual-best-incomplete.mp4).
+- [Sol best actual recording](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-day-sol-stretch-53312031067-actual.tar.gz) · [Astra best actual recording](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-full-day-20270102/market-day-astra-stretch-53310457466-actual.tar.gz).

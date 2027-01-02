@@ -139,3 +139,46 @@ def empty_scanner(m):
 def wrong_slot(m):
     pickup(m,receiving_hint(m,0))
     place(m,(SX,YROWS[1]))
+
+# Source-inspired physical full business day, isolated candidate.
+def sign_press(m):
+    m.arm_to(0.,1.12,"lift")
+    m.drive(.021,-1.651,0.)
+    m.arm_to(.22,.945,"reach")
+    m.grip(True)
+    m.arm_to(.275,.945,"press")
+    m.arm_to(.275,.945,"press")
+    m.arm_to(.22,.945,"reach")
+    m.grip(False)
+    m.arm_to(0.,1.12,"lift")
+
+def close_day(m):
+    # Leave enough physical time for the final customer to depart; end sign
+    # must be physically pressed after the displayed closing time.
+    while not m.rule.over and m.rule.trading_seconds<650.:
+        m.wait(min(6.,max(.02,650.-m.rule.trading_seconds)))
+    for _ in range(20):
+        if m.rule.over:break
+        if set(m.rule.paid|m.rule.departed)<=m.rule.customer_exited:break
+        m.wait(6.)
+    if not m.rule.over:sign_press(m)
+
+def day_workflow(m,serve_urgent_at):
+    sign_press(m)
+    if not m.rule.opened:return
+    for n,i in enumerate(range(6),1):
+        restock(m,i)
+        if n==serve_urgent_at:
+            checkout(m,URGENT)
+        if m.rule.over:return
+    checkout(m,STANDARD)
+    close_day(m)
+
+def urgent_first(m):day_workflow(m,1)
+def bulk_first(m):day_workflow(m,6)
+def direct_scan(m):
+    sign_press(m)
+    checkout(m,URGENT,from_shelf=False)
+    for i in range(1,6):restock(m,i)
+    checkout(m,STANDARD)
+    close_day(m)

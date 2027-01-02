@@ -29,7 +29,7 @@ def _select_rows(path, plan):
                 if event=="shelf_stocked":
                     critical_times.add(e["t"])
                     mandatory.add(ix)
-                if event in ("checkout_scanned","card_terminal_pressed","checkout_paid","round_complete","urgent_customer_left"):
+                if event in ("checkout_scanned","card_terminal_pressed","checkout_paid","day_sign_physically_pressed","store_opened","customer_arrived","customer_exited","store_closed","day_ledger","day_complete","day_closed_incomplete","urgent_customer_left"):
                     critical_times.add(e["t"])
                     mandatory.add(ix)
     last_caption="Replenish, then use the register"
@@ -41,7 +41,7 @@ def _select_rows(path, plan):
                 caption=event_caption(event)
                 if caption:
                     last_caption=caption
-                    if event["event"] in ("urgent_customer_left","round_complete"):
+                    if event["event"] in ("day_complete","day_closed_incomplete","harness_time_limit","policy_stopped_without_completion"):
                         terminal=caption
             # Every fourth native sample near each important event, and explicit
             # measured contact/stock/payment/terminal snapshots. Full raw
@@ -108,11 +108,14 @@ def draw_exact_review_panel(im,row,terminal,Font):
     pending=max_receipt-receipt
     msg(12,36,f"Receipt target ${max_receipt/100:.2f}  |  Unpaid ${pending/100:.2f}")
     msg(12,60,f"Stocked {len(row['stocked'])}/{MIN_STOCKED} needed  |  Key {row.get('card_button_travel_m',0.)*1000:.1f} mm")
-    remaining=max(0.,URGENT_DEADLINE-row['t'])
-    status='RED PAID' if 0 in row['paid'] else f'RED WAITING: {remaining:.1f} s left'
-    if terminal and 'FAIL' in terminal:status='RED EXPIRED · ROUND FAILED'
-    elif terminal and 'PASS' in terminal:status='BOTH PAID · ROUND COMPLETE'
+    day=row["day_state"]
+    remaining=max(0.,URGENT_DEADLINE-day["day_elapsed_s"])
+    status='RED PAID' if 0 in row['paid'] else ('RED LEFT' if 0 in day['customer_departed'] else f'RED WAITING: {remaining:.1f} s left')
+    if terminal and ('LOSS' in terminal or 'FAIL' in terminal):status='DAY CLOSED INCOMPLETE'
+    elif terminal and 'PASS' in terminal:status='DAY COMPLETE'
     color=(161,224,177) if 0 in row['paid'] else (230,177,158)
+    if day.get("ledger") is not None:
+        status=f"DAILY NET USD {day['ledger']['net_cents']/100:.2f} | CLOSED"
     msg(12,88,status,20,color)
     return im
 

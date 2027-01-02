@@ -52,7 +52,7 @@ class Reset(unittest.TestCase):
         sim=Market(2)
         try:
             self.assertTrue(all(sim.model.actuator_forcelimited))
-            expected={"base_x_cmd":175.,"base_y_cmd":175.,"base_yaw_cmd":18.,
+            expected={**{f"customer_{i}_{a}_cmd":160. for i in range(2) for a in ("x","y")},"base_x_cmd":175.,"base_y_cmd":175.,"base_yaw_cmd":18.,
                       "torso_lift_joint_position":500.,
                       **{f"arm_position_{i}_position":v for i,v in enumerate((43.,43.,26.,26.,3.,6.6,6.6),1)},
                       "gripper_left_finger_position":5.197,"gripper_right_finger_position":5.197,

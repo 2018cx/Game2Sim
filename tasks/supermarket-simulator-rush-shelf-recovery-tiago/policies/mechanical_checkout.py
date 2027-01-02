@@ -29,6 +29,15 @@ def clone_native(m):
     state=state_array(m,m.data);p.data=mj.MjData(m.model);mj.mj_setState(m.model,p.data,state,flags);mj.mj_forward(m.model,p.data);mj.mj_setState(m.model,p.data,state,flags)
     p.ik=TiagoIK(m.model);p.ik.cache={k:v.copy() for k,v in m.ik.cache.items()};ikstate=state_array(m,m.ik.data);mj.mj_setState(m.model,p.ik.data,ikstate,flags)
     p.rule=MechanicalMarkers(float(m.data.time-m.epoch));p.ctrl=m.ctrl.copy();p.last_hold=set(m.last_hold);p.shelf_dwell=dict(m.shelf_dwell);p.scan_dwell={};p.scan_latched=set()
+    # Copy the current public customer status and the native force controller
+    # into an entirely separate scratch state; separate dynamics, never write
+    # or share the live episode's day controller object.
+    p.rule.paid=set(m.rule.paid);p.rule.departed=set(m.rule.departed);p.rule.customer_ready=set(m.rule.customer_ready);p.rule.customer_exited=set(m.rule.customer_exited);p.rule.pending=None
+    p.rule.toggle_open=lambda:False
+    p.day=copy.copy(m.day)
+    for k,v in vars(m.day).items():
+        if k!="m":setattr(p.day,k,copy.deepcopy(v))
+    p.day.m=p
     p.recording=None;p.renderer=None;p.event_cursor=0;p.arg=[];p.payment_detector=PaymentDetector(p,tuple(m.payment_detector.sim.geoms[i] for i in m.payment_detector.fingertips),m.payment_detector.period)
     for k in ('audit_peak_joint','audit_peak_force','audit_max_joint_limit_excursion','audit_min_act_force','audit_max_act_force'):
         setattr(p,k,np.zeros_like(getattr(m,k)))
