@@ -1,0 +1,49 @@
+name: Factorio V14 independently authored Astra Panda best genuine native model video
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-v14-astra-panda-media-20270102]
+permissions:
+  contents: read
+jobs:
+  native-panda-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Actual native simulator and media dependencies
+        run: |
+          python -m pip install -r tasks/factorio-belt-budget/env/requirements.txt
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Replay unchanged independent restricted Astra actor in actual native engine and capture live
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          python .github/qa/level8_native_live_model_media.py "$PWD" factorio-belt-budget model-astra 41 "$PWD/native-film" "$PWD/.github/qa/level8_astra_panda_frozen_actor.py"
+          python - <<'PY'
+          import hashlib,gzip,json,pathlib
+          p=pathlib.Path('native-film');d=json.loads((p/'native-media-manifest.json').read_text());a=d['actual_terminal'];assert d['exact_runtime_digest']=='6057baf495' and d['model_player_script_sha256']=='889a2586a323e710a3388af30c3a43c08e20c0b6436a2992c16ac6ae165b3e7f'
+          assert a['completed'] and a['benchmark_score']==100 and a['seconds']==1129.05 and abs(a['source_score']-347.084)<1e-8
+          events=[]
+          with gzip.open(next(p.glob('*.jsonl.gz')),'rt') as f:
+              for line in f:events+=json.loads(line)['events']
+          h=hashlib.sha256(('\n'.join(json.dumps(x,sort_keys=True,separators=(',',':')) for x in events[:-1])+'\n').encode()).hexdigest()
+          assert h=='3cf5babd6d357b491899639a922e83e6507f238a2f247f35271ded1517637a4b',h
+          print('Actual independent native model replay: all physical event sequence matches original observed trial, source/score/time exact.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factorio-level8-v14-astra-panda-actual-best-native-video
+          path: native-film/
+          compression-level: 0
+          retention-days: 14
