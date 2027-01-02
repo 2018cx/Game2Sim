@@ -40,6 +40,41 @@ def bonnet(a,opening):
     def safe_center(q,bias):
         x,y,z=hood_handle_xyz(a.xy,q)
         return x,y+bias*math.sin(q),z+bias*math.cos(q)
+    def withdraw_from_open_panel():
+        # Native panel on the vehicle's far side. Unload the fingertips
+        # toward the robot before opening the jaw; then rise on the clear
+        # side. No additional force into a locked prop.
+        x,y,z=a.ee();a.move(x,y+.035,z+.006);a.grip(False);a.wait(.12)
+        x,y,z=a.ee();a.move(x,y+.065,z);a.wait(.10)
+        x,y,z=a.ee();a.move(x,y,min(.475,z+.050))
+    def certify_settled_panel_contact():
+        # When actual passive motion has brought the hood near the open
+        # range, the long outer sphere can lie beyond the IIWA wrist reach.
+        # Physically reacquire a nearer point on the same hinged panel at
+        # controlled displacement; actual two-fingertip contact opens the
+        # mechanical catch. Avoid a long deep position command across the
+        # open panel and stop immediately on the measured event.
+        from env.mechanisms import HOOD_PIVOT_Z,HOOD_HINGE_OFFSET
+        xb,yb=a.xy["box"]
+        a.grip(False)
+        a.move(xb,yb+.04,.34);a.grip(True);a.wait(.12)
+        for r in (.115,.145):
+            for off in (.045,.038,.032,.026,.022,.018,.014,.010,.006):
+                q=a.mech.q("hood")
+                if a.hood_opened and a.mech.open_enough():
+                    withdraw_from_open_panel();return True
+                # Never continue pressing an over-deflected panel. The
+                # passive strut returns to rest when the hand unloads.
+                if q>1.985:
+                    x,y,z=a.ee();a.move(x,y+.045,z+.006);a.wait(.4);break
+                y=yb-HOOD_HINGE_OFFSET+r*math.cos(q);z=HOOD_PIVOT_Z+r*math.sin(q)
+                a.move(xb,y+off,z)
+                if a.hood_opened and a.mech.open_enough():
+                    withdraw_from_open_panel();return True
+                a.wait(.10)
+            a.move(xb,yb+.04,.34);a.wait(.15)
+        a.grip(False)
+        return False
     for bias in (.010,.004,-.002,.016):
         a.grip(False)
         q=a.mech.q("hood");x,y,z=safe_center(q,bias)
@@ -51,14 +86,9 @@ def bonnet(a,opening):
         for _ in range(42):
             q=a.mech.q("hood")
             if a.hood_opened and a.mech.open_enough():
-                a.grip(False)
-                # Front-hinged open panel lies on the far side of the
-                # robot. Native previous-contact evidence showed lifting at
-                # loaded x/y scraped that panel. Retract toward the robot
-                # first along its clear positive-Y normal, then rise.
-                x,y,z=a.ee();a.move(x,y+.090,z);a.wait(.15)
-                x,y,z=a.ee();a.move(x,y,min(.475,z+.065))
-                if a.hood_opened and a.mech.open_enough():return
+                withdraw_from_open_panel();return
+            if q>=1.78:
+                if certify_settled_panel_contact():return
                 break
             if not real_grip(a,"hood"):
                 stalled+=1
