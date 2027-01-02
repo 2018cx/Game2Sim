@@ -1,0 +1,77 @@
+name: Car V9 exact native expanded physical validation
+on:
+  push:
+    branches: [validation/game2sim-car-v9-matrix-20270102]
+permissions:
+  contents: read
+jobs:
+  panda-matrix:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seeds: ['81,82','83,84','85,86','87,88','89,90','91,92','93,94','95,96']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
+      - name: Official four-condition two-seed matrix and actual native verification
+        run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service "${{ matrix.seeds }}" /tmp/car-native-output
+      - name: Preserve actual raw recordings, traces and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-panda-${{ strategy.job-index }}
+          path: /tmp/car-native-output/
+          retention-days: 3
+          if-no-files-found: error
+  new-model-pilot:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suffix: iiwa
+            code: 6aedc33b10
+          - suffix: xarm6
+            code: edaa107c6f
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator and optional genuine source LEAP assets
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}
+        run: |
+          python -m pip install -r env/requirements.txt
+          if [ "${{ matrix.suffix }}" = xarm6 ]; then python -m env.leap_mount; fi
+      - name: Actual full native pilot and independent raw verification
+        run: |
+          task="tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}"
+          PYTHONPATH="$task" timeout 12m python ci/physical_risk_probe.py --seed 81 --output /tmp/car-native-pilot
+          python ci/verify_native.py pilot "$task" /tmp/car-native-pilot 81 "${{ matrix.code }}"
+      - name: Preserve exact actual native probe and trace
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-pilot-${{ matrix.suffix }}
+          path: /tmp/car-native-pilot/
+          retention-days: 3
+          if-no-files-found: error

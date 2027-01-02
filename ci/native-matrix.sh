@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task="$1"; seeds="$2"; out="$3"
+mkdir -p "$out/raw" "$out/rate"
+export GAME2SIM_RATE_AUDIT_DIR="$out/rate"
+export GAME2SIM_CAPTURE_DIR="$out/raw"
+python ci/run_trials.py "$task" --only win --seeds "$seeds" --repeats 1
+if [[ "$seeds" == 81,* ]]; then
+  python ci/run_trials.py "$task" --only lose --seeds "$seeds" --repeats 1
+  unset GAME2SIM_CAPTURE_DIR
+  python ci/run_trials.py "$task" --only lose_rule_off,shortcut --seeds "$seeds" --repeats 1
+else
+  unset GAME2SIM_CAPTURE_DIR
+  python ci/run_trials.py "$task" --only lose,lose_rule_off,shortcut --seeds "$seeds" --repeats 1
+fi
+cp -a "$task/results" "$out/results"
+python ci/verify_native.py matrix "$task" "$out" "$seeds" 8be217dc3b
