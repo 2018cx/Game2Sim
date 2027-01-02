@@ -126,9 +126,11 @@ class Workshop:
         # Real geometric safety reflex for the two physical slide guides.
         # No score, condition or reference state is consulted. Read actual
         # travel every tick during low near-slider motion; an outward
-        # excursion beyond the interior safety margin unloads the native
+        # excursion beyond the interior safety margin during a commanded
+        # real closing motion unloads the native
         # contact in its measured normal direction before the hard stop.
-        sliders=[k for k in ("left","right") if xyz[2]<.145
+        closing_direction=xyz[1]<self.ee()[1]-.0005
+        sliders=[k for k in ("left","right") if closing_direction and xyz[2]<.145
                  and abs(xyz[0]-self.xy[k][0])<.070 and abs(xyz[1]-self.xy[k][1])<.100]
         if not sliders:
             self.step(n);return True
@@ -137,7 +139,7 @@ class Workshop:
             self.step(1)
             for k in sliders:
                 q=self.mech.q(k)
-                if q>.0358 and q>prev[k]+1e-6:
+                if (q>.0358 and q>prev[k]+1e-6) or (q<.0005 and q<prev[k]-1e-6):
                     raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
                     if not raw:
                         prev[k]=q;continue
