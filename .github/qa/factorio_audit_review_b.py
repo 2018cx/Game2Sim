@@ -17,8 +17,9 @@ def finger_contacts(frame,fixture,robot,fingers,threshold):
    out.append({'finger':ia,'normal_force_N':c[6]})
  return out
 def audit_seed(task,role,seed,official,record):
- robot={'first':'franka_panda','second':'xarm6','third':'iiwa'}[role]
- fingers={8,9} if role=='second' else {9,10}
+ model=json.loads((task/'task.json').read_text())['id']
+ robot='kinova_gen3' if model.endswith('-gen3') else 'iiwa' if model.endswith('-iiwa') else 'xarm6' if model.endswith('-xarm6') else 'franka_panda'
+ fingers={8,9} if robot=='xarm6' else {9,10}
  with official.open() as f:events=[json.loads(l) for l in f if l.strip()]
  targets={'furnace_access_opened':('furnace_hatch','hatch_joint_m',.112,.05,False),'output_drawer_pulled':('output_drawer','drawer_joint_m',.105,.05,True),'selector_pressed':('recipe_selector','selector_joint_m',.009,.12,False)}
  relevant=[e for e in events if e['event'] in targets or e['event'] in ('recipe_finished','delivered','trial_end')]
@@ -56,11 +57,11 @@ def audit_seed(task,role,seed,official,record):
  assert [e for _,e in raw_recipe]==[e for e in relevant if e['event']=='recipe_finished']
  assert [e for _,e in raw_delivery]==[e for e in relevant if e['event']=='delivered']
  return {'model_role':role,'seed':seed,'official_trace':str(official.relative_to(task)),'official_sha256':sha(official),'raw_archive_member':f'recordings/win-{seed}.jsonl.gz','raw_sha256':sha(record),'scored_recipe_events':10,'scored_deliveries':4,'scored_subgoals_lower_bound':14,'additional_physical_prerequisites':3,'qualifying_non_grasp_action_kinds':3,'produced':dict(produced),'action_categories':{'opening':chosen['furnace_access_opened'],'pulling':chosen['output_drawer_pulled'],'pressing':chosen['selector_pressed']},'recipe_raw_frame_lines':[n for n,e in raw_recipe],'delivery_raw_frame_lines':[n for n,e in raw_delivery]}
-def run(root,out):
- roles={'first':'factorio-belt-budget','second':'factorio-belt-budget-xarm6','third':'factorio-belt-budget-iiwa'}
+def run(root,out,roles=None):
+ roles=roles or {'first':'factorio-belt-budget','second':'factorio-belt-budget-xarm6','third':'factorio-belt-budget-iiwa'}
  rows=[];wins=[]
  for role,name in roles.items():
-  task=root/name
+  task=root/Path(name)
   model_id=json.loads((task/'task.json').read_text())['id']
   with (task/'results/trials.csv').open() as f:table=list(csv.DictReader(f))
   for seed in range(41,57):
