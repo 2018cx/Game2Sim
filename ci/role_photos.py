@@ -23,10 +23,10 @@ for role,(i,r) in selected.items():
   # This is an unmodified public API camera, not an inspection camera.
   camera='wrist';rgb=m.image(camera,640,480)
  else:
-  m.image('base',1024,768)
+  m.image('base',960,720)
   cam=m.mj.MjvCamera();m.mj.mjv_defaultCamera(cam)
   if role=='01-whole-scene':
-   cam.lookat[:]=(0,-1.10,.68);cam.azimuth=90;cam.elevation=-61;cam.distance=8.4
+   cam.lookat[:]=(.25,2.1,.60);cam.azimuth=90;cam.elevation=-65;cam.distance=17.
   else:
    x,y=m.base;cam.lookat[:]=(float(x)+.32,float(y),.88);cam.azimuth=143;cam.elevation=-25;cam.distance=1.55
   m.renderer.update_scene(m.data,camera=cam);rgb=m.renderer.render().copy();camera='external-native'
