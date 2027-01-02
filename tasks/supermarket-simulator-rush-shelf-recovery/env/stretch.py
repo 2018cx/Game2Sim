@@ -26,7 +26,13 @@ def assemble(root):
             pass
     for side in ('left','right'):
         body=next(n for n in base.iter('body') if n.get('name')=='rubber_tip_'+side)
-        next(g for g in body.findall('geom') if g.get('class')=='rubber').set('name','finger_'+side)
+        pad=next(g for g in body.findall('geom') if g.get('class')=='rubber')
+        pad.set('name','finger_'+side)
+        # Upstream native box is the actual rubber contact surface. Show that
+        # very same geom, not a second body, proxy or new collider: only group
+        # and color differ, physical mass/shape/contact properties untouched.
+        pad.set('group','2')
+        pad.set('rgba','.12 .115 .11 1')
     root.find('worldbody').append(base)
     for tag in ('contact','tendon','equality','sensor'):
         root.append(deepcopy(robot.find(tag)))

@@ -103,8 +103,10 @@ def world(seed):
             body.append(box(f"{side}_stile_{col}",(back-.03 if stock else back+.03,y,1.02),
                             (.025,.023,1.02),(.36,.42,.39,1),visual))
         mname="sign_stock" if stock else "sign_receive"
-        body.append(box(f"{side}_banner",(back-.04 if stock else back+.04,-.36,2.07),
-                        (.014,.43,.17),(1,1,1,1),visual+f' material="{mname}"'))
+        # Flat authored banner ink is flush on actual side wall (inner x=±2.11m).
+        # It does not change any fixed collision geometry or physical station.
+        body.append(box(f"{side}_banner",(2.108 if stock else -2.108,-.36,2.07),
+                        (.0015,.43,.17),(1,1,1,1),visual+f' material="{mname}"'))
         for i,y in enumerate(YROWS):
             for k in (0,1):
                 if stock:
@@ -121,7 +123,7 @@ def world(seed):
             body.append(box(f"{kind}_top_{i}",(x,y,TOP-.038),(.20,.23,.038),(1,1,1,1),finish("laminate")))
             body.append(box(f"{kind}_pedestal_{i}",(x,y,.30),(.16,.193,.30),(1,1,1,1),finish("powder_coat")))
             rgb=COLORS[i] if kind=="shelf" else (.45,.50,.51)
-            body.append(box(f"{kind}_label_{i}",(x+(.19 if x<0 else -.19),y,TOP+.003),
+            body.append(box(f"{kind}_label_{i}",(x+(.16 if x<0 else -.16),y,TOP+.003),
                             (.034,.132,.003),(*rgb,1),visual))
             if kind=="shelf":
                 body.append(box(f"shelf_border_{i}",(x+.20,y,TOP+.125),(.02,.23,.125),(.63,.68,.63,1)))
