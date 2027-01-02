@@ -45,6 +45,7 @@ class Factory:
         self.action = "reset"
         self.finger_slow_hold=0
         self.assembly_release_guard_z=None
+        self.assembly_release_guard_exit_z=None
         self._world()
         for _ in range(36):
             self.call("stepSimulation")
@@ -310,11 +311,19 @@ class Factory:
         # then returns to the normal rate using real TCP/jaw measurements.
         near_assembly=any(math.hypot(x-self.xy[tag][0],y-self.xy[tag][1])<.065 for tag in ("belt_plate","belt_gear"))
         if self.action.get("tool")=="release" and near_assembly and z<.125:
-            if self.assembly_release_guard_z is None:self.assembly_release_guard_z=z
+            if self.assembly_release_guard_z is None:
+                self.assembly_release_guard_z=z
+                # The actual low inner plate-input approach is the tight
+                # native wrist geometry. Keep the same conservative motor
+                # ceiling until the TCP climbs clear of that physical region.
+                plate_x,plate_y=self.xy["belt_plate"]
+                near_inner_plate=math.hypot(x-plate_x,y-plate_y)<.065
+                self.assembly_release_guard_exit_z=max(z+.008,.115) if near_inner_plate else z+.008
         if self.assembly_release_guard_z is not None:
             jaw_speed=max(abs(v[1]) for v in self.robot.joints()[-2:])
-            if (not near_assembly) or (self.action.get("tool")=="move" and z>=self.assembly_release_guard_z+.008 and jaw_speed<=.045):
+            if (not near_assembly) or (self.action.get("tool")=="move" and z>=self.assembly_release_guard_exit_z and jaw_speed<=.045):
                 self.assembly_release_guard_z=None
+                self.assembly_release_guard_exit_z=None
             else:approach=True
         for kind,body,top in (("hatch",self.hatch,.145),("drawer",self.drawer,.115)):
             hx,hy,_=self.mechanism_handle(kind)
