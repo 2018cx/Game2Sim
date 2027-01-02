@@ -1,7 +1,7 @@
-name: Ghost v5g real upholstered back exact full four-condition 16-seed matrix
+name: Ghost v5g real upholstered back exact reference all-three single-seed native smoke
 on:
   push:
-    branches: [validation/ghost-v5g-seatback-exact-parallel-20270102-1630]
+    branches: [validation/ghost-v5g-seatback-six-players-three-smokes-20270102-1631]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       max-parallel: 16
       matrix:
         robot: [tidybot, stretch3, tiago]
-        seed: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+        seed: [0]
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -30,18 +30,18 @@ jobs:
           case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
           python "$R/env/$asset.py"
       - name: Exact four native controls and hardware envelope
-        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out evidence
+        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --trial win --out evidence
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5g-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5g-smoke-audit-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.json
           if-no-files-found: ignore
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5g-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5g-smoke-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5
