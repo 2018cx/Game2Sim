@@ -158,7 +158,11 @@ class Workshop:
                 # Native seed91/96 showed rare lower-stop excursions during
                 # reseating. The mechanical range and detent are unchanged.
                 upper=q>.0358 and q>prev[k]+1e-6
-                lower=q<.0010 and q<prev[k]-1e-6
+                # Permit the physical closure contact to settle at the
+                # designed 0 mm guide limit. A small inward compliance
+                # excursion triggers the reflex; 2.5 mm margin remains
+                # before the independently audited -3 mm solver tolerance.
+                lower=q<-.0005 and q<prev[k]-1e-6
                 if upper or lower:
                     raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
                     if not raw:

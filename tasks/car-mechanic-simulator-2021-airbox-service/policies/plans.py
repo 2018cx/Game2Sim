@@ -91,7 +91,7 @@ def reseat_by_native_push(a,tag):
         a.grip(False);a.wait(.10)
         x,y,z=a.ee();a.move(x,y,min(HOVER,z+.060))
         x,y,z=a.ee();a.move(x,y,HOVER)
-    for dz in (-.008,-.012,-.004):
+    for dz in (-.008,-.012,-.004,-.010):
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
         q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
         a.grip(False);a.move(x,y+.055,HOVER);a.grip(True)
