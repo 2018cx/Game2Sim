@@ -1,6 +1,6 @@
-# Native KUKA LBR iiwa 7 R800 adaptation
+# Native KUKA LBR iiwa 14 R820 adaptation
 
-The historical notes below describe the shared fixed-Panda task development, not evidence that the KUKA LBR iiwa 7 R800 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.
+The historical notes below describe the shared fixed-Panda task development, not evidence that the KUKA LBR iiwa 14 R820 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.
 
 # Work record
 
