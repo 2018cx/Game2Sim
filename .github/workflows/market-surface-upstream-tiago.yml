@@ -1,0 +1,68 @@
+name: Exact corrected TIAGo official upstream separate-process replay
+on:
+  push:
+    branches: [validation/game2sim-market-surface-upstream-tiago-20270103]
+permissions:
+  contents: write
+jobs:
+  upstream-play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Official runner exactly as upstream
+        env: {FOLDER: tasks/supermarket-simulator-rush-shelf-recovery-tiago}
+        run: |
+          grep -m 1 "model name" /proc/cpuinfo
+          python .github/replay.py play
+  seed0-native-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {condition: win, attempt: 1, plan: urgent_first, off: ''}
+          - {condition: win, attempt: 2, plan: urgent_first, off: ''}
+          - {condition: ruleoff, attempt: 1, plan: bulk_first, off: '--off urgent_customer_deadline'}
+          - {condition: ruleoff, attempt: 2, plan: bulk_first, off: '--off urgent_customer_deadline'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Native setup as official upstream play
+        working-directory: tasks/supermarket-simulator-rush-shelf-recovery-tiago
+        run: |
+          grep -m 1 "model name" /proc/cpuinfo
+          pip install -r env/requirements.txt
+          python -m env.fetch_tiago
+          (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt)
+      - name: Fresh process exact native seed0 and actual full data
+        working-directory: tasks/supermarket-simulator-rush-shelf-recovery-tiago
+        env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', PYTHONUNBUFFERED: '1'}
+        run: |
+          mkdir /tmp/market-seed0
+          grep -m 1 "model name" /proc/cpuinfo > /tmp/market-seed0/cpu.txt
+          python -m env.trial --plan '${{ matrix.plan }}' --seed 0 --events ${{ matrix.off }} --record /tmp/market-seed0/actual-recording.jsonl.gz > /tmp/market-seed0/actual-result.json
+          python - <<'PY'
+          import json
+          x=json.load(open('/tmp/market-seed0/actual-result.json'))
+          print({k:v for k,v in x.items() if k not in ('events','notes')})
+          print('FINAL_EVENTS',x['events'][-8:])
+          PY
+      - name: Preserve all actual seed0 evidence on dedicated draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        if: always()
+        run: |
+          tag=game2sim-market-surface-fidelity-validation-20270103
+          test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          test -f /tmp/market-seed0/actual-result.json
+          stem=market-surface-tiago-independent-seed0-${{ matrix.condition }}-${{ matrix.attempt }}-${{ github.run_id }}
+          cp /tmp/market-seed0/actual-result.json /tmp/$stem-result.json
+          tar -C /tmp/market-seed0 -czf /tmp/$stem-actual.tar.gz .
+          sha256sum /tmp/$stem-{result.json,actual.tar.gz}
+          gh release upload "$tag" -R 2018cx/Game2Sim /tmp/$stem-result.json /tmp/$stem-actual.tar.gz
