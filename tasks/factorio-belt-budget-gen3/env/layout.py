@@ -25,9 +25,23 @@ def coordinates(seed):
     # Real stock-bin and delivery-chest positions vary macroscopically, while
     # preserving native arm reach, pad spacing and the machine/selector geometry.
     # Equal task/scoring rules; only positions of physical labelled fixtures change.
-    arrangement=random.Random(8191+seed)
-    for group in (("coal","ore0","ore1"),("ship0","ship1","ship2","ship3","ore5")):
-        slots=list(group);arrangement.shuffle(slots)
+    # Draw full physical fixture arrangements without replacement in each
+    # 16-seed evaluation cohort. Millimetre jitter alone is not a new layout.
+    # Keep the same deterministic distribution for any seed and reject only
+    # repeated permutations, without using task score, physics, or policy.
+    groups=(("coal","ore0","ore1"),("ship0","ship1","ship2","ship3","ore5"))
+    cohort_start=41+16*((seed-41)//16)
+    used=set()
+    for candidate in range(cohort_start,seed+1):
+        arrangement=random.Random(8191+candidate)
+        while True:
+            slots=[]
+            for group in groups:
+                ordered=list(group);arrangement.shuffle(ordered);slots.append(tuple(ordered))
+            key=tuple(slots)
+            if key not in used:
+                used.add(key);break
+    for group,slots in zip(groups,key):
         before={k:xy[k] for k in group}
         for label,slot in zip(group,slots):xy[label]=before[slot]
     return xy
