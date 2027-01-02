@@ -317,6 +317,7 @@ try:
     for l in range(-1,s.call('getNumJoints',bd)):s.call('setCollisionFilterPair',bd,bumper,l,-1,0)
  for j in range(-1,s.call('getNumJoints',robot)):s.call('setCollisionFilterPair',s.chassis,robot,-1,j,0)
  rest=RESTS[MODEL]
+ transport_rest=(0.,-.3,0.,-1.,0.,-.8,0.) if MODEL=="iiwa" else rest
  for j,a in enumerate(rest):
    s.call('resetJointState',robot,j,a)
    s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 12.))
@@ -333,7 +334,7 @@ try:
   linkInertialFramePositions=[(0,0,0)]*3,linkInertialFrameOrientations=[(0,0,0,1)]*3,
   linkParentIndices=[0,1,0],linkJointTypes=[p.JOINT_PRISMATIC,p.JOINT_REVOLUTE,p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1),(0,1,0),(0,0,1)])
  s.call('changeDynamics',applicator,-1,localInertiaDiagonal=(.00001,.00001,.00001))
- s.call('changeDynamics',applicator,0,localInertiaDiagonal=(.000003,.000003,.000003),jointDamping=1.2,jointLowerLimit=0.,jointUpperLimit=.034,jointLimitForce=40.)
+ s.call('changeDynamics',applicator,0,localInertiaDiagonal=(.000003,.000003,.000003),jointDamping=1.2,jointLowerLimit=0.,jointUpperLimit=.034,jointLimitForce=160.)
  s.call('setJointMotorControl2',applicator,0,p.POSITION_CONTROL,targetPosition=0,force=10,maxVelocity=.08,positionGain=.35)
  s.call('setJointMotorControl2',applicator,1,p.VELOCITY_CONTROL,targetVelocity=0,force=0)
  s.call('changeDynamics',applicator,1,lateralFriction=.85,rollingFriction=.001,jointDamping=.00001,maxJointVelocity=40.,localInertiaDiagonal=(.000003,.000003,.000003),contactStiffness=2500,contactDamping=50)
@@ -458,7 +459,7 @@ try:
     before=rover.base_pose(s)[0];tick0=s.steps_native
     s.current_action={'tool':'native_workspace_standoff','far':far}
     for jj in (0,2):s.call('setJointMotorControl2',applicator,jj,p.POSITION_CONTROL,targetPosition=0.,force=10,maxVelocity=.08)
-    for jj,a in enumerate(rest):s.call('setJointMotorControl2',robot,jj,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[jj],65. if jj<4 else 22.),maxVelocity=.40)
+    for jj,a in enumerate(transport_rest):s.call('setJointMotorControl2',robot,jj,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[jj],87. if jj<4 else 30.),maxVelocity=.40)
     for _ in range(1000):s.call('stepSimulation')
     s.call('removeConstraint',s.active_dock)
     turn_base(math.pi/2)
@@ -727,7 +728,7 @@ try:
             arm_move((bx,by,.60),240)
             for _ in range(120):s.call('stepSimulation')
       prop_slow=False
-      for j,a in enumerate(rest):s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 12.),maxVelocity=.40)
+      for j,a in enumerate(transport_rest):s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 30.),maxVelocity=.40)
       for _ in range(1200):s.call('stepSimulation')
       workspace_switch(False,home=True)
       s.call('removeConstraint',s.active_dock)
@@ -797,7 +798,7 @@ try:
     if prop_pass(zone):prop_goals.add(zone)
     else:prop_goals.discard(zone)
     recovery_slow=False;prop_slow=False
-    for j,a in enumerate(rest):s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 12.),maxVelocity=.65)
+    for j,a in enumerate(transport_rest):s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 30.),maxVelocity=.40)
     for _ in range(1200):s.call('stepSimulation')
     workspace_switch(False,home=True)
     s.call('removeConstraint',s.active_dock)
@@ -808,7 +809,7 @@ try:
  capture("bedroom",done_count())
  xy,q=rover.base_pose(s)
  travel_index=0; reached_final=False
- for i in range(8000 if PLAN is None or PLAN['travel'][0] is not None else 0):
+ for i in range(12000 if PLAN is None or PLAN['travel'][0] is not None else 0):
    xy,q=rover.base_pose(s)
    yaw=p.getEulerFromQuaternion(q)[2]
    w=max(-.35,min(.35, -3*yaw-3*(xy[1]-.135)))
@@ -838,6 +839,13 @@ try:
       if PLAN is not None and PLAN['travel'][1] is None:break
       travel_index=1
       capture("dressing",done_count())
+   if MODEL=='iiwa' and travel_index==1 and i%300==0:
+      contact_report=[]
+      for b in (s.chassis,robot,bumper,applicator):
+        for cp in s.call('getContactPoints',bodyA=b):
+          if cp[2] not in (floor,s.chassis,robot,bumper,applicator) and cp[9]>.1:
+            contact_report.append((b,cp[2],cp[3],cp[4],round(cp[9],2)))
+      print('physical_transit_progress',i,tuple(round(v,4) for v in xy),round(p.getEulerFromQuaternion(q)[2],4),contact_report[:8],flush=True)
    if travel_index==1 and xy[0]>(1.49 if PLAN is None else PLAN['travel'][1]['target_x_m']):reached_final=True;break
  rover.command(s,0.,0.)
  for _ in range(160):s.call('stepSimulation')
@@ -883,7 +891,7 @@ try:
        roller_contact_ticks=len(rr),roller_rotation_span_rad=max(q[1] for q in rr)-min(q[1] for q in rr) if rr else 0,
        squeegee_contact_ticks=len(ss),squeegee_x_span_m=max(q[0] for q in ss)-min(q[0] for q in ss) if ss else 0,
        credited=(zone,kind,b) in goals))
- detail=dict(actual_seed_layout=seed_layout,native_workspace_history=s.workspace_history,prop_contact_native={str(k):{'ticks':len(v),'span_m':math.dist(tuple(min(q[j] for q in v) for j in range(3)),tuple(max(q[j] for q in v) for j in range(3))),'actor_links':sorted(prop_contact_links.get(k,set()))} for k,v in prop_contact_positions.items()},soft_bedding_audit=s.bedding.audit(),native_fixed_finger_flange_bracket=True,native_global_arm_speed_cap=min(RATE[:NARM]),articulated_tool_native_stroke_min=s.tool_pos_min,articulated_tool_native_stroke_max=s.tool_pos_max,articulated_tool_native_joint_stops=(.034,None,.070),articulated_tool_native_stop_force_N=40.,articulated_tool_command_speed_caps=(.08,40.,.08),articulated_tool_rate_peak=s.tool_rate_peak,articulated_tool_motor_force_peak=s.tool_force_peak,adapted_game_payout=payout,earned_stars=min(3,done_count()*3//TOTAL),cell_audit=cell_audit,commerce=commerce.report(),source_objectives_total=TOTAL,actual_roller_contacts={str(k):len(v) for k,v in roller_traces.items()},actual_squeegee_contacts={str(k):len(v) for k,v in squeegee_traces.items()},all_wheel_rate_peak=s.wheel_peak, all_wheel_motor_torque_peak=s.wheel_force_peak, all_base_linear_speed_peak=s.base_linear_peak, all_base_yaw_rate_peak=s.base_yaw_peak, robot=MODEL, seed=SEED, mode=MODE, requested_pigment=REQUEST, applied_pigment=PIGMENT, physical_covered_cells=sorted(covered), rule_off=RULE_OFF, native_joint_rate_limits=RATE, native_joint_rate_peaks=s.rate_peak,native_joint_rate_excess=s.rate_excess,native_motor_torque_peaks=s.motor_peak,native_steps=s.steps_native, trial='source-derived Room for my grandson: wall rolling, stains, windows, purchase and furnishing, source category counts adapted', score=100*done_count()/TOTAL, submitted=submitted,button_contact_ticks=submit_contact_ticks,max_button_displacement=max_button_displacement, completed=(submitted and done_count()==TOTAL), credited_cells=sorted(goals), contact_score=100*len(goals)/len(targets), prop_goals=sorted(prop_goals), prop_positions=[s.call('getBasePositionAndOrientation',o)[0] for o,x,y,b in (entry for entry in props if entry)], contact_trace_counts={str(k):len(v) for k,v in contact_traces.items()}, arm_steps=arm_steps,start=start,end=end,
+ detail=dict(actual_seed_layout=seed_layout,native_workspace_history=s.workspace_history,prop_contact_native={str(k):{'ticks':len(v),'span_m':math.dist(tuple(min(q[j] for q in v) for j in range(3)),tuple(max(q[j] for q in v) for j in range(3))),'actor_links':sorted(prop_contact_links.get(k,set()))} for k,v in prop_contact_positions.items()},soft_bedding_audit=s.bedding.audit(),native_fixed_finger_flange_bracket=True,native_global_arm_speed_cap=min(RATE[:NARM]),articulated_tool_native_stroke_min=s.tool_pos_min,articulated_tool_native_stroke_max=s.tool_pos_max,articulated_tool_native_joint_stops=(.034,None,.070),articulated_tool_native_stop_force_N=40.,articulated_roller_native_stop_force_N=160.,articulated_tool_command_speed_caps=(.08,40.,.08),articulated_tool_rate_peak=s.tool_rate_peak,articulated_tool_motor_force_peak=s.tool_force_peak,adapted_game_payout=payout,earned_stars=min(3,done_count()*3//TOTAL),cell_audit=cell_audit,commerce=commerce.report(),source_objectives_total=TOTAL,actual_roller_contacts={str(k):len(v) for k,v in roller_traces.items()},actual_squeegee_contacts={str(k):len(v) for k,v in squeegee_traces.items()},all_wheel_rate_peak=s.wheel_peak, all_wheel_motor_torque_peak=s.wheel_force_peak, all_base_linear_speed_peak=s.base_linear_peak, all_base_yaw_rate_peak=s.base_yaw_peak, robot=MODEL, seed=SEED, mode=MODE, requested_pigment=REQUEST, applied_pigment=PIGMENT, physical_covered_cells=sorted(covered), rule_off=RULE_OFF, native_joint_rate_limits=RATE, native_joint_rate_peaks=s.rate_peak,native_joint_rate_excess=s.rate_excess,native_motor_torque_peaks=s.motor_peak,native_steps=s.steps_native, trial='source-derived Room for my grandson: wall rolling, stains, windows, purchase and furnishing, source category counts adapted', score=100*done_count()/TOTAL, submitted=submitted,button_contact_ticks=submit_contact_ticks,max_button_displacement=max_button_displacement, completed=(submitted and done_count()==TOTAL), credited_cells=sorted(goals), contact_score=100*len(goals)/len(targets), prop_goals=sorted(prop_goals), prop_positions=[s.call('getBasePositionAndOrientation',o)[0] for o,x,y,b in (entry for entry in props if entry)], contact_trace_counts={str(k):len(v) for k,v in contact_traces.items()}, arm_steps=arm_steps,start=start,end=end,
        door_bumper_contact_ticks=contact, peak_hinge_rotation_rad=opening, portal_crossings=hit,wheel_contact_steps=wheel_contact_steps,base_max_speed_m_s=peak_v,
        imposed_wheel_force_limit_nm=rover.TORQUE,actual_peak_wheel_torque_nm=peak_tau,
        wall_contact_ticks=phantom_contact,max_bolted_arm_position_deviation_m=peak_attach_error)
