@@ -8,12 +8,19 @@ def rate(a):
     assert not any(a['beyond_manufacturer_limits_counts'])
     assert not any(a['motor_effort_beyond_counts'])
     assert not any(a['mechanisms']['mechanism_limit_violation_ticks'].values())
+    switches=a['physical_switches'];assert switches['native_urdf_travel_m']==[-.022,.002]
+    assert switches['native_rate_limit_m_s']==.35 and switches['spring_motor_cap_N']==2.2
+    assert set(switches['controls'])=={'submit','prop_release'}
+    for b in switches['controls'].values():
+        assert b['samples']==a['measured_solver_ticks_including_settle']
+        assert not any(b[k] for k in ('position_violation_ticks','rate_violation_ticks','spring_motor_effort_violation_ticks'))
     return a['measured_solver_ticks_including_settle']
 def win_raw(path):
     found=set();witness=set();last=None;frames=0
     with gzip.open(path,'rt') as f:
         for l in f:
             r=json.loads(l);last=r;frames+=1
+            assert all(-.0240001<=j[0]<=.0040001 and abs(j[1])<=.3500001 for j in r['button_joints'].values())
             for e in r['events']:
                 k=e['event'];found.add(k)
                 if k=='order_accepted':

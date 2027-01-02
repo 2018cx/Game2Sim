@@ -5,7 +5,7 @@ import pybullet as p
 from env.layout import *
 from env.rules import Game,OFFER_DEADLINE
 from env.detect import Stable
-from env import compliance
+from env import compliance,physical_switch
 from env.visuals import *
 from env.mechanisms import Mechanisms,hood_handle_xyz,retainer_handle_xyz,HOOD_OPEN,HOOD_CLOSED,SLIDE_CLOSED,SLIDE_OPEN
 
@@ -33,7 +33,7 @@ class Workshop:
         self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*9;self.speed_when=[0]*9;self.speed_beyond=[0]*9;self.speed_outliers=[];self.motor_peak=[0.]*9;self.motor_beyond=[0]*9;self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set();self.inspection=Stable(4)
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={};self.contact_slow_until=0
-        self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
+        self.switch_native_audit=physical_switch.Audit();self.stock={};self.lid_departed_native=False;self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
         for _ in range(36):self.call("stepSimulation")
@@ -47,6 +47,7 @@ class Workshop:
         if n=="stepSimulation" and self.compliant:compliance.step(self.call,self.compliant)
         result=getattr(p,n)(*a,physicsClientId=self.id,**k)
         if n=="stepSimulation" and hasattr(self,"mech"):self.mech.record_tick()
+        if n=="stepSimulation" and self.buttons:self.switch_native_audit.record(self.call,self.buttons)
         # Native post-solver measurement at every physics tick, including settling.
         # This is observational only: no joint position/velocity overwrite.
         if n=="stepSimulation" and hasattr(self,"tool"):
@@ -63,7 +64,7 @@ class Workshop:
                 "actual_joint_speed_peak_rad_or_m_s":list(self.speed_peak),
                 "peak_tick_each_joint":list(self.speed_when),
                 "beyond_manufacturer_limits_counts":list(self.speed_beyond),
-                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"motor_effort_peak_Nm_or_N":self.motor_peak,"motor_effort_caps_Nm_or_N":list(ARM_TORQUE+(FINGER_FORCE,)*2),"motor_effort_beyond_counts":self.motor_beyond,"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit()}
+                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"motor_effort_peak_Nm_or_N":self.motor_peak,"motor_effort_caps_Nm_or_N":list(ARM_TORQUE+(FINGER_FORCE,)*2),"motor_effort_beyond_counts":self.motor_beyond,"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit(),"physical_switches":self.switch_native_audit.summary()}
     def close(self):
         if self.record:self.record.close()
         self.call("disconnect")
@@ -104,6 +105,14 @@ class Workshop:
             if z>.16 and abs(x-self.xy["box"][0])<.26 and abs(y-self.xy["box"][1])<.34:
                 if self.call("getClosestPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"],distance=.028):
                     return True
+        # The cylindrical JOB/prop switches can remain in contact with a
+        # closed articulated hand well above the old 125mm nominal plane.
+        # Keep the native low-speed envelope through actual proximity and
+        # spring-contact clearance, including withdrawal after a rejected
+        # request (same rule and physical switch for every order outcome).
+        if hasattr(self,"buttons") and z<.23 and any(math.hypot(x-a,y-b)<=.075 for a,b in (self.xy[k] for k in ("submit","prop_release"))):
+            if any(self.call("getClosestPoints",bodyA=self.tool,bodyB=b,distance=.035) for b in self.buttons.values()):
+                return True
         # Keep the native low-speed contact protection at control surfaces.
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed
@@ -126,11 +135,16 @@ class Workshop:
         # Real geometric safety reflex for the two physical slide guides.
         # No score, condition or reference state is consulted. Read actual
         # travel every tick during low near-slider motion; an outward
-        # excursion beyond the interior safety margin during a commanded
-        # real closing motion unloads the native
+        # excursion beyond the interior safety margin during physical
+        # enclosure reassembly unloads the native
         # contact in its measured normal direction before the hard stop.
-        closing_direction=xyz[1]<self.ee()[1]-.0005
-        sliders=[k for k in ("left","right") if closing_direction and xyz[2]<.145
+        # Physical assembly-state interlock: only activate the closure
+        # guard after the observed enclosure has actually left its
+        # installed position and returned to its supporting seat.
+        # This is inferred from current and prior native geometry,
+        # not a task success flag or the identity of the chosen spare.
+        closing_contact=self.lid_departed_native and self.lid_seated()
+        sliders=[k for k in ("left","right") if closing_contact and xyz[2]<.145
                  and abs(xyz[0]-self.xy[k][0])<.070 and abs(xyz[1]-self.xy[k][1])<.100]
         if not sliders:
             self.step(n);return True
@@ -139,7 +153,7 @@ class Workshop:
             self.step(1)
             for k in sliders:
                 q=self.mech.q(k)
-                if (q>.0358 and q>prev[k]+1e-6) or (q<.0005 and q<prev[k]-1e-6):
+                if q>.0358 and q>prev[k]+1e-6:
                     raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
                     if not raw:
                         prev[k]=q;continue
@@ -161,13 +175,7 @@ class Workshop:
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
-        c=self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.016,height=.012)
-        v=self.call("createVisualShape",p.GEOM_CYLINDER,radius=.016,length=.012,rgbaColor=BRASS)
-        b=self.call("createMultiBody",baseMass=0,basePosition=(x,y,.096),linkMasses=[.05],
-            linkCollisionShapeIndices=[c],linkVisualShapeIndices=[v],linkPositions=[(0,0,0)],
-            linkOrientations=[(0,0,0,1)],linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],
-            linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(0,0,1)])
-        self.call("setJointMotorControl2",b,0,p.POSITION_CONTROL,targetPosition=0,force=2.2,maxVelocity=.35,positionGain=.28)
+        b=physical_switch.load(self,x,y,BRASS)
         self.buttons[name]=b
     def spawn(self,name,kind,condition,xyz):
         half=(.047,.061,.016) if kind=="lid" else (.030,.027,.023)
@@ -374,6 +382,9 @@ class Workshop:
             if self.game.completed or self.game.timed_out:break
             self.steps+=1;self.call("stepSimulation");self.game.tick(self.steps*STEP)
             if self.steps%4==0:
+                if not self.lid_departed_native and not self.lid_seated():
+                    bx,by=self.xy["box"];lx,ly,lz=self.pos(self.lid)
+                    if lz>.150 or math.hypot(lx-bx,ly-by)>.045:self.lid_departed_native=True
                 raw,held=self.process()
                 if self.steps%12==0 or len(self.game.events)!=before:self.frame(raw,held);before=len(self.game.events)
     def move(self,x,y,z):
@@ -450,7 +461,7 @@ class Workshop:
         return {"images_jpeg_base64":images,"visible_physical_parts":public_parts,"native_handle_xyz_m":public_handles,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"panda_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
                 "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","category":"Engine repair","parts_to_replace":["Air Filter"] if self.game.filter_examined else ["Part not discovered"],"offer_time_left_s":max(0.,round(OFFER_DEADLINE-self.game.t,2)) if not self.game.order_accepted else None,"old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
-                "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
+                "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"physical_switches":{"travel_m":{k:round(self.call("getJointState",v,0)[0],5) for k,v in self.buttons.items()},"native_travel_limits_m":[physical_switch.LOWER,physical_switch.UPPER]},"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()

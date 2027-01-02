@@ -5,7 +5,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 import numpy as np
 from env.workshop import Workshop,ARM_JOINTS,FINGERS
-from env.rules import GOALS,DEADLINE
+from env.rules import GOALS,DEADLINE,OFFER_DEADLINE
 from env.visuals import LIME,BRASS
 W,H=1280,720;FPS=12;RECT=(942,132,291,166)
 CACHE_DIR=Path(os.environ["GAME2SIM_MEDIA_CACHE"]) if os.environ.get("GAME2SIM_MEDIA_CACHE") else None
@@ -23,7 +23,12 @@ def restore(a,s,goals):
         a.call('resetBasePositionAndOrientation',byname[name],pos,ori);vel,ang=s['velocities'][name];a.call('resetBaseVelocity',byname[name],vel,ang)
     for name,v in s['button_joints'].items():a.call('resetJointState',a.buttons[name],0,v[0],v[1])
     for name,v in s['mechanism_joints'].items():a.call('resetJointState',a.mech.ids[name],0,v[0],v[1])
+    # Restore only the viewer world's actual measured compliant poses, not a new trial.
+    for tag,states in s['compliance_joints'].items():
+        item=a.compliant[tag]
+        for j,v in zip(item['joints'],states):a.call('resetJointState',item['body'],j,v[0],v[1])
     a.game.t=s['t'];a.game.locked=dict(s['locked']);a.game.goals=set(goals);a.game.completed=bool(s['source_score'])
+    order=s['normal_order'];a.game.order_accepted=bool(order['accepted']);a.game.filter_examined=bool(order['examined']);a.game.credits=order['credits']
     for name,locked in s['locked'].items():a.call('changeVisualShape',a.mech.ids[name],0,rgbaColor=BRASS if locked else LIME)
     assert math.isclose(a.game.score,s['benchmark_score'],abs_tol=1e-9)
     assert np.allclose([a.camera(k)[2] for k in ('overview','wrist','shop')],[s['camera'][k][2] for k in ('overview','wrist','shop')])
@@ -32,7 +37,7 @@ def restore(a,s,goals):
     a.call('performCollisionDetection')
 def render_frame(a,s,mode,parity=False,terminal_reason=None):
     im=Image.new('RGB',(W,H),(19,25,33));d=ImageDraw.Draw(im);fonts={n:ImageFont.load_default(n) for n in (16,20,22,30)}
-    d.text((24,13),'CAR MECHANIC SIMULATOR 2021 / GAME2SIM',font=fonts[16],fill=(112,221,187));d.text((24,39),'UFACTORY xArm6 / Airbox service',font=fonts[30],fill=(237,243,246))
+    d.text((24,13),'CAR MECHANIC SIMULATOR 2021 / GAME2SIM',font=fonts[16],fill=(112,221,187));d.text((24,39),'UFACTORY xArm6 / Normal order',font=fonts[30],fill=(237,243,246))
     d.text((697,50),'QUALIFYING SPARE 92%' if mode=='win' else 'DIRECT TEST / NO SERVICE' if mode=='shortcut' else 'UNDER-CONDITION SPARE 48%',font=fonts[20],fill=(249,190,86))
     # Identical win/loss prefix states are byte-identical in the actual 20Hz
     # record (including cameras, joints, contacts and object poses). Reuse
@@ -63,8 +68,12 @@ def render_frame(a,s,mode,parity=False,terminal_reason=None):
     actual=float(s['benchmark_score'])
     d.rectangle((0,622,1280,720),fill=(15,21,27))
     d.text((24,631),f'CURRENT ACTION  {action.upper()}',font=fonts[20],fill=(237,243,246))
+    order=s['normal_order'];status='FINISHED' if s['source_score'] else 'ACCEPTED' if order['accepted'] else 'OFFERED'
+    inspected='EXAMINED' if order['examined'] else 'NOT EXAMINED'
+    d.text((415,631),f'ORDER {status} / {inspected}',font=fonts[16],fill=(112,221,187))
+    d.text((850,631),f'CREDITS {order["credits"]}',font=fonts[16],fill=(221,230,235))
     d.text((24,663),f'ELAPSED {elapsed:5.1f}s',font=fonts[16],fill=(221,230,235))
-    d.text((24,685),f'TIME LEFT {remaining:5.1f}s',font=fonts[16],fill=(221,230,235))
+    d.text((24,685),f'{"OFFER" if not s["normal_order"]["accepted"] else "TIME LEFT"} {(max(0.,OFFER_DEADLINE-elapsed) if not s["normal_order"]["accepted"] else remaining):5.1f}s',font=fonts[16],fill=(221,230,235))
     d.text((245,663),f'SEATED FILTER  {cond}',font=fonts[20],fill=(112,221,187) if len(seated)==1 and seated[0]>=80 else (250,173,95))
     d.text((245,690),f'ORDER MINIMUM 80% / STOCK {a.conditions[0]}% & {a.conditions[1]}%',font=fonts[16],fill=(221,230,235))
     d.text((720,663),f'BONNET {hood_deg:.0f}°',font=fonts[20],fill=(221,230,235))
@@ -76,11 +85,11 @@ def render_frame(a,s,mode,parity=False,terminal_reason=None):
     if terminal_reason:
         d.rounded_rectangle((175,204,850,470),radius=12,fill=(15,21,27),outline=(70,91,95),width=2)
         col=(112,221,187) if s['source_score'] else (248,177,92)
-        d.text((211,230),'WORK ORDER ACCEPTED' if s['source_score'] else 'WORK ORDER NOT ACCEPTED',font=fonts[30],fill=col)
+        d.text((211,230),'WORK ORDER FINISHED' if s['source_score'] else 'WORK ORDER NOT FINISHED',font=fonts[30],fill=col)
         d.text((211,285),terminal_reason,font=fonts[20],fill=(237,243,246))
         d.text((211,327),f'Final seated filter: {cond} · Minimum 80%',font=fonts[20],fill=(237,243,246))
         d.text((211,363),f'{len(a.game.goals)}/{len(GOALS)} steps · Score {actual:.1f} / 100',font=fonts[20],fill=(237,243,246))
-        d.text((211,400),f'Elapsed {elapsed:.1f}s · Remaining {remaining:.1f}s',font=fonts[20],fill=(237,243,246))
+        d.text((211,400),f'Elapsed {elapsed:.1f}s · Credit balance {order["credits"]}',font=fonts[20],fill=(237,243,246))
     info=None
     if parity:
         assert base64.b64decode(a.observe()['images_jpeg_base64']['wrist'])==encoded

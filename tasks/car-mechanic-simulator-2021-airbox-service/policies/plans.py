@@ -140,7 +140,7 @@ def retainer(a,tag,pull):
 def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
-    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
+    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
 def transfer(a,b,tag,z):
     u,v=a.xy[tag]
     clear=.460
