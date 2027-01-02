@@ -28,6 +28,8 @@ def choose_grasp_route(sim,body,port):
         sim.game.emit("grasp_route_selected",pickup_yaw_rad=round(py,6),delivery_yaw_rad=round(dy,6),
                       pick_offset_m=offset,reorient_xyz=transit)
         return offset,dy,transit
+    if x>.55:
+        candidates=list(dict.fromkeys([radial,radial+math.pi,radial+math.pi/2,radial-math.pi/2,*candidates]))
     pickup=[];delivery=[]
     dest_points=((a,b,HOVER),(a,b,PAD_TOP+TOKEN_Z+.015))
     offsets=(.025,.020,.030,.015,.010,.005) if x>.55 else (.010,.015,.020,.025,.005)
