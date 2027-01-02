@@ -1,0 +1,70 @@
+name: House source-grounded exact native visual pilot only
+on:
+  push:
+    branches: [validation/game2sim-house-source-visual-pilot-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [panda, iiwa, xarm6]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Pinned native runtime
+        run: python -m pip install -r tasks/house-flipper-2-utility-room/env/requirements.txt
+      - name: Run one exact source-derived native episode
+        id: pilot
+        continue-on-error: true
+        env:
+          HOUSE_ROBOT: ${{ matrix.model }}
+          HOUSE_SEED: '0'
+          HOUSE_MODE: win
+          HOUSE_CAPTURE: '1'
+          HOUSE_CLOSEUP: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          model="$HOUSE_ROBOT"
+          dir=tasks/house-flipper-2-utility-room
+          if test "$model" != panda; then dir="$dir-$model"; fi
+          mkdir -p /tmp/house-pilot
+          cp "$dir/env/original-source.sha256" /tmp/house-pilot/
+          sha256sum "$dir/env/mission.py" > /tmp/house-pilot/portable-source.sha256
+          printf '%s\n' "$GITHUB_SHA" >/tmp/house-pilot/github-sha.txt
+          cd "$dir"
+          export PYTHONPATH="$PWD"
+          python env/mission.py /tmp/house-pilot/result.json 2>&1 | tee /tmp/house-pilot/run.log
+          python - <<'PY'
+          import json
+          r=json.load(open('/tmp/house-pilot/result.json'))
+          print({k:r[k] for k in ('score','completed','native_joint_rate_excess','source_objectives_total','native_steps')})
+          assert r['completed'] and r['score']==100 and r['source_objectives_total']==18 and not any(r['native_joint_rate_excess'])
+          assert all(v['peak_normal_contact_N']>0 and v['peak_relative_spring_deflection_m']>0 for v in r['soft_bedding_audit'].values())
+          PY
+      - name: Preserve draft-only actual result and native images
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=game2sim-house-source-visual-pilot-staging-20270102
+          for retry in 1 2 3 4 5 6; do
+            if test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true; then break; fi
+            sleep 10
+          done
+          test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          f="/tmp/house-source-pilot-${{ matrix.model }}-${{ github.run_id }}.tar.gz"
+          tar -C /tmp/house-pilot -czf "$f" .
+          sha256sum "$f"
+          gh release upload "$tag" -R 2018cx/Game2Sim "$f"
+      - name: Require actual physical pilot pass
+        if: always()
+        run: test '${{ steps.pilot.outcome }}' = success

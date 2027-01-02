@@ -29,6 +29,12 @@ for seed in seeds:
     if c!='shortcut' and len(d['physical_covered_cells'])!=9:fail.append(f'{seed}/{c}: incomplete native coverage')
     if c=='win' and not(d['submitted'] and len(d['prop_goals'])==3 and len(d['portal_crossings'])==2):fail.append(f'{seed}/{c}: physical terminal missing')
     if c=='shortcut' and (d['physical_covered_cells'] or d['prop_goals']):fail.append(f'{seed}/{c}: shortcut wrongly credited')
+    soft=d.get('soft_bedding_audit',{})
+    if set(soft)!={'mattress','quilt','pillow'}:fail.append(f'{seed}/{c}: missing native bedding')
+    for name,v in soft.items():
+      if v['contact_samples_at_30hz']<10 or v['peak_normal_contact_N']<=0.005 or v['peak_relative_spring_deflection_m']<=0:fail.append(f'{seed}/{c}: no actual soft bedding support/deformation {name}')
+      if any(not(-.35<=pt[0]<=.55 and .50<=pt[1]<=1.2 and .02<=pt[2]<=.65) for pt in v['terminal_xyz']):fail.append(f'{seed}/{c}: soft bedding unstable {name}')
+
     details.append({'seed':seed,'condition':c,'completed':d['completed'],'score':d['score'],'trace_sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
   if {'lose','lose_rule_off'}<=cases.keys():
     a,b=cases['lose'],cases['lose_rule_off']
@@ -40,11 +46,11 @@ for seed in seeds:
     n=0;last=None
     with gzip.open(rp,'rt') as f:
       for line in f:last=json.loads(line);n+=1
-    if not(last and n>100 and last['action'].get('tool')=='terminal' and last['action'].get('submitted') and len(last['score_goals'])==9 and len(last['object_goals'])==3 and len(last['portal_state'])==2):fail.append(f'{seed}: full native trace terminal mismatch')
+    if not(last and set(last.get('soft_bedding_nodes',{}))=={'mattress','quilt','pillow'} and n>100 and last['action'].get('tool')=='terminal' and last['action'].get('submitted') and len(last['score_goals'])==9 and len(last['object_goals'])==3 and len(last['portal_state'])==2):fail.append(f'{seed}: full native trace terminal mismatch')
 for seed in seeds:
   if len({r['start'] for r in rows if int(r['seed'])==seed})!=1:fail.append(f'{seed}: start mismatch')
 if folder.joinpath('results').exists():
  import shutil;shutil.copytree(folder/'results',out/'results',dirs_exist_ok=True)
-manifest={'model':model,'span':span,'official_code':code,'original_source_sha256':(root/'.github/qa/original-source.sha256').read_text().strip(),'portable_driver_sha256':hashlib.sha256((folder/'env/mission.py').read_bytes()).hexdigest(),'github_sha':os.getenv('GITHUB_SHA'),'github_run_id':os.getenv('GITHUB_RUN_ID'),'rows':len(rows),'expected_rows':4*len(seeds),'passed':not fail,'failures':fail,'actual_cases':details}
+manifest={'model':model,'span':span,'official_code':code,'original_source_sha256':(folder/'env/original-source.sha256').read_text().strip(),'portable_driver_sha256':hashlib.sha256((folder/'env/mission.py').read_bytes()).hexdigest(),'github_sha':os.getenv('GITHUB_SHA'),'github_run_id':os.getenv('GITHUB_RUN_ID'),'rows':len(rows),'expected_rows':4*len(seeds),'passed':not fail,'failures':fail,'actual_cases':details}
 (out/'receipt.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest))
 sys.exit(bool(fail))

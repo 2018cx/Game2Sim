@@ -1,14 +1,14 @@
 {
   "id": "house-flipper-2-utility-room-xarm6",
   "game": "House Flipper 2",
-  "part": "Source-inspired three-room attic commission renovation with physical completion switch (validation candidate)",
+  "part": "Room for my grandson \u2014 complete three-zone source-derived attic renovation (native validation candidate)",
   "ability": "Long-horizon planning",
   "robot": {
     "base": "UFACTORY xArm 6 with documented mounted Franka Hand on simple native force-limited wheeled base",
-    "hand": "parallel jaw gripper with compliant applicator",
+    "hand": "Physically attached fixed-flange pad, bounded roller and squeegee; real arm joints and wheels",
     "robots": 1
   },
-  "simulator": "PyBullet 3.2.7 CPU DIRECT",
+  "simulator": "PyBullet 3.2.7 native deformable world, NeoHookean FEM and mass-spring cloth",
   "trial": "env.trial:run",
   "seeds": [
     0,
