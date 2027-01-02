@@ -13,6 +13,13 @@ assert tuple(TORQUE) == CAPS and SPEED == 1.1 and MAX_NATIVE == 1.2 and HZ == 24
 path = Path(os.environ["GAME2SIM_OEM_RECEIPT"])
 call, close = Factory.call, Factory.close
 count = 0
+if loss_record := os.environ.get("GAME2SIM_OEM_LOSS_RAW"):
+    from env import trial
+    original_run = trial.run
+    def capture_loss(plan, seed, rules_off=(), recording=None, frame_sink=None):
+        assert plan=="all_gears" and seed==41 and not rules_off and recording is None
+        return original_run(plan, seed, rules_off, Path(loss_record), frame_sink)
+    trial.run = capture_loss
 
 def measured(self, function, *args, **kwargs):
     result = call(self, function, *args, **kwargs)
