@@ -1,0 +1,67 @@
+name: Factorio complete level V16 xArm6 measured empty extended transit source native four-condition 16-seed matrix
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-v16-xarm-matrix-20270102]
+permissions:
+  contents: read
+jobs:
+  native-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget-xarm6]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - working-directory: tasks/${{ matrix.model }}
+        run: python -m unittest discover -s tests -v
+  native-shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget-xarm6]
+        span: ['41,42','43,44','45,46','47,48','49,50','51,52','53,54','55,56']
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install only declared native dependencies
+        run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - name: Real deterministic native matrix and immutable complete records
+        env:
+          MODEL: '${{ matrix.model }}'
+          SPAN: '${{ matrix.span }}'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python .github/qa/level8_native_matrix_shard.py "$PWD" "$MODEL" "$SPAN" "$PWD/shard-proof"
+      - name: Preserve independently measured compact source proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factorio-level8-v16-${{ matrix.model }}-${{ matrix.span }}-compact
+          path: |
+            shard-proof/results/
+            shard-proof/native/
+            shard-proof/summary.json
+          retention-days: 14
+      - name: Preserve actual full winning native state recordings, never synthetic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factorio-level8-v16-${{ matrix.model }}-${{ matrix.span }}-full-raw
+          path: shard-proof/raw/
+          compression-level: 0
+          retention-days: 14

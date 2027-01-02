@@ -103,11 +103,11 @@ class Panda:
         q=self.solve(xyz)
         for j,v in zip(MOVABLE,[*q,OPEN,OPEN]): self.call("resetJointState",self.body,j,v)
         self.set(q); self.jaws(OPEN)
-    def set(self,q):
+    def set(self,q,speed=SPEED):
         for j,desired in enumerate(q):
             self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,
                 targetPosition=desired,force=TORQUE[j],
-                maxVelocity=SPEED,positionGain=.25,velocityGain=1.)
+                maxVelocity=min(SPEED,speed),positionGain=.25,velocityGain=1.)
     def jaws(self,q,speed=MAX_FINGER_SPEED):
         for j in FINGERS:
             self.call("setJointMotorControl2",self.body,j,p.POSITION_CONTROL,targetPosition=q,

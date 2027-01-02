@@ -425,8 +425,17 @@ class Factory:
             if self.finger_slow_hold or self._close_to_mechanism(self.robot.position()) or self._close_to_mechanism(point):
                 self._arm_contact_waypoint(actual,q)
             else:
-                self.robot.set(q)
-                dt=max(abs(v-w) for v,w in zip(q,actual))/SPEED
+                # A fast extended empty-hand wrist sweep can couple
+                # the opposed slides even without a contact. Select the
+                # conservative motor speed from actual native hand aperture,
+                # height and extension, not seed, target label or score.
+                tcp=self.robot.position()
+                fingers=[s[0] for s in self.robot.joints()[-2:]]
+                empty_aperture=min(fingers)>.030 or max(fingers)<.008
+                high_extended=min(tcp[2],point[2])>.16 and max(math.hypot(*tcp[:2]),math.hypot(*point[:2]))>.52
+                speed=.55 if empty_aperture and high_extended else SPEED
+                self.robot.set(q,speed)
+                dt=max(abs(v-w) for v,w in zip(q,actual))/speed
                 self._step(max(28,round((dt+.10)*HZ)))
         self._step(30)
         self.goal=xyz
