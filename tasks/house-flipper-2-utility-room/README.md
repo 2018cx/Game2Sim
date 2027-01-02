@@ -26,7 +26,9 @@ python -m env.trial --serve --seed 101
 python ../../skills/game2sim/scripts/run_trials.py .
 python ../../skills/game2sim/scripts/check_task.py . --strict
 python -m tools.isolated_lattice
-``` The agent API is available with python -m env.trial --serve --seed 101. Arm move takes x_m,y_m,z_m; grasp, release, wait, observe, and quit are supported. The vacuum is operated through a Boolean on/off command; actual suction requires bilateral native physical vacuum contact. The native live video capture hook can save model camera samples during a reproducible seed-101 win (and primary loss).
+```
+
+The agent API is available with python -m env.trial --serve --seed 101. Arm move takes x_m,y_m,z_m; grasp, release, wait, observe, and quit are supported. The vacuum is operated through a Boolean on/off command; actual suction requires bilateral native physical vacuum contact. The native live video capture hook can save model camera samples during a reproducible seed-101 win (and primary loss).
 
 ## Action and sub-goal inventory
 
