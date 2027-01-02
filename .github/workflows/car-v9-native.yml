@@ -1,48 +1,19 @@
-name: Car V9 exact native expanded physical validation
+name: Car additional native robot actual risk pilots
 on:
   push:
-    branches: [validation/game2sim-car-v9-matrix-20270102]
+    branches: [validation/game2sim-car-v10-model-pilots-20270102]
 permissions:
   contents: write
 jobs:
-  panda-matrix:
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        seeds: ['81,82','83,84','85,86','87,88','89,90','91,92','93,94','95,96']
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
-      - name: Official four-condition two-seed matrix and actual native verification
-        run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service "${{ matrix.seeds }}" /tmp/car-native-output
-      - name: Stage actual native recordings, official traces and receipts in draft release
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          span="${{ matrix.seeds }}"; span="${span/,/-}"
-          bash ci/upload_verified.sh /tmp/car-native-output "car-v9-panda-${span}-8be217dc3b-${{ github.run_id }}-${{ github.run_attempt }}"
   new-model-pilot:
     strategy:
       fail-fast: false
       matrix:
         include:
           - suffix: iiwa
-            code: 6aedc33b10
+            code: 68a1b2e613
           - suffix: xarm6
-            code: edaa107c6f
+            code: 297d660bd7
     runs-on: ubuntu-24.04
     timeout-minutes: 16
     env:
@@ -70,4 +41,4 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ci/upload_verified.sh /tmp/car-native-pilot "car-v9-pilot-${{ matrix.suffix }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
+        run: bash ci/upload_verified.sh /tmp/car-native-pilot "car-v10-pilot-${{ matrix.suffix }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"

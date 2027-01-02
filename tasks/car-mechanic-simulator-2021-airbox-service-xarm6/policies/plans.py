@@ -40,7 +40,7 @@ def bonnet(a,opening):
     for attempt in range(3):
         q=a.mech.q("hood")
         engage(a,"hood",hood_handle_xyz(a.xy,q))
-        stall=0;last_q=q
+        stall=0;lag=0;last_q=q
         for _ in range(42):
             q=a.mech.q("hood")
             if reached(q):
@@ -57,8 +57,15 @@ def bonnet(a,opening):
                 if stall>=3:break
                 if stall==2:engage(a,"hood",hood_handle_xyz(a.xy,q))
             else:stall=0
+            # Actual V9 raw trace had genuine opposing thumb/index force
+            # (9–14N / 2.7–5N) but fixed 0.09rad lead stalled at q≈.09:
+            # the dexterous finger chain compliantly absorbed the travel.
+            # Increase lead only on low measured hinge progression, keeping
+            # native motor/velocity bounds and true handle contact.
+            lag=min(5,lag+1) if progress<.025 else max(0,lag-1)
+            lead=min(.30,.13+.035*lag)
             last_q=q
-            new=q+max(-.09,min(.09,goal-q))
+            new=q+max(-lead,min(lead,goal-q))
             hx,hy,hz=hood_handle_xyz(a.xy,new);a.move(hx,hy,hz+.010)
         if reached(a.mech.q("hood")):
             # Contact event uses native actual state and consecutive samples.
@@ -98,8 +105,12 @@ def retainer(a,tag,pull):
             new=q+max(-.003,min(.003,goal-q))
             a.move(*retainer_handle_xyz(a.xy,tag,new))
         if reached(a.mech.q(tag)):
-            a.wait(.16);a.grip(False)
-            x,y,z=retainer_handle_xyz(a.xy,tag,a.mech.q(tag));a.move(x,y,HOVER)
+            a.wait(.16);a.grip(False);a.wait(.36)
+            for _ in range(3):
+                if not real_grip(a,tag):break
+                a.wait(.20)
+            x,y,z=a.ee();a.move(x,y,min(HOVER,z+.035));a.wait(.25)
+            x,y,z=a.ee();a.move(x,y,HOVER);a.wait(.20)
             if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
         else:
             a.grip(False)

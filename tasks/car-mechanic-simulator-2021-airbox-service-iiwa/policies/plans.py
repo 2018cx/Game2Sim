@@ -98,8 +98,26 @@ def retainer(a,tag,pull):
             new=q+max(-.003,min(.003,goal-q))
             a.move(*retainer_handle_xyz(a.xy,tag,new))
         if reached(a.mech.q(tag)):
-            a.wait(.16);a.grip(False)
-            x,y,z=retainer_handle_xyz(a.xy,tag,a.mech.q(tag));a.move(x,y,HOVER)
+            a.wait(.16)
+            if not pull:
+                # V10 measured BOTH fingertips pushing the same +Y
+                # contact face, with the jaws mechanically wedged when
+                # opened in place. Back away along the native contact
+                # normal BEFORE opening, rather than snag the slider.
+                import math
+                from env.workshop import FINGERS
+                contacts=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]) if c[3] in FINGERS and c[4]==0 and c[9]>.05]
+                total=sum(c[9] for c in contacts)
+                n=[sum(c[9]*c[7][i] for c in contacts)/max(total,1e-9) for i in range(3)]
+                x,y,z=a.ee()
+                if n[1]>.55: a.move(x,y+.040,z+.004)
+                elif n[1]<-.55: a.move(x,y-.040,z+.004)
+                # If genuinely opposed across X (right slider raw), release
+                # first; lifting a still-closed opposed grip pulls it open.
+                a.wait(.15)
+            a.grip(False);a.wait(.30)
+            x,y,z=a.ee();a.move(x,y,min(HOVER,z+.035));a.wait(.15)
+            x,y,z=a.ee();a.move(x,y,HOVER);a.wait(.15)
             if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
         else:
             a.grip(False)
