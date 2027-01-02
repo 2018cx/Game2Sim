@@ -1,7 +1,7 @@
-name: Ghost v5e TIAGo physical open wrist clearance
+name: Ghost v5f TIAGo physical foyer pivot exact smoke
 on:
   push:
-    branches: [validation/ghost-v5e-tiago-front-wrist-20270102-1600]
+    branches: [validation/ghost-v5f-tiago-hall-pivot-20270102-1610]
 permissions:
   contents: read
 jobs:
@@ -34,14 +34,14 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5e-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5f-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.json
           if-no-files-found: ignore
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5e-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5f-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5

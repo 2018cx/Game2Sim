@@ -11,7 +11,11 @@ def station(m,p):
     c,s=math.cos(yaw),math.sin(yaw)
     bx,by=float(p[0]-RAD*c),float(p[1]-RAD*s)
     if abs(math.atan2(math.sin(yaw-m.ctrl[2]),math.cos(yaw-m.ctrl[2])))>.1:
-        m.drive(0.,float(m.ctrl[1]));m.drive(0.,float(m.ctrl[1]),yaw)
+        y_now=float(m.ctrl[1])
+        # Between the two foyer walls, the center is approximately +.11 m;
+        # pivot at that center so the empty native gripper clears both sides.
+        pivot_x=.12 if -2.30<y_now<4.19 else 0.
+        m.drive(pivot_x,y_now);m.drive(pivot_x,y_now,yaw)
     m.drive(bx,by,yaw)
 def held(m,i):return i in m.last_hold and m.xyz(i)[2]>.905
 def secure(m,i):
@@ -127,7 +131,7 @@ def workflow(m,prefer_cold):
         if d is None:return
         begin_live_segment(m);ok=segment(m,d);end_live_segment(m,i,ok)
         if not ok:return
-    m.drive(0,3.68);m.wait(3.*TIME_SCALE)
+    m.drive(.12,3.68);m.wait(3.*TIME_SCALE)
     ev=m.journal()["evidence"];pred=next((k for k,v in SIGNATURE.items() if tuple(ev.get(n) for n in INSTRUMENTS)==v),"Shade")
     if not press_journal(m,pred):return
     m.drive(0.,-2.30)
