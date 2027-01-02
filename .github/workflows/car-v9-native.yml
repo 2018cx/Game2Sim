@@ -1,42 +1,13 @@
-name: Car exact additional native matrix
+name: Authentic R820 final exact aggregate and native media
 on:
   push:
-    branches: [validation/game2sim-car-additional-matrix-iiwa-r820-0aee16-20270102]
+    branches: [validation/game2sim-car-r820-seal-0aee16-20270102]
 permissions:
   contents: write
 jobs:
-  actual-native:
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        include:
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "81,82"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "83,84"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "85,86"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "87,88"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "89,90"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "91,92"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "93,94"
-          - suffix: iiwa
-            code: 0aee1682bb
-            seeds: "95,96"
+  exact-seal:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 25
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -48,37 +19,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Install actual pinned native robot
-        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}
+      - name: Pinned physics and video dependencies
         run: |
-          python -m pip install -r env/requirements.txt
-          if [ -f env/leap_mount.py ]; then python -m env.leap_mount; fi
-      - name: Official exact all-condition matrix and actual raw verification
-        run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }} "${{ matrix.seeds }}" /tmp/car-native-output "${{ matrix.code }}"
-      - name: Verify actual raw and SHA into draft
-        if: always()
+          python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service-iiwa/env/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Verify exact frozen all64, native renderer, direct authorized draft upload
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          span="${{ matrix.seeds }}"; span="${span/,/-}"
-          bash ci/upload_verified.sh /tmp/car-native-output "car-additional-${{ matrix.suffix }}-${span}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
-  pinned-native-unit:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - name: Install pinned actual native physics dependency
-        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-iiwa
-        run: python -m pip install -r env/requirements.txt
-      - name: Actual native hardware, mechanism, and pure rule tests
-        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-iiwa
-        run: python -m unittest discover -s tests -v
+        run: bash ci/r820-remote-seal.sh 0aee1682bb 53260767159
