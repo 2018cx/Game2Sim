@@ -1,0 +1,32 @@
+name: Ghost Stretch exact native video
+on:
+  push:
+    branches: [validation/game2sim-stretch-media-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install native CPU renderer
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Download verified draft source and actual raw assets
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/stretch-native && cd /tmp/stretch-native
+          for name in stretch3-native-render-source.tar.gz stretch3-native-model.zip stretch3-win-00.jsonl.gz stretch3-native-render-ci.sh; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -r --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo 'c0036e6ec1b1372dadd09b562a90c3ed2f136a111a68d4a1bff9b551b07a7c29  stretch3-native-render-ci.sh' | sha256sum -c -
+      - name: Render actual frozen native state
+        working-directory: /tmp/stretch-native
+        run: bash stretch3-native-render-ci.sh
+      - name: Stage only verified output
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/stretch-native/out/stretch3-win.mp4 /tmp/stretch-native/out/stretch3-win.frames.json /tmp/stretch-native/out/stretch3-media-manifest.json
