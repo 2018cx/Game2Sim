@@ -23,8 +23,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Pinned dependencies
-        run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
+      - name: Pinned simulator and FFmpeg dependencies
+        run: |
+          python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
       - name: Download exact verified native V9 original trace
         env:
           GH_TOKEN: ${{ github.token }}
