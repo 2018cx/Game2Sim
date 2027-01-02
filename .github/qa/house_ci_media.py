@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory(prefix='actual-house-media-') as td:
     for d in ('env','policies'):shutil.copytree(source/d,root/d,ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
     shutil.copy2(source/'task.json',root/'task.json')
     (root/'tools').mkdir()
-    for n in ('encode_native.py','arctic_hud.py'):shutil.copy2(source/'tools'/n,root/'tools'/n)
+    for n in ('encode_native.py','arctic_hud.py','unlabeled_shots.py'):shutil.copy2(source/'tools'/n,root/'tools'/n)
     assert code_of(root,load_task(root))==a.code
     frames=tmp/'frames';cap=tmp/'raw';rates=root/'results/rate-audit'
     for d in (frames,cap,rates):d.mkdir(parents=True,exist_ok=True)
@@ -90,6 +90,21 @@ with tempfile.TemporaryDirectory(prefix='actual-house-media-') as td:
       native_full_raw_frames=n,native_solver_ticks=audit['solver_ticks_including_settle'],zero_native_joint_rate_breaches=True,
       native_verified_soft_load_samples=hits,native_invalid_soft_load_samples=bad,native_coupon_peak_reaction_N=loads,max_native_mesh_edge_change_m=edge,
       runtime_before_after_verified=True)
+    if a.plan=='win':
+        shots=tmp/'unlabelled-native-shots'
+        shot_env={**env,'PYTHONPATH':str(root)}
+        for var in ('GAME2SIM_CAPTURE_DIR','GAME2SIM_VIDEO_CAPTURE_DIR','GAME2SIM_SPEED_AUDIT_DIR'):shot_env.pop(var,None)
+        subprocess.run([sys.executable,'-m','tools.unlabeled_shots',str(shots)],cwd=root,env=shot_env,check=True)
+        proof=json.loads((shots/'native-unlabeled-shots.json').read_text())
+        by={x['file']:x for x in proof};assert {'entry-overview.jpg','pregrasp-wrist.jpg','source-room-shop.jpg','source-applicator-wrist.jpg'}<=set(by)
+        shot_assets={}
+        for rowshot in proof:
+            source_shot=shots/rowshot['file'];assert sha(source_shot)==rowshot['sha256']
+            alias=f'house-soft-{a.label}-{rowshot["file"]}';shutil.copy2(source_shot,output/alias)
+            assert sha(output/alias)==rowshot['sha256'];shot_assets[rowshot['file']]=alias
+        shot_receipt=f'house-soft-{a.label}-native-unlabeled-shots.json'
+        shutil.copy2(shots/'native-unlabeled-shots.json',output/shot_receipt)
+        result.update(native_unlabeled_shot_receipt_asset=shot_receipt,native_unlabeled_shot_receipt_sha256=sha(output/shot_receipt),native_unlabeled_shot_assets=shot_assets)
     audit_path=output/f'house-soft-{a.label}-{a.plan}-video-audit.json';audit_path.write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
     # Output metadata excludes native capture JPEG duplication; actual inputs and
     # exact per-frame HUD receipt hashes permit independent verification.
