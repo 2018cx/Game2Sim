@@ -1,6 +1,7 @@
 def play(call):
     robot='tidybot'
     def c(tool,**kw):
+        kw.setdefault('camera','wrist')
         return call({'tool':tool,'args':kw})
     o=c('observe',camera='wrist')
     kit=o['kit_manifest']
@@ -18,25 +19,32 @@ def play(call):
         return c('mast',**kw)
     bx=.76
     dist=1.4-bx
+    arm(1,.40,1.16,'lift')
     def get(item):
         y=[-4.85,-4.28,-3.71][kit.index(item)]
         drive(-bx,y,-1)
-        arm(-1,dist,1.02,'reach')
+        arm(-1,.40,1.08,'lift')
         c('gripper',closed=False)
-        arm(-1,dist,.875,'reach')
+        # Approach laterally at device height rather than lowering onto it.
+        arm(-1,.40,.93,'reach')
+        arm(-1,.52,.93,'reach')
+        arm(-1,.59,.93,'reach')
+        arm(-1,dist,.93,'reach')
         c('gripper',closed=True)
-        arm(-1,dist,1.08,'lift')
+        arm(-1,dist,1.12,'lift')
         arm(-1,.41,1.08,'lift')
         drive(0,-3.05)
         drive(0,-.48)
     def stand(s,y,mode):
         drive(s*bx,y,s)
-        return arm(s,dist,.882,mode)
+        return arm(s,dist,.93,mode)
     def routeout():
         drive(0,-.46)
         drive(0,-3.08)
     def leave(s,y):
-        stand(s,y,'place')
+        drive(s*bx,y,s)
+        arm(s,dist,1.05,'place')
+        arm(s,dist,.90,'place')
         c('gripper',closed=False)
         arm(s,.40,1.06,'lift')
     get('thermometer')
@@ -44,7 +52,7 @@ def play(call):
     for s in (-1,1):
         j=stand(s,.12,'scan')['journal']
         if not j['survey_c']:
-            j=arm(s,dist,.845,'scan')['journal']
+            j=arm(s,dist,.99,'scan')['journal']
         surveys.update(j.get('survey_c',{}))
         arm(s,.42,1.07,'lift')
         drive(0,-.42)

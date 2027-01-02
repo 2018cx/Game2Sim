@@ -1,7 +1,7 @@
-name: Ghost v4 independent model native trials
+name: Ghost v4 Astra post-public-calibration native trials
 on:
   push:
-    branches: [validation/ghost-v4-astra-20270102-1447]
+    branches: [validation/ghost-v4-astra-rev-20270102-1454]
 permissions:
   contents: read
 jobs:
@@ -41,7 +41,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v4-astra-public-${{ matrix.robot }}
+          name: ghost-v4-astra-rev-public-${{ matrix.robot }}
           path: |
             evidence/public-summary.json
             evidence/public-actions.jsonl
@@ -52,7 +52,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v4-astra-validation-${{ matrix.robot }}
+          name: ghost-v4-astra-rev-validation-${{ matrix.robot }}
           path: |
             evidence/private-native.jsonl.gz
             evidence/bridge.err
