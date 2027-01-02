@@ -1,0 +1,53 @@
+name: Corrected surface fresh independent native players
+on:
+  push:
+    branches: [validation/game2sim-market-surface-model-20270103]
+permissions:
+  contents: write
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "sol"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "sol"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "sol"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "astra"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "astra"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "astra"}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install native headless EGL software renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libglvnd0 libgles2 libgbm1 libgl1
+      - name: Native exact simulation and assets
+        working-directory: tasks/${{ matrix.model }}
+        run: |
+          python -m pip install -r env/requirements.txt
+          python -m '${{ matrix.fetch }}'
+          if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
+      - name: Actual independent model plan via public tool dispatcher
+        env: {MUJOCO_GL: egl, LIBGL_ALWAYS_SOFTWARE: '1', OPENBLAS_NUM_THREADS: '1', PYTHONDONTWRITEBYTECODE: '1'}
+        run: python .github/qa/play_day_public.py --robot '${{ matrix.role }}' --task 'tasks/${{ matrix.model }}' --expected '${{ matrix.digest }}' --model-label 'GPT-6.2 ${{ matrix.player }}' --actions './.github/qa/surface-model-inputs/${{ matrix.player }}/${{ matrix.role }}.json' --out /tmp/model-run
+      - name: Draft only, preserve actual trial and public feedback
+        env: {GH_TOKEN: '${{ github.token }}'}
+        if: always()
+        run: |
+          tag=game2sim-market-surface-fidelity-validation-20270103
+          test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          test -f /tmp/model-run/public-result.json
+          for f in public-feedback.json public-result.json; do
+            cp "/tmp/model-run/$f" "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-$f"
+            sha256sum "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-$f"
+            gh release upload "$tag" -R 2018cx/Game2Sim "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-$f"
+          done
+          tar -C /tmp/model-run -czf "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-actual.tar.gz" .
+          sha256sum "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-actual.tar.gz"
+          gh release upload "$tag" -R 2018cx/Game2Sim "/tmp/market-surface-${{ matrix.player }}-${{ matrix.role }}-${{ github.run_id }}-actual.tar.gz"
