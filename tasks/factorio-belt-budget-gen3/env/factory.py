@@ -256,6 +256,12 @@ class Factory:
                 if self.call("getClosestPoints",self.tool,body,.007,linkIndexA=j,linkIndexB=0):
                     approach=True
                     break
+        # The selector spring can release the opposed closed finger slides.
+        # Apply the same native contact ceiling while either actual jaw is
+        # physically close to the selector button, including withdrawal.
+        if z<.13 and math.hypot(x-SELECTOR[0],y-SELECTOR[1])<.06:
+            if any(self.call("getClosestPoints",self.tool,self.selector,.006,linkIndexA=j,linkIndexB=0) for j in FINGERS):
+                approach=True
         # Real fixture contact is limited by the native coupled-joint cap;
         # use geometry only, not game/score state. Broad free-space motion is
         # unchanged. A genuine nearby chest wall can only lower this cap.
@@ -295,6 +301,7 @@ class Factory:
         self._step(16)
 
     def _close_to_mechanism(self, xyz):
+        if xyz[2]<.13 and math.hypot(xyz[0]-SELECTOR[0],xyz[1]-SELECTOR[1])<.06:return True
         for kind,top in (("hatch",.145),("drawer",.115)):
             hx,hy,_=self.mechanism_handle(kind)
             if xyz[2]<=top and math.hypot(xyz[0]-hx,xyz[1]-hy)<=.095:
