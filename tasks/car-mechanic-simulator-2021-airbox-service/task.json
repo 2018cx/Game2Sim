@@ -2,7 +2,7 @@
   "id": "car-mechanic-simulator-2021-airbox-service",
   "game": "Car Mechanic Simulator 2021",
   "part": "Unlock an air-filter housing, exchange the worn filter for a qualifying spare, restore latches and submit the work order",
-  "ability": "Understanding mechanisms",
+  "ability": "Basic manipulation",
   "robot": {
     "base": "Fixed-base Franka Emika Panda (7 articulated revolute joints)",
     "hand": "Panda Hand (2 independently force-limited prismatic fingers)",

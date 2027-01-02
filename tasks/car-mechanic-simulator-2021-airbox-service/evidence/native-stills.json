@@ -1,0 +1,27 @@
+{
+  "seed": 81,
+  "uncompressed_record_sha256": "1026674d9c27d5564ec72adfcac274365b7a5981d5345dc2d4c304960d10531d",
+  "renderer": "PyBullet TinyRenderer",
+  "files": {
+    "fixed-shop.jpg": {
+      "t": 0.0,
+      "view": "shop"
+    },
+    "fixed-airbox.jpg": {
+      "t": 0.0,
+      "view": "object"
+    },
+    "fixed-held-lid.jpg": {
+      "t": 26.8,
+      "view": "work",
+      "physically_held": [
+        "lid"
+      ]
+    },
+    "fixed-native-wrist.jpg": {
+      "t": 26.8,
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true
+    }
+  }
+}

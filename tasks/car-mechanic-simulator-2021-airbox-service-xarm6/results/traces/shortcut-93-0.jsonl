@@ -1,0 +1,9 @@
+{"t": 0.0, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
+{"t": 2.6125, "event": "command", "tool": "grasp"}
+{"t": 3.6125, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.081]}
+{"t": 6.3667, "event": "control_pressed", "control": "submit", "deflection_m": 0.01331, "contact_s": 0.0667}
+{"t": 6.3667, "event": "under_condition_submission", "condition": 12, "minimum": 80}
+{"t": 7.7125, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.9125, "event": "command", "tool": "move", "target_m": [0.432, -0.283, 0.35]}
+{"t": 12.3, "event": "command", "tool": "release"}
+{"t": 13.3, "event": "trial_end", "completed": false}

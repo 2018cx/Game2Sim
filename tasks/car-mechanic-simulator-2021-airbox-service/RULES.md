@@ -10,6 +10,28 @@
 
 ## Kept, changed, left out
 
+The source-feature audit has 15 player-facing lines; the rationale and source references are in [SCOPED-SOURCE-INVENTORY.md](SCOPED-SOURCE-INVENTORY.md). It compares only the air-filter service component, not the entire first-order car.
+
+| Source feature | Treatment |
+|---|---|
+| Service-bay context | Changed |
+| Open hood to reach parts | Changed (starts open) |
+| Enclosed air-filter housing | Kept |
+| Retaining-clip operation | Changed (physical spring controls) |
+| Remove cover before filter | Kept |
+| Worn filter percentage | Kept |
+| Removed part inventory | Changed (physical tray) |
+| Select suitable spare | Kept |
+| Store purchase | Missing |
+| Customer condition threshold | Kept |
+| Replacement installed before cover | Kept |
+| Reengage cover retainers | Changed (native spring mechanism) |
+| Submit completed work order | Changed (physical TEST control) |
+| Acceptance condition | Kept |
+| Economic payout | Missing |
+
+**7 kept; 6 changed; 2 missing; weighted retention 66.7%.**
+
 Kept part-condition suitability and dependencies of enclosed filter/cover/retainers, not source game art. Changed inventory and UI operations into friction gripper, contact-detected parking and return, actual spring-latch deflection, and final order test. Physically holding the lid is modeled as a rigid retaining constraint, created only with a physically seated lid and an engaged latch; it is not an artificial gripper weld. The installed filter has actual collision geometry; it remains under the lid. No object pose is set during a service trial. The global 160 simulated-second cutoff, metric dimensions, stiffness, masses, body shape, materials, 8 mm button threshold and 4 consecutive contact samples (60 Hz) are authored test dimensions. This is not a real motorized vehicle, maintenance manual, airflow assessment, or safety certification. No screws, driving, fuel, brakes, electrical or combustion simulations.
 
 ## Scoring, start, and end

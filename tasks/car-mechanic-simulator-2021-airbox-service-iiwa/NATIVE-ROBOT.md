@@ -1,0 +1,12 @@
+# Native KUKA LBR iiwa 7 R800
+
+Real robot arm loaded from the pinned simulator XML and mesh assets (see ASSETS.md). A separately inertial, 30 mm metal adapter, radius 28 mm and mass 90 g, connects the native terminal flange and real Franka Hand. Native self contacts and robot/object contacts remain enabled. No mesh-proxy wrist drives the part; bilateral friction grasp and supported placement are detected from actual contacts, and no object follows a robot transform.
+
+The arm base position in the unchanged scene is (0, 0.42, 0) m. The documented maximum joint speeds are (98, 98, 100, 130, 140, 180, 180) degrees/s from [KUKA 7 R800 official data sheet](https://www.kuka.com/-/media/kuka-downloads/imported/8350ff3ca11642998dbdc81dcc2ed44c/0000246832_en.pdf). These are absolute measured limits, not selected policy data. Configured joint actuator torque caps are (85, 85, 60, 60, 20, 15, 10) Nm (lower-level simulation configuration, not a claimed factory torque rating). Native finger caps are 16 N with 47 mm/s command limit and 50 mm/s measured limit. The simulator records native joint speed and commanded motor effort at every 240Hz solver tick, including initial settling, independently of the score.
+
+The robot-specific controller is Cartesian IK with the measured current joint positions and native URDF limits. All actions are executed by bounded position motors; the scene's scoring and physical objects are unchanged. Static initial joint configuration is assigned only at reset. The 30 mm adapter ensures the flange/Hand collision geometry does not overlap as a rigid tool.
+The reference hover level is 0.30 m instead of 0.35 m to accommodate the distinct native reach envelope. That changes no object or rule.
+
+All three named arm variants share the exact rule code, layout, scoring, object mechanics, visual scene assets and seeds, as verified in evidence/three-model-scene-rule-equality.json. No hardware deployment or factory robot-dynamics calibration is claimed.
+
+The calibrated physical press path now opens the gripper after a short upward withdrawal, preventing the moving spring from following closed tips; a farther submit station uses 0.25m hover to stay inside the arm's accurate reach. The two observed v2 velocity counterexamples (seeds88 and95) were reproduced with the corrected native controller and zero rate/effort violations. Those earlier exploratory results are not part of current rows.

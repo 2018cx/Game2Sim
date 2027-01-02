@@ -1,0 +1,2283 @@
+{
+  "summary": {
+    "fixed-panda": {
+      "model": "fixed-panda",
+      "winning_traces": 16,
+      "min_scored_subgoals": 9,
+      "min_non_grasp_kinds": 1,
+      "min_observed_physical_presses": 5
+    },
+    "iiwa": {
+      "model": "iiwa",
+      "winning_traces": 16,
+      "min_scored_subgoals": 9,
+      "min_non_grasp_kinds": 1,
+      "min_observed_physical_presses": 5
+    },
+    "xarm6": {
+      "model": "xarm6",
+      "winning_traces": 16,
+      "min_scored_subgoals": 9,
+      "min_non_grasp_kinds": 1,
+      "min_observed_physical_presses": 5
+    }
+  },
+  "wins": [
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 81,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-81-0.jsonl",
+      "actual_recording_sha256": "eaccd25e0f81e0c46de36d4278426db8e03aeeb9ea9464a5391850bb51cf0d47",
+      "presses": [
+        {
+          "t": 5.0167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00935,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.5167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0117,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.8667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01477,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.1167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01191,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.0167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00977,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 82,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-82-0.jsonl",
+      "actual_recording_sha256": "8e084892811315246553ea5e3d7d200ec2a4e984f2d1d34d86ff999e57a7c02f",
+      "presses": [
+        {
+          "t": 5.2167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01453,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.0667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01219,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.2167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01458,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.0667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00981,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.2,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00979,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 83,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-83-0.jsonl",
+      "actual_recording_sha256": "b936f84f53176d38c7f59aeba81bfd99202d56c4024df3a26322383cd2f850eb",
+      "presses": [
+        {
+          "t": 5.0,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00931,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.0667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01241,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.8667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01552,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 100.9167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01089,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.0,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00988,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 84,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-84-0.jsonl",
+      "actual_recording_sha256": "3553655e84b061b8212057805c97ed5d8293ce8aa73822242b9e569a04d0d7cc",
+      "presses": [
+        {
+          "t": 5.3333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01437,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.1167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01109,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 86.2667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01443,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 103.9167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01319,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 115.8667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0095,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 85,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-85-0.jsonl",
+      "actual_recording_sha256": "a0b9e157ee3c72959c515cbabffd69867f49ce204287264c7c16e3998c18906b",
+      "presses": [
+        {
+          "t": 5.2667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01495,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.15,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01194,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.75,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01537,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.0333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0104,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.25,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00995,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 86,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-86-0.jsonl",
+      "actual_recording_sha256": "6158c0e64ba8cdd393254edea738f08aec97bf33d16dd86fe397a8e5fc680e6e",
+      "presses": [
+        {
+          "t": 5.1667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01486,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.2167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01162,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.3,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01455,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 97.9667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01455,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 109.45,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01016,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 87,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-87-0.jsonl",
+      "actual_recording_sha256": "36a7dd1cddd29e07dc24b1346fbc4e116d6c0a0839905724eb3fb9f5dfcd5c69",
+      "presses": [
+        {
+          "t": 5.2667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01444,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.3167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01273,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 82.6,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01587,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 95.9833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01131,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 107.9667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00979,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 88,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-88-0.jsonl",
+      "actual_recording_sha256": "13d9e7616f5807a45e22ca79d164822170d6a8db3ff677e65889aedd32fd3779",
+      "presses": [
+        {
+          "t": 5.1667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01433,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.25,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0127,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 82.8667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01596,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 96.6333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01282,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 108.2833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00968,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 89,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-89-0.jsonl",
+      "actual_recording_sha256": "41116b210f57dc6eb555ac3eee705b97a588339c4f8e6e05ee821efc19f55cfa",
+      "presses": [
+        {
+          "t": 5.2333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0147,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.65,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01145,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.0,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01443,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.0333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00932,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.45,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00952,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 90,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-90-0.jsonl",
+      "actual_recording_sha256": "1d16c801bb2a40be5856b4cdb1210929cc9ed2eb8660aa076ab7d14531797c0b",
+      "presses": [
+        {
+          "t": 5.05,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00953,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.3167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01346,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 82.5833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01572,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 95.8833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01137,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 107.7167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00961,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 91,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-91-0.jsonl",
+      "actual_recording_sha256": "56efef8127c2285f4a5889596d492de8fa0cf4b5e147200d6f6c9d7cfce01519",
+      "presses": [
+        {
+          "t": 5.2833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01469,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.75,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01189,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.3667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01447,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 97.7333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01109,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 109.7833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00998,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 92,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-92-0.jsonl",
+      "actual_recording_sha256": "e0f6b24d07df5aa733a801e32a8903692a4e4d0a8197015a681fe5c019b968c6",
+      "presses": [
+        {
+          "t": 5.0333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00923,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.5833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01247,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.6833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01436,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.2,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01209,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.3167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00958,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 93,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-93-0.jsonl",
+      "actual_recording_sha256": "dd64d274fc0ca4c2fb86c4900eb6f2f0e12db6ac1674fc7ce8c8812e92520664",
+      "presses": [
+        {
+          "t": 5.1667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01432,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.55,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01183,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.9833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01469,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.9,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01408,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.4167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00969,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 94,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-94-0.jsonl",
+      "actual_recording_sha256": "0c4a3a74eb79c25d6d14e0ef6cbc8576a44b489c4e49bdf476da85c6cff10a3b",
+      "presses": [
+        {
+          "t": 5.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0144,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.2667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01241,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.5667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01438,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.45,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01388,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 110.1333,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0099,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 95,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-95-0.jsonl",
+      "actual_recording_sha256": "ccc741642f876bf18e055de2e54cec855c7301947397d3c0387acf214941885e",
+      "presses": [
+        {
+          "t": 5.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01445,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.5333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01236,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.15,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01437,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.0333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01401,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 109.8,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00961,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "Franka Emika Panda",
+      "seed": 96,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-96-0.jsonl",
+      "actual_recording_sha256": "37598389f242440f86595186b2c72d76e1714095b5b5f5bfb191156f11146e5e",
+      "presses": [
+        {
+          "t": 5.1167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00924,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 17.9,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01241,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.4333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01458,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 101.65,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01036,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.8833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00955,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 81,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-81-0.jsonl",
+      "actual_recording_sha256": "e60691ea757f2e7683f8061c6b5522f5895d8d3826cca8c84ad7cf8d7b7570f7",
+      "presses": [
+        {
+          "t": 4.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00995,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.85,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01019,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 75.05,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00996,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.6,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00991,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.7833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0118,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 82,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-82-0.jsonl",
+      "actual_recording_sha256": "25544a5a6db41e5c5b81316ea604a9196e497fefea1ba8bdff68ef664e85a026",
+      "presses": [
+        {
+          "t": 4.3167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01041,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.8333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01004,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.8167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01007,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.3667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01012,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 95.6667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01127,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 83,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-83-0.jsonl",
+      "actual_recording_sha256": "33e62e654d80e6cea497fe6ee92c294503a2e7cc767cee8690c8e0277fad3ba2",
+      "presses": [
+        {
+          "t": 4.2167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01031,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.8167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0101,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.7667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00986,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.4333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00994,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.7333,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0149,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 84,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-84-0.jsonl",
+      "actual_recording_sha256": "192dc908241f58a7ed349f984d58af52546aabf97cf54465533bc6787f36b31d",
+      "presses": [
+        {
+          "t": 4.1,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01028,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01024,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.7167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00988,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.3833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00968,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.6833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01226,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 85,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-85-0.jsonl",
+      "actual_recording_sha256": "6670391cf7fb82c9ef2e666027056c00ef23b9e933beee5d7ac3fd3083c865bb",
+      "presses": [
+        {
+          "t": 4.2,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0104,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01001,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.0,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00978,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.6,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00998,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.9,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01288,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 86,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-86-0.jsonl",
+      "actual_recording_sha256": "57410e37c908c7f4c79c56dd3816b963228741c8199b62e3f87626f827e8b217",
+      "presses": [
+        {
+          "t": 4.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01015,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.6,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0104,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.8167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00975,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.3,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01005,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.15,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01069,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 87,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-87-0.jsonl",
+      "actual_recording_sha256": "3d17302dac339da6890fcf117ccfdde77308d9c5909ddd8d4276977748e98fbe",
+      "presses": [
+        {
+          "t": 4.3,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01016,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.75,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01009,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.3667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00991,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.85,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00999,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.1167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01028,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 88,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-88-0.jsonl",
+      "actual_recording_sha256": "1136c58db2512c70e696dc36465e84c6c5ebe2790dc67ba03b51649715838ee1",
+      "presses": [
+        {
+          "t": 4.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01015,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.6333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01038,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.4833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00972,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.9833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00997,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.1167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01231,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 89,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-89-0.jsonl",
+      "actual_recording_sha256": "b0930d6f034c238b782d27da8258ca6c0f30d0b070fc58e9cb93b00950a1b724",
+      "presses": [
+        {
+          "t": 4.3167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01026,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.85,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0103,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.8167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00984,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.45,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01015,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.7,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01117,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 90,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-90-0.jsonl",
+      "actual_recording_sha256": "b83485452a67a40e14d23ab984644c5b4923cb17984060cd03ab5a37d8e304a2",
+      "presses": [
+        {
+          "t": 4.3,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01015,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0101,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.45,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01006,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.9167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00986,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 93.15,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01446,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 91,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-91-0.jsonl",
+      "actual_recording_sha256": "812667f85b2f6bfa18089bc4c33635f68bf09fd230f74fab70c50fce256df5d4",
+      "presses": [
+        {
+          "t": 4.3,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0103,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01038,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.5667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00999,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.0333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00992,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.4167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0139,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 92,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-92-0.jsonl",
+      "actual_recording_sha256": "02e3c6d39122cef9fe0ee5d6bf1c1b3812b28f0e7c822c38485a0fcb50047b0d",
+      "presses": [
+        {
+          "t": 4.2,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01039,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01017,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.5167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01003,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.0833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01011,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.35,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01272,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 93,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-93-0.jsonl",
+      "actual_recording_sha256": "83f4eef0bc8e27228b26ac785da1b4a39d1f87ca52820cba2c8b520b4fd0e59d",
+      "presses": [
+        {
+          "t": 4.0667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00992,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.6,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01019,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.6833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00998,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.25,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00996,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.5667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00857,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 94,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-94-0.jsonl",
+      "actual_recording_sha256": "f48e563cf7e57dcc0fe0835adc3699942c8dfc00821e5a6e6bbb7f00a2a8baf8",
+      "presses": [
+        {
+          "t": 4.1833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01015,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.6167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01024,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.9833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00984,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.45,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0098,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.5667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01366,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 95,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-95-0.jsonl",
+      "actual_recording_sha256": "5188f3d2e94117ff72d4562d7b3726c8155c0b7532bd341f21698251d1414c78",
+      "presses": [
+        {
+          "t": 4.2,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01023,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00989,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 73.0833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00996,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 83.65,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00981,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 92.9,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01053,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "KUKA LBR iiwa 7 R800",
+      "seed": 96,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-96-0.jsonl",
+      "actual_recording_sha256": "334bb7b6f9f78c92f41c595e0e0f5cec84dd876fe32a4cdc95af063270302634",
+      "presses": [
+        {
+          "t": 4.2167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.01031,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 14.7833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.01024,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 74.3333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00974,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.1,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00964,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 94.5167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01399,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 81,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-81-0.jsonl",
+      "actual_recording_sha256": "6718218afc2ac591aa6b9bd9d44cb6ec886cb7d852466404f1151acf52348575",
+      "presses": [
+        {
+          "t": 4.4833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00889,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.4,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00876,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.8333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00889,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.6333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00887,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.8,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01363,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 82,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-82-0.jsonl",
+      "actual_recording_sha256": "c9f96bb551bc2f4fc757f9031de9029101342f5a3f3952c42cfb0f21b4358ff9",
+      "presses": [
+        {
+          "t": 4.4667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00887,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.3833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00891,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.9,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00893,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.8,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00886,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 114.1667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01281,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 83,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-83-0.jsonl",
+      "actual_recording_sha256": "ebfe2c511a6e391d678bfa4e4229d2825a74d4243a581d3ace3ae1cc3c4336e7",
+      "presses": [
+        {
+          "t": 4.4,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00883,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.4667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00881,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.3833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00889,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.45,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00881,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 112.8667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00903,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 84,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-84-0.jsonl",
+      "actual_recording_sha256": "d99903fdfd4f3721b976de061fb71a8a576f2249979848768808f3637bcaa94f",
+      "presses": [
+        {
+          "t": 4.4167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00882,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.75,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00881,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 86.45,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0087,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 100.6167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00876,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 115.0167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.0136,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 85,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-85-0.jsonl",
+      "actual_recording_sha256": "18f364e3006318311ba7239f229223c328ab2c2802ac77ebf4eb818547e2846d",
+      "presses": [
+        {
+          "t": 4.4833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00883,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.5,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0089,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.6833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00883,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.6833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00872,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.1167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00894,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 86,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-86-0.jsonl",
+      "actual_recording_sha256": "f4b75698be643feab10d432173f3cf941258537c5ef2ab9369f0e425049790e8",
+      "presses": [
+        {
+          "t": 4.4333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00873,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.0167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00886,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.8,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00891,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.3667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00886,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 112.0333,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01079,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 87,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-87-0.jsonl",
+      "actual_recording_sha256": "9c06d63900a871af72bfeeb59fbc43e8797479fda2dbdb15dab788410073c12a",
+      "presses": [
+        {
+          "t": 4.55,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00884,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.2833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0089,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.4667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00878,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.05,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00879,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.25,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00901,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 88,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-88-0.jsonl",
+      "actual_recording_sha256": "d630c2ee9a12e54ed8c54a5dcf856286055075f7b8b7217241d6bcaa89f37079",
+      "presses": [
+        {
+          "t": 4.4333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00874,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.05,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00888,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.55,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0088,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.1667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00888,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 111.2,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00898,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 89,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-89-0.jsonl",
+      "actual_recording_sha256": "3f853edc809ae783e264e65dfb89302586cb1b52e1bb528a6a6b78262f72dc9c",
+      "presses": [
+        {
+          "t": 4.4667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00872,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.45,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0088,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.0167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00878,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.85,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00892,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.3,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01448,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 90,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-90-0.jsonl",
+      "actual_recording_sha256": "2b0cc36124f5477a3081ae86f833136210ee0e95f6682fc36c3bff2420650fca",
+      "presses": [
+        {
+          "t": 4.55,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00891,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.2167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.0089,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.55,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00884,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.2333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00884,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 112.4,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01422,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 91,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-91-0.jsonl",
+      "actual_recording_sha256": "8b2568271ce73ddb6e08b98ab9b4516e834cc9dc4fea383e3224fc7318d1a22e",
+      "presses": [
+        {
+          "t": 4.55,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00888,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.2667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00887,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.4833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00881,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.05,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00881,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.2667,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01359,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 92,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-92-0.jsonl",
+      "actual_recording_sha256": "6b455964194a0676f0940d03171f596b487fb63b03c8b848ac113e78e24c991c",
+      "presses": [
+        {
+          "t": 4.4833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00878,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.3333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00878,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.6333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00884,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.4833,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00878,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 112.8333,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.00908,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 93,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-93-0.jsonl",
+      "actual_recording_sha256": "34d49ac14938f9af1a919d9ee779dda346f83796e7380d53fba644e239a09194",
+      "presses": [
+        {
+          "t": 4.3833,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00893,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.2667,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00892,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.7333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00893,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.6167,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00892,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.7167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01296,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 94,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-94-0.jsonl",
+      "actual_recording_sha256": "a32d043d25faff7768b1481f531bb0cb3afa43e88acb7ef7bbc3f11c7325aeab",
+      "presses": [
+        {
+          "t": 4.4333,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00875,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.2,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00891,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 85.9167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00888,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 99.5,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00875,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 113.5167,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01431,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 95,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-95-0.jsonl",
+      "actual_recording_sha256": "046766340cdd00fb9607dbd453a59621963a74ba9bedcc4c26c3aa80ba713926",
+      "presses": [
+        {
+          "t": 4.3667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00875,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.4333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00889,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 84.4667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00887,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 98.3333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00877,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 112.5,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01419,
+          "contact_s": 0.0667
+        }
+      ]
+    },
+    {
+      "model_id": "UFACTORY xArm6",
+      "seed": 96,
+      "subgoals": 9,
+      "action_kinds": [
+        "physical spring-control pressing"
+      ],
+      "trace_ref": "results/traces/win-96-0.jsonl",
+      "actual_recording_sha256": "bb3891841917feb6a7399b115123f828379efbfd5788dc4650485547d9c91c0a",
+      "presses": [
+        {
+          "t": 4.5167,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.00873,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 18.75,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00879,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 86.1667,
+          "event": "control_pressed",
+          "control": "left",
+          "deflection_m": 0.0089,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 100.2333,
+          "event": "control_pressed",
+          "control": "right",
+          "deflection_m": 0.00879,
+          "contact_s": 0.0667
+        },
+        {
+          "t": 114.7833,
+          "event": "control_pressed",
+          "control": "submit",
+          "deflection_m": 0.01431,
+          "contact_s": 0.0667
+        }
+      ]
+    }
+  ]
+}

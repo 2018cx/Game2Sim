@@ -1,0 +1,27 @@
+{
+  "seed": 84,
+  "uncompressed_record_sha256": "658dec396ec5366958d42982b05f2bf69345ca69f41d0618de96133f9ae477a3",
+  "renderer": "PyBullet TinyRenderer",
+  "files": {
+    "iiwa-shop.jpg": {
+      "t": 0.0,
+      "view": "shop"
+    },
+    "iiwa-airbox.jpg": {
+      "t": 0.0,
+      "view": "object"
+    },
+    "iiwa-held-lid.jpg": {
+      "t": 22.75,
+      "view": "work",
+      "physically_held": [
+        "lid"
+      ]
+    },
+    "iiwa-native-wrist.jpg": {
+      "t": 22.75,
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true
+    }
+  }
+}

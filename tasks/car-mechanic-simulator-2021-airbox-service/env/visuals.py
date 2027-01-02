@@ -1,5 +1,6 @@
 """Original industrial geometry. Decorative geometry is not used by scoring."""
 import math
+from pathlib import Path
 import pybullet as p
 
 SLATE = (.14,.21,.27,1)
@@ -105,11 +106,15 @@ def duct(call, points, radius, color):
 def contextual_shop(call,xy,concrete,brushed):
     # All contextual parts are outside the tested gripper transfer envelope.
     # They are original decorative reference geometry, never hidden obstacles.
+    material_root=Path(__file__).resolve().parent/"materials"
+    wall_tex=call("loadTexture",str(material_root/"garage-wall.png"))
+    finish_tex=call("loadTexture",str(material_root/"powdercoat.png"))
+    peg_tex=call("loadTexture",str(material_root/"pegboard.png"))
     paint=(.25,.40,.48,1);trim=(.19,.22,.23,1);rubber=(.064,.076,.078,1)
     wall=(.69,.71,.67,1);bench=(.36,.39,.40,1)
     garage=visual(call,[box((0,0,-.158),(5.,5.,.025),(.44,.47,.47,1))])
     call("changeVisualShape",garage,-1,textureUniqueId=concrete)
-    visual(call,[box((0,-1.8,.85),(2.5,.04,1.),wall),
+    wall_surface=visual(call,[box((0,-1.8,.85),(2.5,.04,1.),wall),
                  box((-2.35,0,.85),(.04,1.8,1.),wall),
                  box((0,-1.755,.22),(2.5,.014,.22),(.25,.33,.35,1)),
                  box((-2.3,0,.22),(.015,1.8,.22),(.25,.33,.35,1)),
@@ -118,11 +123,13 @@ def contextual_shop(call,xy,concrete,brushed):
                  box((2.30,0,.22),(.015,1.8,.22),(.25,.33,.35,1)),
                  box((0,1.8,.85),(2.5,.04,1.),wall),
                  box((0,1.755,.22),(2.5,.014,.22),(.25,.33,.35,1))])
+    call("changeVisualShape",wall_surface,-1,textureUniqueId=wall_tex)
     # Original closed service-bay shutter, with individual shallow panel lips.
     # Kept behind the review cameras and far outside the robot workspace.
-    visual(call,[box((0,1.746,.78),(1.03,.015,.75),(.38,.42,.43,1)),
+    shutter=visual(call,[box((0,1.746,.78),(1.03,.015,.75),(.38,.42,.43,1)),
                  box((-1.04,1.72,.78),(.025,.025,.75),trim),
                  box((1.04,1.72,.78),(.025,.025,.75),trim)])
+    call("changeVisualShape",shutter,-1,textureUniqueId=finish_tex)
     for z in (.16,.36,.56,.76,.96,1.16,1.36):
         visual(call,[box((0,1.723,z),(1.02,.003,.004),(.28,.31,.32,1))])
     # Cabinet bays, workbenches and visible workshop hardware along back wall.
@@ -131,11 +138,13 @@ def contextual_shop(call,xy,concrete,brushed):
                               box((x,-1.40,.62),(.31,.24,.02),bench)])
         call("changeVisualShape",cabinet,-1,textureUniqueId=brushed)
         for z in (.14,.24,.34,.44,.54):
-            visual(call,[box((x,-1.192,z),(.25,.009,.044),(.39,.48,.51,1)),
+            drawer=visual(call,[box((x,-1.192,z),(.25,.009,.044),(.39,.48,.51,1)),
                          box((x,-1.177,z+.014),(.078,.009,.006),BLACK)])
+            call("changeVisualShape",drawer,-1,textureUniqueId=finish_tex)
     # Pegboard with actual modeled spanners and hanging tool forms.
-    visual(call,[box((-.55,-1.70,.97),(.86,.018,.28),(.42,.39,.31,1)),
+    peg_surface=visual(call,[box((-.55,-1.70,.97),(.86,.018,.28),(.42,.39,.31,1)),
                  box((-.55,-1.68,1.29),(.88,.025,.012),STEEL)])
+    call("changeVisualShape",peg_surface,-1,textureUniqueId=peg_tex)
     for k in range(8):
         x=-1.24+k*.19;z=.99+(k%2)*.055
         visual(call,[box((x,-1.665,z),(.012,.012,.085),STEEL),

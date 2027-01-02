@@ -317,7 +317,7 @@ class Workshop:
         v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.04,6)
         # The single native directional source points toward the modeled overhead
         # work light; low residual diffuse fill is a TinyRenderer approximation.
-        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-1.6,2.8),lightAmbientCoeff=.35,lightDiffuseCoeff=.80,lightSpecularCoeff=.24,flags=p.ER_NO_SEGMENTATION_MASK)
+        _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-1,-1.6,2.8),lightAmbientCoeff=.58,lightDiffuseCoeff=.74,lightSpecularCoeff=.25,flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
     def observe(self):
         from PIL import Image

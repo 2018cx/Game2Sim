@@ -1,0 +1,27 @@
+{
+  "seed": 84,
+  "uncompressed_record_sha256": "870d9ac2de2321e2fe5c436f4cb869227255cadc5df1dac738c402efbe25d46b",
+  "renderer": "PyBullet TinyRenderer",
+  "files": {
+    "xarm6-shop.jpg": {
+      "t": 0.0,
+      "view": "shop"
+    },
+    "xarm6-airbox.jpg": {
+      "t": 0.0,
+      "view": "object"
+    },
+    "xarm6-held-lid.jpg": {
+      "t": 30.25,
+      "view": "work",
+      "physically_held": [
+        "lid"
+      ]
+    },
+    "xarm6-native-wrist.jpg": {
+      "t": 30.25,
+      "view": "wrist",
+      "public_api_verbatim_jpeg": true
+    }
+  }
+}
