@@ -15,7 +15,7 @@ If a level needs one fixed layout, plan many and choose by measurement. See [sca
 
 ## What is seen and what is touched
 
-Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and the trials give the same numbers. The checker cannot tell a new look from new physics, because it counts every file in `env/` as code. So finish the look first, and then play all trials once more with `--again`.
+Everything that can be seen [is modelled](objects.md), and only the sky and the far view are left out. Give every object two shapes: one for the cameras and one for contact. You can then change the look as often as you like, and the trials give the same numbers. The checker cannot tell a new look from new physics, because it counts every file in `env/` as code. So finish the look first, and then play all trials once more with `--again`.
 
 - Build the contact shape from the same parts that are drawn. A table that is one solid block is an invisible wall for a policy that sees only pictures.
 - Keep the two close. Aim for 3 mm where fingers hold, and about 1 cm on other things that move. Furniture may differ by a few centimeters.
@@ -37,7 +37,7 @@ The renderer is the program that draws the pictures. **Use one renderer for ever
 
 - **We recommend Isaac Sim.** Its light and materials look real. It needs an NVIDIA RTX graphics card.
 - **The renderer of MuJoCo is fine too,** if the scene has real textures and light. Since version 4.0, MuJoCo also installs [Filament](https://mujoco.readthedocs.io/en/latest/python.html#filament-rendering), which draws more realistic light and materials. If the scene still looks artificial after one round of changes, move it to Isaac Sim.
-- **Do not render the scene again in Blender.** Such a render can hardly serve as an environment for training embodied AI. Blender takes so long for each picture that a model cannot play the level, and the video would show something that the model never sees. You can still make 3D models in Blender.
+- **Do not render the scene again in Blender.** Such a render can hardly serve as an environment for training embodied AI. Blender takes so long for each picture that a model cannot play the level, and the video would show something that the model never sees. You can still make 3D models in Blender, and look at a picture from it to see how the light should fall.
 
 ## The look
 

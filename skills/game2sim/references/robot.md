@@ -58,7 +58,7 @@ Write down the units, the limits, and the rate. For a learned policy, this is us
 
 ## Three robots
 
-The Game2Sim repository asks for [at least three robots of different models](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs) in every task, such as a Franka Panda, a TianJi Marvin, and a UR5e. With three, a level shows whether a policy has learned the task or only one body. The same arm on another base or with another hand is still one model.
+The Game2Sim repository asks for [at least three robots of different models](https://github.com/primorLee/Game2Sim/blob/main/CONTRIBUTING.md#what-a-task-needs) in every task, such as a Franka Panda, a TianJi Marvin, and a UR5e. With three, a level shows whether a policy has learned the task or only one body. The same arm on another base or with another hand is still one model. If the robot has a dexterous hand, this one robot is enough, and a [Unitree G1](https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_g1) with fingers is an example.
 
 If the robots are also of different types, such as one with a gripper and one with a dexterous hand, the task can earn [extra points](https://github.com/primorLee/Game2Sim/blob/main/AUTHORSHIP.md#points).
 

@@ -33,7 +33,7 @@ The script creates `tasks/powerwash-simulator-panel/` from a template. Every `TO
 
 Do steps 1 and 2 of the Skill in this folder. They end with a one-page brief: the part, its rules with sources, the three robots, and the plans that should win and lose. Post the brief with [**Propose a task**](https://github.com/primorLee/Game2Sim/issues/new?template=propose-task.md).
 
-We tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
+An automatic check first says what the proposal still needs: the models of three robots, or of one with a dexterous hand, a renderer that draws live, and a picture of your scene. Once nothing is missing, we tell you whether the part fits, and label the issue `claimed`. You can go on with step 3 of the Skill in the meantime.
 
 - **A claim does not reserve the part. The first team to finish it gets it.** A claim shows others that you are at work, and several teams may build the same part.
 - Finished means that your pull request is [ready for review](#4-open-a-pull-request) and that the checker finds no problem.
@@ -55,25 +55,26 @@ Go on in the same folder with step 3 of the Skill. The folder [`repo-arctic-stat
 | `env/` | Environment code, configuration, and pinned dependencies |
 | `policies/` | The winning plan, the losing plan, the shortcut, which tries to get the score without the work, and `nothing`, which stands still. Other people add their own policy here as a function, so the README says what it gets and what it returns |
 | `tests/` | Tests for the rules, the detectors, and the reset. GitHub checks the folder without your simulator, and a test that needs it or another library is left out there. You can [see this on your computer](skills/game2sim/references/testing.md#tests-on-github) before you push |
-| `results/` | `trials.csv` and the trace of every trial |
+| `results/` | `trials.csv` and the trace of every trial. In the folder of the first robot also `self-check.md`, which says what came out of the [self-check](skills/game2sim/references/self-check.md) |
 
 State the units, and keep the score of the game apart from any score you add. Leave out passwords, private data, and the files of the game, such as its models, pictures, sounds, and code. Numbers of its rules are welcome when `RULES.md` says where they come from.
 
 ### What a task needs
 
-The newest version of this list applies to every task that is not merged yet. We look at two things first: how close the level is to the game, and how real the pictures look. [Ten questions](skills/game2sim/references/review.md#the-ten-questions) measure both. A task that stays close to its game is rarely a bad one, because the games themselves are good.
+The newest version of this list applies to every task that is not merged yet. We look at three things first: how close the level is to the game, how real the pictures look, and whether the things in the scene are really there. A task that stays close to its game is rarely a bad one, because the games themselves are good.
 
-- **Level.** Somebody who knows the game recognizes the level without reading the title. Keep its areas, its obstacles, its goals, and the way it gives and takes points, and show the score on the screen. Build a complete level if you can, from its start to its end. Follow its structure, and [make everything that is seen yourself](skills/game2sim/references/scene.md#assets), without files from the game.
+- **Level.** Somebody who knows the game recognizes the level without reading the title. Keep its areas, its obstacles, its goals, and the way it gives and takes points, and show the score on the screen. Build a complete level, from its start to its end, or one whole round if the game has no levels. At least 40% of what matters in it [is as in the game](skills/game2sim/references/review.md#list-the-level). Follow its structure, and [make everything that is seen yourself](skills/game2sim/references/scene.md#assets), without files from the game.
 - **Length.** In every trial, the winning plan completes at least five scored sub-goals and uses at least three kinds of action. A scored sub-goal is an event that the rules of the game score or that brings the level closer to its end, such as a delivered item, a served dish, or an opened door. Each time it happens counts. Kinds of action are, for example, driving, pushing, pulling, opening, pressing, pouring, cutting, wiping, climbing, and handing over. Simple grasping and placing do not count. The README names both numbers. A task of basic manipulation may be shorter, and it earns half the [points](AUTHORSHIP.md#points).
 - **Seeds.** At least 16, declared in `task.json`.
-- **Three robots.** At least three robots of different models play the level, such as a Franka Panda, a TianJi Marvin, and a UR5e. Each of them plays every trial without the others, with the same rules and the same seeds. The same arm on another base or with another hand is still one model. Every robot gets [a task folder of its own](skills/game2sim/references/robot.md#three-robots).
+- **Three robots.** At least three robots of different models play the level, such as a Franka Panda, a TianJi Marvin, and a UR5e. Each of them plays every trial without the others, with the same rules and the same seeds. The same arm on another base or with another hand is still one model. Every robot gets [a task folder of its own](skills/game2sim/references/robot.md#three-robots). If the robot has a dexterous hand, this one robot is enough.
 - **Robots that exist.** Each one exists and has a model name: a robot arm, a wheeled robot, or a humanoid, with a gripper or a dexterous hand. Franka Panda, Stretch 3, TIAGo, and Unitree G1 are examples. We do not accept a gantry or a robot of your own design. [Step 2 of the Skill](skills/game2sim/references/robot.md#use-a-robot-that-exists) says where to find models.
-- **Soft things.** If the robot handles something soft, such as cloth, rope, or dough, the simulator has to [compute it as a soft thing](skills/game2sim/references/physics.md#soft-things). A stiff body that only looks soft is not enough.
+- **Things.** Everything that can be seen [is modelled](skills/game2sim/references/objects.md#the-rule): it has a weight, and it can be touched. Only the sky and the far view are left out. What is soft in reality, such as cloth, rope, or a leaf, is [computed as a soft thing](skills/game2sim/references/physics.md#soft-things), also when the robot never touches it.
 - **Scene.** The finished task shows a place that looks as real as possible, with its surroundings, light, and materials. You build only the scene of your part, not the whole game. Plain colored blocks on an empty floor are fine while you build. Finish one corner first and post a picture of it in your issue, so that we can tell you whether it is enough before you do the rest. [The look](skills/game2sim/references/scene.md#the-look) shows how.
 - **Pictures.** One renderer draws everything: what the model sees, the pictures in your proposal, and the videos. It has to draw live, like Isaac Sim, which we recommend, or MuJoCo. If a MuJoCo scene still looks artificial after one round of changes, move it to Isaac Sim. We do not accept scenes that were rendered again in Blender. [The renderer](skills/game2sim/references/scene.md#the-renderer) says why.
-- **Videos.** Two with the first robot, and a win with each of the others. They are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The score, the plan, the seed, and the speed factor are on the screen.
+- **Videos.** A pull request that is ready for review has a video of the complete level, won from its start to its end. The interface of the game is on the screen: the score, the health, the goal, the time left, and whatever else its player sees. Draw it yourself, without files from the game. Add a video of a loss, or of the shortcut for basic manipulation, and a win with each of the other robots. The videos are 720p or larger, and at most five minutes long after you speed them up. The main picture has the view of a player of the game, and a small picture in a corner shows a camera of the robot. The plan, the seed, and the speed factor are on the screen too.
 - **Recordings.** For each robot, upload the full recording of one trial for every seed to your dataset, whether it was won or lost. It is the file that [step 8 of the Skill](skills/game2sim/references/report.md#record-while-playing-render-later) writes, with the poses, the joints, the contacts, the score, the events, and the actions.
-- **A way in for a model.** A model has to be able to play the task. It gets at least one camera picture and the numbers that the game shows, and it acts through tools. The README says how. You do not have to run a model yourself.
+- **A way in for a model.** A model has to be able to play the task. It gets at least one camera picture and the numbers that the game shows, and it acts through tools. The README says how. Two models of your choice [play the level with every robot](skills/game2sim/references/self-check.md#5-a-model-can-play-it) before you hand it in, and at least one of them completes it with at least one robot.
+- **Self-check.** Your AI goes through [seven items](skills/game2sim/references/self-check.md) on your computer, one after the other, and repairs what does not pass. You watch the videos yourself, and the results go into the form of the pull request.
 - **More than this.** If the robots are also of different types, such as one with a gripper and one with a dexterous hand, the task can earn [extra points](AUTHORSHIP.md#points). So can a task that goes well beyond this list.
 
 ### Large files
@@ -125,17 +126,27 @@ Basic manipulation has no losing plan, so say in `task.json`, under `why_no_rule
 
 Open a draft pull request from your fork to `main` as soon as your environment can be reset on another computer, and link the proposal. The automatic check stays red until the folder is complete, and that is fine for a draft.
 
-The folders of all robots go into the same pull request. Answer every line of its form. Once the pull request is no longer a draft, an automatic comment names the lines that still need an answer. Before a person looks at a task, an AI reads this form together with your pictures, videos, and code, and answers the [ten questions](skills/game2sim/references/review.md#the-ten-questions).
+The folders of all robots go into the same pull request. Answer every line of its form. Once the pull request is no longer a draft, an automatic check says what is still missing, such as a robot, a video, or a line of the form. We look at it once nothing is missing. Before a person looks at a task, an AI goes through the [self-check](skills/game2sim/references/self-check.md) with this form and your pictures, videos, and code.
 
-Do the same check yourself first. Get the newest rules and the newest Skill into your branch:
+Your own AI does this first, on your computer. Get the newest rules and the newest Skill into your branch:
 
 ```bash
 git pull --no-rebase --no-edit https://github.com/primorLee/Game2Sim.git main
 ```
 
-Then tell your assistant: "Use the Game2Sim Skill to check my task."
+Make a copy of the form:
 
-When `check_task.py` reports no problem, mark the pull request as ready for review. This is the moment that counts if another team builds the same part. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
+```bash
+cp .github/pull_request_template.md pull.md
+```
+
+Then open a new session of your AI assistant in this folder, and give it this sentence. Any assistant can do it, and no special program belongs to it:
+
+> Use the Game2Sim Skill, and go through references/self-check.md for tasks/<first-robot>, tasks/<second-robot>, and tasks/<third-robot>, one item after the other. Repair what does not pass, and write the results into pull.md.
+
+It asks you to watch the videos, because the last item needs a person. When every item has a yes or a reason, paste the text of `pull.md` into the pull request.
+
+When `check_task.py` reports no problem and the [video of the complete level](#what-a-task-needs) is linked, mark the pull request as ready for review. This is the moment that counts if another team builds the same part. If a check does not pass, you can still ask for a review, as long as the README names the check and gives the reason. Files over 10 MB go into [a dataset](#large-files), not into the pull request.
 
 The repository uses the [Apache License 2.0](LICENSE). By opening a pull request, you agree to publish your work under it. You keep your copyright. Assets of other people keep their own license, and `ASSETS.md` names it.
 
