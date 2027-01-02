@@ -1,0 +1,42 @@
+name: Factorio current exact validated Gen3 aggregate draft staging
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-stage-gen3-aggregate-20270102]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {role: gen3-aggregate, artifact: '18476006843', sha: '5d223069386f1482e0de02756af3ccc08f9c6c35e7ae4a5a8feccafb468afeab', runtime: 'a3350eea2e', kind: aggregate, score: '', complete: '', actor: ''}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Verify immutable archive and per-member bytes and stage only to checked draft
+        env:
+          GH_TOKEN: '${{github.token}}'
+          ROLE: '${{matrix.role}}'
+          ARTIFACT: '${{matrix.artifact}}'
+          SHA: '${{matrix.sha}}'
+          RUNTIME: '${{matrix.runtime}}'
+          KIND: '${{matrix.kind}}'
+          SCORE: '${{matrix.score}}'
+          COMPLETE: '${{matrix.complete}}'
+          ACTOR: '${{matrix.actor}}'
+        run: |
+          set -euo pipefail
+          args=(--role "$ROLE" --artifact "$ARTIFACT" --sha "$SHA" --runtime "$RUNTIME" --kind "$KIND" --receipt staging/verified-release-receipt.json)
+          if [[ "$KIND" == media ]]; then args+=(--expected-score "$SCORE" --expected-complete "$COMPLETE"); fi
+          if [[ -n "$ACTOR" ]]; then args+=(--actor-sha "$ACTOR"); fi
+          python .github/qa/stage_factorio_current_release.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'factorio-current-draft-staged-${{matrix.role}}'
+          path: staging/
+          retention-days: 14
