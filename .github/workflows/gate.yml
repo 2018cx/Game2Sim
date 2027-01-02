@@ -24,7 +24,7 @@ jobs:
     if: github.repository == 'primorLee/Game2Sim'
     continue-on-error: ${{ startsWith(github.event_name, 'issue') || github.event_name == 'workflow_run' }}  # so that nobody who writes or pushes here gets a mail when a round fails
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:

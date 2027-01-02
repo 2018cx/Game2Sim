@@ -34,14 +34,14 @@ NEEDS, FORM = PAGE + "CONTRIBUTING.md#what-a-task-needs", PAGE + ".github/pull_r
 ROBOTS, LOOK, RENDERER, QUESTIONS, LEVEL, CHECK = (PAGE + "skills/game2sim/references/" + place for place in (
     "robot.md#three-robots", "scene.md#the-look", "scene.md#the-renderer", "review.md#the-ten-questions", "review.md#list-the-level", "self-check.md"))
 LEAST = {"robots": 3, "seeds": 16, "pictures": 4, "kinds": 3, "close": 40}
-SINCE = "2027-01-02T13:26:00Z"  # when the newest rules came in. What is older waits for a change, and whoever got an answer from us after that knows them already
+SINCE = "2027-01-02T13:26:00Z"  # when the newest rules came in. An answer of ours from before that spoke of older ones
 READY, OPEN, HAND = "needs review", "incomplete", "checked by hand"
 LABELS = {
     READY: ("0E8A16", "Nothing on the list is missing. It waits for a person"),
     OPEN: ("E99695", "Parts are missing, see the automatic comment"),
     HAND: ("C5DEF5", "A maintainer has overruled the automatic check"),
 }
-MOST = 200  # steps in one round. More than that looks like a mistake, so the round stops before it writes anything
+MOST = 300  # steps in one round. More than that looks like a mistake, so the round stops before it writes anything
 
 # ---------- what a text says
 
@@ -343,7 +343,7 @@ def comment(miss, kind):
     if not miss:
         return f"{mark}An automatic check has read {what}. Nothing on its list is missing, and it now waits for a person."
     parts = "\n".join(f"{at}. {words}" for at, (_, words) in enumerate(miss, 1))
-    return (f"{mark}An automatic check has read {what}. Before a person looks at it, {'one part is' if len(miss) == 1 else 'these parts are'} still missing:\n\n{parts}\n\n"
+    return (f"{mark}An automatic check has read {what}. {'One part is' if len(miss) == 1 else 'These parts are'} still missing:\n\n{parts}\n\n"
             f"{how}The check then runs again by itself, and when nothing is missing, {what} goes to the reviewers. {more} If the check is wrong, say so here and write `@{OWNER}`, so that a person hears of it.")
 
 
@@ -432,7 +432,7 @@ def load():
 
 
 def times(x, is_pull):
-    """Whether its author has changed it since the newest rules came in, whether it waits for its author, and whether we have told its author these rules after the last change."""
+    """Whether it waits for its author, and whether we have told its author the newest rules after the last change."""
     last = lambda times: max((t for t in times if t), default="")
     commit = (((x.get("commits") or {}).get("nodes") or [{}])[0] or {}).get("commit") or {}
     suites = (commit.get("checkSuites") or {}).get("nodes") or [{}]
@@ -441,7 +441,7 @@ def times(x, is_pull):
     ours = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"])
     rules = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"] and re.search(r"(?i)self-check|what-a-task-needs|CONTRIBUTING", c["body"]))  # a welcome tells nobody the rules
     changed = last([x["createdAt"], x.get("lastEditedAt"), commit.get("committedDate"), suites[0].get("createdAt"), *moves, *([] if is_pull else said)])
-    return {"new": changed > SINCE, "waits": "revise" in x["labels"] and ours > last([changed, *said]), "told": rules > SINCE and rules > changed}
+    return {"waits": "revise" in x["labels"] and ours > last([changed, *said]), "told": rules > SINCE and rules > changed}
 
 
 def form(name):
@@ -471,7 +471,7 @@ def judge_all():
 
 def plan(x, kind):
     """What has to change under one of them. A part that was not on the list before gets a new comment, because nobody hears of an edited one."""
-    left_alone = not x["new"] or (x["isDraft"] if kind == "pull" else bool(x["pulls"]) or bool({"claimed", "accepted", "deferred", "in-review"} & set(x["labels"])))
+    left_alone = x["isDraft"] if kind == "pull" else bool(x["pulls"]) or bool({"claimed", "accepted", "deferred", "in-review"} & set(x["labels"]))
     miss, at, steps = [] if HAND in x["labels"] else x["miss"], f"issues/{x['number']}", []
     state = None if left_alone else OPEN if miss else None if x.get("waits") else READY
     steps += [("DELETE", f"{at}/labels/{urllib.parse.quote(label, safe='')}", None) for label in (OPEN, READY) if label != state and label in x["labels"]]
@@ -495,7 +495,7 @@ def everything(go):
     began = time.time()
     pulls, small, proposals = judge_all()
     steps = [step for p in pulls for step in plan(p, "pull")] + [step for i in proposals for step in plan(i, "issue")]
-    complete = lambda x: ("" if x["new"] else "no change yet, ") + (", ".join(name for name, _ in x["miss"]) or ("complete, waits for its author" if x["waits"] else "complete"))
+    complete = lambda x: ", ".join(name for name, _ in x["miss"]) or ("complete, waits for its author" if x["waits"] else "complete")
     for p in pulls:
         print(f"Pull request {p['number']} {p['by']} | {'draft' if p['isDraft'] else complete(p)}")
     for i in proposals:

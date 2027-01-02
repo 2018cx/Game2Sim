@@ -49,7 +49,7 @@ def folder(seeds=16, hand="Franka Hand"):
 
 
 def pull(**other):
-    return {"number": 5, "by": "somebody", "body": filled(), "tasks": {name: folder() for name in "abc"}, "isDraft": False, "labels": [], "comments": [], "new": True, "waits": False, "told": False, **other}
+    return {"number": 5, "by": "somebody", "body": filled(), "tasks": {name: folder() for name in "abc"}, "isDraft": False, "labels": [], "comments": [], "waits": False, "told": False, **other}
 
 
 def judged(**other):
@@ -295,21 +295,20 @@ class Steps(unittest.TestCase):
         other = judged(tasks={"a": folder(4)}, labels=["incomplete"], comments=[robot])
         self.assertEqual(["POST comments", "DELETE issues/comments/9"], self.steps(other))  # a new part is missing, and its author has to hear of it
 
-    def test_what_is_older_than_the_rules_waits_for_a_change(self):
-        self.assertEqual([], self.steps(judged(new=False, tasks={"a": folder()})))
-        before, later = "2027-01-02T01:00:00Z", "2027-02-01T00:00:00Z"
+    def test_what_counts_as_a_change(self):
+        before, ours, later = "2027-01-02T01:00:00Z", "2027-02-01T00:00:00Z", "2027-03-01T00:00:00Z"
         self.assertLess(before, gate.SINCE)
-        said = lambda by, at, ours=False: {"id": 1, "by": by, "at": at, "body": "a word", "ours": ours}
-        new = lambda is_pull=True, **other: gate.times({**pull(), "createdAt": before, "lastEditedAt": None, **other}, is_pull)["new"]
-        self.assertFalse(new())
-        self.assertTrue(new(createdAt=later))
-        self.assertTrue(new(lastEditedAt=later))
-        self.assertTrue(new(commits={"nodes": [{"commit": {"committedDate": later, "checkSuites": {"nodes": []}}}]}))
-        self.assertTrue(new(commits={"nodes": [{"commit": {"committedDate": before, "checkSuites": {"nodes": [{"createdAt": later}]}}}]}))  # an old commit, pushed today
-        self.assertTrue(new(timelineItems={"nodes": [{"createdAt": later}]}))  # no draft any more
-        self.assertFalse(new(comments=[said("somebody", later)]))  # a word under a pull request changes nothing in it
-        self.assertTrue(new(False, comments=[said("somebody", later)]))  # under a proposal, it may be the picture that was missing
-        self.assertFalse(new(False, comments=[said("another", later), said("primorLee", later, True)]))
+        said = lambda by, at, maintainer=False: {"id": 1, "by": by, "at": at, "body": "Please see the self-check", "ours": maintainer}
+        changed = lambda is_pull=True, more=(), **other: not gate.times({**pull(), "createdAt": before, "lastEditedAt": None, "comments": [said("primorLee", ours, True), *more], **other}, is_pull)["told"]  # our answer came before it
+        self.assertFalse(changed())
+        self.assertTrue(changed(createdAt=later))
+        self.assertTrue(changed(lastEditedAt=later))
+        self.assertTrue(changed(commits={"nodes": [{"commit": {"committedDate": later, "checkSuites": {"nodes": []}}}]}))
+        self.assertTrue(changed(commits={"nodes": [{"commit": {"committedDate": before, "checkSuites": {"nodes": [{"createdAt": later}]}}}]}))  # an old commit, pushed today
+        self.assertTrue(changed(timelineItems={"nodes": [{"createdAt": later}]}))  # no draft any more
+        self.assertFalse(changed(more=[said("somebody", later)]))  # a word under a pull request changes nothing in it
+        self.assertTrue(changed(False, more=[said("somebody", later)]))  # under a proposal, it may be the picture that was missing
+        self.assertFalse(changed(False, more=[said("another", later), said("primorLee", later, True)]))
 
     def test_whoever_had_an_answer_after_the_rules_came_in_gets_no_second_one(self):
         told = lambda at, **other: gate.times({**pull(), "createdAt": "2027-02-01T00:00:00Z", "lastEditedAt": None, "comments": [{"id": 1, "by": "primorLee", "at": at, "body": other.pop("says", "Please see the self-check"), "ours": True}], **other}, True)["told"]
@@ -340,7 +339,7 @@ class Steps(unittest.TestCase):
         for tasks in ({name: folder() for name in "abc"}, robots, {"a": folder(4)}):
             for comments in ([], said([]), said(judged(tasks=robots)["miss"])):
                 for labels in ([], [gate.OPEN], [gate.READY], [gate.OPEN, gate.READY], [gate.HAND], ["revise", gate.READY]):
-                    for more in ({}, {"told": True}, {"waits": True}, {"isDraft": True}, {"new": False}):
+                    for more in ({}, {"told": True}, {"waits": True}, {"isDraft": True}):
                         one = after(judged(tasks=tasks, comments=comments, labels=labels, **more))
                         self.assertEqual([], gate.plan(one, "pull"), (list(tasks), comments, labels, more))
                         self.assertLessEqual(len({gate.OPEN, gate.READY} & set(one["labels"])), 1)
