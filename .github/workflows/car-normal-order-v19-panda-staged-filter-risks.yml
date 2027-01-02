@@ -1,0 +1,37 @@
+name: Car Normal Order V19 captive native switch and full-order risks
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-v19-panda-staged-filter-risks-20270102]
+permissions: {contents: read}
+jobs:
+  native-full-risk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {model: panda, code: '3bdfc006e7', seed: 83, plan: qualifying_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 86, plan: under_condition_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 94, plan: under_condition_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 94, plan: submit_untouched}
+          - {model: panda, code: '3bdfc006e7', seed: 94, plan: qualifying_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 81, plan: under_condition_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 81, plan: qualifying_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 84, plan: qualifying_spare}
+          - {model: panda, code: '3bdfc006e7', seed: 89, plan: qualifying_spare}
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Actual native full order from true reset
+        run: |
+          set -euo pipefail
+          task=tasks/car-mechanic-simulator-2021-airbox-service
+          if [ '${{ matrix.model }}' != panda ]; then task="$task-${{ matrix.model }}"; fi
+          cd "$task"
+          python -m pip install -r env/requirements.txt
+          PYTHONPATH="$PWD:../../skills/game2sim/scripts" python ../../ci/normal-order/captive_switch_v18_panda_risk.py '${{ matrix.code }}' '${{ matrix.seed }}' '${{ matrix.plan }}' '${{ matrix.model }}'

@@ -165,7 +165,17 @@ def transfer(a,b,tag,z):
         a.grip(False)
         a.move(x,y,clear)
         d=.034 if b==a.lid else 0.
-        a.move(x+xoff,y+yoff,max(.035,h+d+zoff));a.grip(True);a.wait(.18)
+        target=max(.035,h+d+zoff)
+        if b!=a.lid:
+            # Actual native seed83 showed open fingertips striking a filter
+            # edge when a long uninterrupted descent crossed its top while
+            # the arm was still laterally settling. Align above the visible
+            # cartridge, then physically settle each short final stroke.
+            # This is only the open-hand approach, NOT a slow loaded transit.
+            for dz in (.055,.035,.020,.010,0.):
+                a.move(x+xoff,y+yoff,target+dz);a.wait(.12)
+        else:a.move(x+xoff,y+yoff,target)
+        a.grip(True);a.wait(.18)
         if b not in a.scratch()[1]:
             a.grip(False);a.move(x+xoff,y+yoff,clear);continue
         if b!=a.lid:
