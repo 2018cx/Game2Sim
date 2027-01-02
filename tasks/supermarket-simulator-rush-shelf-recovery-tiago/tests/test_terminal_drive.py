@@ -1,6 +1,8 @@
 import unittest
 from types import SimpleNamespace
-from env.market import Market
+from tests._market_import import pure_market
+
+Market = pure_market().Market
 
 class TerminalDriveContract(unittest.TestCase):
     def test_terminal_state_ignores_stale_drive(self):

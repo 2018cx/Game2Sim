@@ -1,6 +1,12 @@
 import unittest
 
-from env.market import BASE_TRANSLATION_ACCEL, BASE_TRANSLATION_TARGET, drive_seconds, smooth_drive_fraction
+from tests._market_import import pure_market
+
+_market = pure_market()
+BASE_TRANSLATION_ACCEL = _market.BASE_TRANSLATION_ACCEL
+BASE_TRANSLATION_TARGET = _market.BASE_TRANSLATION_TARGET
+drive_seconds = _market.drive_seconds
+smooth_drive_fraction = _market.smooth_drive_fraction
 
 
 class SmoothDrive(unittest.TestCase):

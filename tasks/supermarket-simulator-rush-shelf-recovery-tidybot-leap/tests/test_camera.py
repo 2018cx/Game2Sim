@@ -1,12 +1,12 @@
 import importlib.util
 import unittest
-from env.market import Market
 
 
 @unittest.skipUnless(importlib.util.find_spec("numpy") and importlib.util.find_spec("PIL"),
                      "this test requires the task image dependencies")
 class CameraPixelContract(unittest.TestCase):
     def test_native_head_retains_full_optical_frame(self):
+        from env.market import Market
         import numpy as np
 
         raw=np.zeros((480,640,3),dtype=np.uint8)
