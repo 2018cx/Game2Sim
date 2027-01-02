@@ -1,0 +1,32 @@
+name: Ghost PAL exact event-complete compact native media
+on:
+  push:
+    branches: [validation/game2sim-pal-continuous-compact-media-20270102]
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install CPU native renderer support
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Download same actual frozen raw recording and exact compact native renderer
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-compact-media && cd /tmp/pal-compact-media
+          for name in tiago-continuous-safe-compact-source.tar.gz tiago-native-model.zip tiago-continuous-safe-win-01.jsonl.gz tiago-continuous-safe-compact-media-ci.sh; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '106d2d250d1c84dfec1faeff6845b284cfb9ee8814cd21ebc779bb4471ceba91  tiago-continuous-safe-compact-media-ci.sh' | sha256sum -c -
+      - name: Render actual native state at retained physical event anchors and verify media
+        working-directory: /tmp/pal-compact-media
+        run: bash tiago-continuous-safe-compact-media-ci.sh
+      - name: Stage independently verified compact native video and camera evidence privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/pal-compact-media/out/tiago-continuous-safe-compact-win.mp4 /tmp/pal-compact-media/out/tiago-continuous-safe-compact-win.frames.json /tmp/pal-compact-media/out/tiago-continuous-safe-compact-media-manifest.json /tmp/pal-compact-media/out/tiago-continuous-safe-compact-camera-evidence.zip
