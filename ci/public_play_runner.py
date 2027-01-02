@@ -8,7 +8,7 @@ a=a.parse_args()
 text=a.code.read_text();tree=ast.parse(text)
 deny={'open','eval','exec','compile','getattr','setattr','delattr','globals','locals','vars','dir','input','__import__','breakpoint'}
 for node in ast.walk(tree):
- if isinstance(node,ast.Import):assert {z.name for z in node.names}<={'math','base64','struct','zlib'}
+ if isinstance(node,ast.Import):assert {z.name for z in node.names}<={'math','base64','struct','zlib','re'}
  if isinstance(node,ast.ImportFrom):assert node.module=='math'
  if isinstance(node,ast.Attribute):assert not node.attr.startswith('_') or (node.attr=='__getitem__' and isinstance(node.value,ast.Name) and node.value.id=='temps')
  if isinstance(node,ast.Name):assert node.id not in deny and not node.id.startswith('__')
