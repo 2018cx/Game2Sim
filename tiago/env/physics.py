@@ -115,7 +115,9 @@ class FieldRobot:
         self.peak_journal_force_N=0.
         self.max_journal_travel_m=0.
         self.hand_ids={self.model.geom(n).id for n in (*CONTACT_GROUPS[0],*CONTACT_GROUPS[1],"tiago_left_finger_proximal","tiago_right_finger_proximal")}
-        self.fixture_ids={i for i,n in self.geoms.items() if n and n.startswith(("kit_top_","kit_legs_","kit_furniture_","table_top_","table_leg_","furniture_top_","journal_cabinet","journal_backplate"))}
+        self.fixture_ids={i for i,n in self.geoms.items() if n
+            and self.model.geom_bodyid[i]==0
+            and (self.model.geom_contype[i] or self.model.geom_conaffinity[i])}
         self.tool_ids={i for i,n in self.geoms.items() if n and n.startswith("instrument_")}
         self.write_frame()
 
@@ -276,10 +278,11 @@ class FieldRobot:
 
     def drive(self,x,y,yaw=None):
         from env.tanglewood_route import floor_supported_polyline, path
-        # When its real two fingers are retaining cargo, keep the occupied
-        # wrist envelope centered in the physical single-width front frame.
-        # This visible clearance policy never changes pose directly.
-        entry_bias=-.22*math.cos(float(self.ctrl[2])) if self.last_hold else 0.
+        # An empty extended/open gripper still occupies the wrist envelope.
+        # At the physical one-width front frame, center that envelope for
+        # both loaded and unloaded motion; yaw is carried through the frame.
+        # The waypoints only command actuators, never assign an object pose.
+        entry_bias=-.22*math.cos(float(self.ctrl[2]))
         pts=path(tuple(map(float,self.ctrl[:2])),(float(x),float(y)),entry_bias)
         if not floor_supported_polyline(tuple(map(float,self.base)),pts):
             raise ValueError("The planar robot cannot drive over the unsupported staircase opening; use the ground-floor landing.")

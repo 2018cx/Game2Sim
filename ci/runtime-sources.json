@@ -26,7 +26,7 @@
     "env/journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa",
     "env/pal_tiago_adapter.py": "904a8afc5e25135f54cc9c5b0ecc886c406c5765da985c038e69d34da0d01c45",
     "env/pal_tiago_collision_adapter.py": "9aae6cc72dafebe4500c84d7e54bf07a26beccddb24eba84501d4d48003ad738",
-    "env/physics.py": "1e7a96131efe469f9609b075807eca116b25eb398d3798514fdfaf96921b1e99",
+    "env/physics.py": "56579b4e7ce87b94c931776841572dbeadcc1cca9e26e19c74b59ff791e2a2b3",
     "env/rules.py": "d3f24d79ab888ae895df55b102e9cd86b156a796691badd250f21bc4f1849e15",
     "env/scene.py": "5d18c3ecc2da431719bb8057b99498998309fc54ece8ef2d934a429b639cfcb1",
     "env/tanglewood_route.py": "1601f6de158d527048e6adf5f6886b96fe6fc6ea63c2a7e25e0ece975988c54a",
