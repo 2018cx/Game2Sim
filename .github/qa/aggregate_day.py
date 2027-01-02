@@ -1,11 +1,11 @@
 """Independently verify actual exact-source shard archives on standard runner.
 No raw download to local author host, no public publication."""
 import argparse,csv,gzip,hashlib,json,os,pathlib,shutil,subprocess,sys,tarfile
-p=argparse.ArgumentParser();p.add_argument('role');p.add_argument('model');p.add_argument('code');p.add_argument('out',type=pathlib.Path);p.add_argument('--run',default='53309586623');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('role');p.add_argument('model');p.add_argument('code');p.add_argument('out',type=pathlib.Path);p.add_argument('--run',default='53317338911');a=p.parse_args()
 root=pathlib.Path(__file__).resolve().parents[2];folder=root/'tasks'/a.model
 sys.path.insert(0,str(root/'skills/game2sim/scripts'));import trials
 assert trials.code_of(folder,trials.load_task(folder))==a.code
-repo='2018cx/Game2Sim';tag='game2sim-market-day-native-staging-20270102';head='ba05ba254104fecaa6d1996e598a54d5b212b81f'
+repo='2018cx/Game2Sim';tag='game2sim-market-surface-fidelity-validation-20270103';head='82f156af126456d6bc1d6e2f818c800d5b3e4612'
 def gh(*argv):return subprocess.check_output(['gh',*argv],text=True)
 def digest(path):
  h=hashlib.sha256()
@@ -16,12 +16,10 @@ r=json.loads(gh('api',f'repos/{repo}/actions/runs/{a.run}'));assert r['head_sha'
 broad_jobs=json.loads(gh('api',f'repos/{repo}/actions/runs/{a.run}/jobs?per_page=100'))['jobs']
 native_jobs=[x for x in broad_jobs if x['name'].startswith('native')]
 assert len(native_jobs)==24 and all(x['conclusion']=='success' for x in native_jobs)
-# Separate test-only retry has identical runtime; original old fixture
-# errors are preserved, not treated as passing native units.
-unit_runs=json.loads(gh('run','list','-R',repo,'--branch','validation/game2sim-market-day-unit-retry-20270102','--limit','5','--json','databaseId,status,conclusion,headSha'))
-unit=next(x for x in unit_runs if x['headSha']=='d63740cc708b1aba3359a75a3241a7e7f172b38f')
-assert unit['status']=='completed' and unit['conclusion']=='success'
-unit_jobs=json.loads(gh('api',f'repos/{repo}/actions/runs/{unit["databaseId"]}/jobs?per_page=100'))['jobs']
+# Corrected exact native source includes the already repaired test-only
+# precondition. Its own three independent native unit jobs must succeed.
+unit={'status':r['status'],'conclusion':r['conclusion'],'databaseId':a.run,'headSha':r['head_sha']}
+unit_jobs=[x for x in broad_jobs if x['name'].startswith('units')]
 assert len(unit_jobs)==3 and all(x['conclusion']=='success' for x in unit_jobs)
 rids=gh('api',f'repos/{repo}/releases?per_page=100','--paginate','--jq',f'.[] | select(.tag_name=="{tag}" and .draft==true) | .id').split();assert len(rids)==1
 rid=rids[0]
