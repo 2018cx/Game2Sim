@@ -1,0 +1,118 @@
+name: Game2Sim verified native media staging
+on:
+  push:
+    branches: [validation/game2sim-native-media-20270102]
+permissions:
+  contents: write
+jobs:
+  ghost:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install CPU native renderer support
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Download verified draft input assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/ghost-native && cd /tmp/ghost-native
+          for name in tiago-native-render-source.tar.gz tiago-native-model.zip tiago-win-00.jsonl.gz tiago-native-render-ci.sh; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -r --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '73a72aac4b3bcdadd09cb6c64b1c8e56d5dc5596918a89c0aad2ede1ac9a3560  tiago-native-render-ci.sh' | sha256sum -c -
+      - name: Actual native renderer and independent verification
+        working-directory: /tmp/ghost-native
+        run: bash tiago-native-render-ci.sh
+      - name: Stage verified media outputs privately
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/ghost-native/out/tiago-win.mp4 /tmp/ghost-native/out/tiago-win.frames.json /tmp/ghost-native/out/tiago-media-manifest.json /tmp/ghost-native/out/tiago-camera-evidence.zip
+  market:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: supermarket-simulator-rush-shelf-recovery, label: stretch, cond: win, fetch: env.fetch_stretch, sha: 3c00564693b510880bd09b5fb71d4d972b12a3dbafb102ab239c2d44413ea6f5, code: 2f8d71d5dd}
+          - {model: supermarket-simulator-rush-shelf-recovery, label: stretch, cond: lose, fetch: env.fetch_stretch, sha: b96d8301808248217accbfccce02fbe2d6e9db5f1fa553d66380e85a1f14a885, code: 2f8d71d5dd}
+          - {model: supermarket-simulator-rush-shelf-recovery-tidybot-leap, label: leap, cond: win, fetch: env.fetch_leap, sha: 78f3a1a5a381ac6da22962e0c746a83a40657fc5c05d84fd7878ba75525823f5, code: 87aca83233}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install CPU native renderer support
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Get actual native input from private draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=market-${{ matrix.label }}-${{ matrix.cond }}-00.jsonl.gz
+          id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -r --arg name "$name" '.assets[]|select(.name==$name)|.id')
+          mkdir -p 'tasks/${{ matrix.model }}/downloads/replay'
+          gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > 'tasks/${{ matrix.model }}/downloads/replay/${{ matrix.cond }}-00.jsonl.gz'
+          echo '${{ matrix.sha }}  tasks/${{ matrix.model }}/downloads/replay/${{ matrix.cond }}-00.jsonl.gz' | sha256sum -c -
+      - name: Install exact native model
+        working-directory: tasks/${{ matrix.model }}
+        run: |
+          python -m pip install -r env/requirements.txt
+          python -m '${{ matrix.fetch }}'
+          if [ '${{ matrix.label }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
+      - name: Render native video and validate immutable source
+        working-directory: tasks/${{ matrix.model }}
+        env:
+          MUJOCO_GL: egl
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          LP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MALLOC_ARENA_MAX: '1'
+        run: |
+          python - '${{ matrix.code }}' <<'PY'
+          import sys,pathlib
+          sys.path.insert(0,'../../skills/game2sim/scripts');import trials
+          p=pathlib.Path.cwd();assert trials.code_of(p,trials.load_task(p))==sys.argv[1]
+          PY
+          python render_review.py --recordings downloads/replay --out media --condition '${{ matrix.cond }}'
+          python ../../.github/qa/verify_ci_native_media.py --record 'downloads/replay/${{ matrix.cond }}-00.jsonl.gz' --video 'media/market-${{ matrix.cond }}.mp4' --renderer render_review.py --record-sha '${{ matrix.sha }}' --condition '${{ matrix.cond }}' --out media/native-video-verification.json
+          mkdir -p /tmp/market-output
+          prefix=market-${{ matrix.label }}-${{ matrix.cond }}
+          cp 'media/market-${{ matrix.cond }}.mp4' "/tmp/market-output/$prefix.mp4"
+          cp 'media/market-${{ matrix.cond }}.frames.json' "/tmp/market-output/$prefix.frames.json"
+          cp 'media/market-${{ matrix.cond }}.render.done' "/tmp/market-output/$prefix.render.done"
+          cp media/native-video-verification.json "/tmp/market-output/$prefix-native-verification.json"
+          if [ '${{ matrix.cond }}' = win ]; then python capture_stills.py --record downloads/replay/win-00.jsonl.gz --out media/stills --blind-only; (cd media/stills && zip -q -r "/tmp/market-output/$prefix-stills.zip" .); fi
+          (cd /tmp/market-output && sha256sum * > "$prefix-SHA256SUMS.txt")
+      - name: Stage verified media outputs privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/market-output/*
+  house:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: house-flipper-2-utility-room, label: first, plan: win, code: eac54acba4}
+          - {model: house-flipper-2-utility-room, label: first, plan: lose, code: eac54acba4}
+          - {model: house-flipper-2-utility-room-iiwa, label: iiwa, plan: win, code: 35e77b32d0}
+          - {model: house-flipper-2-utility-room-xarm6, label: xarm6, plan: win, code: f040ee5615}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install native rendering packages
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+          python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
+      - name: Run real native independent reference replay, capture and verify
+        run: python .github/qa/house_ci_media.py 'tasks/${{ matrix.model }}' skills/game2sim/scripts '${{ matrix.label }}' '${{ matrix.plan }}' '${{ matrix.code }}' '.github/qa/house-references/${{ matrix.label }}-${{ matrix.plan }}.csv' '.github/qa/house-references/${{ matrix.label }}-${{ matrix.plan }}.jsonl' /tmp/house-output
+      - name: Stage validated native media and raw privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/house-output/*

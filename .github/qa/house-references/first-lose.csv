@@ -1,0 +1,2 @@
+task_id,commit,code,simulator_build,condition,plan,seed,trial,start,completed,timed_out,seconds,source_score,benchmark_score,prohibited_action,trace_ref,notes
+house-flipper-2-utility-room,a32eb1e,eac54acba4,PyBullet 3.2.7 CPU DIRECT,lose,lose,101,0,7276529b83,0,0,295.85,0,60,wrong_finish_submission,results/traces/lose-101-0.jsonl,Completed physical work sequence; submitted color checked.
