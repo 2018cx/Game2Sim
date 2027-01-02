@@ -17,17 +17,17 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           mkdir -p /tmp/pal-sync-aggregate && cd /tmp/pal-sync-aggregate
-          names=(tiago-continuous-safe-source.tar.gz tiago-native-model.zip tiago-continuous-safe-aggregate-runner.tar.gz)
+          names=(tiago-continuous-safe-source.tar.gz tiago-native-model.zip tiago-continuous-safe-aggregate-runner-v2.tar.gz)
           for start in 0 2 4 6 8 10 12 14; do names+=("tiago-continuous-safe-native-seeds-$start-$((start+1)).tar"); done
           for name in "${names[@]}"; do
             id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
             gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
           done
-          echo '17f8139955c6ef2065faef28b727463941a5aa23b158ec701e629de466368b17  tiago-continuous-safe-aggregate-runner.tar.gz' | sha256sum -c -
+          echo '79994bd61777763ea821c19177ece6e93cfbb06352f5644f8516cfb5669d2fc1  tiago-continuous-safe-aggregate-runner-v2.tar.gz' | sha256sum -c -
       - name: Merge actual native evidence and independently verify all raw traces
         working-directory: /tmp/pal-sync-aggregate
         run: |
-          mkdir runner && tar -xzf tiago-continuous-safe-aggregate-runner.tar.gz -C runner
+          mkdir runner && tar -xzf tiago-continuous-safe-aggregate-runner-v2.tar.gz -C runner
           bash runner/tiago-continuous-safe-aggregate.sh
       - name: Stage compact exact64 native evidence audit privately
         env: {GH_TOKEN: '${{ github.token }}'}
