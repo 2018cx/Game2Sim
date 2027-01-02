@@ -43,9 +43,11 @@ def main():
         assert len(rows)==len(seeds)*4
         assert {(int(r['seed']),r['condition']) for r in rows}=={(s,c) for s in seeds for c in ('win','lose','lose_rule_off','shortcut')}
         for r in rows:
-            assert r['code']==actual and r['timed_out']=='0' and r['prohibited_action']=='',(r['seed'],r['condition'],r)
+            assert r['code']==actual and r['timed_out']=='0',(r['seed'],r['condition'],r)
             expected=r['condition'] in ('win','lose_rule_off');assert r['completed']==str(int(expected)),r
-            if expected:assert float(r['benchmark_score'])==100.,r
+            if expected:assert float(r['benchmark_score'])==100. and not r['prohibited_action'],r
+            elif r['condition']=='lose':assert r['prohibited_action']=='under_condition_submission',r
+            elif r['condition']=='shortcut':assert r['prohibited_action']=='incomplete_assembly_submission',r
             assert (o.task/r['trace_ref']).is_file()
         audits=list((o.out/'rate').glob('*.json'));assert len(audits)==len(rows)
         ticks=sum(rate(load(f)) for f in audits)
