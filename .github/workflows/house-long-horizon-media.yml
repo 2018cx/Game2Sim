@@ -1,0 +1,47 @@
+name: House exact recorded native media (no new physics)
+on:
+  push:
+    branches: ['validation/game2sim-house-long-horizon-media-20270102']
+permissions:
+  contents: write
+jobs:
+  native_media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "role": "first", "plan": "win"}
+          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "role": "first", "plan": "lose"}
+          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "role": "second", "plan": "win"}
+          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "role": "third", "plan": "win"}
+
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact pinned simulator and media tools
+        run: |
+          python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          command -v ffmpeg
+      - name: Wait for this exact model first official shard (not other models)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -e
+          asset='house-lh-v1-53257160507-1-${{ matrix.model }}-101-102.sha256.json'
+          for attempt in $(seq 1 120); do
+            if gh release view game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim --json assets --jq '.assets[].name' | grep -Fx "$asset"; then exit 0; fi
+            sleep 15
+          done
+          echo "Exact native seed101 shard not available"; exit 1
+      - name: Read-only native camera video from exact actual raw official trajectory
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python .github/qa/house_lh_replay.py '${{ matrix.model }}' '${{ matrix.code }}' '${{ matrix.role }}' '${{ matrix.plan }}' /tmp/house-lh-media --staging-tag 'game2sim-ci-native-media-staging-20270102' --prefix 'house-lh-v1-53257160507-1' --source-run-id '53257160507' --source-commit '78c014e3cec9bd1a2a209a142f3ef9d83bd65f2a'
+      - name: Stage exact genuine native video and camera proof only
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-house-three-robot-long-horizon-20270102 -R 2018cx/Game2Sim /tmp/house-lh-media/*
