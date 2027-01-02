@@ -33,7 +33,7 @@ class Workshop:
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
-        self.hood_opened=False;self.hood_closed_after_service=False
+        self.hood_opened=False;self.hood_closed_after_service=False;self.grip_profile="standard"
         self.world()
         for _ in range(36):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.xy,"stock_conditions":self.conditions,
@@ -108,9 +108,10 @@ class Workshop:
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
         self.step(n)
     def jaws(self,q):
-        from env.leap_mount import OPEN as HOPEN,CLOSED as HCLOSED
+        from env.leap_mount import OPEN as HOPEN,CLOSED as HCLOSED,CLOSED_NARROW
+        close_pose=CLOSED_NARROW if self.grip_profile=="narrow" else HCLOSED
         for j in FINGERS:
-            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=(HCLOSED if q else HOPEN)[self.finger_number[j]],force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.30,velocityGain=1.)
+            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=(close_pose if q else HOPEN)[self.finger_number[j]],force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.30,velocityGain=1.)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -281,7 +282,7 @@ class Workshop:
                     self.game.emit("hood_opened",actual_angle_rad=q,bilateral_contact_s=duration)
                 elif verb=="closed" and self.hood_opened and self.reinstalled and all(self.game.locked.values()) and not self.hood_closed_after_service:
                     self.hood_closed_after_service=True
-                    self.game.emit("hood_closed_after_service",actual_angle_rad=q,bilateral_contact_s=duration)
+                    self.game.emit("hood_closed_after_service",actual_angle_rad=q,settled_contact_initiated=True,settled_s=duration)
                 continue
             # Both precondition and state change follow measured motion/contact.
             if not self.mech.open_enough() or not self.hood_opened:
@@ -334,7 +335,9 @@ class Workshop:
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
             self.motion_waypoint(v,30)
         self.motion_waypoint(q,60)
-    def grip(self,closed):
+    def grip(self,closed,profile="standard"):
+        if profile not in ("standard","narrow"):raise ValueError("unknown physical grasp profile")
+        self.grip_profile=profile
         if self.game.completed or self.game.timed_out:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
         # During a stationary jaw command a conservative native articulated

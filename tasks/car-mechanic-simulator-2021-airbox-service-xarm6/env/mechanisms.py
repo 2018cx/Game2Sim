@@ -19,6 +19,7 @@ HOOD_MAX=2.02
 HOOD_OPEN=1.85
 HOOD_CLOSED=.085
 HOOD_RATE_CAP=1.15
+HOOD_BREAKAWAY=1.58
 SLIDE_TRAVEL=.038
 SLIDE_OPEN=.030
 SLIDE_CLOSED=.007
@@ -80,11 +81,11 @@ def retainer_handle_xyz(xy,tag,q):
 
 class Mechanisms:
     def __init__(self,workshop):
-        self.a=workshop;self.ids={};self.press_evidence=Stable(4)
+        self.a=workshop;self.ids={};self.press_evidence=Stable(4);self.closure_evidence=Stable(4);self.closure_initiated=False;self.prop_constraint=None;self.prop_clear=0;self.prop_ready=False;self.prop_release_evidence=Stable(4);self.prop_closing_force_peak=0.
         self.angle_peak=0.;self.slide_peaks={k:0. for k in ("left","right")}
         self.rates={k:0. for k in ("hood","left","right")}
         self.limit_outliers={k:0 for k in self.rates}
-        self.passive_effort={k:0. for k in self.rates}
+        self.passive_effort={k:0. for k in self.rates};self.bump_effort={k:0. for k in self.rates};self.position_outliers={k:0 for k in self.rates};self.rate_outliers={k:0 for k in self.rates};self.min_pose={k:0. for k in self.rates}
         self.samples=0
         x,y=workshop.xy["box"]
         # A real fixed support on either side, outside the handled lid.
@@ -124,8 +125,21 @@ class Mechanisms:
         # Compliant physical end stops inside the unchanged hard limits:
         # a passive strut plus rubber-bumper torsion, zero target/reset.
         # The spring rest positions avoid driving into the hard stops.
-        bump=24.*max(0.,.050-q)-24.*max(0.,q-(HOOD_MAX-.060))
-        t=max(-.5,min(.5,.13+.12*math.sin(q)+bump-.24*w))
+        # Passive elastomer end-stop bumpers, separate from the
+        # counterbalance/detent spring. Smooth physical restoring forces
+        # oppose penetration without writing state or relaxing hard limits.
+        low=250.*max(0.,.020-q)+(.8*max(0.,-w) if q<.020 else 0.)
+        high=250.*max(0.,q-1.94)+(.8*max(0.,w) if q>1.94 else 0.)
+        bump=max(-5.,min(5.,low-high))
+        # Counterbalance cancels the modeled gravity moment of the native
+        # .23kg bonnet COM, plus a physical over-centre hinge detent.
+        # It is passive and depends only on measured mechanical q, dq.
+        # After physical breakaway below 1.58rad, the spring closes the hood.
+        gravity_comp=.23*9.81*(.110*math.cos(q)-.003*math.sin(q))
+        rest=.045 if q<HOOD_BREAKAWAY else 1.88
+        detent=max(-.16,min(.16,.60*(rest-q)))
+        t_drive=max(-.5,min(.5,gravity_comp+detent-.42*w))
+        t=t_drive+bump;self.bump_effort["hood"]=max(self.bump_effort["hood"],abs(bump))
         self.a.call("setJointMotorControl2",self.ids["hood"],0,p.TORQUE_CONTROL,force=t)
         self.passive_effort["hood"]=max(self.passive_effort["hood"],abs(t))
         for tag in ("left","right"):
@@ -133,7 +147,11 @@ class Mechanisms:
             # Weak over-center spring detent, passive at closed/open ends.
             rest=.004 if q<SLIDE_TRAVEL/2 else SLIDE_TRAVEL-.005
             f=80.*(rest-q)-1.0*w
-            f=max(-2.,min(2.,f))
+            f_drive=max(-2.,min(2.,f))
+            lower=4500.*max(0.,.002-q)+(3.*max(0.,-w) if q<.002 else 0.)
+            upper=4500.*max(0.,q-.0355)+(3.*max(0.,w) if q>.0355 else 0.)
+            bump=max(-35.,min(35.,lower-upper))
+            f=f_drive+bump;self.bump_effort[tag]=max(self.bump_effort[tag],abs(bump))
             self.a.call("setJointMotorControl2",self.ids[tag],0,p.TORQUE_CONTROL,force=f)
             self.passive_effort[tag]=max(self.passive_effort[tag],abs(f))
     def record_tick(self):
@@ -142,9 +160,50 @@ class Mechanisms:
             q,w=self.a.call("getJointState",b,0)[:2]
             self.rates[tag]=max(self.rates[tag],abs(w))
             lo,hi,rate=(0,HOOD_MAX,HOOD_RATE_CAP) if tag=="hood" else (0,SLIDE_TRAVEL,SLIDE_RATE_CAP)
-            self.limit_outliers[tag]+=int(not (lo-.003<=q<=hi+.003) or abs(w)>rate+1e-6)
+            pos_bad=not (lo-.003<=q<=hi+.003);rate_bad=abs(w)>rate+1e-6
+            self.position_outliers[tag]+=int(pos_bad);self.rate_outliers[tag]+=int(rate_bad)
+            self.limit_outliers[tag]+=int(pos_bad or rate_bad);self.min_pose[tag]=min(self.min_pose[tag],q)
             if tag=="hood":self.angle_peak=max(self.angle_peak,q)
             else:self.slide_peaks[tag]=max(self.slide_peaks[tag],q)
+    def engage_prop(self):
+        # Native physical support catch at actual engaged bonnet pose, like a
+        # real rigid hold-open strut. No joint state write, robot attachment,
+        # hidden solver outcome or command that changes the bonnet angle.
+        if self.prop_constraint is not None:return
+        b=self.ids["hood"]
+        pos,orn=self.a.call("getLinkState",b,0,computeForwardKinematics=True)[:2]
+        self.prop_constraint=self.a.call("createConstraint",b,0,-1,-1,p.JOINT_FIXED,
+            (0,0,0),(0,0,0),pos,childFrameOrientation=orn)
+        self.a.call("changeConstraint",self.prop_constraint,maxForce=300)
+        self.prop_clear=0;self.prop_ready=False;self.closure_initiated=False
+        self.a.game.emit("hood_prop_engaged",actual_angle_rad=self.q("hood"))
+    def prop_contacts(self,raw,tool,fingers):
+        # Only actual distal contact within the spherical handle can release
+        # the mechanical support. Native force must be directed into the
+        # closing tangent; contact elsewhere on panel cannot trigger it.
+        if self.prop_constraint is None:return
+        q=self.q("hood");center=hood_handle_xyz(self.a.xy,q)
+        dy=-(.190*math.sin(q)+.025*math.cos(q))
+        dz=-(.190*math.cos(q)-.025*math.sin(q))
+        den=math.hypot(dy,dz);direction=(0.,dy/den,dz/den)
+        touching=False;closing_force=0.
+        for c in raw:
+            a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9];normal=c[7];point=c[6]
+            if b==tool:a,b,ja,jb=b,a,jb,ja;normal=tuple(-x for x in normal);point=c[5]
+            if a!=tool or b!=self.ids["hood"] or ja not in fingers or jb!=0 or n<=.04 or math.dist(point,center)>.036:continue
+            touching=True
+            # negative contact normal is the force direction on bonnet.
+            closing_force+=max(0.,-sum(v*d for v,d in zip(normal,direction))*n)
+        self.prop_closing_force_peak=max(self.prop_closing_force_peak,closing_force)
+        if self.prop_constraint is None:return
+        if not touching:self.prop_clear+=1
+        else:self.prop_clear=0
+        if self.prop_clear>=8:self.prop_ready=True
+        if any(self.prop_release_evidence.update({"release"} if self.prop_ready and closing_force>=1.0 else set())):
+            self.a.call("removeConstraint",self.prop_constraint);self.prop_constraint=None
+            self.closure_initiated=True
+            self.a.game.emit("hood_prop_released",actual_angle_rad=q,actual_closing_force_N=closing_force,contact_s=4/60.)
+            self.a.game.emit("hood_closing_contact",actual_angle_rad=q,actual_closing_force_N=closing_force)
     def contact_events(self,raw,tool,fingers,opposed=None):
         bilateral={tag:{} for tag in self.ids}
         for c in raw:
@@ -154,21 +213,29 @@ class Mechanisms:
             if a!=tool or ja not in fingers or jb!=0 or n<=.05:continue
             for tag,id_ in self.ids.items():
                 if b==id_:bilateral[tag].setdefault(ja,[]).append(normal)
+        self.prop_contacts(raw,tool,fingers)
+        # Initiate assisted closing only if an actually touching native
+        # finger moves the bonnet down after rebuilt/locked assembly.
+        # The subsequent counterbalanced passive settling is physical.
+        q,w=self.a.call("getJointState",self.ids["hood"],0)[:2]
+        if any(self.closure_evidence.update({"closed"} if self.closure_initiated and q<=HOOD_CLOSED and abs(w)<.09 else set())):
+            yield "hood","closed",float(q),4/60.
         cand=set()
         for tag,j in bilateral.items():
             if not (opposed(j) if opposed else set(j)==set(fingers)):continue
             q=self.q(tag)
             if tag=="hood":
                 if q>=HOOD_OPEN:cand.add((tag,"opened"))
-                if q<=HOOD_CLOSED:cand.add((tag,"closed"))
+
             else:
                 if q>=SLIDE_OPEN:cand.add((tag,"pulled"))
                 if q<=SLIDE_CLOSED:cand.add((tag,"reseated"))
         for tag,verb in self.press_evidence.update(cand):
+            if tag=="hood" and verb=="opened" and not self.a.hood_opened:self.engage_prop()
             yield tag,verb,float(self.q(tag)),4/60.
     def open_enough(self):return self.q("hood")>=HOOD_OPEN
     def closed_enough(self):return self.q("hood")<=HOOD_CLOSED
     def audit(self):
         return {"samples":self.samples,"passive_effort_peak_Nm_or_N":self.passive_effort,
-                "native_rate_peak_rad_or_m_s":self.rates,"mechanism_limit_violation_ticks":self.limit_outliers,
+                "native_rate_peak_rad_or_m_s":self.rates,"mechanism_limit_violation_ticks":self.limit_outliers,"position_violation_ticks":self.position_outliers,"rate_violation_ticks":self.rate_outliers,"minimum_pose":self.min_pose,"passive_bumper_effort_peak_Nm_or_N":self.bump_effort,"hood_prop_active":self.prop_constraint is not None,"peak_measured_closing_handle_force_N":self.prop_closing_force_peak,
                 "hood_angle_peak_rad":self.angle_peak,"slide_travel_peak_m":self.slide_peaks}

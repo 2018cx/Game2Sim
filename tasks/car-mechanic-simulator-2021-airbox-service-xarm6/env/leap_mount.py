@@ -7,6 +7,9 @@ PIN='150bc3d4b61fd6619193ba5a8ef209f3609ced89'
 UPSTREAM='https://raw.githubusercontent.com/leap-hand/LEAP_Hand_Sim/'+PIN+'/assets/leap_hand/'
 OPEN=(.0671402,.43351926,.33402069,1.40807302,0.,.1,0.,0.,0.,.1,0.,0.,.43905554,1.51726947,1.30287678,1.57502113)
 CLOSED=(.11015766,.51577344,.78456531,1.81230811,0.,.1,0.,0.,0.,.1,0.,0.,.71411834,.99047481,1.04834637,1.44010587)
+# Narrower native opposition pose, calibrated from the official CAD,
+# for the small physical handle shapes, not changing geometry or scale.
+CLOSED_NARROW=(.156472,.569973,.994273,1.611899,0.,.1,0.,0.,0.,.1,0.,0.,.953375,.673611,1.016272,.929296)
 # Offline source-CAD centroid calibration only; contact and arm reach need pilots.
 # Palm -Z points toward task; native palm has positive Z rear face, -X wrist edge.
 TCP=(-.016,.005,-.080)
@@ -54,7 +57,7 @@ def assembly():
         for a in list(e.findall('parent'))+list(e.findall('child')):
             a.set('link','leap_'+a.get('link'))
         arm.append(e)
-    arm.append(ET.fromstring('<link name="leap_grasptarget"/>'))
+    arm.append(ET.fromstring('<link name="leap_grasptarget"><inertial><mass value="0"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial></link>'))
     arm.append(ET.fromstring(f'<joint name="leap_tcp" type="fixed"><parent link="leap_palm_lower"/><child link="leap_grasptarget"/><origin xyz="{TCP[0]} {TCP[1]} {TCP[2]}" rpy="3.141592653589793 0 0"/></joint>'))
     arm.set('name','xarm6_industrial_arm_native_leap16')
     f=tempfile.NamedTemporaryFile(prefix='car-xarm6-leap-',suffix='.urdf',delete=False);f.close()
