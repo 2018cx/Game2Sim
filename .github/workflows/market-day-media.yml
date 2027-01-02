@@ -1,7 +1,7 @@
 name: Market exact full-day native media
 on:
   push:
-    branches: [validation/game2sim-market-day-media-20270102]
+    branches: [validation/game2sim-market-day-media-stretch-20270102]
 permissions:
   contents: write
 jobs:
@@ -13,8 +13,6 @@ jobs:
       matrix:
         include:
           - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}

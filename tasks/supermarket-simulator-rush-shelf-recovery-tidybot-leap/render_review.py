@@ -111,7 +111,7 @@ def draw_exact_review_panel(im,row,terminal,Font):
     day=row["day_state"]
     remaining=max(0.,URGENT_DEADLINE-day["day_elapsed_s"])
     status='RED PAID' if 0 in row['paid'] else ('RED LEFT' if 0 in day['customer_departed'] else f'RED WAITING: {remaining:.1f} s left')
-    if terminal and ('LOSS' in terminal or 'FAIL' in terminal):status='DAY CLOSED INCOMPLETE'
+    if terminal and ('LOSS' in terminal or 'FAIL' in terminal):status=('DAY CLOSED INCOMPLETE' if day['closed'] else 'DAY NOT CLOSED | STOPPED')
     elif terminal and 'PASS' in terminal:status='DAY COMPLETE'
     color=(161,224,177) if 0 in row['paid'] else (230,177,158)
     if day.get("ledger") is not None:
