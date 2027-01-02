@@ -1,0 +1,30 @@
+name: Car Normal Order xArm6 V18 physical spring-cap risks
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-v18-xarm-staged-switch-risks-20270102]
+permissions: {contents: read}
+jobs:
+  native-full-risk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {seed: 90, plan: under_condition_spare}
+          - {seed: 90, plan: qualifying_spare}
+          - {seed: 90, plan: submit_untouched}
+          - {seed: 81, plan: qualifying_spare}
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Actual native full order from true reset
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-xarm6
+        run: |
+          set -euo pipefail
+          python -m pip install -r env/requirements.txt
+          PYTHONPATH="$PWD:../../skills/game2sim/scripts" python ../../ci/normal-order/captive_switch_v18_panda_risk.py '4a1f6b91fc' '${{ matrix.seed }}' '${{ matrix.plan }}' xarm6
