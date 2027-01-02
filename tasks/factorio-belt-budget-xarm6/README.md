@@ -40,7 +40,7 @@ python -m env.trial --serve --seed 41
 | Shortcut | `raw_delivery` | 0/16 | 0 | 32.81 | 0 | 0 |
 <!-- /results -->
 
-The published rows and native full recordings are tied to runtime `c6602d7598` and exact matrix source commit `b2bacc215261e475d363655e44e0631eeca00a4f`. The official matrix tests wins, the genuinely losing all-gears decision, the one tested direct-plate rule switched off, and the unprocessed-material shortcut. All initial seeds and scoring gates are shared across the three independent real arm models.
+The original published physical runs and native full recordings were generated on runtime `c6602d7598` and exact matrix source commit `b2bacc215261e475d363655e44e0631eeca00a4f`. The official matrix tests wins, the genuinely losing all-gears decision, the one tested direct-plate rule switched off, and the unprocessed-material shortcut. All initial seeds and scoring gates are shared across the three independent real arm models.
 
 - [Exact official matrix and event traces](results/trials.csv).
 - [All sixteen native winning full-state recordings plus motor receipts](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-recordings.tar.gz).
@@ -50,8 +50,12 @@ The published rows and native full recordings are tied to runtime `c6602d7598` a
 - [Plate](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-product-plate.png), [gear](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-product-gear.png), [belt](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-product-belt.png).
 - [Strict checker receipt](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-strict.log) · [aggregate checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-aggregate-SHA256SUMS.txt) · [media checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-three-robot-oem-hand-20270102/second-win-SHA256SUMS.txt).
 
-Earlier public media were made with other revisions and are not evidence of this runtime. Current footage is native direct Bullet replay of actual measured raw state, with time-preserving event sampling, not recreated game artwork.
+Earlier public media were made with other revisions and are not evidence of this runtime. The retained original native footage is direct Bullet replay of actual measured raw state, with time-preserving event sampling, not recreated game artwork.
 
 ## Work record
 
 Xiao Cui (@2018cx), task and evaluation direction; GPT-6.2 Sol-assisted task engineering, physical test generation, QA and documentation. Reproduction/validation on cloud native CPU runners is machine-verified. No formal human review or acceptance is asserted.
+
+## Official replay compatibility (console output only)
+
+Current runtime digest `fced35adc9`; native evidence media were produced on the previous digest `c6602d7598` and remain untouched. The compatibility change adds an output line boundary after `sim.close()` because Bullet leaves a warning mid-line; it also makes physical unit test discovery conditional on installed native dependencies. There is no simulator, robot, policy, scene, scoring, or rule change. [Independent validation run](https://github.com/2018cx/Game2Sim/actions/runs/53271634029) regenerated all 64 official rows, verified *every* non-source-metadata field and every event trace byte against the preceding run, independently replayed all 64 again through the upstream runner, and measured 2,300,259 real solver ticks with zero rate or effort overruns. All 16 genuine winning raw recordings were regenerated and their entire decompressed bytes are SHA-256 identical to the prior immutable recordings. Consequently the original direct footage remains native source-state evidence for the physically identical current runtime; its original recording SHA and source digest are explicitly retained. [Complete current compatibility audit](results/native-stdout-compatibility-audit.json).

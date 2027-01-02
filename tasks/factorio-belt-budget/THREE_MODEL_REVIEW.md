@@ -14,3 +14,5 @@ All three exact native models pass the complete official 16-seed/four-condition 
 | Reproduction and controls | Independent current 16 seeds × four controls per robot, strict and unit receipts, 48 per-seed raw-backed proof records, immutable current recordings and videos. No real hardware or human acceptance is asserted. |
 
 See `THREE_MODEL_SCENE_PARITY.json`, `THREE_MODEL_PER_WIN_AUDIT.json`, the scoped source inventory and the reviewed source folders for all current exact data.
+
+Console-only compatibility revalidation: [native current CI](https://github.com/2018cx/Game2Sim/actions/runs/53271634029) regenerated 192 official trial rows and independently replayed every one again, with all native event SHA and non-source metadata fields identical; all 48 winning raw trajectories and two previously recorded losses had identical entire decompressed raw bytes. Each model has a complete current `results/native-stdout-compatibility-audit.json`, and the original compressed files, source digests, and footage manifest are deliberately retained as authentic original evidence, with the exact current native equivalence bridge.

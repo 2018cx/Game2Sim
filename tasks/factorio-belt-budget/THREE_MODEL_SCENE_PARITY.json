@@ -16,31 +16,41 @@
   "models": {
     "first": {
       "model": "Franka Emika Panda",
-      "runtime": "7a58f43c13",
+      "runtime": "efe81e7238",
       "rows": 64,
       "wins": 16,
       "native_tests": 19,
-      "source": "/workspace/shared/game2sim-dual-jan2/factorio/oem-panda-hatch-v2/verified-source/factorio-belt-budget",
-      "clock_factor": 1.0
+      "source": "tasks/factorio-belt-budget",
+      "clock_factor": 1.0,
+      "original_media_runtime": "7a58f43c13",
+      "compatibility_audit": "tasks/factorio-belt-budget/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
     },
     "second": {
       "model": "UFACTORY xArm6",
-      "runtime": "c6602d7598",
+      "runtime": "fced35adc9",
       "rows": 64,
       "wins": 16,
       "native_tests": 19,
-      "source": "/workspace/shared/game2sim-dual-jan2/factorio/xarm-settle-v2-ci/qualified-source/factorio-belt-budget-xarm6",
-      "clock_factor": 1.0
+      "source": "tasks/factorio-belt-budget-xarm6",
+      "clock_factor": 1.0,
+      "original_media_runtime": "c6602d7598",
+      "compatibility_audit": "tasks/factorio-belt-budget-xarm6/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
     },
     "third": {
       "model": "Kinova Gen3 7-DoF",
-      "runtime": "b2aa9cae67",
+      "runtime": "f18650a509",
       "rows": 64,
       "wins": 16,
       "native_tests": 19,
-      "source": "/workspace/shared/game2sim-dual-jan2/factorio/gen3-oem-20270102/qualified-gen3-handrate-margin/factorio-belt-budget-gen3",
-      "clock_factor": 1.85
+      "source": "tasks/factorio-belt-budget-gen3",
+      "clock_factor": 1.85,
+      "original_media_runtime": "b2aa9cae67",
+      "compatibility_audit": "tasks/factorio-belt-budget-gen3/results/native-stdout-compatibility-audit.json",
+      "native_stdout_only_replay_equivalence": true
     }
   },
-  "note": "The third less-fast real contact controller uniformly scales all source recipe, fuel and physical deadline times by 1.85; source logical deadline and causal decision remain identical."
+  "note": "The third less-fast real contact controller uniformly scales all source recipe, fuel and physical deadline times by 1.85; source logical deadline and causal decision remain identical.",
+  "native_stdout_only_compatibility_validation_run": 53271634029
 }
