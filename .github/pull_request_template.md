@@ -14,7 +14,7 @@
 - What a player of the game would recognize:
 - Lines of "Kept, changed, left out" in `RULES.md`: how many are kept, changed, and left out, such as 10, 5, and 5:
 - How points are won and lost, and where the screen shows it:
-- Scored sub-goals and kinds of action of the winning plan in one trial:
+- Scored sub-goals and kinds of action of the winning plan in one trial, without grasping and placing:
 
 ## Pictures
 
