@@ -483,6 +483,8 @@ try:
       d.text((20,91),f'Purchase {len(commerce.purchased)}/3 | Furnish {sum(commerce.furnished(e) for e in commerce.entries)}/3 | Unpack/Waste {len(prop_goals)}/2 | Doors {len(hit)}/2',fill=(220,231,213))
       if globals().get('submitted',False):
          d.text((630,20),f'Job submitted | Payout {round(1000*done_count()/TOTAL)}',fill=(218,236,197))
+      elif globals().get('submission_attempted',False):
+         d.text((630,20),'Turn-in denied | One star required',fill=(245,190,145))
       if stream is not None:stream.stdin.write(im.tobytes())
       if folder:im.save(folder/f'{frames[0]:05d}.jpg',quality=80)
       frames[0]+=1
@@ -881,7 +883,7 @@ try:
  for _ in range(160):s.call('stepSimulation')
  service(2) if reached_final and abs(xy[0]-1.49)<.065 else None
  # Arrive at the physical finish station after all three work bays. No direct score mutation.
- submitted=False;submit_contact_ticks=0;max_button_displacement=0.
+ submitted=False;submission_attempted=False;submission_eligible=False;submit_contact_ticks=0;max_button_displacement=0.
  for zz in range(1500 if reached_final and (PLAN is None or PLAN["submit"]) else 0):
     bp,bq=rover.base_pose(s)
     yaw=p.getEulerFromQuaternion(bq)[2]
@@ -893,7 +895,13 @@ try:
     max_button_displacement=max(max_button_displacement,displacement)
     if any(c[9]>.075 and c[4]==0 for c in submit_cs) and displacement>.005:submit_contact_ticks+=1
     else:submit_contact_ticks=0
-    if submit_contact_ticks>=10:submitted=True;break
+    if submit_contact_ticks>=10:
+      # Original source job can be turned in only after attaining one star.
+      # Preserve the actual hardware press even if the job is not yet eligible.
+      submission_attempted=True
+      submission_eligible=min(3,done_count()*3//TOTAL)>=1
+      submitted=submission_eligible
+      break
  rover.command(s,0.,0.)
  for _ in range(240):s.call("stepSimulation")
  for zone,entry in enumerate(props):
@@ -912,7 +920,7 @@ try:
  for _ in range(100):s.call('stepSimulation')
  end=rover.base_pose(s)[0]
  if hasattr(s,"trace_callback"):
-   s.current_action={"tool":"terminal","submitted":submitted};s.trace_callback();tracefile.close();del s.trace_callback
+   s.current_action={"tool":"terminal","submitted":submitted,"submission_attempted":submission_attempted,"submission_eligible":submission_eligible};s.trace_callback();tracefile.close();del s.trace_callback
  payout=round(1000*done_count()/TOTAL) if submitted else 0
  cell_audit=[]
  for zone,kind,b,pt in targets:
@@ -921,7 +929,7 @@ try:
        roller_contact_ticks=len(rr),roller_rotation_span_rad=max(q[1] for q in rr)-min(q[1] for q in rr) if rr else 0,
        squeegee_contact_ticks=len(ss),squeegee_x_span_m=max(q[0] for q in ss)-min(q[0] for q in ss) if ss else 0,
        credited=(zone,kind,b) in goals))
- detail=dict(actual_seed_layout=seed_layout,native_workspace_history=s.workspace_history,prop_contact_native={str(k):{'ticks':len(v),'span_m':math.dist(tuple(min(q[j] for q in v) for j in range(3)),tuple(max(q[j] for q in v) for j in range(3))),'actor_links':sorted(prop_contact_links.get(k,set()))} for k,v in prop_contact_positions.items()},soft_bedding_audit=s.bedding.audit(),native_fixed_finger_flange_bracket=True,native_global_arm_speed_cap=min(RATE[:NARM]),articulated_tool_native_stroke_min=s.tool_pos_min,articulated_tool_native_stroke_max=s.tool_pos_max,articulated_tool_native_joint_stops=(.034,None,.070),articulated_tool_native_stop_force_N=40.,articulated_tool_command_speed_caps=(.08,40.,.08),articulated_tool_rate_peak=s.tool_rate_peak,articulated_tool_motor_force_peak=s.tool_force_peak,adapted_game_payout=payout,earned_stars=min(3,done_count()*3//TOTAL),cell_audit=cell_audit,commerce=commerce.report(),source_objectives_total=TOTAL,actual_roller_contacts={str(k):len(v) for k,v in roller_traces.items()},actual_squeegee_contacts={str(k):len(v) for k,v in squeegee_traces.items()},all_wheel_rate_peak=s.wheel_peak, all_wheel_motor_torque_peak=s.wheel_force_peak, all_base_linear_speed_peak=s.base_linear_peak, all_base_yaw_rate_peak=s.base_yaw_peak, robot=MODEL, seed=SEED, mode=MODE, requested_pigment=REQUEST, applied_pigment=PIGMENT, physical_covered_cells=sorted(covered), rule_off=RULE_OFF, native_joint_rate_limits=RATE, native_joint_rate_peaks=s.rate_peak,native_joint_rate_excess=s.rate_excess,native_motor_torque_peaks=s.motor_peak,native_steps=s.steps_native, trial='source-derived Room for my grandson: wall rolling, stains, windows, purchase and furnishing, source category counts adapted', score=100*done_count()/TOTAL, submitted=submitted,button_contact_ticks=submit_contact_ticks,max_button_displacement=max_button_displacement, completed=(submitted and done_count()==TOTAL), credited_cells=sorted(goals), contact_score=100*len(goals)/len(targets), prop_goals=sorted(prop_goals), prop_positions=[s.call('getBasePositionAndOrientation',o)[0] for o,x,y,b in (entry for entry in props if entry)], contact_trace_counts={str(k):len(v) for k,v in contact_traces.items()}, arm_steps=arm_steps,start=start,end=end,
+ detail=dict(actual_seed_layout=seed_layout,native_workspace_history=s.workspace_history,prop_contact_native={str(k):{'ticks':len(v),'span_m':math.dist(tuple(min(q[j] for q in v) for j in range(3)),tuple(max(q[j] for q in v) for j in range(3))),'actor_links':sorted(prop_contact_links.get(k,set()))} for k,v in prop_contact_positions.items()},soft_bedding_audit=s.bedding.audit(),native_fixed_finger_flange_bracket=True,native_global_arm_speed_cap=min(RATE[:NARM]),articulated_tool_native_stroke_min=s.tool_pos_min,articulated_tool_native_stroke_max=s.tool_pos_max,articulated_tool_native_joint_stops=(.034,None,.070),articulated_tool_native_stop_force_N=40.,articulated_tool_command_speed_caps=(.08,40.,.08),articulated_tool_rate_peak=s.tool_rate_peak,articulated_tool_motor_force_peak=s.tool_force_peak,adapted_game_payout=payout,earned_stars=min(3,done_count()*3//TOTAL),cell_audit=cell_audit,commerce=commerce.report(),source_objectives_total=TOTAL,actual_roller_contacts={str(k):len(v) for k,v in roller_traces.items()},actual_squeegee_contacts={str(k):len(v) for k,v in squeegee_traces.items()},all_wheel_rate_peak=s.wheel_peak, all_wheel_motor_torque_peak=s.wheel_force_peak, all_base_linear_speed_peak=s.base_linear_peak, all_base_yaw_rate_peak=s.base_yaw_peak, robot=MODEL, seed=SEED, mode=MODE, requested_pigment=REQUEST, applied_pigment=PIGMENT, physical_covered_cells=sorted(covered), rule_off=RULE_OFF, native_joint_rate_limits=RATE, native_joint_rate_peaks=s.rate_peak,native_joint_rate_excess=s.rate_excess,native_motor_torque_peaks=s.motor_peak,native_steps=s.steps_native, trial='source-derived Room for my grandson: wall rolling, stains, windows, purchase and furnishing, source category counts adapted', score=100*done_count()/TOTAL, submitted=submitted,submission_attempted=submission_attempted,submission_eligible=submission_eligible,button_contact_ticks=submit_contact_ticks,max_button_displacement=max_button_displacement, completed=(submitted and done_count()==TOTAL), credited_cells=sorted(goals), contact_score=100*len(goals)/len(targets), prop_goals=sorted(prop_goals), prop_positions=[s.call('getBasePositionAndOrientation',o)[0] for o,x,y,b in (entry for entry in props if entry)], contact_trace_counts={str(k):len(v) for k,v in contact_traces.items()}, arm_steps=arm_steps,start=start,end=end,
        door_bumper_contact_ticks=contact, peak_hinge_rotation_rad=opening, portal_crossings=hit,wheel_contact_steps=wheel_contact_steps,base_max_speed_m_s=peak_v,
        imposed_wheel_force_limit_nm=rover.TORQUE,actual_peak_wheel_torque_nm=peak_tau,
        wall_contact_ticks=phantom_contact,max_bolted_arm_position_deviation_m=peak_attach_error)

@@ -1,0 +1,73 @@
+name: House independent official native model trials (validation only)
+on:
+  push:
+    branches: [validation/game2sim-house-panda-sol-rev2-20270102]
+permissions:
+  contents: write
+jobs:
+  model-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        player: [sol]
+        robot: [panda]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/house-flipper-2-utility-room/env/requirements.txt
+      - name: Execute exact authored script via official --try
+        id: player
+        continue-on-error: true
+        env:
+          PLAYER: ${{ matrix.player }}
+          ROBOT: ${{ matrix.robot }}
+          HOUSE_MODEL_VIDEO: '0'
+          HOUSE_VALIDATION_RAW: /tmp/house-player
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/house-player
+          dir=tasks/house-flipper-2-utility-room
+          if test "$ROBOT" != panda; then dir="$dir-$ROBOT"; fi
+          export DIR="$dir"
+          cp "$dir/policies/plans.py" /tmp/original-plans.py
+          trap 'cp /tmp/original-plans.py "$dir/policies/plans.py"' EXIT
+          python - <<'PYP'
+          import hashlib,json,os
+          from pathlib import Path
+          key=os.environ['PLAYER']+'-'+os.environ['ROBOT']
+          src=Path('.github/qa/model-player-plans')/(key+'.json')
+          plan=src.read_bytes();manifest=json.loads(src.with_name('manifest.json').read_text())[key]
+          assert hashlib.sha256(plan).hexdigest()==manifest['sha256']
+          dst=Path(os.environ['DIR'])/'policies/plans.py'
+          # Frozen model plan is data, not executable arbitrary code. The public
+          # adapter validates all fields and only accepts actual native actions.
+          with dst.open('a') as f:f.write('\n\ndef model_independent():\n    return '+repr(json.loads(plan))+'\n')
+          out=Path('/tmp/house-player')
+          (out/'model-authored-plan.json').write_bytes(plan)
+          (out/'model-plan-receipt.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          (out/'runtime.sha256').write_text(hashlib.sha256((Path(os.environ['DIR'])/'env/mission.py').read_bytes()).hexdigest()+'\n')
+          PYP
+          printf '%s\n' "$GITHUB_SHA" >/tmp/house-player/checkout-sha.txt
+          python skills/game2sim/scripts/run_trials.py "$dir" --try model_independent --seeds 0 | tee /tmp/house-player/official-runner.log
+      - name: Preserve actual model evidence draft only
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=game2sim-house-panda-sol-rev2-staging-20270102
+          test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          f="/tmp/house-player-${{ matrix.player }}-${{ matrix.robot }}-round2-${{ github.run_id }}.tar.gz"
+          tar -C /tmp/house-player -czf "$f" .
+          sha256sum "$f"
+          gh release upload "$tag" -R 2018cx/Game2Sim "$f"
+      - name: Require actual runner completed without crash
+        if: always()
+        run: test '${{ steps.player.outcome }}' = success
