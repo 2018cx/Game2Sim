@@ -81,7 +81,7 @@ def composition(row,ext,primary,aux,cur,last):
  t=row['t'];e=row['evidence'];state=row.get('contract_state',{})
  tr=state.get('entered_house',False);back=state.get('returned_to_truck',False)
  color=(160,228,190) if row['score']==100 else (238,192,134) if 'UNSOLVED' in last else (222,238,234)
- text(42,548,f'Score {row["score"]:g} / 100',27,color)
+ text(42,548,f'Benchmark score {row["score"]:g} / 100',27,color)
  text(42,585,f'Actual time {t:06.2f} s / {state.get("time_limit_s",420):g} s   ·   Sanity {state.get("sanity_percent",100):g}%',18)
  text(42,618,last,19,(175,228,205))
  text(42,650,('Quiet portions may be accelerated; material events stay near real time.' if a.scale_quiet>1 else 'Continuous 1× native render of the recorded physical trajectory.'),13)

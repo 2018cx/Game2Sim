@@ -1,7 +1,7 @@
 name: Ghost v5c native reference media (validation only)
 on:
   push:
-    branches: [validation/ghost-v5c-reference-media-20270102-1523]
+    branches: [validation/ghost-v5c-tidy-loss-media-20270102-1540]
 permissions:
   contents: read
   actions: read
@@ -13,10 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {robot: tidybot, outcome: win, source_run: '53316664061'}
-          - {robot: tidybot, outcome: lose, source_run: '53316664061'}
-          - {robot: stretch3, outcome: win, source_run: '53316664061'}
-          - {robot: tiago, outcome: win, source_run: '53316664061'}
+          - {robot: tidybot, outcome: lose, source_run: '53317775199'}
     env:
       OPENBLAS_NUM_THREADS: '1'
       LP_NUM_THREADS: '2'
@@ -55,8 +52,8 @@ jobs:
             TRACE="ghost-v5c-smoke-$R"
             AUDIT="$TRACE"
           else
-            TRACE="ghost-v5c-native-trace-$R-0"
-            AUDIT="ghost-v5c-audit-$R-0"
+            TRACE="ghost-v5c-frozen-native-trace-$R-0"
+            AUDIT="ghost-v5c-frozen-audit-$R-0"
           fi
           for i in $(seq 1 70); do
             if gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native --name "$TRACE" && test -s "native/$R-00-$OUTCOME.jsonl.gz"; then
