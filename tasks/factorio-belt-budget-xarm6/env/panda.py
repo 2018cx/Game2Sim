@@ -14,7 +14,7 @@ TORQUE=(50,50,32,32,32,20)
 SPEED=1.992
 MAX_NATIVE=2.4
 OPEN=.035  # native 70mm opposed opening, 5mm/slide from hard stop
-CLOSED=.001
+CLOSED=.003  # actual 6mm empty opposed-jaw opening, no jaw-to-jaw hard contact
 CONTACT_NATIVE=.046
 MAX_FINGER_SPEED=.044
 FINGER_FORCE=16.
@@ -35,7 +35,11 @@ class Panda:
         # Physically synchronize the opposed hand slides, never weld a part.
         sync=call("createConstraint",self.body,FINGERS[0],self.body,FINGERS[1],
                   p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
-        call("changeConstraint",sync,gearRatio=-1,erp=.1,maxForce=20)
+        # Two independent position motors plus a very stiff synchronized
+        # virtual differential can fight during native wrist motion. Keep
+        # actual mechanical opposed-jaw synchronization compliant and
+        # limited below each 16N motor; no velocity/score overwrite.
+        call("changeConstraint",sync,gearRatio=-1,erp=.035,maxForce=8)
         self.scratch=p.connect(p.DIRECT)
         self.ik=p.loadURDF(str(path),useFixedBase=True,
              flags=p.URDF_IGNORE_VISUAL_SHAPES|p.URDF_IGNORE_COLLISION_SHAPES,
