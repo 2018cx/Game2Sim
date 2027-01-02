@@ -16,7 +16,19 @@ def pickup(a,b):
         if not(-.515<x<.515 and -.19<y<.23):return False
         a.move(x,y,HOVER);a.move(x,y,max(.024,z+lift));a.grip(True);a.wait(.08)
         a.move(x,y,HOVER)
-        if a.pos(b)[2]>HOVER-.08 and math.dist(a.pos(b),a.tcp())<.075:return True
+        if a.pos(b)[2]>HOVER-.08 and math.dist(a.pos(b),a.tcp())<.075:
+            if b in a.tools.values():
+                import pybullet as p
+                rotation=a.call("getBasePositionAndOrientation",b)[1]
+                front=p.rotateVector(rotation,(0,1,0));up=p.rotateVector(rotation,(0,0,1))
+                # Only a genuinely oriented held tool can perform compliant
+                # wiping. Return physically and retry instead of sweeping
+                # with a tipped face; never reset or attach the workpiece.
+                if front[1]<.75 or up[2]<.75:
+                    name=next(key for key,body in a.tools.items() if body==b)
+                    return_tool(a,b,*a.layout["tools"][name],.076)
+                    continue
+            return True
         a.grip(False);a.move(x,y,HOVER);a.wait(.1)
     return False
 

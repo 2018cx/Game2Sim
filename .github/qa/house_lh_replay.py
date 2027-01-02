@@ -94,7 +94,7 @@ def render(root, raw, official, trace, out, role):
  shutil.rmtree(out/'native-frames')
  print('HOUSE_LH_MEDIA',json.dumps({'role':role,'plan':plan,'video_sha256':sha(video),'proof_sha256':sha(proof),'native_raw_sha256':sha(raw),'actual_native_camera_samples':len(selected)},sort_keys=True),flush=True)
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('code');ap.add_argument('role');ap.add_argument('plan',choices=['win','lose']);ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('code');ap.add_argument('role');ap.add_argument('plan',choices=['win','lose']);ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);ap.add_argument('--source-run-id',required=True);ap.add_argument('--source-commit',required=True);a=ap.parse_args()
  repo=P(__file__).resolve().parents[2];root=repo/'tasks'/a.model;sys.path[:0]=[str(root),str(repo/'skills/game2sim/scripts')];import trials
  assert trials.code_of(root,trials.load_task(root))==a.code
  prefix=f'{a.prefix}-{a.model}-101-102'
@@ -103,7 +103,9 @@ def main():
   tar=stage/(prefix+'.tar.gz');receipt=json.loads((stage/(prefix+'.sha256.json')).read_text());assert sha(tar)==receipt['sha256']
   with tarfile.open(tar) as t:
    members=t.getmembers();assert all(m.isfile() and not P(m.name).is_absolute() and '..' not in P(m.name).parts for m in members);t.extractall(stage,filter='data')
-  r=stage/'shard-receipt.json';assert sha(r)==receipt['receipt_sha256'];proof=json.loads(r.read_text());assert proof['runtime']==a.code and proof['task']==a.model and proof['github_run_id']==os.environ['GITHUB_RUN_ID']
+  r=stage/'shard-receipt.json';assert sha(r)==receipt['receipt_sha256'];proof=json.loads(r.read_text());assert proof['runtime']==a.code and proof['task']==a.model and proof['github_run_id']==a.source_run_id and proof['source_commit']==a.source_commit
+  source_files={p.relative_to(root).as_posix():sha(p) for d in ('env','policies') for p in (root/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}|{'task.json':sha(root/'task.json')}
+  assert source_files==proof['source_file_sha256']
   official=next(q for q in csv.DictReader((stage/'results/trials.csv').open()) if q['seed']=='101' and q['condition']==a.plan)
   raw=stage/f'recordings/{a.plan}-101.jsonl.gz';trace=stage/official['trace_ref'];assert sha(raw)==proof['assets'][raw.relative_to(stage).as_posix()] and sha(trace)==proof['assets'][official['trace_ref']]
   render(root,raw,official,trace,a.out.resolve(),a.role)

@@ -309,7 +309,12 @@ class Room:
             self.native_ceiling=value
     def contact_zone(self,xyz):
         x,y,z=xyz
-        if (z<=.19 and -.105<=x<=.12 and .055<=y<=.205) or (z<=.13 and -.49<=x<=-.37 and -.185<=y<=-.055):return True
+        # A vacuum floor approach needs a very conservative native jaw-safe
+        # path, but ordinary cloth/trash contact uses its existing controller.
+        # Actual held vacuum is determined from bilateral physical contacts.
+        low_vacuum=(z<=.19 and -.105<=x<=.12 and .055<=y<=.205 and hasattr(self,"vacuum_body") and vacuum.held(self))
+        rack_vacuum=(z<=.13 and -.49<=x<=-.37 and -.185<=y<=-.055)
+        if low_vacuum or rack_vacuum:return True
         # Closed, authored envelopes around the actual contact wall and
         # submit station. They depend only on robot pose and fixed physical geometry,
         # never object positions, held state, correct color or score.
