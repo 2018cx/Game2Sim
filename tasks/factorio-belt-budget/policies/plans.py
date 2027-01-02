@@ -70,17 +70,26 @@ def open_furnace(sim):
 def pull_output_drawer(sim):
     import math
     px,py=sim.xy["plate_out"];n=math.hypot(px,py);ux,uy=px/n,py/n
-    for attempt in range(3):
-        if sim.tray_pulled:return
-        x,y,z=sim.mechanism_handle("drawer")
+    # The slider event latches after genuine bilateral contact at 105 mm,
+    # but the physical tray can settle inward during jaw release. A stable
+    # post-release position (not the event latch) is the recovery criterion.
+    for attempt in range(4):
         q=sim.call("getJointState",sim.drawer,0)[0]
-        distance=max(.02,.123-q)
+        if sim.tray_pulled and q>=.109:return
+        x,y,z=sim.mechanism_handle("drawer")
+        # Native friction pull to the mechanical stop, with a small extra
+        # Cartesian reach to absorb compliance; the actual joint limit,
+        # controller rate/force and detector thresholds are unchanged.
+        distance=max(.026,.148-q)
         sim.move(x,y,HOVER);sim.move(x,y,z);sim.grip(True)
-        for j in range(1,5):
-            sim.move(x-distance*j/4*ux,y-distance*j/4*uy,z)
+        for j in range(1,6):
+            sim.move(x-distance*j/5*ux,y-distance*j/5*uy,z)
+        sim.wait(.20)
         sim.grip(False)
         sim.move(x-distance*ux,y-distance*uy,HOVER)
-    if not sim.tray_pulled:raise RuntimeError("output drawer did not physically pull")
+        sim.wait(.15)
+    if not sim.tray_pulled or sim.call("getJointState",sim.drawer,0)[0]<.109:
+        raise RuntimeError("output drawer did not remain physically open after release")
 
 def factory(sim, budget):
     open_furnace(sim)
@@ -88,6 +97,10 @@ def factory(sim, budget):
     configure(sim)
     transfer(sim,find(sim,"coal","coal",False),"fuel")
     for i in range(6):
+        # The previous plate has been removed; a native re-pull is safe
+        # here if incidental contact has moved the tray inward. The
+        # furnace still produces/spawns only through its unchanged gate.
+        pull_output_drawer(sim)
         transfer(sim,find(sim,"ore",f"ore{i}",False),"ore")
         dst="gear_in" if i<budget else "belt_plate"
         transfer(sim,find(sim,"plate","plate_out"),dst)
