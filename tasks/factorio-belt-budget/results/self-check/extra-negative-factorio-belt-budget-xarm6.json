@@ -1,0 +1,43 @@
+{
+  "model": "factorio-belt-budget-xarm6",
+  "actual_controls": [
+    {
+      "name": "raw_gravity_drop_from_hover_to_finished_chest",
+      "score": 0.0,
+      "actual_raw_body_after_drop": [
+        0.29362398812400037,
+        0.5815033495616483,
+        0.06097558076896329
+      ],
+      "actual_rejected": [
+        {
+          "t": 6.8667,
+          "event": "unprocessed_delivery",
+          "port": "ship0",
+          "material": "ore",
+          "item": "ore-02"
+        }
+      ],
+      "native_time": 10.533333333333333,
+      "actual_context": "raw item physically grasped, carried 235mm high, released under gravity, waited 3s; no points"
+    },
+    {
+      "name": "repeat_empty_pick_drop_after_actual_valid_unique_shipment",
+      "score_before": 7.6923076923076925,
+      "score_after": 7.6923076923076925,
+      "real_first_delivery": [
+        {
+          "t": 84.25,
+          "event": "delivered",
+          "port": "ship0",
+          "material": "plate",
+          "item": "plate-06",
+          "total": 1,
+          "material_total": 1
+        }
+      ],
+      "duplicate_deliveries": 0,
+      "native_time": 102.625
+    }
+  ]
+}

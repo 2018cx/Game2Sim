@@ -1,0 +1,130 @@
+{
+  "model": "factorio-belt-budget-xarm6",
+  "seed": 42,
+  "actual_cases": [
+    {
+      "name": "stands_still",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 60.0,
+      "actual_event_counts": {
+        "command": 1
+      },
+      "evidence": {
+        "produced": {}
+      }
+    },
+    {
+      "name": "empty_jaws_ship_hover",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 8.983333333333333,
+      "actual_event_counts": {
+        "command": 9
+      },
+      "evidence": {
+        "accepted": 0
+      }
+    },
+    {
+      "name": "real_wrong_typed_raw_deliveries",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 27.329166666666666,
+      "actual_event_counts": {
+        "command": 30,
+        "unprocessed_delivery": 3
+      },
+      "evidence": {
+        "actual_rejected_raw_inputs": [
+          {
+            "t": 7.2667,
+            "event": "unprocessed_delivery",
+            "port": "ship0",
+            "material": "ore",
+            "item": "ore-02"
+          },
+          {
+            "t": 16.3667,
+            "event": "unprocessed_delivery",
+            "port": "ship2",
+            "material": "copper_ore",
+            "item": "copper_ore-03"
+          },
+          {
+            "t": 25.7333,
+            "event": "unprocessed_delivery",
+            "port": "ore5",
+            "material": "coal",
+            "item": "coal-01"
+          }
+        ]
+      }
+    },
+    {
+      "name": "physical_ore_without_fuel",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 60.19166666666666,
+      "actual_event_counts": {
+        "command": 20,
+        "output_drawer_pulled": 1,
+        "loaded": 1,
+        "stock_dispensed": 1
+      },
+      "evidence": {
+        "queued_raw": [
+          "ore"
+        ],
+        "fuel": 0.0,
+        "produced": {}
+      }
+    },
+    {
+      "name": "selector_without_physical_contact",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 3.2083333333333335,
+      "actual_event_counts": {
+        "command": 4
+      },
+      "evidence": {
+        "native_selector_travel": 0.0
+      }
+    },
+    {
+      "name": "selected_recipe_without_materials",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 25.633333333333333,
+      "actual_event_counts": {
+        "command": 33,
+        "selector_pressed": 4,
+        "recipe_selected": 4
+      },
+      "evidence": {
+        "selected_recipe": "belt",
+        "produced": {}
+      }
+    },
+    {
+      "name": "actual_held_raw_above_intake",
+      "actual_score": 0.0,
+      "completed": false,
+      "actual_elapsed_s": 5.883333333333333,
+      "actual_event_counts": {
+        "command": 6
+      },
+      "evidence": {
+        "actual_held": true,
+        "queued_raw": [],
+        "target": "ore",
+        "native_tcp_m": [
+          0.1279994547367096,
+          -0.3759986460208893,
+          0.23499801754951477
+        ]
+      }
+    }
+  ]
+}

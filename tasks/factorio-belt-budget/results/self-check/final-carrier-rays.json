@@ -1,0 +1,230 @@
+{
+  "objects": {
+    "ore": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.675,
+        "max_absolute_mm": 2.032
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.959,
+        "max_absolute_mm": 8.367
+      }
+    },
+    "coal": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.675,
+        "max_absolute_mm": 2.032
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.992,
+        "max_absolute_mm": 8.367
+      }
+    },
+    "copper_ore": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.237,
+        "max_absolute_mm": 6.88
+      }
+    },
+    "plate": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.869,
+        "max_absolute_mm": 7.491
+      }
+    },
+    "copper_plate": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 2.941,
+        "max_absolute_mm": 6.88
+      }
+    },
+    "gear": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 4.138,
+        "max_absolute_mm": 8.367
+      }
+    },
+    "belt": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 4.226,
+        "max_absolute_mm": 8.057
+      }
+    },
+    "cable": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 2.941,
+        "max_absolute_mm": 6.88
+      }
+    },
+    "circuit": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.617,
+        "max_absolute_mm": 6.88
+      }
+    },
+    "science": {
+      "grasp_band": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 3,
+        "p95_absolute_mm": 1.476,
+        "max_absolute_mm": 1.708
+      },
+      "body_all_angles": {
+        "rays": 1000,
+        "both_hit": 1000,
+        "hit_disagreement": 0,
+        "collision_early_over_limit": 0,
+        "absolute_over_limit": 0,
+        "limit_mm": 10,
+        "p95_absolute_mm": 3.618,
+        "max_absolute_mm": 6.88
+      }
+    }
+  },
+  "collision_shape_dimensions_m": [
+    0.046,
+    0.023,
+    0.0
+  ],
+  "note": "Mesh-ray discrepancy is checked separately from trajectories. An irregular display top is not an exact collision cast; jaws grip the common cylinder."
+}

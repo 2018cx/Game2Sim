@@ -1,0 +1,88 @@
+name: Factorio exact final combined source aggregate and clean native replay
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-final-aggregate-20270102]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: factorio-belt-budget, prefix: factorio-level8-v14, source_run: '53317140861'}
+          - {model: factorio-belt-budget-xarm6, prefix: factorio-level8-v15, source_run: '53318322635'}
+          - {model: factorio-belt-budget-gen3, prefix: factorio-level8-v14, source_run: '53317140861'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/${{matrix.model}}/env/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '${{matrix.prefix}}-${{matrix.model}}-??,??-*'
+          path: matrix-downloads
+          github-token: '${{github.token}}'
+          run-id: '${{matrix.source_run}}'
+      - name: Verify real source rows and complete native raw records and strict official checker
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: python .github/qa/level8_aggregate_native_matrix.py "$PWD" '${{matrix.model}}' "$PWD/matrix-downloads" "$PWD/aggregate" '${{matrix.prefix}}'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'factorio-level8-combined-aggregate-${{matrix.model}}'
+          path: aggregate/
+          compression-level: 0
+          retention-days: 14
+  clean-native-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: factorio-belt-budget, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '41,48,56'}
+          - {model: factorio-belt-budget, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '41'}
+          - {model: factorio-belt-budget, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '56'}
+          - {model: factorio-belt-budget-xarm6, prefix: factorio-level8-v15, source_run: '53318322635', seeds: '41,48,56'}
+          - {model: factorio-belt-budget-xarm6, prefix: factorio-level8-v15, source_run: '53318322635', seeds: '41'}
+          - {model: factorio-belt-budget-xarm6, prefix: factorio-level8-v15, source_run: '53318322635', seeds: '56'}
+          - {model: factorio-belt-budget-gen3, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '41,48,56'}
+          - {model: factorio-belt-budget-gen3, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '41'}
+          - {model: factorio-belt-budget-gen3, prefix: factorio-level8-v14, source_run: '53317140861', seeds: '56'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install declared dependencies only
+        run: python -m pip install -r tasks/${{matrix.model}}/env/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: '${{matrix.prefix}}-${{matrix.model}}-??,??-compact'
+          path: matrix-downloads
+          github-token: '${{github.token}}'
+          run-id: '${{matrix.source_run}}'
+      - name: Fresh independent exact official native replay
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python .github/qa/level8_import_compact_results.py "$PWD" '${{matrix.model}}' "$PWD/matrix-downloads" '${{matrix.prefix}}'
+          mkdir -p replay
+          python skills/game2sim/scripts/run_trials.py 'tasks/${{matrix.model}}' --replay --seeds '${{matrix.seeds}}' | tee replay/official-clean-replay.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'factorio-level8-combined-clean-replay-${{matrix.model}}-${{matrix.seeds}}'
+          path: replay/
+          retention-days: 14

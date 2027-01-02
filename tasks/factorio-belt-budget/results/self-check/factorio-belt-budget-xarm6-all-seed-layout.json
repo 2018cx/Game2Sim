@@ -1,0 +1,1698 @@
+{
+  "model": "factorio-belt-budget-xarm6",
+  "actual_starts": {
+    "41": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.098,
+          -0.641,
+          0.019
+        ],
+        "ore0": [
+          0.288,
+          -0.571,
+          0.019
+        ],
+        "ore1": [
+          0.103,
+          -0.636,
+          0.019
+        ],
+        "ship0": [
+          -0.105,
+          0.642,
+          0.019
+        ],
+        "ship1": [
+          0.633,
+          0.103,
+          0.019
+        ],
+        "ship2": [
+          0.102,
+          0.638,
+          0.019
+        ],
+        "ship3": [
+          0.287,
+          0.573,
+          0.019
+        ],
+        "ore5": [
+          0.458,
+          0.462,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.098,
+          -0.641,
+          0.060954622060310756
+        ],
+        "ore0": [
+          0.288,
+          -0.571,
+          0.06095462286967884
+        ],
+        "ore1": [
+          0.103,
+          -0.636,
+          0.06091640462531576
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "42": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.105,
+          -0.643,
+          0.019
+        ],
+        "ore0": [
+          -0.104,
+          -0.636,
+          0.019
+        ],
+        "ore1": [
+          0.296,
+          -0.572,
+          0.019
+        ],
+        "ship0": [
+          0.291,
+          0.575,
+          0.019
+        ],
+        "ship1": [
+          0.641,
+          0.102,
+          0.019
+        ],
+        "ship2": [
+          -0.097,
+          0.638,
+          0.019
+        ],
+        "ship3": [
+          0.105,
+          0.638,
+          0.019
+        ],
+        "ore5": [
+          0.457,
+          0.462,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.105,
+          -0.643,
+          0.06095462320131015
+        ],
+        "ore0": [
+          -0.104,
+          -0.636,
+          0.06095462320671429
+        ],
+        "ore1": [
+          0.296,
+          -0.572,
+          0.06091640462531576
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "43": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.099,
+          -0.642,
+          0.019
+        ],
+        "ore0": [
+          0.293,
+          -0.575,
+          0.019
+        ],
+        "ore1": [
+          -0.097,
+          -0.633,
+          0.019
+        ],
+        "ship0": [
+          0.632,
+          0.106,
+          0.019
+        ],
+        "ship1": [
+          0.102,
+          0.642,
+          0.019
+        ],
+        "ship2": [
+          0.288,
+          0.579,
+          0.019
+        ],
+        "ship3": [
+          -0.099,
+          0.632,
+          0.019
+        ],
+        "ore5": [
+          0.461,
+          0.456,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.099,
+          -0.642,
+          0.06095459313952651
+        ],
+        "ore0": [
+          0.293,
+          -0.575,
+          0.060954622897453105
+        ],
+        "ore1": [
+          -0.097,
+          -0.633,
+          0.06091640462531576
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "44": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.106,
+          -0.633,
+          0.019
+        ],
+        "ore0": [
+          0.102,
+          -0.642,
+          0.019
+        ],
+        "ore1": [
+          0.288,
+          -0.58,
+          0.019
+        ],
+        "ship0": [
+          0.295,
+          0.578,
+          0.019
+        ],
+        "ship1": [
+          0.453,
+          0.451,
+          0.019
+        ],
+        "ship2": [
+          0.637,
+          0.106,
+          0.019
+        ],
+        "ship3": [
+          -0.098,
+          0.64,
+          0.019
+        ],
+        "ore5": [
+          0.1,
+          0.632,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.106,
+          -0.633,
+          0.06095456147284123
+        ],
+        "ore0": [
+          0.102,
+          -0.642,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.288,
+          -0.58,
+          0.060954622897452716
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "45": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.096,
+          -0.638,
+          0.019
+        ],
+        "ore0": [
+          0.295,
+          -0.57,
+          0.019
+        ],
+        "ore1": [
+          -0.097,
+          -0.634,
+          0.019
+        ],
+        "ship0": [
+          0.459,
+          0.458,
+          0.019
+        ],
+        "ship1": [
+          0.105,
+          0.639,
+          0.019
+        ],
+        "ship2": [
+          -0.1,
+          0.632,
+          0.019
+        ],
+        "ship3": [
+          0.297,
+          0.577,
+          0.019
+        ],
+        "ore5": [
+          0.64,
+          0.099,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.096,
+          -0.638,
+          0.060954602228804694
+        ],
+        "ore0": [
+          0.295,
+          -0.57,
+          0.06091640462531576
+        ],
+        "ore1": [
+          -0.097,
+          -0.634,
+          0.060954622060305094
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "46": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.095,
+          -0.632,
+          0.019
+        ],
+        "ore0": [
+          0.096,
+          -0.631,
+          0.019
+        ],
+        "ore1": [
+          0.293,
+          -0.579,
+          0.019
+        ],
+        "ship0": [
+          -0.098,
+          0.634,
+          0.019
+        ],
+        "ship1": [
+          0.291,
+          0.579,
+          0.019
+        ],
+        "ship2": [
+          0.454,
+          0.451,
+          0.019
+        ],
+        "ship3": [
+          0.097,
+          0.635,
+          0.019
+        ],
+        "ore5": [
+          0.637,
+          0.104,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.095,
+          -0.632,
+          0.06095462206031935
+        ],
+        "ore0": [
+          0.096,
+          -0.631,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.293,
+          -0.579,
+          0.06091640462531576
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "47": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.298,
+          -0.58,
+          0.019
+        ],
+        "ore0": [
+          -0.1,
+          -0.64,
+          0.019
+        ],
+        "ore1": [
+          0.101,
+          -0.639,
+          0.019
+        ],
+        "ship0": [
+          0.103,
+          0.642,
+          0.019
+        ],
+        "ship1": [
+          -0.096,
+          0.641,
+          0.019
+        ],
+        "ship2": [
+          0.454,
+          0.455,
+          0.019
+        ],
+        "ship3": [
+          0.293,
+          0.572,
+          0.019
+        ],
+        "ore5": [
+          0.641,
+          0.106,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.298,
+          -0.58,
+          0.06091640462531576
+        ],
+        "ore0": [
+          -0.1,
+          -0.64,
+          0.06095462289745271
+        ],
+        "ore1": [
+          0.101,
+          -0.639,
+          0.06095460857438626
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "48": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.104,
+          -0.642,
+          0.019
+        ],
+        "ore0": [
+          0.289,
+          -0.579,
+          0.019
+        ],
+        "ore1": [
+          0.096,
+          -0.637,
+          0.019
+        ],
+        "ship0": [
+          0.452,
+          0.458,
+          0.019
+        ],
+        "ship1": [
+          0.105,
+          0.64,
+          0.019
+        ],
+        "ship2": [
+          0.639,
+          0.106,
+          0.019
+        ],
+        "ship3": [
+          -0.104,
+          0.635,
+          0.019
+        ],
+        "ore5": [
+          0.289,
+          0.574,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.104,
+          -0.642,
+          0.06095462320729824
+        ],
+        "ore0": [
+          0.289,
+          -0.579,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.096,
+          -0.637,
+          0.06095462289745356
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "49": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.1,
+          -0.639,
+          0.019
+        ],
+        "ore0": [
+          -0.104,
+          -0.641,
+          0.019
+        ],
+        "ore1": [
+          0.296,
+          -0.577,
+          0.019
+        ],
+        "ship0": [
+          0.457,
+          0.454,
+          0.019
+        ],
+        "ship1": [
+          0.293,
+          0.571,
+          0.019
+        ],
+        "ship2": [
+          -0.1,
+          0.639,
+          0.019
+        ],
+        "ship3": [
+          0.098,
+          0.636,
+          0.019
+        ],
+        "ore5": [
+          0.634,
+          0.104,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.1,
+          -0.639,
+          0.06091640462531576
+        ],
+        "ore0": [
+          -0.104,
+          -0.641,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.296,
+          -0.577,
+          0.060954602228804694
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "50": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.103,
+          -0.636,
+          0.019
+        ],
+        "ore0": [
+          0.298,
+          -0.569,
+          0.019
+        ],
+        "ore1": [
+          0.102,
+          -0.635,
+          0.019
+        ],
+        "ship0": [
+          0.461,
+          0.453,
+          0.019
+        ],
+        "ship1": [
+          -0.1,
+          0.636,
+          0.019
+        ],
+        "ship2": [
+          0.295,
+          0.574,
+          0.019
+        ],
+        "ship3": [
+          0.098,
+          0.634,
+          0.019
+        ],
+        "ore5": [
+          0.634,
+          0.106,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.103,
+          -0.636,
+          0.06095462289745356
+        ],
+        "ore0": [
+          0.298,
+          -0.569,
+          0.060954602228804694
+        ],
+        "ore1": [
+          0.102,
+          -0.635,
+          0.06095462241978387
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "51": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.095,
+          -0.64,
+          0.019
+        ],
+        "ore0": [
+          0.293,
+          -0.571,
+          0.019
+        ],
+        "ore1": [
+          -0.095,
+          -0.633,
+          0.019
+        ],
+        "ship0": [
+          0.633,
+          0.104,
+          0.019
+        ],
+        "ship1": [
+          0.105,
+          0.641,
+          0.019
+        ],
+        "ship2": [
+          -0.1,
+          0.633,
+          0.019
+        ],
+        "ship3": [
+          0.456,
+          0.461,
+          0.019
+        ],
+        "ore5": [
+          0.299,
+          0.579,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.095,
+          -0.64,
+          0.060954613004339776
+        ],
+        "ore0": [
+          0.293,
+          -0.571,
+          0.06091640462531576
+        ],
+        "ore1": [
+          -0.095,
+          -0.633,
+          0.06095459313947101
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "52": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.296,
+          -0.576,
+          0.019
+        ],
+        "ore0": [
+          0.098,
+          -0.64,
+          0.019
+        ],
+        "ore1": [
+          -0.106,
+          -0.641,
+          0.019
+        ],
+        "ship0": [
+          -0.099,
+          0.636,
+          0.019
+        ],
+        "ship1": [
+          0.103,
+          0.641,
+          0.019
+        ],
+        "ship2": [
+          0.456,
+          0.452,
+          0.019
+        ],
+        "ship3": [
+          0.288,
+          0.571,
+          0.019
+        ],
+        "ore5": [
+          0.642,
+          0.101,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.296,
+          -0.576,
+          0.06095462241978311
+        ],
+        "ore0": [
+          0.098,
+          -0.64,
+          0.06091640462531576
+        ],
+        "ore1": [
+          -0.106,
+          -0.641,
+          0.06095461300435658
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "53": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.293,
+          -0.573,
+          0.019
+        ],
+        "ore0": [
+          0.098,
+          -0.641,
+          0.019
+        ],
+        "ore1": [
+          -0.103,
+          -0.638,
+          0.019
+        ],
+        "ship0": [
+          0.639,
+          0.1,
+          0.019
+        ],
+        "ship1": [
+          0.292,
+          0.579,
+          0.019
+        ],
+        "ship2": [
+          0.098,
+          0.635,
+          0.019
+        ],
+        "ship3": [
+          0.459,
+          0.459,
+          0.019
+        ],
+        "ore5": [
+          -0.095,
+          0.634,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.293,
+          -0.573,
+          0.06091640462531576
+        ],
+        "ore0": [
+          0.098,
+          -0.641,
+          0.0609546197623749
+        ],
+        "ore1": [
+          -0.103,
+          -0.638,
+          0.06091640462531576
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "54": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          -0.1,
+          -0.637,
+          0.019
+        ],
+        "ore0": [
+          0.106,
+          -0.64,
+          0.019
+        ],
+        "ore1": [
+          0.289,
+          -0.569,
+          0.019
+        ],
+        "ship0": [
+          -0.1,
+          0.643,
+          0.019
+        ],
+        "ship1": [
+          0.103,
+          0.636,
+          0.019
+        ],
+        "ship2": [
+          0.459,
+          0.452,
+          0.019
+        ],
+        "ship3": [
+          0.634,
+          0.098,
+          0.019
+        ],
+        "ore5": [
+          0.29,
+          0.58,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          -0.1,
+          -0.637,
+          0.060954623631573765
+        ],
+        "ore0": [
+          0.106,
+          -0.64,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.289,
+          -0.569,
+          0.060954622894242735
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "55": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.29,
+          -0.572,
+          0.019
+        ],
+        "ore0": [
+          -0.1,
+          -0.635,
+          0.019
+        ],
+        "ore1": [
+          0.102,
+          -0.643,
+          0.019
+        ],
+        "ship0": [
+          0.099,
+          0.633,
+          0.019
+        ],
+        "ship1": [
+          0.298,
+          0.572,
+          0.019
+        ],
+        "ship2": [
+          0.46,
+          0.451,
+          0.019
+        ],
+        "ship3": [
+          0.633,
+          0.104,
+          0.019
+        ],
+        "ore5": [
+          -0.101,
+          0.641,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.29,
+          -0.572,
+          0.06091640462531576
+        ],
+        "ore0": [
+          -0.1,
+          -0.635,
+          0.0609546229123439
+        ],
+        "ore1": [
+          0.102,
+          -0.643,
+          0.06095462289423835
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    },
+    "56": {
+      "actual_named_fixture_base_positions_m": {
+        "coal": [
+          0.298,
+          -0.578,
+          0.019
+        ],
+        "ore0": [
+          -0.1,
+          -0.638,
+          0.019
+        ],
+        "ore1": [
+          0.095,
+          -0.641,
+          0.019
+        ],
+        "ship0": [
+          0.632,
+          0.097,
+          0.019
+        ],
+        "ship1": [
+          0.295,
+          0.569,
+          0.019
+        ],
+        "ship2": [
+          0.103,
+          0.638,
+          0.019
+        ],
+        "ship3": [
+          0.452,
+          0.456,
+          0.019
+        ],
+        "ore5": [
+          -0.107,
+          0.638,
+          0.019
+        ]
+      },
+      "actual_native_supply_bodies": {
+        "coal": [
+          0.298,
+          -0.578,
+          0.06095460222873319
+        ],
+        "ore0": [
+          -0.1,
+          -0.638,
+          0.06091640462531576
+        ],
+        "ore1": [
+          0.095,
+          -0.641,
+          0.06095462206013756
+        ]
+      },
+      "actual_target_rules": {
+        "plate": 4,
+        "gear": 3,
+        "circuit": 3,
+        "science": 1,
+        "belt": 2
+      }
+    }
+  },
+  "pairwise_actual_layout_differences": {
+    "41/42": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.4016279372752847,
+      "mean_displacement_m": 0.20083076606474548
+    },
+    "41/43": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9112985240852747,
+      "mean_displacement_m": 0.33295957671501936
+    },
+    "41/44": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7544859176949561,
+      "mean_displacement_m": 0.3427703624862135
+    },
+    "41/45": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.7523828812512948,
+      "mean_displacement_m": 0.2957090223444906
+    },
+    "41/46": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.5861228540161184,
+      "mean_displacement_m": 0.25055839891144116
+    },
+    "41/47": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9060270415390481,
+      "mean_displacement_m": 0.33943532680136684
+    },
+    "41/48": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.7559054173638393,
+      "mean_displacement_m": 0.33943131483317185
+    },
+    "41/49": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.5926111710050698,
+      "mean_displacement_m": 0.34615692917839275
+    },
+    "41/50": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9062990676371679,
+      "mean_displacement_m": 0.29009609602402603
+    },
+    "41/51": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.91328418359238,
+      "mean_displacement_m": 0.3331665316704118
+    },
+    "41/52": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.7552112287300818,
+      "mean_displacement_m": 0.29769208692073895
+    },
+    "41/53": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9204890004774636,
+      "mean_displacement_m": 0.38773408232217216
+    },
+    "41/54": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.7516575017918733,
+      "mean_displacement_m": 0.2937078849958241
+    },
+    "41/55": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5869599645631719,
+      "mean_displacement_m": 0.3935788946224838
+    },
+    "41/56": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9166209685578877,
+      "mean_displacement_m": 0.386437592883906
+    },
+    "42/43": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.762968544567861,
+      "mean_displacement_m": 0.3436342410165344
+    },
+    "42/44": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9065208216031224,
+      "mean_displacement_m": 0.29187420954776316
+    },
+    "42/45": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.758725905712992,
+      "mean_displacement_m": 0.2988394110435066
+    },
+    "42/46": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.5916324872756735,
+      "mean_displacement_m": 0.2980222426751821
+    },
+    "42/47": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9130662626556739,
+      "mean_displacement_m": 0.33851237600926914
+    },
+    "42/48": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.908140958221795,
+      "mean_displacement_m": 0.38674273085312716
+    },
+    "42/49": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.5840077054286185,
+      "mean_displacement_m": 0.15195475602448386
+    },
+    "42/50": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9133657536824993,
+      "mean_displacement_m": 0.3431342729018799
+    },
+    "42/51": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.7601427497516503,
+      "mean_displacement_m": 0.34327574593098803
+    },
+    "42/52": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7615543316139697,
+      "mean_displacement_m": 0.3940736590558922
+    },
+    "42/53": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.5910414537069291,
+      "mean_displacement_m": 0.3946066510900707
+    },
+    "42/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7580237463298891,
+      "mean_displacement_m": 0.39054255655192593
+    },
+    "42/55": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.750959386385176,
+      "mean_displacement_m": 0.3894752720098009
+    },
+    "42/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5908231545902717,
+      "mean_displacement_m": 0.3464587783958534
+    },
+    "43/44": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5878179990439217,
+      "mean_displacement_m": 0.346662361042907
+    },
+    "43/45": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.3998012005984975,
+      "mean_displacement_m": 0.19982620183419728
+    },
+    "43/46": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9009350698024803,
+      "mean_displacement_m": 0.336516405626281
+    },
+    "43/47": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7530849885637079,
+      "mean_displacement_m": 0.3441613884942059
+    },
+    "43/48": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.5890076400183617,
+      "mean_displacement_m": 0.20051014554744753
+    },
+    "43/49": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.4024487545017377,
+      "mean_displacement_m": 0.29721777811879935
+    },
+    "43/50": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.3904215670272328,
+      "mean_displacement_m": 0.19923484314978135
+    },
+    "43/51": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.5807460718765131,
+      "mean_displacement_m": 0.14896997534531
+    },
+    "43/52": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9029180472224486,
+      "mean_displacement_m": 0.2913178643189611
+    },
+    "43/53": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.5842028757204127,
+      "mean_displacement_m": 0.2493819471228539
+    },
+    "43/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9078507586602547,
+      "mean_displacement_m": 0.37916975582255014
+    },
+    "43/55": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9025563694307409,
+      "mean_displacement_m": 0.43331529786689593
+    },
+    "43/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5964461417429071,
+      "mean_displacement_m": 0.2979524514966859
+    },
+    "44/45": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9054529253362651,
+      "mean_displacement_m": 0.4324699448592434
+    },
+    "44/46": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.7530956114597934,
+      "mean_displacement_m": 0.2463499652861405
+    },
+    "44/47": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7545574862129459,
+      "mean_displacement_m": 0.3917984259914247
+    },
+    "44/48": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.3960113634733226,
+      "mean_displacement_m": 0.1509947578361618
+    },
+    "44/49": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9095372449768069,
+      "mean_displacement_m": 0.3351476297697459
+    },
+    "44/50": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7495545343735839,
+      "mean_displacement_m": 0.3404466034902084
+    },
+    "44/51": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9060342156894517,
+      "mean_displacement_m": 0.4330462796218145
+    },
+    "44/52": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7587654446533527,
+      "mean_displacement_m": 0.3933808228936237
+    },
+    "44/53": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7552231458317469,
+      "mean_displacement_m": 0.3916734442372857
+    },
+    "44/54": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.910817215471908,
+      "mean_displacement_m": 0.2894790144698888
+    },
+    "44/55": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9064529772690915,
+      "mean_displacement_m": 0.33684855829359445
+    },
+    "44/56": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.753777155398066,
+      "mean_displacement_m": 0.39218883506586977
+    },
+    "45/46": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5841446738608511,
+      "mean_displacement_m": 0.2961955875785578
+    },
+    "45/47": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.581588342386606,
+      "mean_displacement_m": 0.2507739185652464
+    },
+    "45/48": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9070815839823891,
+      "mean_displacement_m": 0.28934366061015443
+    },
+    "45/49": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.40526781268687007,
+      "mean_displacement_m": 0.15415842521449563
+    },
+    "45/50": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.39923551946188357,
+      "mean_displacement_m": 0.15337992930251712
+    },
+    "45/51": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.5887962296074933,
+      "mean_displacement_m": 0.14872164069010346
+    },
+    "45/52": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.5857029964068821,
+      "mean_displacement_m": 0.20205570463787606
+    },
+    "45/53": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9090929545431534,
+      "mean_displacement_m": 0.291086366950004
+    },
+    "45/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.59486216890974,
+      "mean_displacement_m": 0.39365063072692524
+    },
+    "45/55": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9180659017739413,
+      "mean_displacement_m": 0.43697493761007405
+    },
+    "45/56": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9211568813182692,
+      "mean_displacement_m": 0.3409174694193824
+    },
+    "46/47": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.3964252766915854,
+      "mean_displacement_m": 0.20015385660047025
+    },
+    "46/48": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5848110806063784,
+      "mean_displacement_m": 0.2961500632605085
+    },
+    "46/49": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.5850299137650997,
+      "mean_displacement_m": 0.19751635556726388
+    },
+    "46/50": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.5875729741912915,
+      "mean_displacement_m": 0.2010041521611133
+    },
+    "46/51": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9029180472224486,
+      "mean_displacement_m": 0.43148487091815474
+    },
+    "46/52": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.40378831087588457,
+      "mean_displacement_m": 0.15221221793453463
+    },
+    "46/53": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9101236179772504,
+      "mean_displacement_m": 0.42764214452841415
+    },
+    "46/54": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.7594326829943521,
+      "mean_displacement_m": 0.1988189508762539
+    },
+    "46/55": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9126954585183384,
+      "mean_displacement_m": 0.333401766806004
+    },
+    "46/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9158012884900305,
+      "mean_displacement_m": 0.4285486595730976
+    },
+    "47/48": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5856005464478324,
+      "mean_displacement_m": 0.34799971920928974
+    },
+    "47/49": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.5837567986756129,
+      "mean_displacement_m": 0.25096110559214824
+    },
+    "47/50": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.4048913434490789,
+      "mean_displacement_m": 0.2043434090690336
+    },
+    "47/51": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7552112287300818,
+      "mean_displacement_m": 0.39072296919248795
+    },
+    "47/52": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.20700966161027365,
+      "mean_displacement_m": 0.10304680964162863
+    },
+    "47/53": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9058035107019623,
+      "mean_displacement_m": 0.3839169384624944
+    },
+    "47/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5898109866728493,
+      "mean_displacement_m": 0.2987865565715046
+    },
+    "47/55": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.9147617176073778,
+      "mean_displacement_m": 0.24134021018568097
+    },
+    "47/56": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9178932399794651,
+      "mean_displacement_m": 0.3347458363405242
+    },
+    "48/49": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9111586030982751,
+      "mean_displacement_m": 0.339193265078963
+    },
+    "48/50": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.5814198139038607,
+      "mean_displacement_m": 0.20068060980865282
+    },
+    "48/51": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9076618313006227,
+      "mean_displacement_m": 0.2878545962957278
+    },
+    "48/52": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5902016604517476,
+      "mean_displacement_m": 0.346004044704134
+    },
+    "48/53": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7566518353906241,
+      "mean_displacement_m": 0.3923174599073077
+    },
+    "48/54": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9126954585183384,
+      "mean_displacement_m": 0.28742224418157897
+    },
+    "48/55": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9083666660550683,
+      "mean_displacement_m": 0.38663048275378575
+    },
+    "48/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.7551953389686672,
+      "mean_displacement_m": 0.39391140843140865
+    },
+    "49/50": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.4083968658057992,
+      "mean_displacement_m": 0.20258476682623555
+    },
+    "49/51": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.5812486559124245,
+      "mean_displacement_m": 0.2976642721473973
+    },
+    "49/52": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5866046368722293,
+      "mean_displacement_m": 0.2998019097909118
+    },
+    "49/53": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9012996172194905,
+      "mean_displacement_m": 0.3396392150440112
+    },
+    "49/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.759433999765615,
+      "mean_displacement_m": 0.3932275642563184
+    },
+    "49/55": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9102713881035699,
+      "mean_displacement_m": 0.38430312904267766
+    },
+    "49/56": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9133657536824993,
+      "mean_displacement_m": 0.2921304008158131
+    },
+    "50/51": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5796153897197692,
+      "mean_displacement_m": 0.29639818171007215
+    },
+    "50/52": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.5891425973395575,
+      "mean_displacement_m": 0.2534517845477843
+    },
+    "50/53": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9001249913206498,
+      "mean_displacement_m": 0.3896953265000804
+    },
+    "50/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.758018469431979,
+      "mean_displacement_m": 0.3436960559322816
+    },
+    "50/55": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9090929545431534,
+      "mean_displacement_m": 0.4356222703419763
+    },
+    "50/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9121978951959931,
+      "mean_displacement_m": 0.3905907955721098
+    },
+    "51/52": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9049022046608131,
+      "mean_displacement_m": 0.33901915152183204
+    },
+    "51/53": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.3978203111958966,
+      "mean_displacement_m": 0.15366292483038368
+    },
+    "51/54": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9098406453879713,
+      "mean_displacement_m": 0.3374738893160602
+    },
+    "51/55": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.7516628233456808,
+      "mean_displacement_m": 0.393831514426751
+    },
+    "51/56": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.41026454879748014,
+      "mean_displacement_m": 0.20388506363228182
+    },
+    "52/53": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.9121074498106021,
+      "mean_displacement_m": 0.32956428000007687
+    },
+    "52/54": {
+      "macro_fixture_changes": 4,
+      "max_displacement_m": 0.5944282967692571,
+      "mean_displacement_m": 0.2507150331969451
+    },
+    "52/55": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.9185036744618935,
+      "mean_displacement_m": 0.2901745382643972
+    },
+    "52/56": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9216127169261501,
+      "mean_displacement_m": 0.3795055957268489
+    },
+    "53/54": {
+      "macro_fixture_changes": 7,
+      "max_displacement_m": 0.9170441646943729,
+      "mean_displacement_m": 0.3891752391361465
+    },
+    "53/55": {
+      "macro_fixture_changes": 5,
+      "max_displacement_m": 0.7587417215363869,
+      "mean_displacement_m": 0.2481153707116161
+    },
+    "53/56": {
+      "macro_fixture_changes": 2,
+      "max_displacement_m": 0.198022725968511,
+      "mean_displacement_m": 0.05590855437563059
+    },
+    "54/55": {
+      "macro_fixture_changes": 6,
+      "max_displacement_m": 0.39572970573359795,
+      "mean_displacement_m": 0.20128268132055346
+    },
+    "54/56": {
+      "macro_fixture_changes": 8,
+      "max_displacement_m": 0.9132031537396266,
+      "mean_displacement_m": 0.392041156463708
+    },
+    "55/56": {
+      "macro_fixture_changes": 3,
+      "max_displacement_m": 0.7559001256779894,
+      "mean_displacement_m": 0.198243942975145
+    }
+  },
+  "minimum_macro_fixture_changes_over_all_pairs": 2,
+  "maximum_native_fixture_displacement_m": 0.9216127169261501,
+  "minimum_pairwise_max_displacement_m": 0.198022725968511
+}
