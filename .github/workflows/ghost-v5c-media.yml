@@ -51,13 +51,20 @@ jobs:
           OUTCOME='${{ matrix.outcome }}'
           SOURCE='${{ matrix.source_run }}'
           mkdir -p native native-audit
-          for i in $(seq 1 54); do
-            if gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native --name "ghost-v5c-native-trace-$R-0" && test -s "native/$R-00-$OUTCOME.jsonl.gz"; then
+          if [ "$OUTCOME" = win ]; then
+            TRACE="ghost-v5c-smoke-$R"
+            AUDIT="$TRACE"
+          else
+            TRACE="ghost-v5c-native-trace-$R-0"
+            AUDIT="ghost-v5c-audit-$R-0"
+          fi
+          for i in $(seq 1 70); do
+            if gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native --name "$TRACE" && test -s "native/$R-00-$OUTCOME.jsonl.gz"; then
               break
             fi
             sleep 25
           done
-          gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native-audit --name "ghost-v5c-audit-$R-0"
+          gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native-audit --name "$AUDIT"
           test -s "native/$R-00-$OUTCOME.jsonl.gz"
           sha256sum "native/$R-00-$OUTCOME.jsonl.gz" > recording.sha256
           python - "$OUTCOME" <<'PY'
@@ -81,6 +88,7 @@ jobs:
           python -u ci/film.py --seed 0 --robot "$R" --record "$RAW" --out "media/$R-$OUTCOME.mp4" --label "$LABEL" --fps 10 --scale-quiet 6
           if [ "$R" = 'tidybot' ] && [ "$OUTCOME" = 'win' ]; then python ci/role_photos.py "$RAW" media/role-photos 0; fi
           ffprobe -v error -show_streams -show_format -of json "media/$R-$OUTCOME.mp4" > "media/$R-$OUTCOME-probe.json"
+          python -c 'import json,sys; a=json.load(open(sys.argv[1])); assert float(a["format"]["duration"]) <= 300.0; assert a["streams"][0]["width"] == 1280 and a["streams"][0]["height"] == 720' "media/$R-$OUTCOME-probe.json"
       - name: Store exact review render privately staged on validation run
         uses: actions/upload-artifact@v7
         if: always()
