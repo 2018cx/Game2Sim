@@ -1,6 +1,5 @@
 import importlib.util,unittest
 from env.layout import coordinates,describe
-from policies.plans import HOVER
 class Layout(unittest.TestCase):
  def test_160_layouts(self):
   self.assertEqual(coordinates(81),coordinates(81))
@@ -10,7 +9,7 @@ class Layout(unittest.TestCase):
 class Physics(unittest.TestCase):
  def test_retainer_physical_guard(self):
   from env.workshop import Workshop
-  from policies.plans import bonnet,retainer
+  from policies.plans import HOVER,bonnet,retainer
   a=Workshop(81)
   try:
    bonnet(a,True);self.assertTrue(a.mech.open_enough());self.assertTrue(a.hood_opened)
@@ -26,6 +25,7 @@ class Physics(unittest.TestCase):
   finally:a.close()
  def test_articulated_robot(self):
   from env.workshop import Workshop,ARM_JOINTS,FINGERS,EE
+  from policies.plans import HOVER
   import pybullet as p,math
   a=Workshop(81)
   try:
@@ -40,6 +40,7 @@ class Physics(unittest.TestCase):
   finally:a.close()
  def test_hover_not_press(self):
   from env.workshop import Workshop
+  from policies.plans import HOVER
   a=Workshop(81)
   try:
    x,y=a.xy["left"];a.move(x,y,HOVER);a.grip(True);a.wait(.3)
