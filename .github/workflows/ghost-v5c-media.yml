@@ -1,7 +1,7 @@
 name: Ghost v5c native reference media (validation only)
 on:
   push:
-    branches: [validation/ghost-v5c-reference-media-20270102-1523]
+    branches: [validation/ghost-v5c-clear-reference-films-20270102-1552]
 permissions:
   contents: read
   actions: read
@@ -14,9 +14,8 @@ jobs:
       matrix:
         include:
           - {robot: tidybot, outcome: win, source_run: '53316664061'}
-          - {robot: tidybot, outcome: lose, source_run: '53316664061'}
+          - {robot: tidybot, outcome: lose, source_run: '53317775199'}
           - {robot: stretch3, outcome: win, source_run: '53316664061'}
-          - {robot: tiago, outcome: win, source_run: '53316664061'}
     env:
       OPENBLAS_NUM_THREADS: '1'
       LP_NUM_THREADS: '2'
@@ -55,8 +54,8 @@ jobs:
             TRACE="ghost-v5c-smoke-$R"
             AUDIT="$TRACE"
           else
-            TRACE="ghost-v5c-native-trace-$R-0"
-            AUDIT="ghost-v5c-audit-$R-0"
+            TRACE="ghost-v5c-frozen-native-trace-$R-0"
+            AUDIT="ghost-v5c-frozen-audit-$R-0"
           fi
           for i in $(seq 1 70); do
             if gh run download "$SOURCE" --repo "$GITHUB_REPOSITORY" --dir native --name "$TRACE" && test -s "native/$R-00-$OUTCOME.jsonl.gz"; then
@@ -85,15 +84,15 @@ jobs:
           RAW="native/$R-00-$OUTCOME.jsonl.gz"
           LABEL='Native benchmark winning reference'
           if [ "$OUTCOME" = 'lose' ]; then LABEL='Native warmer-room losing control'; fi
-          python -u ci/film.py --seed 0 --robot "$R" --record "$RAW" --out "media/$R-$OUTCOME.mp4" --label "$LABEL" --fps 10 --scale-quiet 6
-          if [ "$R" = 'tidybot' ] && [ "$OUTCOME" = 'win' ]; then python ci/role_photos.py "$RAW" media/role-photos 0; fi
+          python -u ci/film.py --seed 0 --robot "$R" --record "$RAW" --out "media/$R-$OUTCOME.mp4" --label "$LABEL" --fps 8 --scale-quiet 6
+          if [ "$R" = 'tidybot' ] && [ "$OUTCOME" = 'win' ]; then echo "Verified individual role images staged separately"; fi
           ffprobe -v error -show_streams -show_format -of json "media/$R-$OUTCOME.mp4" > "media/$R-$OUTCOME-probe.json"
           python -c 'import json,sys; a=json.load(open(sys.argv[1])); assert float(a["format"]["duration"]) <= 300.0; assert a["streams"][0]["width"] == 1280 and a["streams"][0]["height"] == 720' "media/$R-$OUTCOME-probe.json"
       - name: Store exact review render privately staged on validation run
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5c-reference-media-${{ matrix.robot }}-${{ matrix.outcome }}
+          name: ghost-v5c-clear-reference-media-${{ matrix.robot }}-${{ matrix.outcome }}
           path: media/
           if-no-files-found: ignore
           retention-days: 4

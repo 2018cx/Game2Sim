@@ -55,10 +55,36 @@ camera_cam='base' if a.robot=='tidybot' else 'head'
 fonts={q:ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",size=q) for q in [13,14,16,18,19,22,25,27]}
 W,H=1280,720
 def focal(r,x,y):
- ax=float(model.base[0]);ay=float(model.base[1]);camera.lookat[:]=(ax,ay,.81)
- camera.azimuth=150 if ax>.45 else 35
- if ay< -3.35:camera.azimuth=35 if ax<=0 else 145;camera.distance=1.80
- else:camera.distance=2.35
+ # Inspection camera only. Never changes physics or the public model cameras.
+ ax,ay=map(float,model.base)
+ np=model.np
+ mj=model.mj
+ inside_truck=-5.48<ay<-3.25
+ if inside_truck:
+  target=np.array([ax-.16,ay,.82])
+  pool=[(az,-25,1.25) for az in (180,155,205,130,230,90,270,0)]
+ else:
+  target=np.array([ax,ay,.82])
+  pool=[(az,el,zoom) for az,el,zoom in ((110,-65,2.65),(190,-69,2.60),(65,-72,2.60),(280,-75,2.85),(0,-81,2.75))]
+ group=np.ones(6,dtype=np.uint8)
+ rgeom=np.zeros(1,dtype=np.int32)
+ samples=(target+np.array([0.,0.,.23]),target+np.array([.20,0.,.04]),target+np.array([-.20,0.,.04]))
+ def sight(az,el,zoom):
+  A,E=math.radians(az),math.radians(el)
+  eye=target-zoom*np.array([math.cos(E)*math.cos(A),math.cos(E)*math.sin(A),math.sin(E)])
+  # Stay inside the truck wall/roof rather than pointing at it from behind.
+  if inside_truck and not (-1.68<eye[0]<1.68 and -5.32<eye[1]<-3.26 and eye[2]<1.88):
+   return -20.
+  v=0.
+  for point in samples:
+   d=point-eye;L=float(np.linalg.norm(d))
+   hit=mj.mj_ray(model.model,model.data,eye,d/L,group,1,-1,rgeom)
+   if 0.<=hit<L-.45:
+    v-=1.
+   else:v+=1.
+  return v
+ az,el,zoom=max(pool,key=lambda p:sight(*p))
+ camera.lookat[:]=target;camera.azimuth=az;camera.elevation=el;camera.distance=zoom
  model.renderer.update_scene(model.data,camera=camera,scene_option=getattr(model,'visual_option',None))
  return model.renderer.render().copy()
 def contain(canvas,rgb,rect):
@@ -81,7 +107,7 @@ def composition(row,ext,primary,aux,cur,last):
  t=row['t'];e=row['evidence'];state=row.get('contract_state',{})
  tr=state.get('entered_house',False);back=state.get('returned_to_truck',False)
  color=(160,228,190) if row['score']==100 else (238,192,134) if 'UNSOLVED' in last else (222,238,234)
- text(42,548,f'Score {row["score"]:g} / 100',27,color)
+ text(42,548,f'Benchmark score {row["score"]:g} / 100',27,color)
  text(42,585,f'Actual time {t:06.2f} s / {state.get("time_limit_s",420):g} s   ·   Sanity {state.get("sanity_percent",100):g}%',18)
  text(42,618,last,19,(175,228,205))
  text(42,650,('Quiet portions may be accelerated; material events stay near real time.' if a.scale_quiet>1 else 'Continuous 1× native render of the recorded physical trajectory.'),13)
