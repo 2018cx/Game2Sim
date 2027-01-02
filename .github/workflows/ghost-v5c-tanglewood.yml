@@ -1,7 +1,7 @@
-name: Ghost v5c unchanged TidyBot and Stretch frozen native controls
+name: Ghost v5d TIAGo native cargo clearance smoke
 on:
   push:
-    branches: [validation/ghost-v5c-two-frozen-native-20270102-1532]
+    branches: [validation/ghost-v5d-tiago-carry-20270102-1536]
 permissions:
   contents: read
 jobs:
@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       max-parallel: 10
       matrix:
-        robot: [tidybot, stretch3]
-        seed: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        robot: [tiago]
+        seed: [0]
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -30,18 +30,18 @@ jobs:
           case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
           python "$R/env/$asset.py"
       - name: Exact four native controls and hardware envelope
-        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out evidence
+        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --trial win --out evidence
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5c-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5d-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.json
           if-no-files-found: ignore
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5c-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5d-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5

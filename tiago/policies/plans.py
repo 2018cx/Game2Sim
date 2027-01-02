@@ -53,7 +53,12 @@ def carry(m,i,p):
         m.drive(0.,float(m.ctrl[1]),m.ctrl[2]);m.drive(0.,float(m.ctrl[1]),yaw)
         if not secure(m,i):return False
     delta=m.xyz(i)[:2]-m.base
-    m.drive(.40*targetside,float(p[1]-delta[1]),yaw)
+    if p[0]<-.84 and m.base[0]>-.84 and p[1]>4.2:
+        # Stage in the clear living-side doorway channel, not against the
+        # narrower Master jamb while carrying a tool to a deeper shelf.
+        m.drive(.15,5.11,yaw)
+    else:
+        m.drive(.40*targetside,float(p[1]-delta[1]),yaw)
     if not secure(m,i):return False
     for _ in range(3):
         d=m.np.asarray(p)-m.xyz(i)[:2]
@@ -81,12 +86,18 @@ def place(m,i,p):
     for _ in range(6):
         rot=m.data.xmat[m.cartons[i]].reshape(3,3);halfz=float(m.np.abs(rot[2])@m.np.array([.047,.032,.047]))
         clearance=float(m.xyz(i)[2]-halfz-.830)
-        if clearance<=.014:break
-        goal=max(.765,float(m.arm_target[1]-min(.015,max(0.,clearance-.012))))
+        if clearance<=.041:break
+        # Leave bounded clearance for compliant fingers and native IK
+        # tracking. Open above the support; gravity alone settles the tool.
+        goal=max(.765,float(m.arm_target[1]-min(.007,max(0.,clearance-.037))))
         m.arm_to(EXT,goal,"place")
     m.grip(False);m.wait(.6*TIME_SCALE)
     m.arm_to(EXT,SAFE_Z,"lift")
-    m.drive(.40*(-1 if p[0]<0 else 1),float(m.ctrl[1]));m.home()
+    if p[0]<-.84:
+        m.drive(.15,5.11)
+    else:
+        m.drive(.40,float(m.ctrl[1]))
+    m.home()
     return m.rule.deployed.get(i)==("A" if p[0]<0 else "B")
 def press_journal(m,choice):
     y=JOURNAL_Y[KINDS.index(choice)];station(m,(JOURNAL_X-.085,y));m.arm_to(EXT,JOURNAL_Z,"reach");m.grip(True)
