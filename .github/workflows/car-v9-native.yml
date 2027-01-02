@@ -1,18 +1,17 @@
-name: Car V9 exact native expanded physical validation
+name: Exact Car V9 Panda native media
 on:
   push:
-    branches: [validation/game2sim-car-v9-matrix-20270102]
+    branches: [validation/game2sim-car-v9-panda-media-20270102]
 permissions:
   contents: write
 jobs:
-  panda-matrix:
+  native-media:
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix:
-        seeds: ['81,82','83,84','85,86','87,88','89,90','91,92','93,94','95,96']
+        mode: [win,lose]
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 20
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -24,50 +23,27 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
-      - name: Official four-condition two-seed matrix and actual native verification
-        run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service "${{ matrix.seeds }}" /tmp/car-native-output
-      - name: Stage actual native recordings, official traces and receipts in draft release
-        if: always()
+      - name: Pinned dependencies
+        run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
+      - name: Download exact verified native V9 original trace
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          span="${{ matrix.seeds }}"; span="${span/,/-}"
-          bash ci/upload_verified.sh /tmp/car-native-output "car-v9-panda-${span}-8be217dc3b-${{ github.run_id }}-${{ github.run_attempt }}"
-  new-model-pilot:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - suffix: iiwa
-            code: 6aedc33b10
-          - suffix: xarm6
-            code: edaa107c6f
-    runs-on: ubuntu-24.04
-    timeout-minutes: 16
-    env:
-      OMP_NUM_THREADS: '1'
-      OPENBLAS_NUM_THREADS: '1'
-      MKL_NUM_THREADS: '1'
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.11'
-      - name: Install pinned simulator and optional genuine source LEAP assets
-        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}
+          mkdir -p /tmp/car-raw /tmp/car-media
+          gh release download game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim -p 'car-v9-panda-81-82-8be217dc3b-53254175466-1.*' -D /tmp/car-raw
+          cd /tmp/car-raw
+          sha256sum -c *.SHA256SUM
+          tar -xzf *.tar.gz
+      - name: Native 720p renderer and independent decoded frame verification
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service
         run: |
-          python -m pip install -r env/requirements.txt
-          if [ "${{ matrix.suffix }}" = xarm6 ]; then python -m env.leap_mount; fi
-      - name: Actual full native pilot and independent raw verification
-        run: |
-          task="tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}"
-          PYTHONPATH="$task" timeout 12m python ci/physical_risk_probe.py --seed 81 --output /tmp/car-native-pilot
-          python ci/verify_native.py pilot "$task" /tmp/car-native-pilot 81 "${{ matrix.code }}"
-      - name: Stage actual native pilot and raw trace in draft release
-        if: always()
+          mode="${{ matrix.mode }}"
+          record="/tmp/car-raw/raw/${mode}-81.jsonl.gz"
+          python tools/media_timeline.py "$record" "$mode" "/tmp/car-media/car-v9-panda-${mode}.mp4" --seed 81
+          python tools/verify_decoded_video.py "$record" "/tmp/car-media/car-v9-panda-${mode}.mp4" "/tmp/car-media/car-v9-panda-${mode}.json" > "/tmp/car-media/car-v9-panda-${mode}-decoded.json"
+          if [ "$mode" = win ]; then python tools/record_stills.py "$record" --seed 81 --out /tmp/car-media/stills; fi
+          ffprobe -v error -show_streams -show_format "/tmp/car-media/car-v9-panda-${mode}.mp4" > "/tmp/car-media/car-v9-panda-${mode}-ffprobe.txt"
+      - name: Preserve verified exact native media in draft release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash ci/upload_verified.sh /tmp/car-native-pilot "car-v9-pilot-${{ matrix.suffix }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
+        run: bash ci/upload_verified.sh /tmp/car-media "car-v9-panda-media-${{ matrix.mode }}-8be217dc3b-${{ github.run_id }}-${{ github.run_attempt }}"
