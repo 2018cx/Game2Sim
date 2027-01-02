@@ -32,7 +32,7 @@ class Workshop:
         self.seed=seed;self.game=Game(rules_off)
         self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.speed_when=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_outliers=[];self.motor_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.motor_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set();self.inspection=Stable(4)
-        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={}
+        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={};self.contact_slow_until=0
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
@@ -98,13 +98,23 @@ class Workshop:
         if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
             return True
         controls = z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
-        # Native compliant paper frame/part contacts can persist during low lifts
-        # and final insertions. A shared fixed service-station clearance envelope
-        # holds the actual solver rate cap through every approach/withdrawal.
-        low_part = z<=.235 and any(math.hypot(x-a,y-b)<=.085 for a,b in (self.xy[k] for k in ("box","spare0","spare1","scrap","park")))
+        # Actual compliant part proximity, rather than slowing unrelated rigid
+        # lid grasping or station-free arm motion. The native paper/frame is
+        # within 60mm of the TCP and below the low transfer-clearance plane.
+        low_part=False
+        if z<=.235:
+            for b,obj in self.parts.items():
+                if obj["kind"]!="filter":continue
+                u,v,w=self.pos(b)
+                if math.hypot(x-u,y-v)<=.060 and abs(z-w)<=.060:
+                    low_part=True;break
         return controls or low_part
     def motion_waypoint(self,xyz,settle=30):
-        slow=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
+        near=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
+        if near:self.contact_slow_until=max(self.contact_slow_until,self.steps+60)
+        jaw_rate=max(abs(x[1]) for x in self.call("getJointStates",self.tool,FINGERS))
+        if self.steps<self.contact_slow_until+60 and jaw_rate>.040:self.contact_slow_until=max(self.contact_slow_until,self.steps+20)
+        slow=near or self.steps<self.contact_slow_until
         self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
         current=self.joints()[:len(ARM_JOINTS)];target=self.arm(xyz)
         n=max(settle,math.ceil(max(abs(a-b) for a,b in zip(current,target))/ARM_COMMAND_MAX*HZ*1.10)+16)

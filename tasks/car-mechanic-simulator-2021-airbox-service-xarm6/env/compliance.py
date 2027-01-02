@@ -56,9 +56,9 @@ def tire(call,center,side):
     for i in range(16):
         ang=i*math.tau/16.;r=.132
         name=f'tread_{i}'
-        xml+=f'<link name="{name}">'+inertia(.018,.000004)+shape((0,0,0),(.10,.026,.056),(.064,.076,.078,1))+'</link>'
+        xml+=f'<link name="{name}">'+inertia(.070,.0000155)+shape((0,0,0),(.10,.026,.056),(.064,.076,.078,1))+'</link>'
         xml+=f'<joint name="rubber_compliance_{i}" type="prismatic"><parent link="mounted_wheel_hub"/><child link="{name}"/><origin xyz="0 {r*math.cos(ang)} {r*math.sin(ang)}" rpy="{ang} 0 0"/><axis xyz="0 1 0"/><limit lower="-.006" upper=".0005" effort="30" velocity=".10"/><dynamics damping=".1" friction=".02"/></joint>'
-    return native(call,"mounted_radial_tire",xml,center,fixed=True,k=350.,damping=.65,limit=4.,tag=f'wheel_{side}')
+    return native(call,"mounted_radial_tire",xml,center,fixed=True,k=1350.,damping=2.6,limit=16.,tag=f'wheel_{side}')
 
 def step(call,assemblies):
     for item in assemblies.values():

@@ -33,30 +33,35 @@ def bonnet(a,opening):
             a.wait(3.)
         if a.hood_closed_after_service and a.mech.closed_enough():return
         raise RuntimeError("physical support-release pin or settled bonnet closure not achieved")
-    # Offset a few millimeters outward from the measured sphere to keep
-    # downward fingertips clear of the rising bonnet panel. Use measured
-    # hinge position and do not chase it backwards after a slip.
+    # Actual sphere grasp centre depends on native wrist approach and the
+    # curved contact patch. Try bounded millimetre offsets and reacquire
+    # from the physical angle whenever the sphere slips.
     import math
-    def safe_center(q):
+    def safe_center(q,bias):
         x,y,z=hood_handle_xyz(a.xy,q)
-        return x,y+.010*math.sin(q),z+.010*math.cos(q)
-    for _ in range(2):
+        return x,y+bias*math.sin(q),z+bias*math.cos(q)
+    for bias in (.010,.004,-.002,.016):
         a.grip(False)
-        q=a.mech.q("hood")
-        x,y,z=safe_center(q)
-        a.move(x,y,min(.475,max(.32,z+.075)))
-        x,y,z=safe_center(a.mech.q("hood"))
-        a.move(x,y,z);a.grip(True);a.wait(.12)
+        q=a.mech.q("hood");x,y,z=safe_center(q,bias)
+        a.move(x,y-.020,min(.475,max(.32,z+.080)))
+        a.move(x,y,min(.475,z+.045))
+        x,y,z=safe_center(a.mech.q("hood"),bias)
+        a.move(x,y,z);a.grip(True);a.wait(.18)
         stalled=0
-        for __ in range(28):
+        for _ in range(42):
             q=a.mech.q("hood")
             if a.hood_opened and a.mech.open_enough():
                 a.grip(False)
                 x,y,z=a.ee();a.move(x,y,min(.475,z+.065))
                 if a.hood_opened and a.mech.open_enough():return
                 break
-            a.move(*safe_center(min(q+(.035 if q>1.62 else .075),1.875)))
-            if a.mech.q("hood")<q+.010:
+            if not real_grip(a,"hood"):
+                stalled+=1
+                if stalled>=3:break
+                a.grip(False);a.move(*safe_center(a.mech.q("hood"),bias));a.grip(True);a.wait(.16)
+            target=min(q+(.035 if q>1.62 else .075),1.875)
+            a.move(*safe_center(target,bias))
+            if a.mech.q("hood")<q+.008:
                 stalled+=1
                 if stalled>=3:break
             else:stalled=0
@@ -168,24 +173,36 @@ def press(a,tag):
         a.orientation=nominal
 
 def transfer(a,b,tag,z):
-    x,y,h=a.pos(b);u,v=a.xy[tag]
-    # Carry at real clearance above the opened physical hood (~0.407m).
-    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    u,v=a.xy[tag]
     clear=.460
-    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
-    a.move(u,v,clear)
-    # Set down the lid a few millimetres above the parking support and
-    # release it physically to settle under gravity. Native seed82
-    # recorded a one-tick jaw speed spike when the moving fingers
-    # struck that support before the release. Other landing poses
-    # remain the same; the parking proof still requires actual support.
-    # A physical support impact can briefly accelerate a native finger
-    # past its rated 50mm/s even when the arm's own axes are bounded.
-    # Set all workpieces down from small, measurable vertical clearance.
-    # Actual gravity, collision support and placement gates remain active.
-    dz=.020 if b==a.lid else .009 if tag=="box" else .008
-    a.move(u,v,z+.034+dz if b==a.lid else z+dz)
-    a.grip(False);a.wait(.12);a.move(u,v,clear)
+    # Actual opposed grip at the measured loose part's native outer frame.
+    # A failed lift is never treated as a carried object: re-observe/regrasp.
+    for xoff,yoff,zoff in ((0.,0.,0.),(.004,0.,-.004),(-.004,0.,.004),(0.,.005,0.)):
+        x,y,h=a.pos(b)
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+        if abs(x)>.60 or abs(y)>.53:break
+        a.grip(False)
+        a.move(x,y,clear)
+        d=.034 if b==a.lid else 0.
+        a.move(x+xoff,y+yoff,h+d+zoff);a.grip(True);a.wait(.18)
+        if b not in a.scratch()[1]:
+            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        a.move(x+xoff,y+yoff,min(clear,h+d+.080));a.wait(.12)
+        if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
+            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        a.move(x+xoff,y+yoff,clear)
+        if b not in a.scratch()[1]:
+            a.grip(False);continue
+        a.move(u,v,clear)
+        if b not in a.scratch()[1]:
+            a.grip(False);continue
+        # Physical support is below the part: a small release clearance
+        # allows it to settle under gravity, without pressing into soft leaves.
+        a.move(u,v,z+d+(.010 if b==a.lid else .008))
+        a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
+        h=a.pos(b)[2]
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+    raise RuntimeError("native part transfer failed: "+a.parts[b]["name"]+" to "+tag)
 
 def repair(a,condition_ok):
     press(a,"submit") # physical offer acceptance at order terminal

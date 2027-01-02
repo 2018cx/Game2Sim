@@ -109,12 +109,36 @@ def press(a,tag):
     x,y=a.xy[tag]
     a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
 def transfer(a,b,tag,z):
-    x,y,h=a.pos(b);u,v=a.xy[tag]
-    # Carry at real clearance above the opened physical hood (~0.407m).
-    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    u,v=a.xy[tag]
     clear=.460
-    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
-    a.move(u,v,clear);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,clear)
+    # Actual opposed grip at the measured loose part's native outer frame.
+    # A failed lift is never treated as a carried object: re-observe/regrasp.
+    for xoff,yoff,zoff in ((0.,0.,0.),(.004,0.,-.004),(-.004,0.,.004),(0.,.005,0.)):
+        x,y,h=a.pos(b)
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+        if abs(x)>.60 or abs(y)>.53:break
+        a.grip(False)
+        a.move(x,y,clear)
+        d=.034 if b==a.lid else 0.
+        a.move(x+xoff,y+yoff,h+d+zoff);a.grip(True);a.wait(.18)
+        if b not in a.scratch()[1]:
+            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        a.move(x+xoff,y+yoff,min(clear,h+d+.080));a.wait(.12)
+        if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
+            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        a.move(x+xoff,y+yoff,clear)
+        if b not in a.scratch()[1]:
+            a.grip(False);continue
+        a.move(u,v,clear)
+        if b not in a.scratch()[1]:
+            a.grip(False);continue
+        # Physical support is below the part: a small release clearance
+        # allows it to settle under gravity, without pressing into soft leaves.
+        a.move(u,v,z+d+(.010 if b==a.lid else .008))
+        a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
+        h=a.pos(b)[2]
+        if a.near(b,tag,.019) and abs(h-z)<.010:return
+    raise RuntimeError("native part transfer failed: "+a.parts[b]["name"]+" to "+tag)
 
 def repair(a,condition_ok):
     press(a,"submit") # physical offer acceptance at order terminal
