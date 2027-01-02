@@ -11,8 +11,12 @@
 
 Robot specification reference: [UFACTORY xArm series](https://www.ufactory.cc/products/ufactory-xarm-series). Source-game mechanical facts and scope: [Factorio official game content](https://factorio.com/game/content), [crafting](https://wiki.factorio.com/Crafting), [stone furnace](https://wiki.factorio.com/Stone_furnace), [iron gear wheel](https://wiki.factorio.com/Iron_gear_wheel), [transport belt](https://wiki.factorio.com/Transport_belt). Factorio is a trademark of Wube Software. The physical hatch/drawer/press represent its opening inventory, collecting output and choosing recipes; these original physical objects are not claimed to appear in the source game.
 
-The final exact downloads are linked in README.md, including the SHA-256 manifest. This task requires no external game files, account or network after dependency installation.
+## Complete-level additions
 
-## Official replay compatibility (console output only)
+- `env/conveyor.urdf`: original fixed frame and seven actual native 120g revolute rollers; authored task asset, Apache-2.0.
+- `env/materials/terrain.png`, `terrain-floor.obj`: original seeded UV-mapped rocky soil and exact coincident flat native support; authored task assets, Apache-2.0. No source-game artwork, textures, logo, video, map, code or audio.
+- Current exact native media and trial results must be linked only after immutable verification; earlier first-belt archives are historical, not current full-level evidence.
 
-Current runtime digest `fced35adc9`; native evidence media were produced on the previous digest `c6602d7598` and remain untouched. The compatibility change adds an output line boundary after `sim.close()` because Bullet leaves a warning mid-line; it also makes physical unit test discovery conditional on installed native dependencies. There is no simulator, robot, policy, scene, scoring, or rule change. [Independent validation run](https://github.com/2018cx/Game2Sim/actions/runs/53271634029) regenerated all 64 official rows, verified *every* non-source-metadata field and every event trace byte against the preceding run, independently replayed all 64 again through the upstream runner, and measured 2,300,259 real solver ticks with zero rate or effort overruns. All 16 genuine winning raw recordings were regenerated and their entire decompressed bytes are SHA-256 identical to the prior immutable recordings. Consequently the original direct footage remains native source-state evidence for the physically identical current runtime; its original recording SHA and source digest are explicitly retained. [Complete current compatibility audit](results/native-stdout-compatibility-audit.json).
+| File or folder | What it is | License |
+|---|---|---|
+| evidence/, results/self-check/ | Original native simulation images and independently generated compact physical self-check evidence; previous revisions labelled historical. | Apache-2.0 |
