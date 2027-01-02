@@ -120,14 +120,25 @@ def transfer(a,b,tag,z):
         a.grip(False)
         a.move(x,y,clear)
         d=.034 if b==a.lid else 0.
-        a.move(x+xoff,y+yoff,h+d+zoff);a.grip(True);a.wait(.18)
+        a.move(x+xoff,y+yoff,max(.035,h+d+zoff));a.grip(True);a.wait(.18)
         if b not in a.scratch()[1]:
             a.grip(False);a.move(x+xoff,y+yoff,clear);continue
-        a.move(x+xoff,y+yoff,min(clear,h+d+.080));a.wait(.12)
-        if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
-            a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        if b!=a.lid:
+            from env.workshop import FINGERS
+            raw=a.call("getContactPoints",bodyA=a.tool,bodyB=b)
+            norms={j:[c[7] for c in raw if c[3]==j and c[9]>.05] for j in FINGERS}
+            if not any(sum(u*v for u,v in zip(n,m))<-.35 for n in norms[FINGERS[0]] for m in norms[FINGERS[1]]):
+                a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        if b==a.lid:
+            # The rigid cover verified the intermediate clearance stroke.
+            a.move(x+xoff,y+yoff,min(clear,h+d+.080));a.wait(.12)
+            if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
+                a.grip(False);a.move(x+xoff,y+yoff,clear);continue
+        # For the light compliant cartridge, a single continuous physical
+        # lift follows the native bounded interpolation to clearance rather
+        # than pausing at the low hood-edge interference position.
         a.move(x+xoff,y+yoff,clear)
-        if b not in a.scratch()[1]:
+        if b not in a.scratch()[1] or a.pos(b)[2]<h+.03:
             a.grip(False);continue
         a.move(u,v,clear)
         if b not in a.scratch()[1]:

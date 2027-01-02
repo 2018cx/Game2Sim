@@ -7,8 +7,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import pybullet as p
 
-def inertia(m,ix=.000002):
-    return f'<inertial><mass value="{m}"/><inertia ixx="{ix}" ixy="0" ixz="0" iyy="{ix}" iyz="0" izz="{ix}"/></inertial>'
+def inertia(m,ix=.000002,origin=(0,0,0)):
+    return f'<inertial><origin xyz="{origin[0]} {origin[1]} {origin[2]}"/><mass value="{m}"/><inertia ixx="{ix}" ixy="0" ixz="0" iyy="{ix}" iyz="0" izz="{ix}"/></inertial>'
 
 def shape(xyz,size,rgba):
     q=' '.join(str(x) for x in xyz); s=' '.join(str(x) for x in size); col=' '.join(str(x) for x in rgba)
@@ -38,7 +38,7 @@ def filter_body(call,condition,xyz,tag):
     xml='<link name="rigid_filter_frame">'+inertia(.046)+''.join(shape(*v) for v in frame)+'</link>'
     for i,y in enumerate((-.018,-.012,-.006,0.,.006,.012,.018)):
         name=f'pleat_{i}'
-        xml+=f'<link name="{name}">'+inertia(.002,.0000004)+shape((0,0,-.019),(.046,.0048,.041),dark)+'</link>'
+        xml+=f'<link name="{name}">'+inertia(.002,.0000004,(0,0,-.019))+shape((0,0,-.019),(.046,.0048,.041),dark)+'</link>'
         xml+=f'<joint name="paper_compliance_{i}" type="prismatic"><parent link="rigid_filter_frame"/><child link="{name}"/><origin xyz="0 {y} .0215"/><axis xyz="0 0 1"/><limit lower="-.004" upper=".0005" effort="6" velocity=".08"/><dynamics damping=".15" friction=".03"/></joint>'
     b=native(call,"framed_air_filter",xml,xyz,k=60.,damping=.20,limit=.3,tag=tag)
     root=Path(__file__).resolve().parent/"materials"/"visual-polish"

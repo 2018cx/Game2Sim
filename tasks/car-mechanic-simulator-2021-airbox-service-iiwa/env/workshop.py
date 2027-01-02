@@ -410,7 +410,11 @@ class Workshop:
         for view in ("overview","wrist"):
             f=io.BytesIO();Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(f,"JPEG",quality=84)
             images[view]=base64.b64encode(f.getvalue()).decode()
-        return {"images_jpeg_base64":images,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"robot_joint_positions":[round(x,4) for x in self.joints()],
+        _,held,_,_=self.scratch()
+        public_parts={obj["name"]:{ "center_xyz_m":[round(x,5) for x in self.pos(b)],"bilateral_finger_contact":b in held} for b,obj in self.parts.items()}
+        public_handles={ "bonnet":[round(x,5) for x in hood_handle_xyz(self.xy,self.mech.q("hood"))],
+                         **{k:[round(x,5) for x in retainer_handle_xyz(self.xy,k,self.mech.q(k))] for k in ("left","right")}}
+        return {"images_jpeg_base64":images,"visible_physical_parts":public_parts,"native_handle_xyz_m":public_handles,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"robot_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
                 "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","category":"Engine repair","parts_to_replace":["Air Filter"] if self.game.filter_examined else ["Part not discovered"],"offer_time_left_s":max(0.,round(OFFER_DEADLINE-self.game.t,2)) if not self.game.order_accepted else None,"old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
                 "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}

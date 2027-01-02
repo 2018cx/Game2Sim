@@ -1,0 +1,50 @@
+name: Car Normal Order native candidate v41 direct-lift diagnostic pilots
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-pilot-v41-20270102]
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        robot: [iiwa, xarm6]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Reproduce actual exact native Normal Order win pilot
+        env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1'}
+        run: |
+          set -euo pipefail
+          cd tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.robot }}
+          python -m pip install -r env/requirements.txt
+          python - <<'PY'
+          import json,sys
+          from pathlib import Path
+          sys.path.insert(0,str(Path('../../skills/game2sim/scripts').resolve()))
+          import trials
+          from env.workshop import Workshop
+          from policies import plans
+          code=trials.code_of(Path('.'),trials.load_task(Path('.')))
+          robot=Workshop(81)
+          err=None
+          try:
+              try: plans.qualifying_spare(robot)
+              except Exception as e: err=type(e).__name__+": "+str(e)
+              result={"completed":robot.game.completed,"timed_out":robot.game.timed_out,"seconds":robot.game.t,"source_score":int(robot.game.completed),"benchmark_score":robot.game.score,"events":robot.game.events,"rate_audit":robot.speed_audit()}
+              end={"mechanisms":{k:robot.mech.q(k) for k in robot.mech.ids},"buttons":{k:robot.call("getJointState",v,0)[:2] for k,v in robot.buttons.items()},"actual_locked":robot.game.locked,"end_effector":robot.ee(),"part_poses":{d["name"]:robot.pos(b) for b,d in robot.parts.items()},"hood_contacts":[[x[1],x[2],x[3],x[4],x[8],x[9]] for x in robot.call("getContactPoints",bodyA=robot.mech.ids["hood"]) if x[9]>.02]}
+          finally: robot.close()
+          a=result['rate_audit']
+          goals={'order_accepted','filter_examined','order_complete','hood_opened','unlock_left','unlock_right','lid_parked','old_removed','spare_installed','lid_installed','lock_left','lock_right','hood_closed_after_service'}
+          events=[v for v in result['events'] if v['event']!='command']
+          summary={k:result[k] for k in ('completed','timed_out','seconds','source_score','benchmark_score')}
+          print('NATIVE_PILOT '+json.dumps({'runtime_digest':code,'error':err,'end':end,'result':summary,'goals':sorted(goals & {x['event'] for x in events}),'events':events,'rate_audit':a},separators=(',',':')),flush=True)
+          assert result['completed'] and not result['timed_out'] and result['benchmark_score']==100 and result['source_score']==1
+          assert goals <= {x['event'] for x in events}
+          assert not any(a['beyond_manufacturer_limits_counts']) and not any(a['motor_effort_beyond_counts']) and not any(a['mechanisms']['mechanism_limit_violation_ticks'].values())
+          PY
