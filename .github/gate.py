@@ -224,7 +224,9 @@ KINDS = re.compile(rf"\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,4}}?(?:kind
 
 
 def kinds(text):
-    """How many kinds of action the author counts, or None."""
+    """How many kinds of action the author counts, or None. It is None too if the author counts one more with a doubt, such as "which we count as handing over", because a person decides about this one."""
+    if re.search(r"(?i)\bwe (?:also )?count (?:it |this |that )?as\b", text or ""):
+        return None
     found = KINDS.search(re.sub(r"[*`_]", "", text or ""))
     said = found and (found[1] or found[2] or found[3])
     return None if not said else int(said) if said.isdigit() else WORDS.index(said.lower())
@@ -234,7 +236,7 @@ def kinds(text):
 
 ONE = f"One [renderer that draws live]({RENDERER}) has to draw everything: Isaac Sim, which we recommend, or MuJoCo."
 THREE = f"[three robots of different models, or one robot with a dexterous hand]({ROBOTS})"
-RUN = "> Use the Game2Sim Skill, and go through references/self-check.md for the task folders of this pull request, one item after the other. Repair what does not pass, and write the results into pull.md."
+RUN = "> Use the Game2Sim Skill in skills/game2sim, and go through its references/self-check.md for the task folders of this pull request, one item after the other. Repair what does not pass, and write the results into pull.md."
 
 
 def judge_pull(pull, asked):
@@ -262,14 +264,14 @@ def judge_pull(pull, asked):
         say("table", f"**Trials.** {folders(table)} no `results/trials.csv` that can be read.")
     left = unanswered(asked, text)
     if len(left) > 8:
-        say("form", f"**Form.** {len(left)} lines of the [form]({FORM}) have no answer yet. Copy the newest form into the text at the top of this page, and answer every line.")
+        say("form", f"**Form.** {len(left)} lines of the [form]({FORM}) are missing or empty. Copy the newest form into the text at the top of this page, and answer every line.")
     elif left:
-        say("form", f"**Form.** {'This line' if len(left) == 1 else 'These lines'} of the [form]({FORM}) {'has' if len(left) == 1 else 'have'} no answer yet:\n" + "\n".join(f"   - {part}: {q}" for part, q in left))
+        say("form", f"**Form.** {'This line' if len(left) == 1 else 'These lines'} of the [form]({FORM}) {'is' if len(left) == 1 else 'are'} missing or empty:\n" + "\n".join(f"   - {part}: {q}" for part, q in left))
     told, all_items = items(text), items((ROOT / ".github" / "pull_request_template.md").read_text(encoding="utf-8"))
     without, why = [n for n in all_items if n not in told or not told[n][1]], at("What has no yes")
     left = [n for n in without if n == 7 or not re.search(rf"(?<!\d){n}(?!\d)", why)]  # with a reason, a person decides, but somebody always has to watch the videos
     if len(without) == len(all_items):
-        say("check", f"**Self-check.** Its table says nothing yet. Let your AI go through the [seven items]({CHECK}) on your computer. Any assistant can do it, and this sentence starts it:\n\n   {RUN}\n")
+        say("check", f"**Self-check.** The [form]({FORM}) has a table with seven items, and here it has no results yet. Get the newest rules into your branch with `git pull --no-rebase --no-edit https://github.com/{HOME}.git main`, and let your AI go through the [seven items]({CHECK}) on your computer. Any assistant can do it, and this sentence starts it:\n\n   {RUN}\n")
     elif left:
         say("check", f"**Self-check.** {'This item has' if len(left) == 1 else 'These items have'} no yes yet: {', '.join(f'{n}. {all_items[n][0]}' for n in left)}. Let your AI go through [{'it' if len(left) == 1 else 'them'}]({CHECK}) again until {'it passes' if len(left) == 1 else 'they pass'}."
             + ("" if left == [7] else " If one has to stay as it is, write its number and the reason into the line below the table, and a person decides."))
@@ -291,7 +293,7 @@ def judge_pull(pull, asked):
         say("videos", f"**Videos.** We find {'links to ' + many(len(films), 'video') if films else 'no link to a video'} in the text. This task needs at least {word(needs)}: a win and a loss with the first robot"
             + (", and a win with each of the others" if needs > 2 else "") + ". For basic manipulation, the shortcut takes the place of the loss.")
     line = links(at("One picture each"))
-    pictures = {*shown(text), *line}
+    pictures = {*shown(text), *line, *(u for u in links(text) if re.search(r"(?i)\.(?:png|jpe?g|webp|gif)(?:$|[?#])", u))}
     if len(pictures) < LEAST["pictures"] and not any("/tree/" in u for u in line):
         say("pictures", f"**Pictures.** We find {many(len(pictures), 'picture')} in the text. Show at least four, each with its full address: the whole scene, a close-up, the robot at work, and what the model sees.")
     draws = at("What draws the pictures")
@@ -317,7 +319,7 @@ def judge_proposal(issue, asked):
     for _, q in asked:
         said = said.replace(q, "")  # the form speaks of dexterous hands itself
     if len(named) < LEAST["robots"] and not (named and dexterous(said)):
-        found = f"We find {many(len(named), 'model')} here: {', '.join(named)}." if named else "We find no robot with the name of its model here."
+        found = f"We find {many(len(named), 'model')} here: {', '.join(named)}." if named else "We find no name of a robot model in the text."
         say("robots", f"**Robots.** {found} A task needs {THREE}, and every robot has to exist. Name all of them, also those that come later.")
     pictures = len({u for c in own for u in [*shown(c["body"]), *dropped(c["body"]), *(u for u in links(c["body"]) if re.search(r"(?i)\.(?:png|jpe?g|webp|gif|mp4|webm|mov)(?:$|[?#])", u))]})
     if not pictures:

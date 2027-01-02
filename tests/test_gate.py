@@ -149,7 +149,7 @@ class Pulls(unittest.TestCase):
         self.assertIn("no yes yet: 2. The trials repeat, 5. A model can play it.", dict(miss(_2="no | one trial", _5="  | "))["check"])
         self.assertIn("This item has no yes yet: 4. The things are real.", dict(miss(_4="no | two lamps"))["check"])
         self.assertIn("This item has no yes yet: 5. A model can play it.", dict(miss(_5="not checked | no key for a model"))["check"])
-        self.assertIn("Its table says nothing yet", dict(judged(body=filled().replace("| yes |", "| |"))["miss"])["check"])
+        self.assertIn("here it has no results yet", dict(judged(body=filled().replace("| yes |", "| |"))["miss"])["check"])
         self.assertEqual(["check"], lacks(body=re.sub(r"(?m)^\| \d \|.*\n", "", filled())))
 
     def test_a_person_decides_about_a_reason(self):
@@ -199,6 +199,7 @@ class Pulls(unittest.TestCase):
                      f"[win]({LINK}1.mp4) [loss]({LINK}2.mp4) https://youtu.be/a https://b23.tv/b", "https://huggingface.co/datasets/ann/level/tree/main/videos"):
             self.assertEqual([], lacks(body=filled(Links_to_the_videos=text)), text)
         self.assertEqual(["pictures"], lacks(body=filled(One_picture_each=f"{LINK}1.png")))
+        self.assertEqual([], lacks(body=filled(One_picture_each="see below") + "\n" + " ".join(f"[view {n}]({LINK}{n}.jpg)" for n in range(4))))
         self.assertEqual(["pictures"], lacks(body=filled(One_picture_each=" ".join(f"![scene](results/self-check/{n}.png)" for n in range(4)))))
         self.assertEqual([], lacks(body=filled(One_picture_each=" ".join(f"![scene]({LINK}{n}.png)" for n in range(4)))))
 
@@ -238,6 +239,7 @@ class Pulls(unittest.TestCase):
         self.assertIsNone(gate.kinds("6 sub-goals in level 1-1\n  Kinds of action:\n  1. driving\n  2. opening\n  3. pushing"))
         self.assertEqual(2, gate.kinds("Sub-goals: 6. Kinds of action: 2, pushing and opening"))
         self.assertEqual(4, gate.kinds("4 action types"))
+        self.assertIsNone(gate.kinds("2 kinds of action that clearly count: driving and pressing. The robot also hands the passport back, which we count as handing over"))
         for text in ("Kinds of action: 1 driving, 2 opening, 3 pushing", "Kinds of action: 1: driving, 2: opening", "Kinds of action: 1 推, 2 拉"):
             self.assertIsNone(gate.kinds(text), text)
         for text in ("Kinds of action: 2", "Kinds of action: 2 (pushing, opening)", "Kinds of action: 2\nmore below", "**Kinds of action (without grasping and placing)**: `2` distinct physical actions, 1. driving, 2. pressing"):
