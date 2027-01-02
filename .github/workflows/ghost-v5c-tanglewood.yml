@@ -1,7 +1,7 @@
-name: Ghost v5f TIAGo physical foyer pivot exact smoke
+name: Ghost v5f TIAGo exact full four-condition 16-seed matrix
 on:
   push:
-    branches: [validation/ghost-v5f-tiago-hall-pivot-20270102-1610]
+    branches: [validation/ghost-v5f-tiago-matrix-20270102-1616]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       max-parallel: 10
       matrix:
         robot: [tiago]
-        seed: [0]
+        seed: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -30,7 +30,7 @@ jobs:
           case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
           python "$R/env/$asset.py"
       - name: Exact four native controls and hardware envelope
-        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --trial win --out evidence
+        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out evidence
       - uses: actions/upload-artifact@v7
         if: always()
         with:
