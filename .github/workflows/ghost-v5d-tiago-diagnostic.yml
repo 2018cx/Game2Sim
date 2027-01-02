@@ -1,0 +1,27 @@
+name: TIAGo current physical diagnostic (validation only)
+on:
+  push:
+    branches: [validation/ghost-v5d-tiago-diagnostic-20270102-1549]
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env: {OPENBLAS_NUM_THREADS: '1', PYTHONDONTWRITEBYTECODE: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: |
+          python -m pip install -r tiago/env/requirements.txt
+          python ci/verify.py tiago
+          python tiago/env/fetch_tiago.py
+      - run: timeout 1000 python -u ci/stages.py | tee stages.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: v5d-tiago-physical-stages
+          path: stages.log
+          retention-days: 5
