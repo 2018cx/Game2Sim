@@ -51,7 +51,7 @@ Your AI goes through [the seven items](https://github.com/primorLee/Game2Sim/blo
 | 7 | A person has looked at it | | |
 
 - The evidence, a file `results/self-check.md` in the folder of the first robot:
-- What has no yes, and why it stays like this:
+- What has no yes, with the number of the item, and why it stays like this:
 - Links to a video and the recording of the best trial of each model in item 5:
 
 ## Run it

@@ -14,7 +14,7 @@ Use this page when you build the scene, and again for [item 4 of the self-check]
 | Soft | It is computed with deformables in Isaac Sim, or with flex or a chain of joints in MuJoCo. A stiff body that only looks soft does not count | Cloth, towels, curtains, carpets, leaves, ropes, cables, paper, oranges, tomatoes, bread, meat |
 | Character | A body with a weight that forces move, so that it can be blocked and pushed | Customers, animals, enemies |
 
-A simple test for "soft": two fingers press the real thing. If it changes its shape, it is soft. A carrot, an apple, and a can are stiff.
+A simple test for "soft": two fingers press the real thing. If it changes its shape, it is soft. A carrot, an apple, a can, and a closed cardboard box are stiff. A cushion is soft.
 
 Numbers on the screen, arrows, light beams, smoke, and marks that the game draws over the scene are no things. Pictures, labels, and dirt that lie flat on a surface belong to this surface.
 

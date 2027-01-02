@@ -6,7 +6,7 @@
 
 For your own pull request there is the self-check of the Skill, a list of seven items for your AI. This script looks whether its table is filled in, and does not repeat it.
 
-On GitHub, a person looks only at what has the label "needs review". The label "incomplete" means that parts are missing. Once its author has added
+On GitHub, a person looks at what has the label "needs review", and at the answers of authors who say that the script is wrong. The label "incomplete" means that parts are missing. Once its author has added
 them, the next round changes the label by itself. Drafts are left alone. So are proposals that we have claimed, proposals with an open pull
 request, because then the pull request counts, and everything that came in before the newest rules, until its author changes it. If the script
 is wrong about one of them, put the label "checked by hand" on it.
@@ -34,7 +34,7 @@ NEEDS, FORM = PAGE + "CONTRIBUTING.md#what-a-task-needs", PAGE + ".github/pull_r
 ROBOTS, LOOK, RENDERER, QUESTIONS, LEVEL, CHECK = (PAGE + "skills/game2sim/references/" + place for place in (
     "robot.md#three-robots", "scene.md#the-look", "scene.md#the-renderer", "review.md#the-ten-questions", "review.md#list-the-level", "self-check.md"))
 LEAST = {"robots": 3, "seeds": 16, "pictures": 4, "kinds": 3, "close": 40}
-SINCE = "2027-01-02T13:30:00Z"  # when the newest rules came in. What is older waits for a change, and whoever got an answer from us after that knows them already
+SINCE = "2027-01-02T13:26:00Z"  # when the newest rules came in. What is older waits for a change, and whoever got an answer from us after that knows them already
 READY, OPEN, HAND = "needs review", "incomplete", "checked by hand"
 LABELS = {
     READY: ("0E8A16", "Nothing on the list is missing. It waits for a person"),
@@ -66,12 +66,13 @@ def tidy(text):
 
 
 def links(text):
-    return re.findall(r"""https?://[^\s)>\]"']+""", text or "")
+    """Addresses, without the comma or the dot of the sentence around them."""
+    return [u.rstrip(".,;:!?*_") for u in re.findall(r"""https?://(?:(?![,;]https?://)[^\s)>\]"'`|，。、；：！？（）])+""", text or "")]
 
 
 def shown(text):
-    """Pictures in a text."""
-    return [a or b for a, b in re.findall(r"""!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img\b[^>]*?src="([^"]+)""", tidy(text))]
+    """Pictures in a text. A path on the computer of the author shows nothing there."""
+    return [a or b for a, b in re.findall(r"""!\[[^\]]*\]\(\s*<?([^)\s>]+)|<img\b[^>]*?src="([^"]+)""", tidy(text)) if re.match("https?://|/", a or b)]
 
 
 def dropped(text):
@@ -100,18 +101,27 @@ def behind(line, question):
     return ""
 
 
+SMALL = {"a", "an", "and", "are", "each", "for", "in", "of", "the", "their", "to", "with"}
+
+
+def first(words):
+    """The first two words that say something."""
+    return [w.rstrip("s") for w in re.findall(r"[a-z0-9]+", words.lower()) if w not in SMALL][:2]
+
+
 def answers(asked, text):
-    """The answer to each question. It stands behind the question or on the lines below it. Somebody may have shortened the question to its first words."""
-    start = lambda q: plain(" ".join(q.split()[:4]))
+    """The answer to each question. It stands behind the question or on the lines below it. Somebody may have cut the question short, such as "Game and level:". If two questions begin alike, they come in the order of the form."""
     every, got, now = [q for _, q in asked], {}, None
-    begins = [start(q) for q in every]
     for line in tidy(text).split("\n"):
         said = plain(line)
         full = max((q for q in every if said.startswith(plain(q))), key=len, default=None)
-        short = None if full or ":" not in line else next((q for q in every if said.startswith(start(q)) and begins.count(start(q)) == 1), None)
+        head, sign, rest = re.match(r"([^:：]*)([:：]?)(.*)", line).groups()
+        begin = first(head) if sign and not full else []
+        fits = [q for q in every if begin and first(q)[: len(begin)] == begin]
+        short = fits[0] if len(fits) == 1 else next((q for q in fits if q not in got), None) if len(begin) > 1 else None
         if full or short:
             now = full or short
-            got[now] = got.get(now, "") + (behind(line, full) if full else line[line.index(":") + 1:])
+            got[now] = got.get(now, "") + (behind(line, full) if full else rest)
         elif re.match(r"\s*(#{1,6}\s|- \[[ xX]\])", line):
             now = None
         elif now:
@@ -125,19 +135,33 @@ def unanswered(asked, text):
     return [(part, q) for part, q in asked if not re.search(r"\bif\b", q) and not re.search(r"[^\W_]", re.sub(r"\b(TODO|TBD)\b", "", got.get(q, ""), flags=re.A))]
 
 
+YES = re.compile(r"[✅✔️\s]*(?:yes\b|passed\b|是|已?通过|过(?!不))|[✅✔]", re.I | re.A)
+
+
 def items(text):
-    """The table of the self-check in a form: {number: (name, whether it says yes, result)}."""
-    rows = [[cell.strip(" *") for cell in line.strip().strip("|").split("|", 3)] for line in tidy(text).split("\n") if re.match(r"\s*\|\s*\d\s*\|", line)]
-    return {int(row[0]): (row[1], bool(re.match(r"(?i)yes\b", row[2])), row[3] if len(row) > 3 else "") for row in rows if len(row) > 2}
+    """The table of the self-check in a form: {number: (name, whether it says yes, result)}. Other tables may have numbers in front too, such as one of the seeds."""
+    found = {}
+    for line in re.split(r"(?mi)^#+\s*self-check\b.*$", tidy(text), maxsplit=1)[-1].split("\n"):
+        row = [cell.strip(" *`") for cell in line.strip().strip("|").split("|", 3)]
+        if re.match(r"\s*\|\s*\d\s*\|", line, re.A) and len(row) > 2:
+            found.setdefault(int(row[0]), (row[1], bool(YES.match(row[2])), row[3] if len(row) > 3 else ""))
+    return found
+
+
+def share(words):
+    """The percentage that says how close the task is to its game, or None."""
+    percent = r"(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:%|％|per ?cent\b)"
+    found = re.findall(percent + r"\s*(?:close|similar)", words, re.I | re.A) or re.findall(percent, words, re.I | re.A)
+    return max((float(n.replace(",", ".")) for n in found), default=None)
 
 
 def alike(words):
     """What is wrong with the result of item 6, such as "level 4 of 5, pictures 4 of 5, 63% close to the game. No yes yet: 3 and 7". The text is empty if nothing is."""
-    close = re.search(r"(\d+(?:\.\d+)?)\s*(?:%|per ?cent\b)", words, re.A)
-    if not close and len(re.findall(r"\d\s*(?:of|/|out of)\s*\d", words, re.A)) < 2:
+    close = share(words)
+    if close is None and len(re.findall(r"\d\s*(?:of|/|out of)\s*\d", words, re.A)) < 2:
         return f"Its result needs numbers, like this: level 4 of 5, pictures 4 of 5, 63% close to the game. No yes yet: 3 and 7. The [ten questions]({QUESTIONS}) lead to them."
-    if close and float(close[1]) < LEAST["close"]:
-        return f"The task is {close[1]}% close to the game, and it needs at least {LEAST['close']}%, see [how to count]({LEVEL})."
+    if close is not None and close < LEAST["close"]:
+        return f"The task is {close:g}% close to the game, and it needs at least {LEAST['close']}%, see [how to count]({LEVEL})."
     if "2" in re.findall(r"\d+", "".join(re.findall(r"(?i)(?:no yes|not) yet:?([\d, and]*)", words)), re.A):
         return f"Question 2 has to be a yes, because a task is a [complete level]({LEVEL})."
     return ""
@@ -151,16 +175,18 @@ def by_person(words):
 # Robots that exist. The same arm on another base or with another hand is one model, so each arm stands here once.
 ARMS = [(name, re.compile(pattern, re.A)) for name, pattern in [
     ("Franka Panda", r"(?i)\bPanda\b|Franka(?! Research| ?FR3| Hand)"), ("Franka Research 3", r"(?i)\bFR3\b|Franka Research 3"), ("UR3e", r"(?i)\bUR3e?\b"), ("UR5e", r"(?i)\bUR5e?\b"),
-    ("UR10e", r"(?i)\bUR1[06]e?\b"), ("UR20", r"(?i)\bUR[23]0\b"), ("KUKA iiwa", r"(?i)\biiwa\b"), ("Kinova Gen3", r"(?i)\bGen ?3\b|TidyBot"), ("Kinova Jaco", r"(?i)\bJaco\b"),
-    ("xArm5", r"(?i)\bx-?arm ?5\b"), ("xArm6", r"(?i)\bx-?arm ?6\b"), ("xArm7", r"(?i)\bx-?arm ?7\b"), ("Lite 6", r"(?i)\bLite ?6\b"), ("Stretch", r"(?i)\bStretch (?:3|RE ?\d)\b|Hello Robot"),
+    ("UR10e", r"(?i)\bUR10e?\b"), ("UR16e", r"(?i)\bUR16e?\b"), ("UR20", r"(?i)\bUR20\b"), ("UR30", r"(?i)\bUR30\b"), ("KUKA iiwa", r"(?i)\biiwa\b"), ("Kinova Gen3", r"(?i)\bGen ?3\b|TidyBot"), ("Kinova Jaco", r"(?i)\bJaco\b"),
+    ("xArm5", r"(?i)\bx-?arm ?5\b"), ("xArm6", r"(?i)\bx-?arm ?6\b"), ("xArm7", r"(?i)\bx-?arm ?7\b"), ("Lite 6", r"(?i)\bLite ?6\b"), ("Stretch", r"(?i)\bStretch (?:[23]|SE ?3|RE ?\d)\b|Hello Robot"),
     ("TIAGo", r"(?i)\bTIAGo\b"), ("Unitree G1", r"\bG1\b"), ("Unitree H1", r"\bH1(?:-2)?\b"), ("Unitree R1", r"(?i)Unitree R1"), ("Unitree Z1", r"\bZ1\b"),
-    ("Unitree B2", r"(?i)Unitree (?:B2|Go2)"), ("Marvin", r"(?i)\bMarvin\b"), ("PiPER", r"\bPiPER\b"), ("ARX", r"(?i)\bR5a?\b|ARX ?L5|ARX ?X5"), ("Sawyer", r"(?i)\bSawyer\b"),
-    ("Baxter", r"(?i)\bBaxter\b"), ("ViperX", r"(?i)\bViperX|ALOHA|WidowX"), ("AgiBot Genie", r"(?i)Genie G\d|AgiBot"), ("Fourier GR", r"(?i)\bGR-?[123]\b|Fourier"),
+    ("Unitree B2", r"(?i)Unitree B2"), ("Unitree Go2", r"(?i)Unitree Go2"), ("Marvin", r"(?i)\bMarvin\b"), ("PiPER", r"(?i)\bPiPER\b"), ("ARX", r"(?i)\bR5a?\b|ARX ?L5|ARX ?X5"), ("Sawyer", r"(?i)\bSawyer\b"),
+    ("Baxter", r"(?i)\bBaxter\b"), ("ViperX", r"(?i)\bViperX|ALOHA"), ("WidowX", r"(?i)\bWidowX"), ("AgiBot Genie", r"(?i)Genie G\d|AgiBot"), ("Fourier GR", r"(?i)\bGR-?[123]\b|Fourier"),
     ("Flexiv Rizon", r"(?i)\bRizon|Flexiv"), ("Apptronik Apollo", r"(?i)Apptronik"), ("Galaxea", r"(?i)Galaxea"), ("Doosan", r"(?i)Doosan|\bM0609\b"), ("ABB", r"(?i)\bYuMi\b|\bABB\b"),
-    ("FANUC", r"(?i)\bFANUC\b|\bCRX\b"), ("PR2", r"\bPR2\b"), ("Fetch", r"\b(?:[Aa]|[Tt]he|[Oo]ne) Fetch\b|Fetch (?:Robotics|robot|mobile)"), ("RBY1", r"(?i)\bRBY1"),
+    ("FANUC", r"(?i)\bFANUC\b|\bCRX\b"), ("PR2", r"\bPR2\b"), ("Fetch", r"\b(?:[Aa]|[Tt]he|[Oo]ne) Fetch\b|Fetch (?:Robotics|robot|mobile)|[,、，] ?(?:and )?Fetch\b(?! \w)"), ("RB-Y1", r"(?i)\bRB-?Y1"),
     ("SO-101", r"(?i)\bSO-?(?:ARM)?10[01]\b"), ("Digit", r"(?i)Agility(?: Robotics)? Digit"), ("Spot", r"(?i)Boston Dynamics|\bSpot (?:arm|robot)"), ("Booster T1", r"(?i)Booster T1"),
     ("UBTECH Walker", r"(?i)UBTECH|Walker S"), ("Denso", r"(?i)\bDenso\b"), ("Rainbow RB", r"(?i)Rainbow Robotics"), ("Techman", r"(?i)\bTM5\b|Techman"), ("AUBO", r"(?i)\bAUBO\b"),
     ("Dobot", r"(?i)\bDobot\b"), ("JAKA", r"(?i)\bJAKA\b"), ("Elfin", r"(?i)\bElfin\b"), ("RealMan", r"(?i)RealMan|\bRM[67]5\b"),
+    ("Toyota HSR", r"\bHSR\b"), ("Reachy", r"(?i)\bReachy\b"), ("OpenArm", r"(?i)\bOpenArm\b"), ("YAM", r"\bYAM\b"), ("Galbot", r"(?i)\bGalbot\b"), ("Kuavo", r"(?i)\bKuavo\b"),
+    ("UFACTORY 850", r"(?i)UFACTORY ?850|\bUF ?850\b"), ("Yaskawa", r"(?i)Yaskawa|Motoman"),
 ]]
 
 
@@ -176,18 +202,20 @@ LIVE = re.compile("Isaac|Omniverse|RTX|MuJoCo|Filament|PyBullet|TinyRenderer|SAP
 BLENDER = re.compile(r"[Bb]lender|\bCycles\b|\bEEVEE\b", re.A)
 DRAWS = re.compile(r"\b(?:draws?|drawn|drew|renders?|rendered|re-rendered|renderer|films?|videos?|frames?|pictures?|images?|stills?)\b", re.I | re.A)
 DENIES = re.compile(r"\b(?:no|not|zero|without|never|neither|nor|instead|rather|only used|only builds?)\b", re.I | re.A)
-MODELS = re.compile(r"[Bb]lender[- ](?:authored|made|built|modell?ed)|\bOriginal Blender\b|authored in Blender|to (?:build|model|make)\b", re.I | re.A)
+MODELS = re.compile(r"blender[- ](?:authored|made|built|modell?ed|models?|mesh\w*|assets?)\b|\boriginal blender\b|\b(?:authored|modell?ed|built) (?:in|with) blender"
+                    r"|\b(?:mesh\w*|assets?|3d models?)\b(?:(?!render|draw)[^\n]){0,30}\bblender|\bto (?:build|model|make)\b|\bfor (?:building|making|modell?ing)\b", re.I | re.A)
 
 
 def by_blender(text):
     """Whether Blender draws the pictures or the videos. Meshes that were made in Blender are fine."""
-    return any(BLENDER.search(s) and DRAWS.search(s) and not DENIES.search(s) and not MODELS.search(s) for s in re.split(r"(?<=[.;!?])\s|\n", tidy(text)))
+    parts = re.split(r"(?<=[.;!?])\s|[\n,;()，；（）]|\s(?:and|but|while)\s", re.sub(r",? see \[[^\]]*\]\([^)]*\)", "", tidy(text)))
+    return any(BLENDER.search(s) and DRAWS.search(s) and not DENIES.search(s) and not MODELS.search(s) for s in parts)
 
 
 N = r"\d+|one|two|three|four|five|six|seven|eight"
-KINDS = re.compile(rf"\b({N})\s+(?:(?!(?:{N})\b)[\w/-]+\s+){{0,4}}?(?:kinds?|types?)\b(?=[^.;]{{0,40}}action)"
-                   rf"|\b({N})\s+(?:(?!(?:{N})\b)[\w/-]+\s+){{0,3}}?action\s+(?:kinds?|types?)\b"
-                   r"|kinds of (?:physical )?action[^:\n]{0,60}:\s*(\d+)\b", re.I | re.A)
+KINDS = re.compile(rf"\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,4}}?(?:kinds?|types?)\b(?=[^.;\n]{{0,40}}action)"
+                   rf"|\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,3}}?action[ \t]+(?:kinds?|types?)\b"
+                   r"|kinds of (?:physical )?action[^:\n]{0,60}:[ \t]*(\d+)\b(?![.)、])", re.I | re.A)
 
 
 def kinds(text):
@@ -214,7 +242,7 @@ def judge_pull(pull, asked):
     cards = [t["card"] for t in tasks if isinstance(t["card"], dict)]
     robots = [card["robot"] for card in cards if card.get("robot")]
     named = arms(at("Simulator, and the robots") + " " + json.dumps(robots, ensure_ascii=False, separators=(",", ":")))
-    fingers = any(DEXTEROUS.search(json.dumps(robot, ensure_ascii=False)) for robot in robots)
+    fingers = any(DEXTEROUS.search(words) for words in [at("Simulator, and the robots"), *(json.dumps(robot, ensure_ascii=False) for robot in robots)])
     least = len(tasks) if fingers else LEAST["robots"]
     if len(tasks) < least:
         say("robots", f"**Robots.** This pull request has {many(len(tasks), 'task folder')}. A task needs {THREE}, each with a folder of its own, and all folders go into the same pull request.")
@@ -233,28 +261,34 @@ def judge_pull(pull, asked):
     elif left:
         say("form", f"**Form.** {'This line' if len(left) == 1 else 'These lines'} of the [form]({FORM}) {'has' if len(left) == 1 else 'have'} no answer yet:\n" + "\n".join(f"   - {part}: {q}" for part, q in left))
     told, all_items = items(text), items((ROOT / ".github" / "pull_request_template.md").read_text(encoding="utf-8"))
-    without = [n for n in all_items if n not in told or not told[n][1]]
+    without, why = [n for n in all_items if n not in told or not told[n][1]], at("What has no yes")
+    left = [n for n in without if n == 7 or not re.search(rf"(?<!\d){n}(?!\d)", why)]  # with a reason, a person decides, but somebody always has to watch the videos
     if len(without) == len(all_items):
         say("check", f"**Self-check.** Its table says nothing yet. Let your AI go through the [seven items]({CHECK}) on your computer. Any assistant can do it, and this sentence starts it:\n\n   {RUN}\n")
-    elif without:
-        say("check", f"**Self-check.** {'This item has' if len(without) == 1 else 'These items have'} no yes yet: {', '.join(f'{n}. {all_items[n][0]}' for n in without)}. Let your AI go through [{'it' if len(without) == 1 else 'them'}]({CHECK}) again until {'it passes' if len(without) == 1 else 'they pass'}. If one has to stay as it is, say why here, and a person decides.")
+    elif left:
+        say("check", f"**Self-check.** {'This item has' if len(left) == 1 else 'These items have'} no yes yet: {', '.join(f'{n}. {all_items[n][0]}' for n in left)}. Let your AI go through [{'it' if len(left) == 1 else 'them'}]({CHECK}) again until {'it passes' if len(left) == 1 else 'they pass'}."
+            + ("" if left == [7] else " If one has to stay as it is, write its number and the reason into the line below the table, and a person decides."))
     if len(without) < len(all_items) and not any(t["evidence"] for t in tasks):
         say("evidence", f"**Evidence.** There is no `results/self-check.md` that says what was done for each item and what came out. The [self-check]({CHECK}) says what belongs into it.")
+    bare = [n for n in (1, 2, 3, 4) if told.get(n, ("", False))[1] and not re.search(r"[^\W_]", told[n][2])]
+    if bare:
+        say("results", f"**Results.** The table says yes and nothing more for {', '.join(f'{n}. {all_items[n][0]}' for n in bare)}. Write down what came out, as in the examples of the [self-check]({CHECK}).")
     if told.get(5, ("", False))[1] and not re.search(r"\d", told[5][2]):
         say("model", f"**Item 5.** The table does not say how far the two models came with each robot. Write it like this: model A 6 of 6, 6 of 6, and 3 of 6 sub-goals, model B 2 of 6, 4 of 6, and 1 of 6.")
     if told.get(6, ("", False))[1] and alike(told[6][2]):
         say("alike", f"**Item 6.** {alike(told[6][2])}")
     if told.get(7, ("", False))[1] and not by_person(told[7][2]):
         say("person", "**Item 7.** The table does not say who has looked at the pictures and the videos, and what looked wrong. Write it like this: your name: the tap had no handle, and now it has one.")
-    films = {*(u for u in links(text) if re.search(r"(?i)\.(mp4|webm|mov|m4v)(?:$|[?#])", u)), *(u for u in links(at("Links to the videos")) if re.search("(?i)user-attachments|youtu|bilibili|vimeo", u)), *dropped(text)}
+    place = links(at("Links to the videos"))
+    films = {*(u for u in links(text) if re.search(r"(?i)\.(mp4|webm|mov|m4v)(?:$|[?#])", u)), *(u for u in place if re.search(r"(?i)user-attachments|youtu|bilibili|b23\.tv|vimeo|drive\.google", u)), *dropped(text)}
     needs = max(len(tasks), least) + 1
-    if len(films) < needs:
+    if len(films) < needs and not any("/tree/" in u for u in place):
         say("videos", f"**Videos.** We find {'links to ' + many(len(films), 'video') if films else 'no link to a video'} in the text. This task needs at least {word(needs)}: a win and a loss with the first robot"
             + (", and a win with each of the others" if needs > 2 else "") + ". For basic manipulation, the shortcut takes the place of the loss.")
     line = links(at("One picture each"))
     pictures = {*shown(text), *line}
     if len(pictures) < LEAST["pictures"] and not any("/tree/" in u for u in line):
-        say("pictures", f"**Pictures.** We find {many(len(pictures), 'picture')} in the text. Show at least four: the whole scene, a close-up, the robot at work, and what the model sees.")
+        say("pictures", f"**Pictures.** We find {many(len(pictures), 'picture')} in the text. Show at least four, each with its full address: the whole scene, a close-up, the robot at work, and what the model sees.")
     draws = at("What draws the pictures")
     if by_blender(draws):
         say("blender", f"**Renderer.** Blender draws pictures here. {ONE}")
@@ -273,20 +307,20 @@ def judge_pull(pull, asked):
 def judge_proposal(issue, asked):
     miss, body = [], issue["body"] or ""
     say = lambda kind, words: miss.append((kind, words))
-    own = sorted([{"at": issue.get("lastEditedAt") or issue["createdAt"], "body": body}, *(c for c in issue["comments"] if c["by"] == issue["by"])], key=lambda c: c["at"])
+    own = sorted([{"at": issue.get("lastEditedAt") or issue["createdAt"], "body": body}, *({**c, "body": re.sub(r"(?m)^[ \t]*>.*$", "", c["body"])} for c in issue["comments"] if c["by"] == issue["by"])], key=lambda c: c["at"])
     named, said = arms("\n".join(c["body"] for c in own)), "\n".join(c["body"] for c in own)
     for _, q in asked:
         said = said.replace(q, "")  # the form speaks of dexterous hands itself
     if len(named) < LEAST["robots"] and not (named and DEXTEROUS.search(said)):
         found = f"We find {many(len(named), 'model')} here: {', '.join(named)}." if named else "We find no robot with the name of its model here."
         say("robots", f"**Robots.** {found} A task needs {THREE}, and every robot has to exist. Name all of them, also those that come later.")
-    pictures = sum(len(shown(c["body"])) + len(dropped(c["body"])) for c in own)
+    pictures = len({u for c in own for u in [*shown(c["body"]), *dropped(c["body"]), *(u for u in links(c["body"]) if re.search(r"(?i)\.(?:png|jpe?g|webp|gif|mp4|webm|mov)(?:$|[?#])", u))]})
     if not pictures:
         say("picture", f"**Picture.** There is no picture of your scene yet. Finish one corner first, and post a picture of it here. [The look]({LOOK}) shows how.")
     draws = [c for c in own if BLENDER.search(tidy(c["body"]))]
     if draws and by_blender(draws[-1]["body"]):  # what the author said last counts
         say("blender", f"**Renderer.** Blender draws the pictures here. {ONE}")
-    if not links(body):
+    if not links(said):
         say("link", "**Level.** Link a video or a page that shows the level.")
     return {"miss": miss, "named": named, "pictures": pictures, "open": len(unanswered(asked, body))}
 
@@ -304,7 +338,7 @@ def comment(miss, kind):
         return f"{mark}An automatic check has read {what}. Nothing on its list is missing, and it now waits for a person."
     parts = "\n".join(f"{at}. {words}" for at, (_, words) in enumerate(miss, 1))
     return (f"{mark}An automatic check has read {what}. Before a person looks at it, {'one part is' if len(miss) == 1 else 'these parts are'} still missing:\n\n{parts}\n\n"
-            f"{how}The check then runs again by itself, and when nothing is missing, {what} goes to the reviewers. {more} If the check is wrong, say so here.")
+            f"{how}The check then runs again by itself, and when nothing is missing, {what} goes to the reviewers. {more} If the check is wrong, say so here and write `@{OWNER}`, so that a person hears of it.")
 
 
 # ---------- GitHub
@@ -399,22 +433,34 @@ def times(x, is_pull):
     moves = [move.get("createdAt") for move in (x.get("timelineItems") or {}).get("nodes") or []]
     said = [c["at"] for c in x["comments"] if c["by"] == x["by"]]
     ours = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"])
+    rules = last(c["at"] for c in x["comments"] if c["ours"] and c["by"] != x["by"] and re.search(r"(?i)self-check|what-a-task-needs|CONTRIBUTING", c["body"]))  # a welcome tells nobody the rules
     changed = last([x["createdAt"], x.get("lastEditedAt"), commit.get("committedDate"), suites[0].get("createdAt"), *moves, *([] if is_pull else said)])
-    return {"new": changed > SINCE, "waits": "revise" in x["labels"] and ours > last([changed, *said]), "told": ours > SINCE and ours > changed}
+    return {"new": changed > SINCE, "waits": "revise" in x["labels"] and ours > last([changed, *said]), "told": rules > SINCE and rules > changed}
 
 
 def form(name):
     return questions((ROOT / ".github" / name).read_text(encoding="utf-8"))
 
 
+def taken(pulls, proposals, asked):
+    """{proposal: its pull requests}. A number that somebody only mentions counts for a proposal of their own, and for no other one."""
+    by, has = {i["number"]: i["by"] for i in proposals}, {}
+    for pull in pulls:
+        body = tidy(pull["body"])
+        named = re.search(r"(?:#\s*|/issues/|^\W*)(\d+)\b", answers(asked, body).get("Proposal", "").strip().split("\n")[0], re.A)
+        closed = re.findall(r"(?i)\b(?:clos|fix|resolv)\w*:?\s+#(\d+)", body, re.A)
+        spoken = [int(a or b) for a, b in re.findall(r"#(\d+)\b|/issues/(\d+)", body, re.A)]
+        for n in {*([int(named[1])] if named else []), *map(int, closed), *(n for n in spoken if by.get(n) == pull["by"])}:
+            has.setdefault(n, []).append(pull["number"])
+    return has
+
+
 def judge_all():
     pulls, small, proposals = load()
-    asked, asked_first, has = form("pull_request_template.md"), form("ISSUE_TEMPLATE/propose-task.md"), {}
-    for pull in pulls + small:
-        for a, b in re.findall(r"#(\d+)\b|/issues/(\d+)", tidy(pull["body"]), re.A):
-            has.setdefault(int(a or b), {})[pull["number"]] = True
+    asked, asked_first = form("pull_request_template.md"), form("ISSUE_TEMPLATE/propose-task.md")
+    has = taken(pulls + small, proposals, asked)
     return ([{**p, **times(p, True), **judge_pull(p, asked)} for p in pulls], small,
-            [{**i, "pulls": list(has.get(i["number"], {})), **times(i, False), **judge_proposal(i, asked_first)} for i in proposals])
+            [{**i, "pulls": has.get(i["number"], []), **times(i, False), **judge_proposal(i, asked_first)} for i in proposals])
 
 
 def plan(x, kind):

@@ -11,7 +11,7 @@ labels: proposed
 ## Task
 
 - Game, with its catalog ID if it has one:
-- The one part you want to build, such as one level, with a link to a video or a page that shows it:
+- The level you want to build, complete from its start to its end, or one whole round in a game without levels, with a link to a video or a page that shows it:
 - What a player of the game would recognize in your scene:
 - Main ability it tests:
 - The decision that a level should tell apart, in one sentence, or "none" for basic manipulation:
