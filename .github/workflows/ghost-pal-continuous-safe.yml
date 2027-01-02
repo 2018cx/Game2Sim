@@ -1,0 +1,70 @@
+name: Ghost PAL continuous safe native qualification
+on:
+  push:
+    branches: [validation/game2sim-pal-continuous-safe-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {first: 0, last: 1}
+          - {first: 2, last: 3}
+          - {first: 4, last: 5}
+          - {first: 6, last: 7}
+          - {first: 8, last: 9}
+          - {first: 10, last: 11}
+          - {first: 12, last: 13}
+          - {first: 14, last: 15}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Download exact corrected source and official runner from draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-sync-matrix && cd /tmp/pal-sync-matrix
+          for name in tiago-continuous-safe-source.tar.gz tiago-native-model.zip tiago-continuous-safe-runner.tar.gz; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '92640ac353e9947cb3b848887077335f2a1d2007ae396d199603a88ca5843616  tiago-continuous-safe-runner.tar.gz' | sha256sum -c -
+      - name: Run actual exact native paired controls and independent physical audits
+        working-directory: /tmp/pal-sync-matrix
+        run: |
+          mkdir runner && tar -xzf tiago-continuous-safe-runner.tar.gz -C runner
+          bash runner/tiago-continuous-safe-matrix-ci.sh '${{ matrix.first }}' '${{ matrix.last }}'
+      - name: Stage actual verified full native recordings privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim '/tmp/pal-sync-matrix/out/tiago-continuous-safe-native-seeds-${{ matrix.first }}-${{ matrix.last }}.tar'
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install CPU native renderer support
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Download exact corrected source and actual safe native seed1 raw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-sync-media && cd /tmp/pal-sync-media
+          for name in tiago-continuous-safe-source.tar.gz tiago-native-model.zip tiago-continuous-safe-win-01.jsonl.gz tiago-continuous-safe-media-ci.sh; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '46617359cfa6ffbf780f503d0b63acc2383fedf56aa56a9f56c915efd0b7a2ad  tiago-continuous-safe-media-ci.sh' | sha256sum -c -
+      - name: Render actual frozen native state and verify media
+        working-directory: /tmp/pal-sync-media
+        run: bash tiago-continuous-safe-media-ci.sh
+      - name: Stage verified actual native media privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/pal-sync-media/out/tiago-continuous-safe-win.mp4 /tmp/pal-sync-media/out/tiago-continuous-safe-win.frames.json /tmp/pal-sync-media/out/tiago-continuous-safe-media-manifest.json /tmp/pal-sync-media/out/tiago-continuous-safe-camera-evidence.zip
