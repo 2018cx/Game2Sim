@@ -41,7 +41,12 @@ class FieldRobot(NativeControl):
         self.cartons=[self.model.body(f"device_{i}").id for i in range(3)]
         self.carton_qadr=[self.model.jnt_qposadr[self.model.joint(f"free_{i}").id] for i in range(3)]
         self.carton_vadr=[self.model.jnt_dofadr[self.model.joint(f"free_{i}").id] for i in range(3)]
-        for _ in range(125):mujoco.mj_step(self.model,self.data)
+        self.arm_force_ids=[self.model.actuator(f"joint_{i}").id for i in range(1,8)]
+        self.arm_force_max=np.zeros(7)
+        self.arm_force_ticks=0
+        for _ in range(125):
+            mujoco.mj_step(self.model,self.data)
+            self.audit_arm_force()
         self.epoch=float(self.data.time)
         self.steps=0
         self.start={"qpos":np.round(self.data.qpos,6).tolist(),"layout":self.layout}
@@ -59,6 +64,10 @@ class FieldRobot(NativeControl):
         self.journal_metrics={"max_travel_m": [0.0,0.0,0.0], "hand_contacts":0, "hand_peak_normal_N":0.0, "other_peak_normal_N":0.0}
         self.renderer=None
         self.write_frame()
+
+    def audit_arm_force(self):
+        f=self.np.abs(self.data.actuator_force[self.arm_force_ids]);self.arm_force_max=self.np.maximum(self.arm_force_max,f);self.arm_force_ticks+=1
+        if self.np.any(f>self.np.array([39]*4+[9]*3)+1e-7):raise RuntimeError("native actuator effort exceeded OEM envelope")
 
     def xyz(self, sku):
         return self.data.xpos[self.cartons[sku]].copy()
@@ -154,7 +163,7 @@ class FieldRobot(NativeControl):
         if record and action!="wait":self.rule.record("action",action=action)
         for k in range(1,count+1):
             self.data.ctrl[:]=old+(target-old)*(k/count)
-            self.mj.mj_step(self.model,self.data);self.steps+=1;self.rule.tick(self.steps*DT)
+            self.mj.mj_step(self.model,self.data);self.audit_arm_force();self.steps+=1;self.rule.tick(self.steps*DT)
             if not self.rule.over and self.steps%2==0:self.monitor()
             if self.steps%FRAME_STRIDE==0 or self.rule.over:self.write_frame()
             if self.rule.over:break

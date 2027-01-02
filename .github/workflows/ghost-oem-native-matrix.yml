@@ -1,0 +1,73 @@
+name: Ghost TidyBot native OEM command-force matrix
+on:
+  push:
+    branches: [validation/game2sim-ghost-oem-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [0-1, 2-3, 4-5, 6-7, 8-9, 10-11, 12-13, 14-15]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Native requirements and exact source
+        run: |
+          T=tasks/phasmophobia-two-room-evidence-audit
+          python -m pip install -r "$T/env/requirements.txt"
+          python -m zipfile -e "$T/tidybot-assets.zip" "$T/downloads/tidybot"
+          python "$T/env/fetch_robot.py"
+      - name: Play exact four official conditions for both seeds
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          GAME2SIM_GHOST_RECORD_DIR: '${{ github.workspace }}/tasks/phasmophobia-two-room-evidence-audit/downloads/first-recordings'
+        run: |
+          T=tasks/phasmophobia-two-room-evidence-audit
+          S=skills/game2sim/scripts
+          mkdir -p "$GAME2SIM_GHOST_RECORD_DIR"
+          python "$S/run_trials.py" "$T" --seeds '${{ matrix.pair }}' | tee /tmp/ghost-matrix.log
+      - name: Audit actual outcomes and native motor-force receipts, then package
+        run: |
+          T=tasks/phasmophobia-two-room-evidence-audit
+          python - "$T" '${{ matrix.pair }}' <<'PY'
+          import csv,json,pathlib,re,sys
+          root=pathlib.Path(sys.argv[1]); a,b=map(int,sys.argv[2].split('-'));rows=[r for r in csv.DictReader((root/'results/trials.csv').open()) if int(r['seed']) in (a,b)]
+          assert len(rows)==8,rows
+          caps=[39]*4+[9]*3
+          for r in rows:
+              assert (r['completed']=='1')==(r['condition'] in ('win','lose_rule_off')),r
+              assert r['timed_out']=='0' and float(r['source_score'])==(100 if r['completed']=='1' else 0),r
+              m=re.search(r'native OEM arm maxima Nm (\[[^]]+\]), native audited ticks (\d+)', r['notes']);assert m,r
+              f=json.loads(m[1]);assert len(f)==7 and int(m[2])>=125 and all(x<=c+1e-7 for x,c in zip(f,caps)),r
+          assert len({r['code'] for r in rows})==1
+          print('Native eight-row actual torque/outcome proof complete',rows[0]['code'])
+          PY
+          tar -czf /tmp/ghost-oem-seeds-${{ matrix.pair }}.tar.gz -C "$T" results/trials.csv results/traces downloads/first-recordings
+      - name: Preserve actual raw recordings and official result table on exact validation branch
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghost-oem-seeds-${{ matrix.pair }}
+          path: /tmp/ghost-oem-seeds-${{ matrix.pair }}.tar.gz
+          retention-days: 14
+  native-units:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - run: |
+          T=tasks/phasmophobia-two-room-evidence-audit
+          python -m pip install -r "$T/env/requirements.txt"
+          python -m zipfile -e "$T/tidybot-assets.zip" "$T/downloads/tidybot"
+          python "$T/env/fetch_robot.py"
+          cd "$T"
+          python -m unittest discover -s tests -v
