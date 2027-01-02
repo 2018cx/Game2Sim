@@ -31,7 +31,7 @@ def serve(seed):
                 d=json.loads(l);t=d["tool"]
                 if t=="quit":break
                 if t=="move":a.move(d["x_m"],d["y_m"],d["z_m"])
-                elif t=="grasp":a.grip(True,d.get("profile","standard"))
+                elif t=="grasp":a.grip(True)
                 elif t=="release":a.grip(False)
                 elif t=="wait":a.wait(d.get("seconds",1))
                 elif t!="observe":raise ValueError("unknown tool")

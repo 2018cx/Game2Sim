@@ -1,4 +1,4 @@
-"""Physical xarm6 with native LEAP Hand16, grippable lid and filters, mechanically locked cover."""
+"""Physical xarm6 with native Franka Hand, grippable lid and filters, mechanically locked cover."""
 import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
@@ -10,18 +10,18 @@ from env.mechanisms import Mechanisms,hood_handle_xyz,retainer_handle_xyz,HOOD_O
 
 HZ=240
 STEP=1/HZ
-OPEN=False
-CLOSED=True
-HARDWARE_SPEED=(3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793)+(8.48,)*16
+OPEN=.039
+CLOSED=.001
+HARDWARE_SPEED=(3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793, 3.141592653589793, 0.05, 0.05)
 ARM_TORQUE=(50, 50, 32, 32, 32, 20)
 ARM_NATIVE_MAX=2.4
 ARM_COMMAND_MAX=1.9919999999999998
-CONTACT_NATIVE_MAX=.6
-FINGER_COMMAND_MAX=1.1
-FINGER_FORCE=.42
+CONTACT_NATIVE_MAX=.049
+FINGER_COMMAND_MAX=.047
+FINGER_FORCE=16.0
 ARM_JOINTS=tuple(range(6))
-FINGERS=tuple(range(8,24))
-EE=24
+FINGERS=(8, 9)
+EE=10
 BASE=(0.,0.175,0.)
 HOME=(-0.0, -0.5, -0.96, 0.0, 1.46, 3.14)
 
@@ -33,7 +33,7 @@ class Workshop:
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
-        self.hood_opened=False;self.hood_closed_after_service=False;self.grip_profile="standard"
+        self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
         for _ in range(36):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.xy,"stock_conditions":self.conditions,
@@ -108,10 +108,7 @@ class Workshop:
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
         self.step(n)
     def jaws(self,q):
-        from env.leap_mount import OPEN as HOPEN,CLOSED as HCLOSED,CLOSED_NARROW
-        close_pose=CLOSED_NARROW if self.grip_profile=="narrow" else HCLOSED
-        for j in FINGERS:
-            self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=(close_pose if q else HOPEN)[self.finger_number[j]],force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.30,velocityGain=1.)
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -178,9 +175,9 @@ class Workshop:
         pedestal=self.solid((x,y,.014),(.052,.047,.014),(.19,.22,.24,1))
         self.call("changeVisualShape",pedestal,-1,textureUniqueId=brushed)
         # Native manufacturer arm XML/meshes from the pinned runtime plus
-        # genuine native LEAP Hand16, attached by an authored physical flange.
-        from env.leap_mount import assembly,OPEN as HAND_OPEN
-        path=assembly()
+        # genuine native Franka Hand, attached by an authored physical flange.
+        from env.arm_mount import assembly
+        path=assembly('xarm6')
         try:
             self.tool=self.call("loadURDF",str(path),BASE,useFixedBase=True,
                                 baseOrientation=p.getQuaternionFromEuler((0,0,-math.pi/2)),
@@ -197,13 +194,11 @@ class Workshop:
         # Native articulated velocity ceiling bounds coupled arm solver dynamics.
         self.call("changeDynamics",self.tool,-1,maxJointVelocity=ARM_NATIVE_MAX)
         self.native_ceiling=ARM_NATIVE_MAX
-        # Read the actual native articulated hand names; there is no gear coupling.
-        actual={self.call("getJointInfo",self.tool,j)[1].decode():j
-                for j in range(self.call("getNumJoints",self.tool))}
-        self.finger_number={actual[f"leap_{i}"]:i for i in range(16)}
-        assert tuple(sorted(self.finger_number))==FINGERS and actual["leap_tcp"]==EE,actual
-        self.thumb={actual["leap_14"],actual["leap_15"]}
-        self.opposite={actual["leap_2"],actual["leap_3"],actual["leap_6"],actual["leap_7"],actual["leap_10"],actual["leap_11"]}
+        # Physical synchronization of only the two opposed native sliders; no
+        # task objects are constrained to either finger or to the robot.
+        self.finger_sync=self.call("createConstraint",self.tool,FINGERS[0],self.tool,FINGERS[1],
+                    p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
+        self.call("changeConstraint",self.finger_sync,gearRatio=-1,erp=.1,maxForce=20)
         self.orientation=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
         self.lower=[];self.upper=[]
         for j in ARM_JOINTS+FINGERS:
@@ -212,7 +207,7 @@ class Workshop:
         self.ranges=[b-a for a,b in zip(self.lower,self.upper)]
         for j,q in zip(ARM_JOINTS,HOME):self.call("resetJointState",self.tool,j,q)
         for j in FINGERS:
-            self.call("resetJointState",self.tool,j,HAND_OPEN[self.finger_number[j]])
+            self.call("resetJointState",self.tool,j,OPEN)
             self.call("changeDynamics",self.tool,j,lateralFriction=2.0,spinningFriction=.02,frictionAnchor=0,restitution=0.,contactStiffness=8000,contactDamping=80)
         for _ in range(3):
             for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.tool,j,q)
@@ -239,28 +234,21 @@ class Workshop:
         return self.near(self.lid,"box") and abs(self.pos(self.lid)[2]-.120)<.009
     def filter_seated(self,b):
         return self.near(b,"box") and abs(self.pos(b)[2]-(PAD_TOP+.023))<.008
-    def opposed(self,contacts):
-        if not isinstance(contacts,dict):return False
-        return any(sum(x*y for x,y in zip(n,m))<-.20
-                   for j,normals in contacts.items() if j in self.thumb
-                   for k,other in contacts.items() if k in self.opposite
-                   for n in normals for m in other)
     def scratch(self):
         raw=self.call("getContactPoints")
         grips={};supports=set();pressed=set()
         for c in raw:
             a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9]
             if n<=.03:continue
-            normal=c[7]
-            if b==self.tool:a,b,ja,jb=b,a,jb,ja;normal=tuple(-v for v in normal)
+            if b==self.tool:a,b,ja,jb=b,a,jb,ja
             if a==self.tool and ja in FINGERS:
-                if b in self.parts:grips.setdefault(b,{}).setdefault(ja,[]).append(normal)
+                if b in self.parts:grips.setdefault(b,set()).add(ja)
                 for tag,v in self.buttons.items():
                     if b==v and jb==0 and n>.12 and self.call("getJointState",v,0)[0]<-.008:
                         pressed.add(tag)
             if b in self.parts:a,b=b,a
             if a in self.parts and b in list(self.pads.values())+self.rims:supports.add((a,b))
-        held={b for b,j in grips.items() if self.opposed(j)}
+        held={b for b,j in grips.items() if j==set(FINGERS)}
         # Stable supports require slow motion, physical normal load, and no bilateral grip.
         clean={(b,s) for b,s in supports if b not in held and
               math.sqrt(sum(x*x for x in self.call("getBaseVelocity",b)[0]))<.06}
@@ -284,7 +272,7 @@ class Workshop:
                         and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right"))
                         and self.old_removed and self.reinstalled and self.fitted is not None and self.hood_closed_after_service)
                 self.game.submit(cond,closed)
-        for tag,verb,q,duration in self.mech.contact_events(raw,self.tool,set(FINGERS),self.opposed):
+        for tag,verb,q,duration in self.mech.contact_events(raw,self.tool,set(FINGERS)):
             if tag=="hood":
                 if verb=="opened" and not self.hood_opened:
                     self.hood_opened=True
@@ -344,15 +332,13 @@ class Workshop:
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
             self.motion_waypoint(v,30)
         self.motion_waypoint(q,60)
-    def grip(self,closed,profile="standard"):
-        if profile not in ("standard","narrow"):raise ValueError("unknown physical grasp profile")
-        self.grip_profile=profile
+    def grip(self,closed):
         if self.game.completed or self.game.timed_out:return
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
         # During a stationary jaw command a conservative native articulated
         # rate ceiling also bounds contact-induced finger transients. Restore
         # ordinary arm speed only outside the fixed contact envelope.
-        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(720)
+        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(240)
         if not self.button_contact_zone(self.ee()):self.set_native_ceiling(ARM_NATIVE_MAX)
     def wait(self,s):
         if self.game.completed or self.game.timed_out:return
