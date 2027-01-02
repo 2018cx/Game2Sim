@@ -9,16 +9,17 @@ class Layout(unittest.TestCase):
 class Physics(unittest.TestCase):
  def test_retainer_physical_guard(self):
   from env.workshop import Workshop
-  from policies.plans import press
+  from policies.plans import bonnet,retainer
   a=Workshop(81)
   try:
+   bonnet(a,True);self.assertTrue(a.mech.open_enough());self.assertTrue(a.hood_opened)
    x,y,z=a.pos(a.lid)
    a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
    self.assertIsNotNone(a.lid_constraint)
    self.assertLess(a.pos(a.lid)[2],.135)
-   a.grip(False);a.move(x,y,HOVER);press(a,"left")
+   a.grip(False);a.move(x,y,HOVER);retainer(a,"left",True)
    self.assertIsNotNone(a.lid_constraint)
-   press(a,"right");self.assertIsNone(a.lid_constraint)
+   retainer(a,"right",True);self.assertIsNone(a.lid_constraint)
    a.move(x,y,HOVER);a.move(x,y,z+.034);a.grip(True);a.move(x,y,HOVER)
    self.assertGreater(a.pos(a.lid)[2],.24)
   finally:a.close()
@@ -55,11 +56,24 @@ class Physics(unittest.TestCase):
 
  def test_contact_rate_ceiling(self):
   from env.workshop import Workshop,HARDWARE_SPEED
-  from policies.plans import press
+  from policies.plans import bonnet,retainer
   a=Workshop(81)
   try:
-   press(a,"left");self.assertFalse(a.game.locked["left"])
+   bonnet(a,True);retainer(a,"left",True);self.assertFalse(a.game.locked["left"])
    m=a.speed_audit();self.assertGreater(m["measured_solver_ticks_including_settle"],100)
    self.assertEqual(m["beyond_manufacturer_limits_counts"],[0]*9)
    self.assertTrue(all(v<=h+1e-9 for v,h in zip(m["actual_joint_speed_peak_rad_or_m_s"],HARDWARE_SPEED)))
+  finally:a.close()
+
+ def test_native_mechanisms_contract(self):
+  from env.workshop import Workshop
+  import pybullet as p
+  a=Workshop(81)
+  try:
+   self.assertEqual(a.call("getJointInfo",a.mech.ids["hood"],0)[2],p.JOINT_REVOLUTE)
+   for k in ("left","right"):
+    self.assertEqual(a.call("getJointInfo",a.mech.ids[k],0)[2],p.JOINT_PRISMATIC)
+   self.assertTrue(a.mech.closed_enough())
+   self.assertTrue(all(a.game.locked.values()))
+   a.wait(0.3);self.assertEqual(a.game.score,0)
   finally:a.close()

@@ -22,6 +22,12 @@ def stills(record,seed,to):
                         f=f"iiwa-{tag}.jpg"
                         Image.frombytes("RGBA",(W,H),buf).convert("RGB").save(to/f,quality=89)
                         meta["files"][f]={"t":s['t'],"view":view}
+                for ev,tag in (("hood_opened","hood-open"),("physical_retainer_pulled","retainer-pull")):
+                    fn="iiwa-"+tag+".jpg"
+                    if fn not in meta["files"] and any(e["event"]==ev for e in s["events"]):
+                        restore(w,s,goals)
+                        Image.frombytes("RGBA",(1280,720),w.rgb(1280,720,"work")).convert("RGB").save(to/fn,quality=89)
+                        meta["files"][fn]={"t":s["t"],"view":"work","actual_event":ev}
                 if "lid" in s['held']:
                     restore(w,s,goals)
                     f="iiwa-held-lid.jpg"
@@ -31,7 +37,7 @@ def stills(record,seed,to):
                     (to/f).write_bytes(base64.b64decode(w.observe()['images_jpeg_base64']['wrist']))
                     meta["files"][f]={"t":s['t'],"view":"wrist","public_api_verbatim_jpeg":True}
                     break
-        assert len(meta["files"])==4
+        assert len(meta["files"])==6
         (to/"native-stills.json").write_text(json.dumps(meta,indent=2)+"\n")
     finally:w.close()
 

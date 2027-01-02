@@ -7,3 +7,11 @@
 | evidence/ | Actual native simulator images and receipts. | Original content Apache-2.0; third-party model attribution retained | Native views from actual robot physics. |
 | results/ | Actual native simulator scenes and trials. | Original content Apache-2.0; third-party model attribution retained | Recorded from actual corresponding model physics. |
 Full SHA-256 pins for the installed source URDFs, referenced mesh files and Hand license: [ROBOT_ASSETS.json](ROBOT_ASSETS.json). No robot mesh, game texture or source-game code is redistributed in this task.
+
+
+## Original authored visual materials
+
+The authored `env/materials/visual-polish/` diffuse maps and label textures were created procedurally by the supplied `tools/build_visual_polish.py` (original Apache-2.0 art; no source-game image, manufacturer photograph or redistributed font). The hood OBJ carries the exact existing 52 vertex locations and 72 ordered triangles, with UVs/normals added for the native renderer, not a collider or new physical surface. The old stencil visual geometry is retained at its exact positions, with transparent appearance; the same literal text is applied to the existing plaque. No new condition cue, target state, grasp face, collision body, rule or motor control is added. Native rendering and physical state evidence are independently tied to the exact runtime results.
+The pinned xArm URDF and mesh assets remain unchanged. Its rainbow debug colors are overridden only by visual material colors in the native simulator, referring to [the manufacturer white/light-gray and metallic finish](https://www.ufactory.cc/upfiles/products/202610/FI63GZHEZPW9.pdf). No official product image or material file is copied.
+
+The task adds an original authored URDF bonnet with finite inertial panel and actual collision-bearing handle, plus original authored constrained snap-retainer guides with collision rails. Neither the old static decorative hood nor the original push-buttons for the two retainer operations remain in the active scene; the TEST button remains. Native arm assets and their independent source provenance are unchanged. No factory vehicle geometry or copyrighted game art is claimed.

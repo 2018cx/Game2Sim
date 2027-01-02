@@ -2,8 +2,8 @@
 {"t": 2.5, "event": "command", "tool": "grasp"}
 {"t": 3.5, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.081]}
 {"t": 6.1, "event": "control_pressed", "control": "submit", "deflection_m": 0.00983, "contact_s": 0.0667}
-{"t": 6.1, "event": "under_condition_submission", "condition": 12, "minimum": 80}
-{"t": 7.3583, "event": "command", "tool": "wait", "seconds": 0.2}
-{"t": 7.5583, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
-{"t": 11.0583, "event": "command", "tool": "release"}
-{"t": 12.0583, "event": "trial_end", "completed": false}
+{"t": 6.1, "event": "incomplete_assembly_submission"}
+{"t": 7.3375, "event": "command", "tool": "wait", "seconds": 0.2}
+{"t": 7.5375, "event": "command", "tool": "move", "target_m": [0.434, -0.274, 0.35]}
+{"t": 11.0542, "event": "command", "tool": "release"}
+{"t": 12.0542, "event": "trial_end", "completed": false}

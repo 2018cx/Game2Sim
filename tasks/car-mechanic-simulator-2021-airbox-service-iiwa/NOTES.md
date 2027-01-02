@@ -1,6 +1,6 @@
-# Native KUKA LBR iiwa 7 R800 adaptation
+# Native KUKA LBR iiwa 14 R820 adaptation
 
-The historical notes below describe the shared fixed-Panda task development, not evidence that the KUKA LBR iiwa 7 R800 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.
+The historical notes below describe the shared fixed-Panda task development, not evidence that the KUKA LBR iiwa 14 R820 variant passed. See NATIVE-ROBOT.md for the distinct measured model, exact runtime and model-specific controller design.
 
 # Work record
 
@@ -51,3 +51,7 @@ The pinned Panda URDF's angular position envelope is wider than the FCI commande
 Final exact V4 audit: 64 official trials, 1,346,943 solver ticks and 112,475 raw state frames, zero angular/finger nominal-rate violations. Joint peaks `[2.1,1.90025,1.94905,1.90076,2.1,2.1,2.1,.049,.049]`; clean seed0/1/81 all twelve controls repeated with zero violations, and seed81 every row and event trace equals the official full64. Native structural self-contact remains active and proven, targeted handle interior matches collision rays (1,000/1,000), and sampled actual path/context sweep found zero >1mm penetrations in 8,907 states. Final official strict checks and 13 unit tests pass. All 64 traces are recorded; the public archive includes one actual winning record per seed plus loss81 and separate per-trial rate receipts.
 
 Shared visual-only revision: original scene geometry, collision, gameplay and controller are retained; procedural wall, steel-finish and pegboard textures and native ambient lighting were added. Before/after exact initial physical state was compared separately. Older physical runs are intentionally not counted as this revision's results.
+
+## Exact current authentic KUKA R820 result
+
+The native PyBullet geometry was identified against the manufacturer geometry table as LBR iiwa 14 R820. The final runtime 0aee1682bb uses the verified R820 axis speed data, global native angular ceiling 1.29 rad/s, conservative per-axis A4 command and actual 50 mm/s Hand speed audit. The final physical plan uses small release clearance above supports, native gravity settling, the measured bonnet opening angle, authentic pulled retainers and actual native support/test button travel. All exact 64 trials (16 seeds, four controls) and 2,473,252 native solver ticks were independently verified, with 16/16 qualifying wins and all eleven unique goals in each, no measured hardware/fixture violations, and official strict checker 3/3 plus 15 native tests. Earlier exploratory evidence is historical and does not establish current hardware compliance.

@@ -1,8 +1,8 @@
 """Game-derived dependency and order-condition checks; score separate."""
 MINIMUM=80
-DEADLINE=160
+DEADLINE=300
 GOALS={"unlock_left","unlock_right","lid_parked","old_removed","spare_installed",
-       "lid_installed","lock_left","lock_right","order_complete"}
+       "lid_installed","lock_left","lock_right","order_complete","hood_opened","hood_closed_after_service"}
 
 class Game:
     def __init__(self, rules_off=()):

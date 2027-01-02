@@ -1,26 +1,200 @@
 from env.layout import PAD_TOP
 HOVER=.30
+from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL,HOOD_BREAKAWAY
+
+def real_grip(a,tag):
+    # Genuine current native contact, not a synthetic attachment.
+    from env.workshop import FINGERS
+    raw=a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag])
+    normals={}
+    for c in raw:
+        if c[3] in FINGERS and c[4]==0 and c[9]>.05:
+            normals.setdefault(c[3],[]).append(c[7])
+    return a.opposed(normals) if hasattr(a,"opposed") else set(normals)==set(FINGERS)
+
+def engage(a,tag,position):
+    a.grip(False)
+    x,y,z=position
+    a.move(x,y,min(.475,max(.32,z+.048)))
+    a.move(x,y,z)
+    a.grip(True)
+    a.wait(.12)
+    return real_grip(a,tag)
+
+def bonnet(a,opening):
+    if not opening:
+        press(a,"prop_release")
+        # Native V8 contact audit found a stationary hand link blocking the
+        # actual moving panel at x≈.199m. Physically retreat laterally to
+        # a clearance pose outside the entire panel sweep, then wait.
+        a.move(.43,-.08,.42)
+        for _ in range(4):
+            if a.hood_closed_after_service and a.mech.closed_enough():return
+            a.wait(3.)
+        if a.hood_closed_after_service and a.mech.closed_enough():return
+        raise RuntimeError("physical support-release pin or settled bonnet closure not achieved")
+    # Offset a few millimeters outward from the measured sphere to keep
+    # downward fingertips clear of the rising bonnet panel. Use measured
+    # hinge position and do not chase it backwards after a slip.
+    import math
+    def safe_center(q):
+        x,y,z=hood_handle_xyz(a.xy,q)
+        return x,y+.010*math.sin(q),z+.010*math.cos(q)
+    for _ in range(2):
+        a.grip(False)
+        q=a.mech.q("hood")
+        x,y,z=safe_center(q)
+        a.move(x,y,min(.475,max(.32,z+.075)))
+        x,y,z=safe_center(a.mech.q("hood"))
+        a.move(x,y,z);a.grip(True);a.wait(.12)
+        stalled=0
+        for __ in range(28):
+            q=a.mech.q("hood")
+            if a.hood_opened and a.mech.open_enough():
+                a.grip(False)
+                x,y,z=a.ee();a.move(x,y,min(.475,z+.065))
+                if a.hood_opened and a.mech.open_enough():return
+                break
+            a.move(*safe_center(min(q+(.035 if q>1.62 else .075),1.875)))
+            if a.mech.q("hood")<q+.010:
+                stalled+=1
+                if stalled>=3:break
+            else:stalled=0
+    raise RuntimeError("native bonnet grip/angle not achieved")
+
+def reseat_by_native_push(a,tag):
+    # Advance the two closed fingertip faces against the native +Y slide.
+    # A previously closed but not yet certified slide requires real
+    # bilateral reseat contact; never write the joint or logical latch.
+    for attempt in range(4):
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+        q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+        a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
+        a.move(x,y+.042,z)
+        for step in range(10):
+            q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+            if q<=.0065 and a.game.locked[tag]:
+                a.wait(.10);break
+            # Do not bury fingertips into the guide after the passive
+            # detent already seated: measured low-force contact at the
+            # closed face is sufficient for the native latch witness.
+            if q<=.0065:off=max(.016,.022-.002*min(step,3))
+            else:off=max(.016,.022-.002*step)
+            a.move(x,y+off,z);a.wait(.12)
+        # Retract just a few millimetres along the measured outward
+        # face normal, without lifting across the grip.  Open the
+        # native fingers across X before longer travel.  v14 showed
+        # that upward+forward motion scraped the cap and reopened it.
+        x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
+        a.grip(False);a.wait(.18)
+        if attempt:
+            # A repeated lock-then-pull indicates the opened finger catches
+            # the slider edge during low horizontal departure. First clear
+            # the upper guide vertically at current measured XY; the native
+            # fingertip and latch signals still govern the outcome.
+            x,y,z=a.ee();a.move(x,y,z+.055);a.wait(.12)
+        else:
+            x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
+        x,y,z=a.ee();a.move(x,y,HOVER)
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+    raise RuntimeError("native direct physical retainer reseat failed: "+tag)
+
+def retainer(a,tag,pull):
+    if not pull:return reseat_by_native_push(a,tag)
+    # Read true guided travel, stop early within hard travel limits, and
+    # confirm actual state after release/retraction. Detent equilibrium
+    # remains physical, not a task command setting q.
+    reached=lambda q:q>=.0305 if pull else q<=.0065
+    goal=.0315 if pull else .0055
+    for attempt in range(3):
+        q=a.mech.q(tag)
+        engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+        stall=0
+        for _ in range(24):
+            q=a.mech.q(tag)
+            if reached(q):
+                a.wait(.12)
+                if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):break
+            if not real_grip(a,tag):
+                stall+=1
+                if stall>=2:break
+                engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+            else:stall=0
+            new=q+max(-.003,min(.003,goal-q))
+            a.move(*retainer_handle_xyz(a.xy,tag,new))
+        if reached(a.mech.q(tag)):
+            a.wait(.16)
+            if not pull:
+                # V10 measured BOTH fingertips pushing the same +Y
+                # contact face, with the jaws mechanically wedged when
+                # opened in place. Back away along the native contact
+                # normal BEFORE opening, rather than snag the slider.
+                import math
+                from env.workshop import FINGERS
+                contacts=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]) if c[3] in FINGERS and c[4]==0 and c[9]>.05]
+                total=sum(c[9] for c in contacts)
+                n=[sum(c[9]*c[7][i] for c in contacts)/max(total,1e-9) for i in range(3)]
+                x,y,z=a.ee()
+                if n[1]>.55: a.move(x,y+.040,z+.004)
+                elif n[1]<-.55: a.move(x,y-.040,z+.004)
+                # If genuinely opposed across X (right slider raw), release
+                # first; lifting a still-closed opposed grip pulls it open.
+                a.wait(.15)
+            a.grip(False);a.wait(.30)
+            x,y,z=a.ee();a.move(x,y,min(HOVER,z+.035));a.wait(.15)
+            x,y,z=a.ee();a.move(x,y,HOVER);a.wait(.15)
+            if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
+        else:
+            a.grip(False)
+    raise RuntimeError("native clip grip/travel not achieved: "+tag)
+
 def press(a,tag):
+    if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
     hover=.25 if tag=="submit" else HOVER
-    a.move(x,y,hover);a.grip(True);a.move(x,y,.081);a.wait(.2)
-    # Break the physical spring/fingertip contact before retracting the arm
-    # to full height; prevents the real moving spring cap following pinched
-    # jaws and applying an impulse to the prismatic fingers.
-    a.move(x,y,.116);a.grip(False);a.move(x,y,hover)
+    nominal=a.orientation
+    try:
+        if tag=="prop_release":
+            # Enter outside the swept panel and cant the actual KUKA wrist
+            # away from its outboard edge before the vertical pin press.
+            # The native spring and sustained fingertip detector decide release.
+            import math
+            a.move(.46,-.06,.43)
+            a.orientation=a.call("getQuaternionFromEuler",(math.pi+.27,0,math.pi/2))
+        a.move(x,y,hover);a.grip(True);a.move(x,y,.081);a.wait(.2)
+        # Break native spring contact before opening the jaws and retracting.
+        a.move(x,y,.116);a.grip(False);a.move(x,y,hover)
+    finally:
+        a.orientation=nominal
+
 def transfer(a,b,tag,z):
     x,y,h=a.pos(b);u,v=a.xy[tag]
-    a.move(x,y,HOVER);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,HOVER)
-    a.move(u,v,HOVER);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,HOVER)
+    # Carry at real clearance above the opened physical hood (~0.407m).
+    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    clear=.460
+    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
+    a.move(u,v,clear)
+    # Set down the lid a few millimetres above the parking support and
+    # release it physically to settle under gravity. Native seed82
+    # recorded a one-tick jaw speed spike when the moving fingers
+    # struck that support before the release. Other landing poses
+    # remain the same; the parking proof still requires actual support.
+    # A physical support impact can briefly accelerate a native finger
+    # past its rated 50mm/s even when the arm's own axes are bounded.
+    # Set all workpieces down from small, measurable vertical clearance.
+    # Actual gravity, collision support and placement gates remain active.
+    dz=.020 if b==a.lid else .009 if tag=="box" else .008
+    a.move(u,v,z+.034+dz if b==a.lid else z+dz)
+    a.grip(False);a.wait(.12);a.move(u,v,clear)
 
 def repair(a,condition_ok):
-    press(a,"left");press(a,"right")
+    bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)
     transfer(a,a.stock[i],"box",PAD_TOP+.024)
     transfer(a,a.lid,"box",.121)
-    press(a,"left");press(a,"right");press(a,"submit")
+    retainer(a,"left",False);retainer(a,"right",False);bonnet(a,False);press(a,"submit")
     return "Service sequence completed; work-order threshold checked."
 def qualifying_spare(a):return repair(a,True)
 def under_condition_spare(a):return repair(a,False)
@@ -29,7 +203,7 @@ def nothing(a):a.wait(60);return "Idle."
 
 def premature_assembly(a):
     """Supplemental causal control: install good spare, omit lid and locks."""
-    press(a,"left");press(a,"right")
+    bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if v>=80)

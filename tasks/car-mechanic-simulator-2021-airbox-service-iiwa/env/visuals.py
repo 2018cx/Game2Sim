@@ -48,7 +48,7 @@ def visual(call,primitives,xyz=(0,0,0)):
     return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,
                 baseVisualShapeIndex=shape(call,primitives),basePosition=xyz)
 
-def stencil(call,text,xyz,scale=.009):
+def stencil(call,text,xyz,scale=.009,hidden=False):
     # TinyRenderer only renders a bounded number of shapes in one compound;
     # model each character separately to keep the marks visible.
     for k,ch in enumerate(text):
@@ -60,8 +60,38 @@ def stencil(call,text,xyz,scale=.009):
             for col,on in enumerate(line):
                 if on=="1":
                     bricks.append(box((dx+(col-1)*scale,(2-row)*scale,0),
-                                        (.44*scale,.44*scale,.0007),WHITE))
+                                        (.44*scale,.44*scale,.0007),(WHITE[0],WHITE[1],WHITE[2],0.) if hidden else WHITE))
         visual(call,bricks,xyz)
+
+def polish_material(call,body,name,shape_index=-1,rgba=None,specular=None):
+    """Apply a procedural diffuse texture to an existing visual shape only."""
+    root=Path(__file__).resolve().parent/"materials"/"visual-polish"
+    tex=call("loadTexture", str(root/name))
+    args={"textureUniqueId":tex}
+    if rgba is not None:args["rgbaColor"]=rgba
+    if specular is not None:args["specularColor"]=specular
+    if shape_index!=-1:args["shapeIndex"]=shape_index
+    call("changeVisualShape",body,-1,**args)
+
+def polish_label(call,body,text,shape_index=-1):
+    # Same existing literal text. The legacy pixel-body stencils remain in
+    # their exact positions/shape counts with transparent appearance only.
+    # Native screenshot tests must verify opacity, top-face reading direction,
+    # and that the labels did not become inconsistent in any robot view.
+    path="label-"+text.lower().replace(" ","-")+".png"
+    polish_material(call,body,path,shape_index,(1.,1.,1.,1.),(.08,.08,.08))
+
+def polish_part_visual(call,body,kind,condition):
+    # Do not alter collision shape, mass, native contact faces or object state.
+    # The backing/pleat silhouettes are identical; diffuse texture follows
+    # existing two condition colors without inventing any new information.
+    if kind=="lid":
+        polish_material(call,body,"housing-polymer.png",0,(1.,1.,1.,1.),(.10,.12,.13))
+    else:
+        name="filter-paper-clean.png" if condition>=80 else "filter-paper-worn.png"
+        polish_material(call,body,name,0,(1.,1.,1.,1.),(.03,.03,.03))
+        for index in range(6,13):
+            polish_material(call,body,name,index,(1.,1.,1.,1.),(.03,.03,.03))
 
 FONT.update({"0":("111","101","101","101","111"),"4":("101","101","111","001","001"),
              "8":("111","101","111","101","111"),"9":("111","101","111","001","111"),
@@ -82,7 +112,14 @@ def body_panel(call, sections, color):
         for j in range(12):
             a=k*13+j;b=a+13
             f += [a,a+1,b,a+1,b+1,b]
-    return mesh(call,vertices,f,color)
+    # UV-capable original OBJ generated offline from these *exact* vertices
+    # and triangle order; no changed shape or collider and same one visual body.
+    root=Path(__file__).resolve().parent/"materials"/"visual-polish"
+    vs=call("createVisualShape",p.GEOM_MESH,fileName=str(root/"hood-same-geometry.obj"),
+            meshScale=(1.,1.,1.),rgbaColor=(1.,1.,1.,1.))
+    b=call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,baseVisualShapeIndex=vs)
+    polish_material(call,b,"hood-painted-metal.png",-1,(1.,1.,1.,1.),(.24,.27,.29))
+    return b
 
 def duct(call, points, radius, color):
     # Swept flexible-polymer air tube with original ring geometry.
@@ -107,8 +144,8 @@ def contextual_shop(call,xy,concrete,brushed):
     # All contextual parts are outside the tested gripper transfer envelope.
     # They are original decorative reference geometry, never hidden obstacles.
     material_root=Path(__file__).resolve().parent/"materials"
-    wall_tex=call("loadTexture",str(material_root/"garage-wall.png"))
-    finish_tex=call("loadTexture",str(material_root/"powdercoat.png"))
+    wall_tex=call("loadTexture",str(material_root/"visual-polish"/"wall-plaster.png"))
+    finish_tex=call("loadTexture",str(material_root/"visual-polish"/"cabinet-powdercoat.png"))
     peg_tex=call("loadTexture",str(material_root/"pegboard.png"))
     paint=(.25,.40,.48,1);trim=(.19,.22,.23,1);rubber=(.064,.076,.078,1)
     wall=(.69,.71,.67,1);bench=(.36,.39,.40,1)
@@ -183,18 +220,8 @@ def contextual_shop(call,xy,concrete,brushed):
                  box((0,-.812,.043),(.77,.01,.012),trim)])
     for j in range(19):
         visual(call,[box((-.525+j*.058,-.8,.101),(.01,.009,.029),STEEL)])
-    # Raised open hood with swept tapered surface, positioned behind engine bay.
-    body_panel(call,[(-.85,.76,.45,.48),(-.93,.78,.57,.61),(-1.01,.80,.71,.76),(-1.08,.76,.81,.87)],paint)
-    # Folded lower edge / dark underside, generic stamped stiffening ribs and
-    # hinge hardware. All are behind the commanded workspace at y < -.82.
-    visual(call,[box((0,-.853,.452),(.747,.009,.002),trim),
-                 box((0,-1.069,.799),(.73,.009,.003),trim),
-                 box((-.60,-.84,.453),(.061,.029,.007),STEEL),
-                 box((.60,-.84,.453),(.061,.029,.007),STEEL),
-                 cylinder((-.60,-.84,.465),.010,.10,trim,p.getQuaternionFromEuler((0,math.pi/2,0))),
-                 cylinder((.60,-.84,.465),.010,.10,trim,p.getQuaternionFromEuler((0,math.pi/2,0))),
-                 box((-.68,-.84,.41),(.009,.009,.22),STEEL),
-                 box((.68,-.84,.41),(.009,.009,.22),STEEL)])
+    # The bonnet is now an actual collision-bearing revolute mechanism
+    # installed by Workshop, not a duplicate static painted panel.
     # Original overhead shop light mounted near the back wall; the native
     # renderer uses a directional source from this approximate direction.
     visual(call,[box((-.73,-1.37,1.65),(.40,.11,.025),SLATE),
@@ -240,19 +267,22 @@ def shop(call,xy,conditions,concrete,brushed):
     for x in (-.69,-.62,-.55,-.48,-.41):
         visual(call,[box((x,-.40,.161),(.016,.071,.013),BLACK),
                      cylinder((x,-.40,.175),.013,.009,STEEL)])
-    visual(call,[box((.31,-.49,.052),(.35,.044,.052),SLATE),
+    label=visual(call,[box((.31,-.49,.052),(.35,.044,.052),SLATE),
                  box((.31,-.49,.112),(.35,.043,.008),STEEL),
                  box((.31,-.447,.073),(.32,.006,.014),BLACK)])
-    stencil(call,"AIR SERVICE",(.31,-.49,.123),.009)
+    polish_label(call,label,"AIR SERVICE",1)
+    stencil(call,"AIR SERVICE",(.31,-.49,.123),.009,hidden=True)
     for i in range(2):
         x,y=xy["spare"+str(i)]
-        visual(call,[box((x,y+.09,.035),(.060,.033,.013),SLATE)])
-        stencil(call,str(conditions[i]),(x,y+.09,.049),.010)
+        label=visual(call,[box((x,y+.09,.035),(.060,.033,.013),SLATE)])
+        polish_label(call,label,str(conditions[i]))
+        stencil(call,str(conditions[i]),(x,y+.09,.049),.010,hidden=True)
     for tag,lab in (("park","LID"),("scrap","OLD"),("submit","TEST"),("box","AIRBOX")):
         x,y=xy[tag]
         off=-.12 if tag=="box" else .10
-        visual(call,[box((x,y+off,.026),(.08,.026,.013),BLACK)])
-        stencil(call,lab,(x,y+off,.039),.008)
+        label=visual(call,[box((x,y+off,.026),(.08,.026,.013),BLACK)])
+        polish_label(call,label,lab)
+        stencil(call,lab,(x,y+off,.039),.008,hidden=True)
 def part_shape(call,kind,condition):
     # Preserve the tested collision geometry. Only visible surfaces change.
     # Grip and rest faces exactly match the box collider; embossed/decorative

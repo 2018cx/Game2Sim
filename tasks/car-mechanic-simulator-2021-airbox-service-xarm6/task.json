@@ -1,8 +1,8 @@
 {
   "id": "car-mechanic-simulator-2021-airbox-service-xarm6",
   "game": "Car Mechanic Simulator 2021",
-  "part": "Unlock an air-filter housing, exchange the worn filter for a qualifying spare, restore latches and submit the work order",
-  "ability": "Basic manipulation",
+  "part": "Open the service bonnet, physically pull both air-filter snap retainers, exchange the worn filter for a qualifying spare, re-engage retainers, close the bonnet and submit the work order",
+  "ability": "Understanding mechanisms",
   "robot": {
     "base": "Fixed-base UFACTORY xArm6 (6 articulated revolute joints)",
     "hand": "Franka Hand (native 2 force-limited prismatic fingers; mechanical 30mm adapter)",

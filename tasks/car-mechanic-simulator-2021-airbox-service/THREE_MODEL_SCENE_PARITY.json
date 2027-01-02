@@ -1,57 +1,71 @@
 {
-  "env/layout.py": {
-    "fixed-panda": "dce8c52b2f19702cbb1ccafd973752ef5f80603fd3f2debd951f598b21e284a5",
-    "iiwa": "dce8c52b2f19702cbb1ccafd973752ef5f80603fd3f2debd951f598b21e284a5",
-    "xarm6": "dce8c52b2f19702cbb1ccafd973752ef5f80603fd3f2debd951f598b21e284a5"
+  "exact_runtime_codes": {
+    "Franka Emika Panda": "8be217dc3b",
+    "KUKA LBR iiwa 14 R820": "0aee1682bb",
+    "UFACTORY xArm6": "3a2a1318cf"
   },
-  "env/rules.py": {
-    "fixed-panda": "4630e8d1927370c66987ce129aa0ca56491c4f0308dd58376d82be54676cbe9b",
-    "iiwa": "4630e8d1927370c66987ce129aa0ca56491c4f0308dd58376d82be54676cbe9b",
-    "xarm6": "4630e8d1927370c66987ce129aa0ca56491c4f0308dd58376d82be54676cbe9b"
+  "common_native_file_sha256": {
+    "env/rules.py": {
+      "Franka Emika Panda": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f",
+      "KUKA LBR iiwa 14 R820": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f",
+      "UFACTORY xArm6": "5d3ee5c15e563f03daef4225c3849af813fec95c00dcc3cb577d216a4088ce2f"
+    },
+    "env/layout.py": {
+      "Franka Emika Panda": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb",
+      "KUKA LBR iiwa 14 R820": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb",
+      "UFACTORY xArm6": "01f566745c39bc1b96c19be825649e82bf7a1d993d81aad1609d9937bcb066bb"
+    },
+    "env/mechanisms.py": {
+      "Franka Emika Panda": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b",
+      "KUKA LBR iiwa 14 R820": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b",
+      "UFACTORY xArm6": "ccf16ca7e72d93602946791af7796bceae83caa61ed0fa2899754d3738c8c18b"
+    },
+    "env/visuals.py": {
+      "Franka Emika Panda": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a",
+      "KUKA LBR iiwa 14 R820": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a",
+      "UFACTORY xArm6": "407b179a91fe81a41067e11697c2c72a9a3a503b34bf4de627fec2560544b32a"
+    },
+    "env/detect.py": {
+      "Franka Emika Panda": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+      "KUKA LBR iiwa 14 R820": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
+      "UFACTORY xArm6": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd"
+    }
   },
-  "env/detect.py": {
-    "fixed-panda": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
-    "iiwa": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd",
-    "xarm6": "39a4a340eb85ed3812ba8060f8ac661749ac7e4bdb8f72f36b11bd7a949056dd"
+  "identical_task_fields": {
+    "game": "Car Mechanic Simulator 2021",
+    "part": "Open the service bonnet, physically pull both air-filter snap retainers, exchange the worn filter for a qualifying spare, re-engage retainers, close the bonnet and submit the work order",
+    "ability": "Understanding mechanisms",
+    "simulator": "PyBullet 3.2.7 CPU DIRECT",
+    "trial": "env.trial:run",
+    "seeds": [
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96
+    ],
+    "plans": {
+      "win": "qualifying_spare",
+      "lose": "under_condition_spare",
+      "shortcut": "submit_untouched"
+    },
+    "tested_rule": "job_minimum",
+    "why_no_rule_off": "",
+    "prohibited_events": [
+      "under_condition_submission",
+      "incomplete_assembly_submission"
+    ]
   },
-  "env/visuals.py": {
-    "fixed-panda": "ddfa75c37517683786adca37f8928006a65e7f534236e84d213809b27ec3a4aa",
-    "iiwa": "ddfa75c37517683786adca37f8928006a65e7f534236e84d213809b27ec3a4aa",
-    "xarm6": "ddfa75c37517683786adca37f8928006a65e7f534236e84d213809b27ec3a4aa"
-  },
-  "RULES.md": {
-    "fixed-panda": "0cb373ac55d2c42e17eb0b34c9574bc46ce95291d2485276b683f092fa9c3ffb",
-    "iiwa": "0cb373ac55d2c42e17eb0b34c9574bc46ce95291d2485276b683f092fa9c3ffb",
-    "xarm6": "0cb373ac55d2c42e17eb0b34c9574bc46ce95291d2485276b683f092fa9c3ffb"
-  },
-  "SCOPED-SOURCE-INVENTORY.md": {
-    "fixed-panda": "32f4a6c5acc81e5e7dd7c87837a363d7b4a2410b25c6bd55190f100565bb79c9",
-    "iiwa": "32f4a6c5acc81e5e7dd7c87837a363d7b4a2410b25c6bd55190f100565bb79c9",
-    "xarm6": "32f4a6c5acc81e5e7dd7c87837a363d7b4a2410b25c6bd55190f100565bb79c9"
-  },
-  "env/materials/brushed-steel.png": {
-    "fixed-panda": "718ecd74b90f409fbe36e53100acddccad72369afde2da3fefd90dfee5741792",
-    "iiwa": "718ecd74b90f409fbe36e53100acddccad72369afde2da3fefd90dfee5741792",
-    "xarm6": "718ecd74b90f409fbe36e53100acddccad72369afde2da3fefd90dfee5741792"
-  },
-  "env/materials/concrete.png": {
-    "fixed-panda": "4e21174c1991f39052d12858bba1df381335a9d7035d82fbf62227434085c010",
-    "iiwa": "4e21174c1991f39052d12858bba1df381335a9d7035d82fbf62227434085c010",
-    "xarm6": "4e21174c1991f39052d12858bba1df381335a9d7035d82fbf62227434085c010"
-  },
-  "env/materials/garage-wall.png": {
-    "fixed-panda": "fd2712b2162ce37c23ee37481c06f719ec39e3e313c74a186a90ecfce19594e6",
-    "iiwa": "fd2712b2162ce37c23ee37481c06f719ec39e3e313c74a186a90ecfce19594e6",
-    "xarm6": "fd2712b2162ce37c23ee37481c06f719ec39e3e313c74a186a90ecfce19594e6"
-  },
-  "env/materials/pegboard.png": {
-    "fixed-panda": "0381780dfe39b79225d704ed7151915b303b658b931d381e55db3b5db0386ed3",
-    "iiwa": "0381780dfe39b79225d704ed7151915b303b658b931d381e55db3b5db0386ed3",
-    "xarm6": "0381780dfe39b79225d704ed7151915b303b658b931d381e55db3b5db0386ed3"
-  },
-  "env/materials/powdercoat.png": {
-    "fixed-panda": "b0179a679f6e40e458e3b07446e6f5f5f96f09475ab297d38238da3b880a33d5",
-    "iiwa": "b0179a679f6e40e458e3b07446e6f5f5f96f09475ab297d38238da3b880a33d5",
-    "xarm6": "b0179a679f6e40e458e3b07446e6f5f5f96f09475ab297d38238da3b880a33d5"
-  }
+  "model_differences": "Three distinct authentic named native fixed arms; model-specific arm mounts, physical adapters, manufacturer-specific rates/effort caps, control paths. Shared authored scene, deterministic layouts and physical passive mechanisms, scoring, rules and decision plans."
 }

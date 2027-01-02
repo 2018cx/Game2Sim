@@ -17,7 +17,7 @@ def coordinates(seed):
     for k in slots:
         if k!="box":
             a,b=slots[k];slots[k]=(round(a+r.uniform(-.017,.017),3),round(b+r.uniform(-.017,.017),3))
-    a,b=slots["box"];slots.update(left=(a-.157,b),right=(a+.157,b))
+    a,b=slots["box"];slots.update(left=(a-.157,b),right=(a+.157,b),prop_release=(a+.285,b))
     condition=[92,48]
     if r.randrange(2):condition.reverse()
     # Only repair genuine pad-envelope overlaps. Preserve every accepted

@@ -1,14 +1,14 @@
 # Car Mechanic Simulator 2021: Airbox service with two spare-condition choices
 
-The robot must open both retainers, remove the enclosing cover and worn filter, choose a suitable spare, restore the cover and retainers, and physically submit the job. Two otherwise identical service plans differ only in the choice of a 92% or 48% spare for an 80% work-order threshold. This tests the dependency sequence and procurement-condition decision, not a real vehicle maintenance procedure.
+The robot must physically open the service bonnet, pull both retainers, remove the enclosing cover and worn filter, choose a suitable spare, restore the cover and retainers, physically press the support-release pin to let the bonnet close, and physically submit the job. Two otherwise identical service plans differ only in the choice of a 92% or 48% spare for an 80% work-order threshold. This tests the dependency sequence and procurement-condition decision, not a real vehicle maintenance procedure.
 
 ## Task
 
 - Task ID: `car-mechanic-simulator-2021-airbox-service-xarm6`.
-- Ability: **Basic manipulation** (catalog scene: understanding mechanisms); nine scored sub-goals and one unambiguous non-grasp/placement action kind: physically pressing spring-retainer/control mechanisms. Half-point class; loss/rule-off additionally retained as stricter causal controls.
+- Ability: **Understanding mechanisms**. The long-horizon plan visits 11 distinct scored subgoals. Three independently witnessed non-grasp/place kinds are opening the native hinged bonnet, pulling native prismatic snap retainers, and pressing the detached sprung TEST control.
 - Authors: Xiao Cui (@2018cx), contribution direction. AI-assisted implementation and QA disclosed in the work record; no human review or official acceptance claimed.
 - [Numerical source rules and adaptations](RULES.md) and [provenance](ASSETS.md).
-- Native finger grasp and placement are executed and recorded but are deliberately not counted as separate qualifying action kinds under the current length rule. The spring-retainer and TEST press count as the same action kind.
+- Native grasp and placement are not counted. Intended distinct qualifying actions are opening a physical revolute bonnet, pulling retained native sliders through a finite guide against passive detent, and pressing a separate sprung TEST control. Reclosing and reseating are not counted as additional kinds.
 
 ## Environment
 
@@ -18,10 +18,10 @@ Random seeds 81–96 shift fixture, spare, parking, scrap and TEST coordinates a
 
 From the task folder launch `python -m env.trial --serve --seed 81`; JSONL request tools:
 - `{"tool":"observe"}`: returns current public display, including two Base64 JPEGs.
-- `{"tool":"move","x_m":0.1,"y_m":-0.2,"z_m":0.29}`: motor-controlled target, limits ±0.65, ±0.58, z 0.035–0.48 m (command bounds, not a guarantee of IK reachability). The reference controller interpolates Cartesian waypoints with orientation held downward, solves Panda IK, and drives bounded joint position motors; all motion and contact occurs during simulation stepping.
+- `{"tool":"move","x_m":0.1,"y_m":-0.2,"z_m":0.29}`: motor-controlled target, limits ±0.65, ±0.58, z 0.035–0.48 m (command bounds, not a guarantee of IK reachability). The reference controller interpolates Cartesian waypoints with orientation held downward, solves xArm6 IK, and drives bounded joint position motors; all motion and contact occurs during simulation stepping.
 - `{"tool":"grasp"}` or `{"tool":"release"}`: force-limited jaws.
 - `{"tool":"wait","seconds":0.4}` or `{"tool":"quit"}`.
-- The two yellow retainers are beside the airbox, nominal center (0,−0.25), x offset ±0.157 m. Physically close empty jaws, center the closed physical fingers above the observed button, press down to tool z about 0.081 m, and lift. The TEST control at nominal (0.43,−0.27) uses the same physical skill. Spare trays nominally (0.27,0.10) and (0.45,−0.09), lid parking (−0.45,−0.09), old-filter tray (−0.27,0.10). Positions vary by seed. The UFACTORY xArm6 is mounted at (0,0.175,0), so the trays sit within its reach. The upper resting grip for the lid is about 34 mm above its body center, on the collision-backed handle, to avoid contacting the parking pad.
+- The bonnet rotates on a physical hinge. Grasp its actual handle and follow the hinge arc. With the bonnet open, the two retainers at nominal x offsets ±0.157 m from the airbox must be physically pulled along their guides, not pushed as buttons. Re-seat them after cover replacement. Physically press the separate TEST control only after closing the bonnet. The fixed robot and seeded placement coordinates differ only by the stated model mounting pose; see env/layout.py. The lid handle sits about 34 mm above the cover body center.
 
 ## Run it
 
@@ -35,23 +35,26 @@ The supported function interface is `env.trial:run(plan, seed, rules_off)`; othe
 
 ## Results
 
+The source-identical runtime is `3a2a1318cf`. The benchmark uses the same seed and initial state for the correct service, its lower-condition spare control, the identical lower-condition plan with only the 80% acceptance rule disabled, and the immediate TEST shortcut.
+
 <!-- results -->
 | Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
 |---|---|---|---|---|---|---|
-| Winning plan | `qualifying_spare` | 16/16 | 0 | 113.11 | 1 | 100 |
-| Losing plan | `under_condition_spare` | 0/16 | 0 | 120.1 | 0 | 88.89 |
-| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 112.98 | 1 | 100 |
-| Shortcut | `submit_untouched` | 0/16 | 0 | 13.19 | 0 | 0 |
+| Winning plan | `qualifying_spare` | 16/16 | 0 | 217.37 | 1 | 100 |
+| Losing plan | `under_condition_spare` | 0/16 | 0 | 226.54 | 0 | 90.91 |
+| Losing plan, tested rule off | `under_condition_spare` | 16/16 | 0 | 218.78 | 1 | 100 |
+| Shortcut | `submit_untouched` | 0/16 | 0 | 13.88 | 0 | 0 |
 <!-- /results -->
 
 ## Evidence
 
-- [Whole original workshop](evidence/xarm6-shop.jpg), [airbox fixture](evidence/xarm6-airbox.jpg), [physical friction grasp](evidence/xarm6-held-lid.jpg) and [native policy wrist JPEG](evidence/xarm6-native-wrist.jpg).
-- Video: [Winning replay](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-win.mp4).
-- [Full native 16-seed recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-recordings.tar.gz), [per-tick audit receipts](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-rate-receipts.tar.gz), [official checker](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-official-check.txt), [source archive](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-source.tar.gz) and [SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-dual-robot-20270102/car-xarm6-SHA256SUMS.txt).
-- [Scoped source-feature inventory](SCOPED-SOURCE-INVENTORY.md): the mechanical air-filter service is a composite influenced by the source game, not a complete original car order.
+The controller closes each detent with bilateral fingertip contact. After stationary jaw opening, it retreats at the original commanded height. If a straight withdrawal unseats a clip and native fingertip load and a measured tracking shortfall persist on the next approach, the arm uses an outside clearance path derived from the clip position and live end-effector state. Validation measures joint velocities, motor efforts and mechanism limits during actual solver steps. The passive detent, collision geometry, rule, score and contact thresholds are unchanged between model variants.
 
-This robot shares the original procedural wall, cabinet, pegboard material changes and native light parameters with the other distinct arm models. No scene or rule geometry has changed.
+
+- [Native xArm6 win, seed 84](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-win.mp4) (1280×720, rendered by PyBullet TinyRenderer from the actual closed-loop native trajectory; HUD shows live game-derived score).
+- [All 16 winning raw native trajectories and two losing controls](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-recordings.tar.gz), and [independent action/limit receipts](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-native-receipts.tar.gz). The 64 exact trials cover all four plans across seeds 81–96; the public source event traces include every trial.
+- [Native shop view](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-shop.jpg), [bonnet opened](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-hood-open.jpg), [retainer pulled](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-retainer-pull.jpg), [workpiece grasp](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-held-lid.jpg), and [native wrist API view](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-native-wrist.jpg).
+- [Media/recording checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-SHA256SUMS), [still checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-car-three-robot-long-horizon-r820-20270102/xarm6-STILLS-SHA256SUMS), [exact GitHub native CI](https://github.com/2018cx/Game2Sim/actions/runs/53258240010). The video source's decompressed raw bytes match the independently received official CI raw trace. The measured native matrix covers 2,600,317 solver ticks.
 
 ## Work record
 

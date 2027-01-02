@@ -13,10 +13,10 @@ Sources were rechecked:
 
 | # | Player-visible item or operation within this subtask | Source | Simulated treatment | Classification |
 |---|---|---|---|---|
-| 1 | Service bay with engine-side workspace | S1, S3 | Original furnished work bay with open hood, engine-bay hardware and air-filter fixture | Changed |
-| 2 | Open the hood to reach the engine | S3 | Scene starts with hood open; opener itself is not an action | Changed |
+| 1 | Service bay with engine-side workspace | S1, S3 | Original furnished work bay with hinged bonnet, engine-bay hardware and air-filter fixture | Changed |
+| 2 | Open the hood to reach the engine | S3 | Native bounded revolute bonnet initially closed; requires actual sustained bilateral physical opening | Changed |
 | 3 | Air filter is inside a supported cover/base assembly | S2 | Separate lid, body, supports and enclosed replaceable cartridge | Kept |
-| 4 | Release air-box retaining clips when that housing has them | S4 | Two physical press-to-toggle retainers, rather than clicking removable clip items | Changed |
+| 4 | Release air-box retaining clips when that housing has them | S4 | Two actual prismatic retained slides with measured physical opening, rather than clicking removable clip items | Changed |
 | 5 | Remove prerequisite cover before gaining access to filter | S2, S3 | Collision-supported lid remains retained until both clips release, then can be grasped | Kept |
 | 6 | Old filter has a condition indicating replacement is required | S3, S5 | Worn filter has sub-threshold percentage; authored instance value 12% | Kept |
 | 7 | Removed part becomes available in inventory | S3 | Physical parking/scrap support instead of a virtual inventory | Changed |
@@ -24,11 +24,11 @@ Sources were rechecked:
 | 9 | Obtain replacement by store transaction | S3 | Stock is already present; no shop browsing or cash purchase | Missing |
 | 10 | Customer order specifies a minimum acceptable condition | S5 | Authored 80% minimum, with 92% and 48% alternatives | Kept |
 | 11 | Install replacement before closing surrounding components | S2, S3 | Physical seating of selected filter followed by lid | Kept |
-| 12 | Restore the cover and required retaining clips | S3, S4 | Lid on physical supports; separate spring-button actions reengage retainer constraints only with seated cover | Changed |
+| 12 | Restore the cover and required retaining clips | S3, S4 | Lid on physical supports; native guided retainer travel re-engages the lid-constraint only with seated cover | Changed |
 | 13 | Invoke work-order completion after the physical repair | S6 | Physical TEST button replaces order-screen interaction | Changed |
 | 14 | The required replacement must meet the order condition before completion is accepted | S5, S6 | Explicit physical assembly plus condition gate; incomplete/worn assembly rejected | Kept |
 | 15 | The game grants an economic payout for completing an order | S1, S5 | Not modeled: boolean accepted outcome and separate task-progress score | Missing |
 
 **Scoped feature retention: 7 kept, 6 changed, 2 missing = (7+0.5×6)/15 = 10/15 (66.7%).** The two missing administrative/economic operations are deliberately outside the mechanical evaluation. The filter operation's completion conditions (correct condition, dependent assembly restored, completion requested) remain explicit; the monetary payout, whole-car order and actual source UI are not represented. This is **not** a completeness score for the original Luxor Baronne job or a claim of a native independent source level. No original game assets or screenshots are copied into the task.
 
-The source-game terminal analogy and the authored benchmark score are distinct. Task-level win means the physical, qualifying, reassembled work order has been accepted; partial credit is an original nine-goal diagnostic. A source player choosing insufficient condition is explicitly represented by the losing plan, with the exact condition decision isolated in its rule-off control.
+The source-game terminal analogy and the authored benchmark score are distinct. Task-level win means the physical, qualifying, reassembled work order has been accepted; partial credit is an original eleven-goal diagnostic. A source player choosing insufficient condition is explicitly represented by the losing plan, with the exact condition decision isolated in its rule-off control.
