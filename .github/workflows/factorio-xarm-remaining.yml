@@ -1,0 +1,31 @@
+name: Factorio xArm6 exact remaining native shards
+on:
+  push:
+    branches: [validation/game2sim-factorio-xarm-remaining-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {span: '50', conditions: 'lose,lose_rule_off,shortcut'}
+          - {span: '51', conditions: 'win,lose,lose_rule_off,shortcut'}
+          - {span: '52', conditions: 'win,lose,lose_rule_off,shortcut'}
+          - {span: '53-56', conditions: 'win'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact native dependencies
+        run: python -m pip install -r tasks/factorio-belt-budget-xarm6/env/requirements.txt
+      - name: Run actual remote native remaining trials and audit
+        run: python .github/qa/factorio_xarm_remaining.py '${{ matrix.span }}' '${{ matrix.conditions }}'
+      - name: Stage verified actual raw outputs in draft release
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim xarm-ci-out/xarm-native-${{ matrix.span }}.tar.gz xarm-ci-out/xarm-native-${{ matrix.span }}.manifest.json
