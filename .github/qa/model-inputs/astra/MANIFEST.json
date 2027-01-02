@@ -1,0 +1,20 @@
+[
+  {
+    "model": "GPT-6.2 Astra",
+    "role": "leap",
+    "actions": 292,
+    "sha256": "a2f28dc4c212b2e7df55efb39b8d4609abb865342a94d69dab6c54b3bb6560fd"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "role": "tiago",
+    "actions": 292,
+    "sha256": "5416cf652ed8fa3098885e82e2f36b9556ee6a4c0d87767f67b4e8854daf541b"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "role": "stretch",
+    "actions": 292,
+    "sha256": "a9082a902fdd9eb6e057450fdcf9a28e8cdb441d77af8696e59cef5ee8d145dc"
+  }
+]
