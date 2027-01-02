@@ -100,7 +100,26 @@ def reseat_by_native_push(a,tag):
         a.grip(False);a.wait(.16)
         x,y,z=target
         a.move(x,y+.035,z);a.wait(.12)
-        a.move(x,y+.035,HOVER)
+        # A real arm link can obstruct straight withdrawal against the
+        # open bonnet. Do not lift through the cap while a fingertip still
+        # carries load: use the free outside edge of the airbox at unchanged
+        # height, then finish pulling away after actual contact clears.
+        from env.workshop import FINGERS
+        def touching():
+            return any(c[3] in FINGERS and c[4]==0 and c[9]>.5
+                       for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]))
+        clear_x,clear_y=x,y+.035
+        if touching():
+            outward=-1 if x<a.xy["box"][0] else 1
+            side_y=min(y+.034,max(y+.004,a.ee()[1]))
+            for offset in (.032,.056,.076):
+                clear_x=x+outward*offset;clear_y=side_y
+                a.move(clear_x,clear_y,z);a.wait(.12)
+                if not touching():break
+            if touching():
+                clear_y=side_y+.024
+                a.move(clear_x,clear_y,z);a.wait(.12)
+        a.move(clear_x,clear_y,HOVER)
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
     raise RuntimeError("native direct physical retainer reseat failed: "+tag)
 
