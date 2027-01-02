@@ -1,0 +1,46 @@
+name: Car Normal Order current exact native tests (no runtime change)
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-current-tests-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - model: xarm6
+            code: f386023e3d
+          - model: iiwa
+            code: 1c684b3ca3
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install native dependencies
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.model }}
+        run: python -m pip install -r env/requirements.txt
+      - name: Confirm exact already measured runtime and current tests
+        env: 
+          EXPECT_CODE: ${{ matrix.code }}
+          MODEL: ${{ matrix.model }}
+          PYTHONPATH: skills/game2sim/scripts
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import trials
+          p=Path("tasks/car-mechanic-simulator-2021-airbox-service-"+os.environ["MODEL"])
+          actual=trials.code_of(p,trials.load_task(p))
+          print("actual exact digest",actual)
+          assert actual==os.environ["EXPECT_CODE"]
+          PY
+          cd tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.model }}
+          python -m unittest discover -s tests -v
+      - name: Actual current native paper and tire compliance
+        run: PYTHONPATH=tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.model }} python ci/normal-order/press_compliance.py
