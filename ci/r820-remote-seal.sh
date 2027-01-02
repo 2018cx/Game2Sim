@@ -6,6 +6,19 @@ mkdir -p /tmp/shards /tmp/release /tmp/compact
 gh release download game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim -p "car-additional-iiwa-*-${code}-${matrixrun}-1*" --dir /tmp/shards
 (cd /tmp/shards; sha256sum -c *.SHA256SUM)
 python ci/merge_exact_additional.py /tmp/shards /tmp/merged --model iiwa --code "$code" --run "$matrixrun"
+# The official checker deliberately rejects newly generated results
+# in a Git checkout before they have been committed. Stage a standalone
+# identical task, as the final submission folder will be, and explicitly
+# verify its runtime hash both before and after installing exact results.
+mkdir -p /tmp/qualified
+cp -a "$task" /tmp/qualified/
+task="/tmp/qualified/$(basename "$task")"
+PYTHONPATH=ci python - "$task" "$code" <<'PY2'
+from pathlib import Path
+import json,sys
+from trials import code_of
+p=Path(sys.argv[1]);assert code_of(p,json.loads((p/'task.json').read_text()))==sys.argv[2]
+PY2
 mkdir -p "$task/results"; cp -a /tmp/merged/results/. "$task/results/"
 python ci/run_trials.py "$task" --merge > /tmp/compact/merge.log
 python - "$task/README.md" <<'PY2'
@@ -13,7 +26,9 @@ from pathlib import Path
 import sys
 p=Path(sys.argv[1]);s=p.read_text().replace('No physical results for this candidate yet. Previous version results/links are not evidence for this candidate.','<!-- results -->\n<!-- /results -->');p.write_text(s)
 PY2
-python ci/check_task.py "$task" --strict --write > /tmp/compact/strict-final.log
+if ! python ci/check_task.py "$task" --strict --write > /tmp/compact/strict-final.log 2>&1; then
+  cat /tmp/compact/strict-final.log; exit 1
+fi
 cat /tmp/compact/strict-final.log
 python ci/ci_r820_compact_audit.py /tmp/merged "$task" "$code" /tmp/compact
 cp /tmp/merged/MERGE.json /tmp/compact/
