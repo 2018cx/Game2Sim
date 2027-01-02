@@ -1,7 +1,7 @@
 name: House source-grounded exact native visual pilot only
 on:
   push:
-    branches: [validation/game2sim-house-source-visual-pilot-20270102]
+    branches: [validation/game2sim-house-source-optics-panda-20270102]
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [panda, iiwa, xarm6]
+        model: [panda]
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -55,7 +55,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=game2sim-house-source-visual-pilot-staging-20270102
+          tag=game2sim-house-source-optics-panda-staging-20270102
           for retry in 1 2 3 4 5 6; do
             if test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true; then break; fi
             sleep 10

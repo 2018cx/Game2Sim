@@ -37,11 +37,27 @@ class Commerce:
    # closed drawer chest and lidded storage carton.
    h=(.028,.020,.035) if j==0 else ((.030,.025,.026) if j==1 else (.025,.022,.020))
    tint=((.62,.52,.75,1),(.48,.31,.18,1),(.67,.55,.26,1))[j]
-   c,v=s.geom(h,tint)
+   c=s.call('createCollisionShape',p.GEOM_BOX,halfExtents=h)
+   # Native visual shape array stays inside exactly the same physical bounding
+   # box, preserving body mass, collider, contact and scoring semantics.
+   if j==0:
+    details=[((.026,.006,.032),(0,.008,0),(.36,.27,.18,1)),
+             ((.022,.003,.028),(0,.001,.001),(.67,.54,.72,1)),
+             ((.021,.002,.008),(0,-.003,-.009),(.32,.45,.52,1)),
+             ((.026,.018,.005),(0,0,-.030),(.48,.34,.22,1))]
+   elif j==1:
+    details=[((.028,.022,.024),(0,.002,0),(.49,.34,.23,1)),
+             ((.027,.003,.009),(0,-.021,.012),(.61,.45,.31,1)),
+             ((.027,.003,.009),(0,-.021,-.011),(.56,.40,.27,1)),
+             ((.007,.002,.002),(0,-.023,.012),(.75,.65,.41,1)),
+             ((.007,.002,.002),(0,-.023,-.011),(.75,.65,.41,1))]
+   else:
+    details=[((.024,.021,.016),(0,0,-.003),(.67,.53,.29,1)),
+             ((.025,.022,.004),(0,0,.016),(.79,.67,.41,1)),
+             ((.008,.001,.003),(0,-.021,.003),(.35,.28,.19,1))]
+   v=s.call('createVisualShapeArray',shapeTypes=[p.GEOM_BOX]*len(details),halfExtents=[d[0] for d in details],visualFramePositions=[d[1] for d in details],rgbaColors=[d[2] for d in details])
    obj=s.call('createMultiBody',.04,c,v,(xitem,yitem,.376+h[2]))
    s.call('changeDynamics',obj,-1,lateralFriction=.32,contactStiffness=5000,contactDamping=30)
-   tex=s.call('loadTexture',str(Path(__file__).parent/'source-textures'/(name+'.png')))
-   s.call('changeVisualShape',obj,-1,textureUniqueId=tex)
    targetx=center+(lane-1)*.095;pad=s.fixed((targetx,.542,.377),(.038,.036,.002),(.18,.37,.23,1))
    self.entries.append(dict(name=name,cost=cost,button=button,button_xyz=(x,y,.387),object=obj,start=(xitem,yitem,.376+h[2]),pad=pad,target=(targetx,.542,.377)))
  def observe(self,tool):

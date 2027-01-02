@@ -357,7 +357,45 @@ try:
     linkInertialFramePositions=[(0,0,0)],linkInertialFrameOrientations=[(0,0,0,1)],
     linkParentIndices=[0],linkJointTypes=[p.JOINT_PRISMATIC],linkJointAxis=[(1,0,0)])
  s.call('setJointMotorControl2',finish,0,p.POSITION_CONTROL,targetPosition=0,force=2.0,maxVelocity=.18,positionGain=.25)
+
  s.bedding=SoftBedding(s,bed_frame,soft_placeholders)
+ # Source-observed sloped attic silhouette and native physical distant context.
+ # Appended after all task IDs; structural rear extension is entirely behind
+ # the existing collision wall, outside all player workspaces.
+ def attic_box(pos,half,color,rotation=(0,0,0),texture=None):
+    ori=p.getQuaternionFromEuler(rotation)
+    col=s.call('createCollisionShape',p.GEOM_BOX,halfExtents=half)
+    vis=s.call('createVisualShape',p.GEOM_BOX,halfExtents=half,rgbaColor=color)
+    b=s.call('createMultiBody',0,col,vis,pos,ori)
+    if texture:decorate(b,texture)
+    return b
+ # Warm rear plaster and timber-framed visible sloping roof (cutaway front).
+ for cx in (.03,.79,1.51):
+    attic_box((cx,1.087,.80),(.34,.014,.19),(.78,.73,.60,1),texture='plaster')
+    attic_box((cx,1.23,1.025),(.35,.22,.022),(.33,.22,.15,1),rotation=(-.58,0,0),texture='wood')
+    for dx in (-.27,0.,.27):
+       attic_box((cx+dx,1.17,.99),(.017,.20,.017),(.37,.25,.16,1),rotation=(-.58,0,0),texture='wood')
+    attic_box((cx,1.074,.99),(.34,.015,.022),(.42,.30,.19,1),texture='wood')
+    attic_box((cx,1.074,.68),(.34,.014,.018),(.48,.33,.20,1),texture='wood')
+ # Two intersecting diagonal beams provide readable attic truss silhouettes,
+ # beyond the occluding rear physical wall and inaccessible to the arm.
+ for cx in (.03,.79,1.51):
+    for dx,ang in ((-.17,-.67),(.17,.67)):
+       attic_box((cx+dx,1.075,.795),(.205,.012,.015),(.42,.28,.17,1),rotation=(0,ang,0),texture='wood')
+ # Native noninteractive back-wall wardrobe/sink detailing, outside the tool envelope.
+ for xx in (1.56-.10,1.56+.10):
+    attic_box((xx,.935,.310),(.009,.055,.012),(.91,.92,.91,1))
+ for yy in (.879,.986):
+    attic_box((1.56,yy,.310),(.10,.009,.012),(.91,.92,.91,1))
+ attic_box((1.56,.982,.345),(.012,.012,.035),(.58,.63,.64,1))
+ attic_box((1.56,.959,.373),(.012,.027,.011),(.65,.70,.72,1))
+ for xx in (.68,.90):
+    attic_box((xx+.058,.795,.24),(.011,.010,.025),(.61,.49,.30,1))
+ # Native room context beyond the original world floor, not overlaid imagery.
+ attic_box((.78,2.76,1.05),(3.4,.10,1.65),(.34,.39,.42,1))
+ attic_box((-2.35,.85,1.05),(.10,2.0,1.65),(.37,.42,.45,1))
+ attic_box((3.85,.85,1.05),(.10,2.0,1.65),(.37,.42,.45,1))
+
  rover.command(s,0,0.)
  for _ in range(160):s.call('stepSimulation')
  start=rover.base_pose(s)[0]
@@ -374,7 +412,7 @@ try:
     vm=p.computeViewMatrix(eye,(.78,.35,.20),(0,0,1))
     pm=p.computeProjectionMatrixFOV(54,16/9,.04,8)
     import numpy as np
-    _,_,rgba,_,_=s.call('getCameraImage',960,540,viewMatrix=vm,projectionMatrix=pm,renderer=p.ER_TINY_RENDERER)
+    _,_,rgba,_,_=s.call('getCameraImage',960,540,viewMatrix=vm,projectionMatrix=pm,renderer=p.ER_TINY_RENDERER,lightDirection=(-.85,-1.4,2.1),lightColor=(1.,.95,.86),lightAmbientCoeff=.45,lightDiffuseCoeff=.78,lightSpecularCoeff=.12,shadow=1)
     im=Image.fromarray(np.asarray(rgba,dtype=np.uint8).reshape(540,960,4),'RGBA').convert('RGB')
     d=ImageDraw.Draw(im);d.rectangle((4,4,350,75),fill=(24,34,38))
     d.text((15,12),'ATTIC COMMISSION | '+MODEL,fill='white')
@@ -384,7 +422,7 @@ try:
     if os.getenv('HOUSE_CLOSEUP'):
       bp,bq=rover.base_pose(s);eye=(bp[0]-.38,bp[1]-.78,1.05);look=(bp[0]+.12,.60,.37)
       vm=p.computeViewMatrix(eye,look,(0,0,1));pm=p.computeProjectionMatrixFOV(68,16/9,.04,8)
-      _,_,rgba,_,_=s.call('getCameraImage',1280,720,viewMatrix=vm,projectionMatrix=pm,renderer=p.ER_TINY_RENDERER)
+      _,_,rgba,_,_=s.call('getCameraImage',1280,720,viewMatrix=vm,projectionMatrix=pm,renderer=p.ER_TINY_RENDERER,lightDirection=(-.85,-1.4,2.1),lightColor=(1.,.95,.86),lightAmbientCoeff=.45,lightDiffuseCoeff=.78,lightSpecularCoeff=.12,shadow=1)
       close=Image.fromarray(np.asarray(rgba,dtype=np.uint8).reshape(720,1280,4),'RGBA').convert('RGB')
       dr=ImageDraw.Draw(close);dr.rectangle((8,8,350,47),fill=(24,34,38));dr.text((18,20),f'Objectives {score}/{TOTAL} | Stars {min(3,score*3//TOTAL)} | Budget {commerce.budget}',fill='white')
       close.save(Path(sys.argv[1]).with_name(MODEL+'-'+name+'-actor.jpg'),quality=90)
@@ -421,7 +459,7 @@ try:
       s.video_period=24 # 10 real simulator frames/s, played at 30fps (3x speed).
    frames=[0]
    def render(view,proj,w,h):
-      _,_,rgba,_,_=s.call('getCameraImage',w,h,viewMatrix=view,projectionMatrix=proj,renderer=p.ER_TINY_RENDERER)
+      _,_,rgba,_,_=s.call('getCameraImage',w,h,viewMatrix=view,projectionMatrix=proj,renderer=p.ER_TINY_RENDERER,lightDirection=(-.85,-1.4,2.1),lightColor=(1.,.95,.86),lightAmbientCoeff=.45,lightDiffuseCoeff=.78,lightSpecularCoeff=.12,shadow=1)
       return Image.fromarray(np.asarray(rgba,dtype=np.uint8).reshape(h,w,4)).convert('RGB')
    def video_frame():
       s.bedding.sync_visual()
