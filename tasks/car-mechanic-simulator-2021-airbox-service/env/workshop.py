@@ -153,7 +153,13 @@ class Workshop:
             self.step(1)
             for k in sliders:
                 q=self.mech.q(k)
-                if q>.0358 and q>prev[k]+1e-6:
+                # Unload only a physically contacted slide approaching
+                # either native hard stop under motion toward that stop.
+                # Native seed91/96 showed rare lower-stop excursions during
+                # reseating. The mechanical range and detent are unchanged.
+                upper=q>.0358 and q>prev[k]+1e-6
+                lower=q<.0010 and q<prev[k]-1e-6
+                if upper or lower:
                     raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
                     if not raw:
                         prev[k]=q;continue
@@ -164,7 +170,7 @@ class Workshop:
                     origin=self.ee()
                     target=[v+.020*w/size for v,w in zip(origin,normal)]
                     target[2]=max(.035,min(.48,target[2]))
-                    self.game.emit("native_contact_guard",retainer=k,actual_travel_m=q,retreat_target_m=target)
+                    self.game.emit("native_contact_guard",retainer=k,actual_travel_m=q,stop="upper" if upper else "lower",retreat_target_m=target)
                     self.set_native_ceiling(CONTACT_NATIVE_MAX)
                     self.arm(target);self.jaws(OPEN);self.step(72)
                     return False
