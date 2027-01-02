@@ -1,0 +1,43 @@
+name: Car Normal Order V17 independent blind astra round 2
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-v17-model-astra-2-20270102]
+permissions: {contents: write}
+jobs:
+  native-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {robot: panda, code: '12914490e5', script_sha256: a6ab45c3828621f8a96652cba877eaa11bf2e8f60bc979af2f431b11243ce665}
+          - {robot: iiwa, code: '3c7a4a7c64', script_sha256: 1a941ddb1293d9ac50ccc18f7b56ea7cb4e283ab0a988fe9391813a7fa5e61ed}
+          - {robot: xarm6, code: '34246d3c48', script_sha256: 1e1f82bd241825e140ea25a644f22d06e3f0f85a651d9d74f51ca2842b8b2e52}
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102
+      DRAFT_RELEASE_ID: '507705783'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Run independent exact player-only script with native physics
+        run: |
+          set -euo pipefail
+          repo="$PWD"; task=tasks/car-mechanic-simulator-2021-airbox-service
+          if [ '${{ matrix.robot }}' != panda ];then task="$task-${{ matrix.robot }}";fi
+          cd "$task"
+          python -m pip install -r env/requirements.txt
+          script="$repo/ci/normal-order/model-scripts/astra-2/${{ matrix.robot }}.py"
+          printf '%s  %s\n' '${{ matrix.script_sha256 }}' "$script" | sha256sum -c
+          PYTHONPATH="$PWD:$repo/skills/game2sim/scripts" python "$repo/ci/normal-order/evaluate_blind_public_player.py" "$script" /tmp/native-model-output '${{ matrix.code }}' astra '${{ matrix.robot }}'
+      - name: Upload complete model raw and compact actual outcome (private staging draft)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f /tmp/native-model-output/model-receipt.json && bash ci/normal-order/upload_verified.sh /tmp/native-model-output "car-normal-v17-model-astra-2-${{ matrix.robot }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
