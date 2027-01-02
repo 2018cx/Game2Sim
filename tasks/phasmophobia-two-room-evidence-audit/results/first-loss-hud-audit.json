@@ -131,7 +131,7 @@
         "deployed": 3,
         "latest_event": "Placed book in room B"
       },
-      "rgb_mae": 1.483644717624148
+      "rgb_mae": 1.483791788380396
     },
     {
       "actual_decoded_frame": 209,
@@ -144,7 +144,7 @@
         "deployed": 3,
         "latest_event": "Placed book in room B"
       },
-      "rgb_mae": 1.481195228821811
+      "rgb_mae": 1.4812966569295682
     },
     {
       "actual_decoded_frame": 214,
@@ -157,7 +157,7 @@
         "deployed": 3,
         "latest_event": "Physical journal: Shade"
       },
-      "rgb_mae": 1.4950553797468353
+      "rgb_mae": 1.4952125933138591
     },
     {
       "actual_decoded_frame": 230,
@@ -170,7 +170,7 @@
         "deployed": 3,
         "latest_event": "UNSOLVED: Shade, corroborated=False"
       },
-      "rgb_mae": 1.5040317672833496
+      "rgb_mae": 1.5041129097695554
     }
   ]
 }

@@ -33,4 +33,9 @@ def combined(seed):
    a.set('kp','8000');a.set('kv','1200');a.set('forcerange','-700 700');a.set('forcelimited','true')
   elif a.get('name')=='joint_th':
    a.set('kp','7000');a.set('kv','600');a.set('forcerange','-170 170');a.set('forcelimited','true')
+  elif a.get('name') in tuple(f'joint_{i}' for i in range(1,8)):
+   # Kinova official Vision V12 URDF commanded effort limits; the source MJCF
+   # 105/52 values are measured-fault thresholds, not actuator output.
+   lim=39 if int(a.get('name').split('_')[-1])<=4 else 9
+   a.set('forcerange',f'{-lim} {lim}');a.set('forcelimited','true')
  return ET.tostring(robot,encoding='unicode'),scene_assets()[1]

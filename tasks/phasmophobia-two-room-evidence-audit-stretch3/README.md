@@ -40,10 +40,10 @@ Example input lines (the model uses observations to choose subsequent real comma
 
 Other documented tools are mast (extension_m, z_m, mode: reach/lift/scan/place/press), gripper (closed), home, wait (seconds), and submit (ghost). These execute the same native physical primitives as the reference policy. A separate reset is a new process. See NOTES.md for details/limits and ASSETS.md for licenses.
 
-- Offline native model: [pinned model assets](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-20270102/stretch3-native-model.zip) (extract into downloads/stretch3; source digest receipt in results).
-- Videos: native [winning trajectory](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-20270102/stretch3-win.mp4) (same physics renderer).
-- Q10/interpretation evidence: [title-free native camera frames](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-20270102/stretch3-camera-evidence.zip), with exact raw SHA and native wrist targets in [manifest](results/stretch3-camera-evidence.json).
-- Full state recordings: [native 16-seed full-state archive](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-20270102/stretch3-recordings-full-state.zip) and [media provenance](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-20270102/stretch3-media-manifest.json), [independent decoded packet/HUD audit](results/stretch3-independent-video-timing.json).
+- Offline native model: [pinned model assets](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/stretch3-native-model.zip) (extract into downloads/stretch3; source digest receipt in results).
+- Videos: native [winning trajectory](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/stretch3-win.mp4) (same physics renderer).
+- Q10/interpretation evidence: [title-free native camera frames](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/stretch3-camera-evidence.zip), with exact raw SHA and native wrist targets in [manifest](results/stretch3-camera-evidence.json).
+- Full state recordings: [native 16-seed full-state archive](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/stretch3-recordings-full-state.zip) and [media provenance](https://github.com/2018cx/Game2Sim/releases/download/game2sim-ghost-three-robot-oem-20270102/stretch3-media-manifest.json), [independent decoded packet/HUD audit](results/stretch3-independent-video-timing.json).
 
 ## Results
 

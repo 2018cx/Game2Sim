@@ -29,7 +29,7 @@ def run(plan, seed, rules_off=(), recording=None):
         return {"completed":state.complete,"timed_out":state.timed_out,"seconds":round(state.seconds,3),
                 "source_score":100.0 if state.complete else 0.0,"benchmark_score":None,
                 "start":game.start,"events":state.events,
-                "notes":f"{len(state.survey)} room samples, {len(state.evidence)} calibrated evidence readings; journal physical metrics {json.dumps(game.journal_metrics,sort_keys=True,separators=(',',':'))}"}
+                "notes":f"{len(state.survey)} room samples, {len(state.evidence)} calibrated evidence readings; journal physical metrics {json.dumps(game.journal_metrics,sort_keys=True,separators=(',',':'))}; native OEM arm maxima Nm {game.arm_force_max.tolist()}, native audited ticks {game.arm_force_ticks}"}
 
 
 def main():

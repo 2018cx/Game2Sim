@@ -50,7 +50,26 @@
       "uniform_rule_time_factor": 1.0,
       "native_step_s": 0.004,
       "contact_rule_sampling_s": 0.008,
-      "runtime_content_hash": "cd37f74383"
+      "runtime_content_hash": "e359b4543b",
+      "native_OEM_arm_effort_caps_Nm": [
+        39,
+        39,
+        39,
+        39,
+        9,
+        9,
+        9
+      ],
+      "native_OEM_actual_all_tick_maxima_Nm": [
+        4.409578943652992,
+        26.3524256625617,
+        3.8008619415195426,
+        20.62573391388287,
+        1.5021293566499985,
+        5.336208452419839,
+        0.4884721163031145
+      ],
+      "native_OEM_actual_ticks": 1243895
     },
     {
       "model_id": "Hello Robot Stretch 3",
@@ -151,5 +170,5 @@
       "runtime_content_hash": "1de73c559c"
     }
   ],
-  "notes": "Same scene, role rule, detector and fixtures are byte-identical. The per-embodiment clock multiplier uniformly transforms authored timing while native integration and contact cadence are independent. Every shared 16-seed trial has native physics and independently recorded source score."
+  "notes": "Same scene, role rule, detector and fixtures are byte-identical. The per-embodiment clock multiplier uniformly transforms authored timing while native integration and contact cadence are independent. Every shared 16-seed trial has native physics and independently recorded source score. The exact current first robot additionally applies the official Kinova ROS Gen3 Vision V12 arm-effort limits without changing common scene, rules, detector, journal or graphics."
 }
