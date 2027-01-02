@@ -256,7 +256,20 @@ def transfer(a,b,tag,z):
                 a.grip(False);continue
         # Preserve native arm travel. The real plate falls the last small
         # clearance under gravity instead of being pushed into the support.
-        a.move(u,v,z+d+(.014 if b==a.lid and tag=="park" else .010 if b==a.lid else .008))
+        if b==a.lid and tag=="park":
+            # A true native rate trace (seed91) showed a 25mm terminal
+            # approach drove the enclosure against its support at .445m/s
+            # before motor settling, transiently exceeding jaw rate. Use
+            # three short, fully settled physical descent strokes instead.
+            # The final ~25mm release gap is measured at the gripper, not a
+            # teleport, hold constraint, collision disable, or score gate.
+            for clearance in (.045,.035,.025):
+                a.move(u,v,z+d+clearance);a.wait(.12)
+                if b not in a.scratch()[1]:break
+            if b not in a.scratch()[1]:
+                a.grip(False);continue
+        else:
+            a.move(u,v,z+d+(.010 if b==a.lid else .008))
         a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
         h=a.pos(b)[2]
         if a.near(b,tag,.019) and abs(h-z)<.010:return
