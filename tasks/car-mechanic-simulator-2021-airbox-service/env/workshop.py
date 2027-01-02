@@ -18,6 +18,7 @@ ARM_COMMAND_MAX=1.90
 CONTACT_NATIVE_MAX=.049
 FINGER_COMMAND_MAX=.047
 FINGER_FORCE=16.0
+ARM_TORQUE=(87,87,87,87,12,12,12)
 ARM_JOINTS=tuple(range(7))
 FINGERS=(9,10)
 EE=11
@@ -28,7 +29,7 @@ class Workshop:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.xy,self.conditions=coordinates(seed)
         self.seed=seed;self.game=Game(rules_off)
-        self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*9;self.speed_when=[0]*9;self.speed_beyond=[0]*9;self.speed_outliers=[];self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
+        self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*9;self.speed_when=[0]*9;self.speed_beyond=[0]*9;self.speed_outliers=[];self.motor_peak=[0.]*9;self.motor_beyond=[0]*9;self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
@@ -49,6 +50,7 @@ class Workshop:
         if n=="stepSimulation" and hasattr(self,"tool"):
             self.speed_ticks+=1
             for i,state in enumerate(p.getJointStates(self.tool,ARM_JOINTS+FINGERS,physicsClientId=self.id)):
+                torque=abs(state[3]);self.motor_peak[i]=max(self.motor_peak[i],torque);self.motor_beyond[i]+=torque>(ARM_TORQUE+(FINGER_FORCE,)*2)[i]+1e-8
                 speed=abs(state[1]);self.speed_beyond[i]+=speed>HARDWARE_SPEED[i]+1e-9
                 if speed>HARDWARE_SPEED[i]+1e-9 and len(self.speed_outliers)<200:
                     self.speed_outliers.append({"joint":(ARM_JOINTS+FINGERS)[i],"tick":self.speed_ticks,"time":self.steps*STEP,"speed":speed,"q":state[0],"action":self.action,"eef":self.ee(),"contacts":[(x[1],x[2],x[3],x[4],x[8],x[9]) for x in p.getContactPoints(bodyA=self.tool,physicsClientId=self.id)]})
@@ -59,7 +61,7 @@ class Workshop:
                 "actual_joint_speed_peak_rad_or_m_s":list(self.speed_peak),
                 "peak_tick_each_joint":list(self.speed_when),
                 "beyond_manufacturer_limits_counts":list(self.speed_beyond),
-                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit()}
+                "manufacturer_limits_rad_or_m_s":list(HARDWARE_SPEED),"motor_effort_peak_Nm_or_N":self.motor_peak,"motor_effort_caps_Nm_or_N":list(ARM_TORQUE+(FINGER_FORCE,)*2),"motor_effort_beyond_counts":self.motor_beyond,"outlier_samples":list(self.speed_outliers),"mechanisms":self.mech.audit()}
     def close(self):
         if self.record:self.record.close()
         self.call("disconnect")

@@ -48,3 +48,5 @@ The original untouched submit shortcut uses the originally closed housing and wo
 Physics safety refinement after the first genuine pilot: passive compliant stop springs settle within the unchanged native hard limits; carried items travel with clearance above the opened body panel. Complete order also requires actual worn-part removal and verified rebuilt/closed bonnet, not an accidental final placement alone. No previous data are reused.
 
 A physical counterbalanced over-centre hood hinge supports the open state. The robot must produce a real closing contact and drive the hinge below its mechanical breakaway angle; the passive spring settles the hood, and the closing goal requires measured q within 0.085 rad and low measured angular velocity for four consecutive samples. Closing is not a fourth claimed action type.
+
+Native physical joint rate and position tolerances remain fixed. Interior elastomer bumper springs add passive restoring torque/force before the existing native hard stops, with independently measured peak response; the counterbalance and detent motor model is separately capped. Robot effort/rate are measured at each solver tick.

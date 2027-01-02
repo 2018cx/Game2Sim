@@ -85,7 +85,7 @@ class Mechanisms:
         self.angle_peak=0.;self.slide_peaks={k:0. for k in ("left","right")}
         self.rates={k:0. for k in ("hood","left","right")}
         self.limit_outliers={k:0 for k in self.rates}
-        self.passive_effort={k:0. for k in self.rates}
+        self.passive_effort={k:0. for k in self.rates};self.bump_effort={k:0. for k in self.rates};self.position_outliers={k:0 for k in self.rates};self.rate_outliers={k:0 for k in self.rates};self.min_pose={k:0. for k in self.rates}
         self.samples=0
         x,y=workshop.xy["box"]
         # A real fixed support on either side, outside the handled lid.
@@ -125,15 +125,21 @@ class Mechanisms:
         # Compliant physical end stops inside the unchanged hard limits:
         # a passive strut plus rubber-bumper torsion, zero target/reset.
         # The spring rest positions avoid driving into the hard stops.
-        bump=24.*max(0.,.020-q)-24.*max(0.,q-(HOOD_MAX-.025))
+        # Passive elastomer end-stop bumpers, separate from the
+        # counterbalance/detent spring. Smooth physical restoring forces
+        # oppose penetration without writing state or relaxing hard limits.
+        low=250.*max(0.,.020-q)+(.8*max(0.,-w) if q<.020 else 0.)
+        high=250.*max(0.,q-1.94)+(.8*max(0.,w) if q>1.94 else 0.)
+        bump=max(-5.,min(5.,low-high))
         # Counterbalance cancels the modeled gravity moment of the native
         # .23kg bonnet COM, plus a physical over-centre hinge detent.
         # It is passive and depends only on measured mechanical q, dq.
         # After physical breakaway below 1.58rad, the spring closes the hood.
         gravity_comp=.23*9.81*(.110*math.cos(q)-.003*math.sin(q))
-        rest=.045 if q<HOOD_BREAKAWAY else 1.90
+        rest=.045 if q<HOOD_BREAKAWAY else 1.88
         detent=max(-.16,min(.16,.60*(rest-q)))
-        t=max(-.5,min(.5,gravity_comp+detent+bump-.42*w))
+        t_drive=max(-.5,min(.5,gravity_comp+detent-.42*w))
+        t=t_drive+bump;self.bump_effort["hood"]=max(self.bump_effort["hood"],abs(bump))
         self.a.call("setJointMotorControl2",self.ids["hood"],0,p.TORQUE_CONTROL,force=t)
         self.passive_effort["hood"]=max(self.passive_effort["hood"],abs(t))
         for tag in ("left","right"):
@@ -141,7 +147,11 @@ class Mechanisms:
             # Weak over-center spring detent, passive at closed/open ends.
             rest=.004 if q<SLIDE_TRAVEL/2 else SLIDE_TRAVEL-.005
             f=80.*(rest-q)-1.0*w
-            f=max(-2.,min(2.,f))
+            f_drive=max(-2.,min(2.,f))
+            lower=4500.*max(0.,.002-q)+(3.*max(0.,-w) if q<.002 else 0.)
+            upper=4500.*max(0.,q-.0355)+(3.*max(0.,w) if q>.0355 else 0.)
+            bump=max(-35.,min(35.,lower-upper))
+            f=f_drive+bump;self.bump_effort[tag]=max(self.bump_effort[tag],abs(bump))
             self.a.call("setJointMotorControl2",self.ids[tag],0,p.TORQUE_CONTROL,force=f)
             self.passive_effort[tag]=max(self.passive_effort[tag],abs(f))
     def record_tick(self):
@@ -150,7 +160,9 @@ class Mechanisms:
             q,w=self.a.call("getJointState",b,0)[:2]
             self.rates[tag]=max(self.rates[tag],abs(w))
             lo,hi,rate=(0,HOOD_MAX,HOOD_RATE_CAP) if tag=="hood" else (0,SLIDE_TRAVEL,SLIDE_RATE_CAP)
-            self.limit_outliers[tag]+=int(not (lo-.003<=q<=hi+.003) or abs(w)>rate+1e-6)
+            pos_bad=not (lo-.003<=q<=hi+.003);rate_bad=abs(w)>rate+1e-6
+            self.position_outliers[tag]+=int(pos_bad);self.rate_outliers[tag]+=int(rate_bad)
+            self.limit_outliers[tag]+=int(pos_bad or rate_bad);self.min_pose[tag]=min(self.min_pose[tag],q)
             if tag=="hood":self.angle_peak=max(self.angle_peak,q)
             else:self.slide_peaks[tag]=max(self.slide_peaks[tag],q)
     def contact_events(self,raw,tool,fingers):
@@ -169,7 +181,7 @@ class Mechanisms:
                 and not self.closure_initiated and bilateral["hood"] and q<1.75 and w<-.035):
             self.closure_initiated=True
             self.a.game.emit("hood_closing_contact",actual_angle_rad=q,actual_rate_rad_s=w)
-        if self.closure_evidence.update({"closed"} if self.closure_initiated and q<=HOOD_CLOSED and abs(w)<.09 else set()):
+        if any(self.closure_evidence.update({"closed"} if self.closure_initiated and q<=HOOD_CLOSED and abs(w)<.09 else set())):
             yield "hood","closed",float(q),4/60.
         cand=set()
         for tag,j in bilateral.items():
@@ -187,5 +199,5 @@ class Mechanisms:
     def closed_enough(self):return self.q("hood")<=HOOD_CLOSED
     def audit(self):
         return {"samples":self.samples,"passive_effort_peak_Nm_or_N":self.passive_effort,
-                "native_rate_peak_rad_or_m_s":self.rates,"mechanism_limit_violation_ticks":self.limit_outliers,
+                "native_rate_peak_rad_or_m_s":self.rates,"mechanism_limit_violation_ticks":self.limit_outliers,"position_violation_ticks":self.position_outliers,"rate_violation_ticks":self.rate_outliers,"minimum_pose":self.min_pose,"passive_bumper_effort_peak_Nm_or_N":self.bump_effort,
                 "hood_angle_peak_rad":self.angle_peak,"slide_travel_peak_m":self.slide_peaks}
