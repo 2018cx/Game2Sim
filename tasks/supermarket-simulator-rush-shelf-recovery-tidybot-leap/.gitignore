@@ -1,0 +1,11 @@
+downloads/
+__pycache__/
+.pytest_cache/
+results/*.lock
+recordings/
+
+# The official submission includes exact measured tables and event traces.
+!results/
+!results/trials.csv
+!results/traces/
+!results/traces/*.jsonl

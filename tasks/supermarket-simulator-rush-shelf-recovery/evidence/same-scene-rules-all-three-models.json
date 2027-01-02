@@ -1,0 +1,379 @@
+{
+  "verified_three_models": [
+    "leap",
+    "tiago",
+    "stretch"
+  ],
+  "verified_current_runtime_digests": {
+    "leap": "87aca83233",
+    "tiago": "7d12d84d2c",
+    "stretch": "2f8d71d5dd"
+  },
+  "common_world_rules": {
+    "rules_source_sha256": "c3cc2c0da21105fe5cec41f0140da2f27b2d94644378f6795d964659a36a6df3",
+    "terminal_source_sha256": "8f36ffa452614158900a5a9af39b23daa94d8c937ff43dc99c00b74349448712",
+    "asset_source_sha256": "e7ecb2ec80bec6be1fcf0c351e92e65117d097884dd271885a4c5b628f381bc4",
+    "authored_image_assets": {
+      "laminate.png": "d6dbeb238a6c2286ac9689ab40084cad57cd0acbe6c2529ffc68c4534b194ed0",
+      "painted_wall.png": "9490b22d9ad40b7bb1ddf87dbc87bf1f8e0eea9d753c5687cc7e8f50c4f9a038",
+      "powder_coat.png": "ada00bb08888e87946b9fbf575c6d171a5fb801d2b7e79e743d34b33e15c5f86",
+      "product_0.png": "a29038eb603a1ef4575904a9b20ed2a13886e4a719eba42699f692c66999d6c5",
+      "product_1.png": "31d0f92241807dc74683b1c6b54eacdc4be3ccc08de4fcfb942f7684cacb292a",
+      "product_2.png": "d5a1a531be1e8d050fc7b71a1746319fccce75f01ea0a3b1e8bc83ccb2651d8b",
+      "product_3.png": "c4408d71bf1413ec879fbb646e8d71c420be8290fd754b3c906ca2ed25a54fdb",
+      "product_4.png": "bbcd0bb1d0a6a0711dcdc7a8d9672e5dacf2fbb124a4045d9fb098d5df96aea9",
+      "product_5.png": "bfff2ad5941d300c9d8c944b8a990ab30360fb2fbf3f9c15ba996fdb3fe04053",
+      "rubber_mat.png": "90f17f28c58904ba6ea81da5a34980d3376af3dc1894b6d63512101afaf265b0",
+      "shop_tiles.png": "80b214e960ad1c8741b9d8b12982eabbbe708a3ad8e035075bd2c7eba95db518",
+      "sign_lcd.png": "301a232f31558c83043b9ae68f9716abca2567509f92b9333eae68d24f7a74c3",
+      "sign_pay.png": "161cbe735bf4c2c01c94d8ff1e90460e996d45a7997e3b6b42f1cc051ec447c7",
+      "sign_receive.png": "63528d423873d35ea9c026889b624c209d7104748a66948f545be99418f5f05b",
+      "sign_register.png": "668c0bad4c0eb2f125f693c178f9693ae38618497d9f7fb734dff74b848800cd",
+      "sign_stock.png": "a9d6340d79f41ea7b84ef94e20b0fecc596fdcc7abd57d752c2d364cdedcfcc3",
+      "tag_0.png": "e6fc99bd870a1970f5659b314081505363d3d272e3d9a7653e762eeb5b9f7372",
+      "tag_1.png": "f9e52da2991c40f5255013d10c5dfe229985e13eff78bb7aa51addaa57721eee",
+      "tag_2.png": "600cbd99c90bd9e0ab3780b643e74513088027142c005f5a8b09cde5387b2a84",
+      "tag_3.png": "d16514ff90220e3de2dda091662a03d30c02039a11f98c66d6f328b9d818e68f",
+      "tag_4.png": "03a21218e98ab17047684c4be81526fd918e292a85862d2f6ed56d0109a33248",
+      "tag_5.png": "e4003b4283590eec4a4666127a5d5b22e473b7603f27db99384d017c0e208725"
+    },
+    "seed_worlds": [
+      {
+        "seed": 0,
+        "canonical_common_world_sha256": "23e688b117813986427a5c57ea8dc7de8d774834d7b7abe81f2d1eaf50a5d353",
+        "layout_sha256": "74162d3fb9dae771ef9cafd6bc5987837775aa90159b8cab465aac3690a76ca0",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 1,
+        "canonical_common_world_sha256": "ebb40426274956112c897d0991fb507fdea6b1759ec7865be5c892e6f701bb22",
+        "layout_sha256": "fe40365be45cfe93b4e3f24de82e34a003f7224ece9daf57264de6f2f7e254f1",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 2,
+        "canonical_common_world_sha256": "9f41152ad01939c2091abc1a544f0d8acb011fc8409cdc6a53fc15a7acb627f7",
+        "layout_sha256": "0a72fa51529f09d3f84e05228ef898bc96a4e2e85c98b68b77ff55834a672b14",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 3,
+        "canonical_common_world_sha256": "6dbf7ef07616d02921c6a4bba30a15055b2a1d491ea1f70ef11dd34de1795264",
+        "layout_sha256": "436c1f2b8db1a8b890c51693c730c542a2018851277e47337031ad6457c6a120",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 4,
+        "canonical_common_world_sha256": "c4cf6b943b8765c52728ce101d00da6197e63e40a0375b4006829682ec9101bd",
+        "layout_sha256": "bba8cc27bfafccd10fdb29e5c372258a56887b2df9706d852ee0c2d1fdf71432",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 5,
+        "canonical_common_world_sha256": "1d4255f083e5952c7045db93f74839342781f4e2f15d1b3f87bcfc9a5f6c4375",
+        "layout_sha256": "b643dd1c450096663751eb9084ccf250f34aba88a98d2d7a1cef6b9b40101758",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 6,
+        "canonical_common_world_sha256": "010da38e6f30f2d4f12e72dcffb6a8fd8c984bebf519e18d296fdb6772f4643a",
+        "layout_sha256": "7952afaec6a4ac0d80ee1abf634937a54382ca3a0a405fdc12127236cfcbb2c1",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 7,
+        "canonical_common_world_sha256": "1e49d0a686bc4281beff9acd24d1f6b6c7b664257372144540930b0bb7e5de9d",
+        "layout_sha256": "9eb9b8e361c1f6eaceea3742074f918736c377311d38de12111dd1e7763247dd",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 8,
+        "canonical_common_world_sha256": "1077aa3b2cd2f3c7a5b03c1dc9844e0f3ad655312a323d6e3dbf2a327d02f234",
+        "layout_sha256": "44498bc6d1ad869b49447b4aee1aab93d548b4ef0bc15b1bfa5a3178411b527a",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 9,
+        "canonical_common_world_sha256": "f2e2be026c091c77de3acf6f3f0a410b3ff8640113f383d470382ea602a7b9e3",
+        "layout_sha256": "cbda880176e47d7c56715b96c612ba49f88c6dbf7360fbd04000f6c673bc3a97",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 10,
+        "canonical_common_world_sha256": "24038a88dcff30fc66ded3717e6c1a4bedc27e253bc748a355f26f2e3310ad34",
+        "layout_sha256": "ce7a5d828834a7d8598d29405ba97863c116ecac25f6e4ed9bd390875951a210",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 11,
+        "canonical_common_world_sha256": "9768a22a80d7f4a8b44d4d27f8f0f6a600622130fb7bf4227be3c8659fb2d3c4",
+        "layout_sha256": "79824b4f2a1d2705b31ad86b81afe31114aa84eebaf1fb342c9220688693c803",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 12,
+        "canonical_common_world_sha256": "214da51e6d8a5482c8ade1a67cbc3fd0a59982ac76345f848922c25211a59d72",
+        "layout_sha256": "f274032a6e254b59baa5bb294423aa0fa5424a10dfbe10919d0b6066844b9f32",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 13,
+        "canonical_common_world_sha256": "9ee174f1a55d34cf225b437bc76911d09761fc0fd10ab2b89b73a35e7c029f9c",
+        "layout_sha256": "25d82c1a8263dd390cff3ebe4a3411ca1487dd23fbb236ad6464f4c4dfd5eb2d",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 14,
+        "canonical_common_world_sha256": "7033f65d9b9c7b94579ba9fcea7bdc1dcc4802ce6d31ecd8ccd9297a60867d33",
+        "layout_sha256": "7e35e460c2e94a4174923d53f832ad16a1470e3c71ba1fb358b9b6d5891ab8f9",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      },
+      {
+        "seed": 15,
+        "canonical_common_world_sha256": "1b1b0ce8da510fb87c2bd1669f2b86feaefe9e2df8eaa1de7d2b8fe7e34cd03c",
+        "layout_sha256": "f170ad348914c633baa3857c77ec57e02865f4213ff6cfb686c558e668cd145d",
+        "common_option": {
+          "timestep": ".008",
+          "integrator": "implicitfast",
+          "gravity": "0 0 -9.81",
+          "cone": "elliptic",
+          "impratio": "50",
+          "noslip_iterations": "20"
+        },
+        "dynamic_carton_size": [
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055",
+          "0.055 0.03 0.055"
+        ]
+      }
+    ]
+  }
+}

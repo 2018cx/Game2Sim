@@ -121,7 +121,8 @@ def scene_assets():
            "sign_stock":sign("PANTRY","AISLE 01  /  DRY GOODS"),
            "sign_receive":sign("RECEIVING","STAFF STOCK AREA",tone=(83,67,44)),
            "sign_register":sign("CHECKOUT","REGISTER 01"),
-           "sign_lcd":sign("READY","SCAN ITEM",tone=(15,39,36))}
+           "sign_lcd":sign("READY","SCAN ITEM",tone=(15,39,36)),
+           "sign_pay":sign("CARD PAY","PRESS GREEN",tone=(15,39,36))}
     assets={"shop_tiles.png":tile_texture()}
     mjcf=['<texture name="shop_tiles" type="2d" file="shop_tiles.png"/><material name="tiles" texture="shop_tiles" texrepeat="9 9" reflectance=".015" specular=".15" shininess=".17"/>']
     mjcf.append('<material name="luminaire_lens" emission=".68" rgba=".86 .89 .82 1" specular=".15"/>')

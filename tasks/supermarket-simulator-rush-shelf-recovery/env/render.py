@@ -40,7 +40,9 @@ def draw_dashboard(im, inset, frame, plan, seed, rate, latest, terminal, Font):
     msg(39,99,f"Clock {frame['t']:05.1f} s    Receipts ${frame['score_cents']/100:.2f}    Stock {len(frame['stocked'])}/6",23)
     red="PAID" if 0 in frame["paid"] else f"DUE {URGENT_DEADLINE:.0f}s"
     purple="PAID" if 5 in frame["paid"] else "WAITING"
-    msg(39,126,f"Red {red}    |    Purple {purple}",18,(230,177,158) if 0 not in frame["paid"] else (161,224,177))
+    pending=frame.get("pending_ticket")
+    suffix="" if pending is None else f" | Card {'red' if pending==0 else 'purple'} pending"
+    msg(39,126,f"Red {red}    |    Purple {purple}"+suffix,18,(230,177,158) if 0 not in frame["paid"] else (161,224,177))
     x,y=WIDTH-IN_W-27,HEIGHT-IN_H-35
     d.rounded_rectangle((x-5,y-22,x+IN_W+5,y+IN_H+5),radius=7,fill=(17,30,31))
     msg(x+8,y-20,"WRIST CAMERA",14,(184,211,204))
@@ -54,6 +56,8 @@ def draw_dashboard(im, inset, frame, plan, seed, rate, latest, terminal, Font):
 def event_caption(e):
     from env.scene import COLOR_NAMES
     names={"shelf_stocked": lambda: f"Supported shelf placement: {COLOR_NAMES[e['sku']]}",
+           "checkout_scanned":lambda: f"Scanner read {COLOR_NAMES[e['sku']]} item; payment pending",
+           "card_terminal_pressed":lambda: "Native finger pressed green card terminal",
            "checkout_paid": lambda: f"Reader accepted {COLOR_NAMES[e['sku']]} ticket  +${e['cents']/100:.2f}",
            "direct_scan_blocked":lambda:"Reader rejected direct-from-receiving scan",
            "urgent_customer_left":lambda:"FAIL: red ticket expired before checkout",

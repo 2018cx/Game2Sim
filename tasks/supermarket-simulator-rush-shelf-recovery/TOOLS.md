@@ -15,3 +15,5 @@ Send one JSON object per line; every successful call returns a native RGB camera
 Public station references: receiving x≈−1.40, shelf x≈+1.40; y marks −1.66, −1.08, −0.50, +0.08, +0.66, +1.24. Receiving manifest lists product names in that order; shelf colors red/orange/yellow/green/blue/purple. Shelf surface 0.73 m. Reader center (0.18,2.11,0.90); packing surfaces north of the aisle. Cartons have unseen position jitter. The camera can be used to correct it. Local gripper center lies around (−0.021,−0.422−extension,z) relative to the base; these are calibration references, not object truth.
 
 Reference script reads exact carton centroids for its approach, which are not present on the external tool API.
+
+Card-terminal: after held `scan` and depositing merchandise, use bounded `arm` control with mode `press` to move the empty hand against the visible green terminal key. The tool exposes actual native RGB and the pending transaction/button travel (terminal sensor); only sustained measured native fingertip contact and passive travel can confirm the receipt. `press` without a pending scan awards nothing.

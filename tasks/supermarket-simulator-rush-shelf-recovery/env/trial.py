@@ -27,7 +27,7 @@ def run(plan, seed, rules_off=(), recording=None):
         return {"completed":state.completed,"timed_out":state.timed_out,"seconds":round(state.seconds,3),
                 "source_score":state.receipts_cents/100.0,"benchmark_score":None,
                 "start":game.start,"events":state.events,
-                "notes":f"{len(state.stocked)} stock placements, {len(state.paid)} paid tickets"}
+                "notes":f"{len(state.stocked)} stock placements, {len(state.paid)} paid tickets; native per-tick motor audit="+json.dumps(game.motor_audit(),separators=(",",":"))}
 
 
 def main():

@@ -17,3 +17,13 @@ The current calibrated evidence is packaged separately as `market-recordings.zip
 
 
 The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-market-stretch3-conformance-v3-20270101) tagged at `3ee8ed9c5e4a6a2861d876df42bf27f6c1783b3b`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-stretch3-conformance-v3-20270101/game2sim-market-stretch3-conformance-v3-20270101-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
+
+
+## Native evidence archive
+
+| Runtime download | Source | License / contents |
+|---|---|---|
+| `downloads/recordings/` | [Immutable native recording ZIP](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-recordings.zip) (SHA-256 `6b31f4c00c4cfed0250df6c94f5ab16ca8637d7e5a59566cb9bca2244b149189`) | Original task-generated state, contacts, controls and events; Apache-2.0. No game art or private data. |
+| Reviewer media | [Native exact-source video](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-win.mp4) and same-tag frame manifests and stills | Original task simulation output; Apache-2.0. Native robot meshes are obtained separately from the pinned upstream sources above under their original licenses. |
+
+Download the ZIP and extract it directly into `downloads/` to restore its `recordings/` paths. The member SHA-256 manifest is in [evidence/current-exact-summary.json](evidence/current-exact-summary.json).

@@ -1,0 +1,7 @@
+# Current exact-source review index
+
+- [Native 16 winning-trace audit](evidence/review-b-all-16-wins.json): all actual winners show 6 supported stock events, 2 actual held scans, 2 physically confirmed receipts, 10 scored subgoals and 3 non-grasp action kinds.
+- [Native 64 motor-limit audit](evidence/native-motor-audit-all-64.json), [official trial table](results/trials.csv), [all16 common scenes/rules](evidence/same-scene-rules-all-three-models.json), [exact source/recording summary](evidence/current-exact-summary.json).
+- [Exact current native win](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-leap-win.mp4), [native verification](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-leap-win-native-verification.json), [full native recording ZIP](https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-leap-recordings.zip).
+- [Source scope](SCOPED-ROUND-FIDELITY.md) and [rules](RULES.md): 9 kept, 8 changed, weighted 76.47%; explicitly finite card-checkout adaptation, not a claim of exact original-game day/timer.
+- [Physical limits and source assets](NOTES.md), [model tools](TOOLS.md), [native media reproduction](REPRO.md). The same native MuJoCo renderer draws model images and reviewer media. No real hardware or independent reviewer acceptance is claimed.

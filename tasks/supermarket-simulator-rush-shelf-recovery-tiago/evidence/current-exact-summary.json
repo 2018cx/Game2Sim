@@ -1,0 +1,138 @@
+{
+  "model": "tiago",
+  "runtime_digest": "7d12d84d2c",
+  "runtime_commit": "fc5d03b",
+  "official_trial_table_sha256": "6a2ea135b74c2f62fb69cc380c6ef391151a650f281f02404da4fdda08af3714",
+  "matrix": {
+    "win": {
+      "n": 16,
+      "complete": 16,
+      "timeouts": 0,
+      "mean_sim_s": 478.2,
+      "mean_source_score": 9.48
+    },
+    "lose": {
+      "n": 16,
+      "complete": 0,
+      "timeouts": 16,
+      "mean_sim_s": 155.0,
+      "mean_source_score": 0.0
+    },
+    "lose_rule_off": {
+      "n": 16,
+      "complete": 16,
+      "timeouts": 0,
+      "mean_sim_s": 506.856,
+      "mean_source_score": 9.48
+    },
+    "shortcut": {
+      "n": 16,
+      "complete": 0,
+      "timeouts": 16,
+      "mean_sim_s": 155.0,
+      "mean_source_score": 0.0
+    }
+  },
+  "all_wins_scored_subgoals": {
+    "min": 10,
+    "max": 10,
+    "mean": 10
+  },
+  "all_wins_distinct_kinds": [
+    "drive",
+    "held_optical_scan",
+    "native_card_terminal_press"
+  ],
+  "raw_records": [
+    {
+      "name": "win-00.jsonl.gz",
+      "sha256": "5db95b765cec40965ede09477c232ec7712c99be88661bf52cec197bed8cf423",
+      "bytes": 14030025
+    },
+    {
+      "name": "win-01.jsonl.gz",
+      "sha256": "6d150734e54f226867c24485d2075fd49ecfc5bc4c07ed790a83614d2a9a2eef",
+      "bytes": 13686351
+    },
+    {
+      "name": "win-02.jsonl.gz",
+      "sha256": "1852939c052d9c3fa7ce401d82d20bb31c52609816073f96edbfccd8a7c697f6",
+      "bytes": 13582387
+    },
+    {
+      "name": "win-03.jsonl.gz",
+      "sha256": "8591bac1ed044fb4cc42dd401a09c79defccb4ac94faa6db6bccfeffbd233f61",
+      "bytes": 13603667
+    },
+    {
+      "name": "win-04.jsonl.gz",
+      "sha256": "90c81e072c42a4421c13ff61be975006fe9f0256f5a1662a2aa38f28eec1eafb",
+      "bytes": 14092683
+    },
+    {
+      "name": "win-05.jsonl.gz",
+      "sha256": "f961088959591ab2f71e957866d570b1296cacc1f93bfcfb9079218fc11df064",
+      "bytes": 13576629
+    },
+    {
+      "name": "win-06.jsonl.gz",
+      "sha256": "9dd816b27775d7e807cc12a019dcccf501fb60a14353fdd54295eaa276da4ee8",
+      "bytes": 13927804
+    },
+    {
+      "name": "win-07.jsonl.gz",
+      "sha256": "a129b9dbb5ca5082e608633552f553ba08be920fc294b9ef23b4ab174677082b",
+      "bytes": 14013289
+    },
+    {
+      "name": "win-08.jsonl.gz",
+      "sha256": "8a48fab3323e2f48d865326aff6925fb8ac99245393b2214a901a5ee50dff45f",
+      "bytes": 14190684
+    },
+    {
+      "name": "win-09.jsonl.gz",
+      "sha256": "cea1306676b0da49e7306bc1a1078e621ca177c26de84a2e8a6998a85fbb40f6",
+      "bytes": 14257732
+    },
+    {
+      "name": "win-10.jsonl.gz",
+      "sha256": "5faf5fa6b6bbad6a4c9b2c9f8225b87272d8d6627426299688b70dd60d832aaa",
+      "bytes": 13731474
+    },
+    {
+      "name": "win-11.jsonl.gz",
+      "sha256": "e75979a214421acc652cdb89a3ca622c0a8c2930f550e939cbe3ca62a624a7ec",
+      "bytes": 13427437
+    },
+    {
+      "name": "win-12.jsonl.gz",
+      "sha256": "d41cecd87575cd5cdb813b410bf346e4ed3a92a32d75b88e41d7e53dc8cd46fc",
+      "bytes": 14388045
+    },
+    {
+      "name": "win-13.jsonl.gz",
+      "sha256": "cb6aae29990ff67300177082e1bb8fcbfa6573adde0f46e1deef6636da8f1e11",
+      "bytes": 13816572
+    },
+    {
+      "name": "win-14.jsonl.gz",
+      "sha256": "2985a3ebbb066316ccf7e97348c7cb667b3b7282462861d39c5e2e4f915da348",
+      "bytes": 14277802
+    },
+    {
+      "name": "win-15.jsonl.gz",
+      "sha256": "94a9ffd2e9130489a1b7e28950399b902381eedabf5ba3608630c7a114c53d7f",
+      "bytes": 13952138
+    },
+    {
+      "name": "lose-00.jsonl.gz",
+      "sha256": "ea77c57eaf5ad7378fc4c8a25ba96734cb12d4ee5ad82e52d566af49fdccab43",
+      "bytes": 4474281
+    }
+  ],
+  "motor_audit_sha256": "efe355ccfb7cd8e8957a741054514b396075b232ba14fe0fef71863a150465cc",
+  "review_b_audit_sha256": "ec0f9073ddf9a37781c6b0c513f31f575b8aba354650797ee75deb0de08a1e01",
+  "recordings_archive": "https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-tiago-recordings.zip",
+  "recordings_archive_sha256": "2cac3bb65904a9bb14d0ba457c72543b54c69eef969a3f96bc72be772d5da6aa",
+  "recordings_archive_bytes": 227031200
+}

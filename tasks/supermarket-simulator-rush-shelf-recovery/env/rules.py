@@ -1,5 +1,6 @@
 """Pure stock/checkout rules. Only detector events may change score."""
 from dataclasses import dataclass, field
+from typing import Optional
 
 N_SKUS = 6
 URGENT = 0
@@ -7,7 +8,7 @@ STANDARD = 5
 PRICES = {URGENT: 399, STANDARD: 549}
 MIN_STOCKED = 5
 TIME_LIMIT = 750.0
-URGENT_DEADLINE = 135.0
+URGENT_DEADLINE = 155.0
 
 
 @dataclass
@@ -20,6 +21,7 @@ class MarketRules:
     receipts_cents: int = 0
     stocked: set = field(default_factory=set)
     paid: set = field(default_factory=set)
+    pending: Optional[int] = None
     events: list = field(default_factory=list)
 
     def record(self, kind, **detail):
@@ -34,16 +36,25 @@ class MarketRules:
         return True
 
     def scan(self, sku):
-        if self.over or sku not in PRICES or sku in self.paid:
+        if self.over or sku not in PRICES or sku in self.paid or self.pending is not None:
             return False
         if sku not in self.stocked:
             if "shelf_origin_interlock" not in self.rules_off:
                 self.record("direct_scan_blocked", sku=sku)
                 return False
             self.record("checkout_credit_without_shelf", sku=sku)
+        self.pending=sku
+        self.record("checkout_scanned",sku=sku,scored_subgoal=True)
+        return True
+
+    def confirm_payment(self):
+        if self.over or self.pending is None:
+            return False
+        sku=self.pending
+        self.pending=None
         self.paid.add(sku)
         self.receipts_cents += PRICES[sku]
-        self.record("checkout_paid", sku=sku, cents=PRICES[sku], scored_subgoal=True)
+        self.record("checkout_paid",sku=sku,cents=PRICES[sku],scored_subgoal=True)
         self.finish_if_ready()
         return True
 

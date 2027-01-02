@@ -1,3 +1,0 @@
-d3625623c4564b4182a3da85a0bdccb53878141efa763b704358b9910b62afeb  market-recordings.zip
-bdf9768a5ecbc60340abf58a2d099b956788c0791e439feb64f8dc6d7835ee06  market-per-tick-loaded-sentinel.json
-d0ab851bea19c3e81adc10b44c21c8905d6bbe4e11d4c1e769d4c45b2e78710d  market-native-self-contact.json

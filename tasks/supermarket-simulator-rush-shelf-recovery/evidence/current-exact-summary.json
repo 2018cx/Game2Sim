@@ -1,0 +1,138 @@
+{
+  "model": "stretch",
+  "runtime_digest": "2f8d71d5dd",
+  "runtime_commit": "021b4f7",
+  "official_trial_table_sha256": "82e29efa560e6dfc77d1c7723a16f2bb7621aeb31e09cc8e2da116ec777f1d17",
+  "matrix": {
+    "win": {
+      "n": 16,
+      "complete": 16,
+      "timeouts": 0,
+      "mean_sim_s": 497.439,
+      "mean_source_score": 9.48
+    },
+    "lose": {
+      "n": 16,
+      "complete": 0,
+      "timeouts": 16,
+      "mean_sim_s": 155.0,
+      "mean_source_score": 0.0
+    },
+    "lose_rule_off": {
+      "n": 16,
+      "complete": 16,
+      "timeouts": 0,
+      "mean_sim_s": 529.652,
+      "mean_source_score": 9.48
+    },
+    "shortcut": {
+      "n": 16,
+      "complete": 0,
+      "timeouts": 16,
+      "mean_sim_s": 155.0,
+      "mean_source_score": 0.0
+    }
+  },
+  "all_wins_scored_subgoals": {
+    "min": 10,
+    "max": 10,
+    "mean": 10
+  },
+  "all_wins_distinct_kinds": [
+    "drive",
+    "held_optical_scan",
+    "native_card_terminal_press"
+  ],
+  "raw_records": [
+    {
+      "name": "win-00.jsonl.gz",
+      "sha256": "3c00564693b510880bd09b5fb71d4d972b12a3dbafb102ab239c2d44413ea6f5",
+      "bytes": 14248901
+    },
+    {
+      "name": "win-01.jsonl.gz",
+      "sha256": "f2ae8f45a182518729982754039db0c93cacfc72a319d2a6270206e9a1a5a85c",
+      "bytes": 14370435
+    },
+    {
+      "name": "win-02.jsonl.gz",
+      "sha256": "4774f131c68ffc972dc99ca3de7d8af343c15fb8f4e82fc469ed4116328e5a64",
+      "bytes": 14134986
+    },
+    {
+      "name": "win-03.jsonl.gz",
+      "sha256": "b3fcbaed273c2569712b61147ce3b68e245d730be598a47024e7ba58b346d0f7",
+      "bytes": 13880382
+    },
+    {
+      "name": "win-04.jsonl.gz",
+      "sha256": "439bcebfdf77de5482f0ee58d03a063eac226cc6146391fb3c3d678e420fc6c1",
+      "bytes": 14626117
+    },
+    {
+      "name": "win-05.jsonl.gz",
+      "sha256": "4d3b8c2bc87449fb2f3367fe4eb634c80006481874dbbec89dd824131d947af8",
+      "bytes": 14098046
+    },
+    {
+      "name": "win-06.jsonl.gz",
+      "sha256": "ecec1798d89da7774e645137c982c2b75251b1d2f417bd75edd4c7a6d2742104",
+      "bytes": 14413426
+    },
+    {
+      "name": "win-07.jsonl.gz",
+      "sha256": "e1ad67169d27d2e4dd48e78ca42d5d76c8777d08015a912cb5e42a0ab7eeaed1",
+      "bytes": 14379391
+    },
+    {
+      "name": "win-08.jsonl.gz",
+      "sha256": "7cc1ae1df6a9bcbc5e40980863a2689c80ab5a6b4a0755a419942af9a54e0c68",
+      "bytes": 14488362
+    },
+    {
+      "name": "win-09.jsonl.gz",
+      "sha256": "60303ea4d10a279a05799e2234355d55744a5ee9142b03963fd42f977e5b0cc2",
+      "bytes": 14400197
+    },
+    {
+      "name": "win-10.jsonl.gz",
+      "sha256": "801e298396b8ae62135d3c8b7e85a071482432cad5e10266d38458506a8e65ba",
+      "bytes": 14357642
+    },
+    {
+      "name": "win-11.jsonl.gz",
+      "sha256": "27b8d5a4ea9d9e4429da3415c049dd163c426c0d71700df0a623de293e625660",
+      "bytes": 14006284
+    },
+    {
+      "name": "win-12.jsonl.gz",
+      "sha256": "d004c4d900d44ca28c6d4e5fac1eb298e7b17613b2d94ef105e8bd37b5cfb8a8",
+      "bytes": 14473663
+    },
+    {
+      "name": "win-13.jsonl.gz",
+      "sha256": "26fb415f9970322bde376fb89e2b7ddb6dabb40b05fddbc75f38c72675a199f0",
+      "bytes": 14224885
+    },
+    {
+      "name": "win-14.jsonl.gz",
+      "sha256": "45be5737f0b2fee1423ff1b607e49896dfe292c662588a0f24e03ef6227236de",
+      "bytes": 14442753
+    },
+    {
+      "name": "win-15.jsonl.gz",
+      "sha256": "b3187931642cbbc96b1c687feb093f61ce57a0da4e666cef974997ca770c3f38",
+      "bytes": 14390790
+    },
+    {
+      "name": "lose-00.jsonl.gz",
+      "sha256": "b96d8301808248217accbfccce02fbe2d6e9db5f1fa553d66380e85a1f14a885",
+      "bytes": 4459441
+    }
+  ],
+  "motor_audit_sha256": "fd56b9474dc8067d33c81c35c534c303c2017be45be15e295fa1f516c2e66719",
+  "review_b_audit_sha256": "65c1b55bf81f11dee16ac4a071b87c0c33af68388222d33cd64e90d14d6925f4",
+  "recordings_archive": "https://github.com/2018cx/Game2Sim/releases/download/game2sim-market-three-robot-20270102/market-stretch-recordings.zip",
+  "recordings_archive_sha256": "6b31f4c00c4cfed0250df6c94f5ab16ca8637d7e5a59566cb9bca2244b149189",
+  "recordings_archive_bytes": 233397901
+}

@@ -1,6 +1,7 @@
 """Executable reference plans. Reference geometry is separate from the agent."""
 from env.rules import STANDARD, URGENT
 from env.scene import PACKS, SCAN, RX, SX, YROWS
+from env.payment_terminal import PAY_APPROACH,PAY_PRESS
 from env.market import GRIP_Z, SAFE_Z, STOW
 import math
 
@@ -65,6 +66,23 @@ def restock(m,i):
     place(m,(SX,YROWS[i]))
 
 
+def confirm_checkout(m):
+    """Approach the terminal with empty fingers, then physically depress key."""
+    if m.rule.over:
+        return
+    station(m,PAY_APPROACH[:2])
+    at(m,PAY_APPROACH[:2],PAY_APPROACH[2],"reach")
+    m.grip(True)
+    target_extension=EXT+.055
+    m.arm_to(target_extension,PAY_PRESS[2],"press")
+    # A second bounded target hold permits a measured spring-contact dwell;
+    # only the passive detector sees/credits physical button motion.
+    m.arm_to(target_extension,PAY_PRESS[2],"press")
+    m.arm_to(EXT,PAY_APPROACH[2],"reach")
+    m.grip(False)
+    stow(m)
+
+
 def checkout(m,i,from_shelf=True):
     pickup(m,(SX,YROWS[i]) if from_shelf else receiving_hint(m,i))
     station(m,SCAN[:2])
@@ -72,6 +90,7 @@ def checkout(m,i,from_shelf=True):
     at(m,SCAN[:2],SCAN[2],"scan")
     at(m,SCAN[:2],SAFE_Z,"lift")
     place(m,PACKS[i])
+    confirm_checkout(m)
 
 
 def workflow(m,serve_urgent_at):

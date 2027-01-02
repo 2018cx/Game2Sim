@@ -8,6 +8,7 @@ from pathlib import Path
 from env.graphics import scene_assets
 from env.detect import in_scan_zone, shelf_contact
 from env.rules import MarketRules
+from env.payment_terminal import PaymentDetector
 from env.scene import build_layout, world
 
 DT=.008
@@ -29,6 +30,8 @@ DRIVE_RAMP_FRACTION=.22
 BASE_YAW_TARGET=.650
 LIFT_TARGET=.135
 ARM_EXTENSION_TARGET=.195
+# Four telescopic segments remain 1 mm inside nominal zero mechanical end-stop.
+MIN_TELESCOPE_EXTENSION=.004
 
 
 def smooth_drive_fraction(s):
@@ -60,18 +63,28 @@ class Market:
         self.data=mujoco.MjData(self.model)
         self.geoms={i:mujoco.mj_id2name(self.model,mujoco.mjtObj.mjOBJ_GEOM,i) for i in range(self.model.ngeom)}
         self.rule=MarketRules(tuple(rules_off))
-        self.ctrl=np.array([*self.layout["base"],0,SAFE_Z-LIFT_OFFSET,0,0,0,0,OPEN,0,-.45],dtype=float)
+        self.ctrl=np.array([*self.layout["base"],0,SAFE_Z-LIFT_OFFSET,MIN_TELESCOPE_EXTENSION,0,0,0,OPEN,0,-.45],dtype=float)
         self.ctrl_indices=[self.model.actuator(n).id for n in ACTUATORS]
         self.qpos_indices=[self.model.jnt_qposadr[self.model.joint(n).id] for n in N_JOINTS]
         self.cartons=[self.model.body(f"sku_{i}").id for i in range(6)]
         self.carton_qadr=[self.model.jnt_qposadr[self.model.joint(f"free_{i}").id] for i in range(6)]
         self.carton_vadr=[self.model.jnt_dofadr[self.model.joint(f"free_{i}").id] for i in range(6)]
-        self.data.qpos[self.qpos_indices]=[*self.ctrl[:4],0,0,0,0,0,0,0,OPEN,OPEN*10,OPEN*10,0,-.45]
+        self.data.qpos[self.qpos_indices]=[*self.ctrl[:4],*[MIN_TELESCOPE_EXTENSION/4]*4,0,0,0,OPEN,OPEN*10,OPEN*10,0,-.45]
         self.data.ctrl[self.ctrl_indices]=self.ctrl
         for _ in range(125):
             mujoco.mj_step(self.model,self.data)
         self.epoch=float(self.data.time)
         self.steps=0
+        self.audit_joint_dof=self.np.array([self.model.jnt_dofadr[self.model.joint(n).id] for n in N_JOINTS])
+        self.audit_peak_joint=self.np.zeros(len(N_JOINTS))
+        self.audit_peak_force=self.np.zeros(len(ACTUATORS))
+        self.audit_peak_base_xy=0.
+        self.audit_max_joint_limit_excursion=self.np.zeros(len(N_JOINTS))
+        self.audit_joint_ids=self.np.array([self.model.joint(n).id for n in N_JOINTS])
+        self.audit_min_joint_pos=self.data.qpos[self.qpos_indices].copy()
+        self.audit_max_joint_pos=self.data.qpos[self.qpos_indices].copy()
+        self.audit_min_act_force=self.np.zeros(len(ACTUATORS))
+        self.audit_max_act_force=self.np.zeros(len(ACTUATORS))
         self.start={"qpos":np.round(self.data.qpos,6).tolist(),"layout":self.layout}
         self.recording=recording
         self.action="reset"
@@ -83,6 +96,7 @@ class Market:
         self.scan_dwell={}
         self.scan_latched=set()
         self.last_hold=set()
+        self.payment_detector=PaymentDetector(self,("finger_left","finger_right"),2*DT)
         self.renderer=None
         self.visual_option=mujoco.MjvOption()
         self.visual_option.geomgroup[3]=0
@@ -139,6 +153,29 @@ class Market:
             for sku in sorted(self.last_hold-holding):
                 self.rule.record("grip_contact_lost",sku=sku)
             self.last_hold=holding
+        self.payment_detector.monitor(empty_gripper=not holding)
+
+    def motor_audit(self):
+        return {"native_physics_ticks":self.steps,"controlled_joint_names":list(N_JOINTS),
+                "max_abs_joint_velocity":self.np.round(self.audit_peak_joint,7).tolist(),
+                "controlled_actuator_names":list(ACTUATORS),
+                "max_abs_actuator_force":self.np.round(self.audit_peak_force,7).tolist(),
+                "peak_planar_base_speed_mps":round(self.audit_peak_base_xy,7),
+                "min_joint_pos":self.np.round(self.audit_min_joint_pos,7).tolist(),"max_joint_pos":self.np.round(self.audit_max_joint_pos,7).tolist(),
+                "min_actuator_force":self.np.round(self.audit_min_act_force,7).tolist(),"max_actuator_force":self.np.round(self.audit_max_act_force,7).tolist(),
+                "max_abs_joint_limit_excursion":self.np.round(self.audit_max_joint_limit_excursion,7).tolist()}
+
+    def update_motor_audit(self):
+        n=self.np
+        rate=n.abs(self.data.qvel[self.audit_joint_dof]);self.audit_peak_joint=n.maximum(self.audit_peak_joint,rate)
+        self.audit_peak_force=n.maximum(self.audit_peak_force,n.abs(self.data.actuator_force[self.ctrl_indices]))
+        self.audit_peak_base_xy=max(self.audit_peak_base_xy,float(n.linalg.norm(rate[:2])))
+        actual=self.data.qpos[self.qpos_indices];actual_forces=self.data.actuator_force[self.ctrl_indices]
+        self.audit_min_joint_pos=n.minimum(self.audit_min_joint_pos,actual);self.audit_max_joint_pos=n.maximum(self.audit_max_joint_pos,actual)
+        self.audit_min_act_force=n.minimum(self.audit_min_act_force,actual_forces);self.audit_max_act_force=n.maximum(self.audit_max_act_force,actual_forces)
+        ranges=self.model.jnt_range[self.audit_joint_ids];limited=self.model.jnt_limited[self.audit_joint_ids].astype(bool)
+        excursion=n.where(limited,n.maximum(0.,n.maximum(ranges[:,0]-actual,actual-ranges[:,1])),0.)
+        self.audit_max_joint_limit_excursion=n.maximum(self.audit_max_joint_limit_excursion,excursion)
 
     def write_frame(self):
         if self.recording is None:
@@ -156,8 +193,9 @@ class Market:
              "camera_pos":n.round(self.data.cam_xpos,6).tolist(),"camera_axes":n.round(self.data.cam_xmat,6).tolist(),
              "body_pos":n.round(self.data.xpos,6).tolist(),"body_quat":n.round(self.data.xquat,7).tolist(),
              "grip_skus":sorted(self.last_hold),"contacts":contacts,"stocked":sorted(self.rule.stocked),
-             "paid":sorted(self.rule.paid),"score_cents":self.rule.receipts_cents,
-             "events":self.rule.events[self.event_cursor:]}
+             "paid":sorted(self.rule.paid),"pending_ticket":self.rule.pending,
+             "card_button_travel_m":round(float(self.data.qpos[self.payment_detector.joint_qadr]),6),"score_cents":self.rule.receipts_cents,
+             "motor_audit":self.motor_audit(),"events":self.rule.events[self.event_cursor:]}
         self.event_cursor=len(self.rule.events)
         self.recording.write(json.dumps(row,separators=(",",":"))+"\n")
 
@@ -183,6 +221,7 @@ class Market:
             self.data.ctrl[self.ctrl_indices]=self.ctrl
             self.mj.mj_step(self.model,self.data)
             self.steps+=1
+            self.update_motor_audit()
             self.rule.tick(self.steps*DT)
             if not self.rule.over and self.steps%2==0:
                 self.monitor()
@@ -205,10 +244,10 @@ class Market:
     def arm_to(self,extension,z,action="reach"):
         if not(0<=extension<=.52 and .765<=z<=1.30):
             raise ValueError("arm target outside the reachable volume")
-        if action not in ("reach","lift","place","scan"):
+        if action not in ("reach","lift","place","scan","press"):
             raise ValueError("unknown arm action")
         goal=self.ctrl.copy()
-        goal[3:5]=[z-LIFT_OFFSET,extension]
+        goal[3:5]=[z-LIFT_OFFSET,max(MIN_TELESCOPE_EXTENSION,extension)]
         t=max(abs(goal[3]-self.ctrl[3])/LIFT_TARGET,abs(goal[4]-self.ctrl[4])/ARM_EXTENSION_TARGET)+.55
         self.advance(goal,t,action,(extension,z),"wrist")
 
@@ -258,6 +297,8 @@ class Market:
                 "register":{"clock_s":round(self.rule.seconds,3),"urgent_deadline_s":URGENT_DEADLINE,
                             "urgent_ticket":"red","standard_ticket":"purple","stock_placements":len(self.rule.stocked),
                             "paid_tickets":["red" if x==0 else "purple" for x in sorted(self.rule.paid)],
+                            "pending_payment":None if self.rule.pending is None else ("red" if self.rule.pending==0 else "purple"),
+                            "card_button_travel_m":round(float(self.data.qpos[self.payment_detector.joint_qadr]),6),
                             "receipts_cents":self.rule.receipts_cents,"complete":self.rule.completed,"ended":self.rule.over}}
 
     def close(self):

@@ -138,12 +138,12 @@ def world(seed):
     body.append(box("scanner_beam",(SCAN[0],SCAN[1],SCAN[2]-.094),(.12,.11,.003),(.23,.90,.61,.60),visual))
     for i,(x,y) in layout["receiving"].items():
         body.append(f'<body name="sku_{i}" pos="{numbers((x,y,TOP+HALF+.012))}"><freejoint name="free_{i}"/>')
-        body.append(box(f"carton_{i}",(0,0,0),(HALF,.045,HALF),(1,1,1,1),
+        body.append(box(f"carton_{i}",(0,0,0),(HALF,.030,HALF),(1,1,1,1),
                         f'mass="0.095" friction="1.1 .006 .001" material="product_{i}"'))
         for strip in range(i+1):
             body.append(box(f"sku_mark_{i}_{strip}",((strip-i/2)*.013,0,HALF+.001),
                             (.004,.031,.001),(.98,.96,.89,1),visual))
-        body.append(box(f"sku_band_{i}",(0,-.046,.005),(.040,.001,.019),(.92,.92,.83,1),visual))
+        body.append(box(f"sku_band_{i}",(0,-.031,.005),(.040,.001,.019),(.92,.92,.83,1),visual))
         body.append('</body>')
     content=''.join(body)
     xml = f'''<mujoco model="Rush Shelf Recovery">
@@ -165,4 +165,6 @@ def world(seed):
 
     import xml.etree.ElementTree as ET
     from env.stretch import assemble
-    return assemble(ET.fromstring(xml))
+    from env.decor_v4 import decorate
+    from env.payment_terminal import add_terminal
+    return add_terminal(decorate(assemble(ET.fromstring(xml))))
