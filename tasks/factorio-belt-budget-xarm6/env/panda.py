@@ -15,6 +15,7 @@ SPEED=1.992
 MAX_NATIVE=2.4
 OPEN=.039
 CLOSED=.001
+CONTACT_NATIVE=.049
 MAX_FINGER_SPEED=.047
 FINGER_FORCE=16.
 SELF_LINKS_6_8=(6,8)  # Authored fixed wrist shells, same rigid assembly.
@@ -30,6 +31,7 @@ class Panda:
         # Native articulated ceiling applies after solver impulses, including
         # coupled arm dynamics. Retain a separate lower parallel hand limit.
         call("changeDynamics",self.body,-1,maxJointVelocity=MAX_NATIVE)
+        self.native_speed=MAX_NATIVE
         # Physically synchronize the opposed hand slides, never weld a part.
         sync=call("createConstraint",self.body,FINGERS[0],self.body,FINGERS[1],
                   p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
@@ -47,6 +49,10 @@ class Panda:
         for finger in FINGERS:
             call("changeDynamics",self.body,finger,lateralFriction=1.0,spinningFriction=.015,frictionAnchor=0,
                  restitution=0.,contactStiffness=8000,contactDamping=80)
+    def native_ceiling(self,value):
+        if value!=self.native_speed:
+            self.call("changeDynamics",self.body,-1,maxJointVelocity=value)
+            self.native_speed=value
     def close(self):
         p.disconnect(self.scratch)
     def solve(self, xyz, yaw=None):
