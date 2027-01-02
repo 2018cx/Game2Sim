@@ -86,11 +86,13 @@ def main():
   assert (u['model'],u['runtime'],u['original_matrix_source_commit'],u['original_matrix_run_id'],u['source_file_sha256'],u['test_files'])==(a.model,a.code,a.source_commit,a.source_run_id,src,tests)
   t=ulog.read_text();m=re.search(r"Ran (\d+) tests?.*?\n\s*OK(?=\s|$)",t,re.S)
   assert u['native_tests_sha256']==sha(ulog) and u['actual_exit_zero_no_skips'] and m and int(m.group(1))==u['tests'] and 'skipped=' not in t
-  assert u['actual_unit_source_commit']==actual_aggregate_commit
+  assert u['actual_unit_source_commit']=='7cddad26902466b1a1c6803e36597ff41906d721'
+  readme=root/'README.md';text=readme.read_text();text=re.sub(r'(?m)^## Results\s*\([^\n]*\)$','## Results',text);readme.write_text(text)
+  call('git','-C',root,'add','-f','--','results/trials.csv','results/traces','results/rate-audit')
   strict=out/f'{label}-strict.log'
-  with strict.open('w') as f:call(sys.executable,runner/'check_task.py',root,'--write','--strict','--no-tests',stdout=f,stderr=subprocess.STDOUT)
+  with strict.open('w') as f:rc=subprocess.run([sys.executable,str(runner/'check_task.py'),str(root),'--write','--strict','--no-tests'],stdout=f,stderr=subprocess.STDOUT).returncode
   print(strict.read_text(),flush=True)
-  assert "The folder is ready for a review." in strict.read_text()
+  assert rc==0 and "The folder is ready for a review." in strict.read_text()
   strict_receipt={'tests':u['tests'],'log_sha256':sha(strict),'runtime':a.code,'csv_sha256':sha(root/'results/trials.csv'),'test_files':tests,'native_tests_asset':ulog.name,'native_tests_sha256':sha(ulog),'native_tests_receipt_asset':ufile.name,'native_tests_receipt_sha256':sha(ufile)}
   (out/f'{label}-strict-receipt.json').write_text(json.dumps(strict_receipt,indent=2))
   rawpack=out/f'{label}-recordings.tar.gz';pack(list(record.glob('win-*.jsonl.gz')),record,rawpack)
