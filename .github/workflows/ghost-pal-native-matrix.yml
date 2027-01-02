@@ -1,0 +1,38 @@
+name: Ghost PAL exact later native matrix
+on:
+  push:
+    branches: [validation/game2sim-pal-matrix-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {first: 12, last: 13}
+          - {first: 14, last: 15}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Download only verified native source and runner from private draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-matrix && cd /tmp/pal-matrix
+          for name in tiago-native-render-source.tar.gz tiago-native-model.zip tiago-native-matrix-runner.tar.gz; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -r --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '49242bf9b8283e8c2b2d14cacae2b82c7c8be02673f1e4af2728c12b6f1d43f4  tiago-native-matrix-runner.tar.gz' | sha256sum -c -
+      - name: Run official native trials and all independent physical audits
+        working-directory: /tmp/pal-matrix
+        run: |
+          mkdir runner && tar -xzf tiago-native-matrix-runner.tar.gz -C runner
+          bash runner/tiago-native-matrix-ci.sh '${{ matrix.first }}' '${{ matrix.last }}'
+      - name: Stage actual independently validated native raw records privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim '/tmp/pal-matrix/out/tiago-native-seeds-${{ matrix.first }}-${{ matrix.last }}.tar'
