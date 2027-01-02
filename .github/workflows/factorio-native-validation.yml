@@ -1,0 +1,31 @@
+name: Factorio native non-winning validation shards
+on:
+  push:
+    branches: [validation/game2sim-factorio-20270102]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {model: factorio-belt-budget, span: '41-44', code: 4fe7f994f4}
+          - {model: factorio-belt-budget, span: '45-48', code: 4fe7f994f4}
+          - {model: factorio-belt-budget, span: '49-52', code: 4fe7f994f4}
+          - {model: factorio-belt-budget, span: '53-56', code: 4fe7f994f4}
+          - {model: factorio-belt-budget-xarm6, span: '53-56', code: 2f944db5c2}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator
+        run: python -m pip install -r "tasks/${{ matrix.model }}/env/requirements.txt"
+      - name: Run official exact-source native trials
+        run: python .github/qa/factorio_native_shard.py '${{ matrix.model }}' '${{ matrix.span }}' '${{ matrix.code }}'
