@@ -2,6 +2,8 @@
 
 ## Rules
 
+The slower physical Kinova Gen3 embodiment applies one declared factor (1.85 physical seconds per source-game second) to the recipe durations, consumable burn-duration accounting and the timeout together; the 210 source-second limit is 388.5 physical seconds. Raw native motor timing and solver rate remain physical, not rescaled. Recipe quantities, exact win/loss/shortcut decision, contact thresholds, scene, seeds and points are unchanged.
+
 | Event and change | Factorio base-game numeric source | Simulation |
 |---|---|---|
 | A burner receives coal and a stone furnace smelts iron ore into plates | [Coal](https://wiki.factorio.com/Coal) 4 MJ; [Stone furnace](https://wiki.factorio.com/Stone_furnace) 90 kW at speed 1; [Iron plate](https://wiki.factorio.com/Iron_plate) 1 ore → 1 plate in 3.2 s | Same discrete quantities, recipe time and fuel budget. A dock physically accepts each token. Fuel is accounted per active recipe, with no warm-up/heat simulation. |
