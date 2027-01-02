@@ -1,7 +1,7 @@
 name: Market exact independent single-seed repeats
 on:
   push:
-    branches: [validation/game2sim-market-day-independent-repeats-20270102]
+    branches: [validation/game2sim-market-day-leap-separate-repeats-20270102]
 permissions:
   contents: write
 jobs:
@@ -13,9 +13,8 @@ jobs:
       max-parallel: 12
       matrix:
         include:
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "seed": "0"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "seed": "9"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -29,4 +28,4 @@ jobs:
           if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
       - name: Two individually launched native exact replays and comparison
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: python .github/qa/market_day_repeats.py '${{ matrix.role }}' '${{ matrix.model }}' '${{ matrix.digest }}'
+        run: python .github/qa/market_day_repeats.py '${{ matrix.role }}' '${{ matrix.model }}' '${{ matrix.digest }}' '${{ matrix.seed }}'
