@@ -40,10 +40,34 @@ def main():
   seeds=seeds_of(a.span);assert not (root/'results/trials.csv').exists()
   env={**os.environ,'GAME2SIM_CAPTURE_DIR':str(record),'GAME2SIM_SPEED_AUDIT_DIR':str(rates),'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'};env.pop('GAME2SIM_VIDEO_CAPTURE_DIR',None);env.pop('GAME2SIM_CAPTURE_LOSS',None)
   if a.model==BASE and a.span=='101-102':env['GAME2SIM_CAPTURE_LOSS']='1'
-  call(sys.executable,'-u',runner/'run_trials.py',root,'--only','win,lose,lose_rule_off,shortcut','--seeds',a.span,'--repeats','1',env=env)
+  # Official disjoint part interface: each of four workers owns unique
+  # condition/seed rows, native traces, rates and raw paths. No duplicated
+  # physical trials; merge only after all exact child processes succeed.
+  command=[sys.executable,'-u',str(runner/'run_trials.py'),str(root),'--only','win,lose,lose_rule_off,shortcut','--seeds',a.span,'--repeats','1']
+  shares=min(4,max(1,os.cpu_count() or 1))
+  procs=[subprocess.Popen([*command,'--part',f'{k}/{shares}'],env=env) for k in range(1,shares+1)]
+  statuses=[p.wait() for p in procs]
+  # Preserve actual partial rows even if a native subprocess crashed;
+  # only a fully successful set can ever yield a passing shard.
+  call(sys.executable,runner/'run_trials.py',root,'--merge',env=env)
   assert exact(root,runner,a.code) and source_files(root)==src
-  rows=trials.read_rows(root/'results/trials.csv');proof,starts=validate_rows(root,rows,seeds,a.code,commit,rates,record)
-  prefix=f'{a.prefix}-{a.model}-{a.span}';files=[root/'results/trials.csv']+[root/r['trace_ref'] for r in rows]+[rates/f"{r['condition']}-{r['seed']}.json" for r in rows]+[record/f'win-{s}.jsonl.gz' for s in seeds]
+  rows=trials.read_rows(root/'results/trials.csv');prefix=f'{a.prefix}-{a.model}-{a.span}'
+  try:
+   assert statuses==[0]*shares,('native subprocess status',statuses)
+   proof,starts=validate_rows(root,rows,seeds,a.code,commit,rates,record)
+  except Exception as e:
+   # Diagnose real failed source without falsely sealing any qualifying shard.
+   # Preserve all actual row/trace/rate bytes and native win raw where
+   # available. A separate diagnostic prefix cannot satisfy aggregate lookup.
+   files=[root/'results/trials.csv']+[root/r['trace_ref'] for r in rows if r.get('trace_ref')]+[rates/f"{r['condition']}-{r['seed']}.json" for r in rows]
+   files += list(record.glob('win-*.jsonl.gz'))
+   files=[q for q in files if q.is_file()]
+   diag={**common,'span':a.span,'qualified':False,'exception':type(e).__name__+': '+str(e),'actual_rows_saved':len(rows),'assets':{q.relative_to(root).as_posix():sha(q) for q in files}}
+   r=root/'diagnostic-receipt.json';r.write_text(json.dumps(diag,indent=2,sort_keys=True));archive=out/(f'diagnostic-{prefix}.tar.gz');pack([*files,r],root,archive)
+   (out/(f'diagnostic-{prefix}.sha256.json')).write_text(json.dumps({'qualified':False,'name':archive.name,'sha256':sha(archive),'bytes':archive.stat().st_size,'receipt_sha256':sha(r)},indent=2))
+   print('HOUSE_LH_DIAGNOSTIC',json.dumps({'task':a.model,'span':a.span,'qualified':False,'actual_rows':len(rows),'sha256':sha(archive)},sort_keys=True),flush=True)
+   raise
+  files=[root/'results/trials.csv']+[root/r['trace_ref'] for r in rows]+[rates/f"{r['condition']}-{r['seed']}.json" for r in rows]+[record/f'win-{s}.jsonl.gz' for s in seeds]
   if a.model==BASE and a.span=='101-102':
    raw=record/'lose-101.jsonl.gz';assert raw.is_file();files.append(raw)
   receipt={**common,'span':a.span,'paired_starts':starts,'verified_wins':proof,'assets':{p.relative_to(root).as_posix():sha(p) for p in files}}

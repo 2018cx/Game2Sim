@@ -34,7 +34,7 @@ The agent API is available with python -m env.trial --serve --seed 101. Arm move
 
 11 scored sub-goals (three supported rubbish pieces, three stains, four correctly painted sections, one actually suction-cleaned dust zone). Three genuinely distinct non-grasp/place action kinds: (1) physically compliant wiping and application of paint, (2) native suction-powered removal of loose dust with a physically gripped powered vacuum and actual deposition, and (3) physical submission-button press. Grasping, placing, lowering and lifting are not counted. This augmented variant is long-horizon planning.
 
-## Results (new long-horizon revision)
+## Results
 
 The previous basic-manipulation revision and physical evidence remain in history. This candidate adds a new real scored goal and must be validated on its own exact runtime. The official runner generates the new trial table and this section after complete fresh trials.
 
