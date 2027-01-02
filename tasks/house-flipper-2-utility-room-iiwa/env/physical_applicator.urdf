@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot name="native_compliant_renovation_applicator">
+  <link name="tool_base">
+    <inertial><origin xyz="0 0 0"/><mass value="0.035"/><inertia ixx=".00001" ixy="0" ixz="0" iyy=".00001" iyz="0" izz=".00001"/></inertial>
+    <collision><geometry><box size=".036 .028 .028"/></geometry></collision>
+    <visual><geometry><box size=".036 .028 .028"/></geometry><material name="pad"><color rgba=".20 .38 .62 1"/></material></visual>
+  </link>
+  <link name="roller_slider">
+    <inertial><origin xyz="0 0 0"/><mass value=".012"/><inertia ixx=".000003" ixy="0" ixz="0" iyy=".000003" iyz="0" izz=".000003"/></inertial>
+  </link>
+  <joint name="roller_prismatic_actual_stop" type="prismatic">
+    <parent link="tool_base"/><child link="roller_slider"/>
+    <origin xyz="0 0 -.032"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper=".034" effort="160" velocity=".08"/>
+    <dynamics damping="1.2" friction="0"/>
+  </joint>
+  <link name="roller">
+    <inertial><origin xyz="0 0 0"/><mass value=".012"/><inertia ixx=".000003" ixy="0" ixz="0" iyy=".000003" iyz="0" izz=".000003"/></inertial>
+    <collision><origin rpy="1.5707963267948966 0 0"/><geometry><cylinder radius=".016" length=".034"/></geometry></collision>
+    <visual><origin rpy="1.5707963267948966 0 0"/><geometry><cylinder radius=".016" length=".034"/></geometry><material name="roller"><color rgba=".85 .79 .66 1"/></material></visual>
+  </link>
+  <joint name="roller_free_rotation" type="continuous">
+    <parent link="roller_slider"/><child link="roller"/>
+    <origin xyz="0 0 0"/><axis xyz="0 1 0"/><limit effort="0" velocity="40"/>
+    <dynamics damping=".00001" friction="0"/>
+  </joint>
+  <link name="window_blade">
+    <inertial><origin xyz="0 0 0"/><mass value=".020"/><inertia ixx=".000003" ixy="0" ixz="0" iyy=".000003" iyz="0" izz=".000003"/></inertial>
+    <collision><geometry><box size=".040 .032 .012"/></geometry></collision>
+    <visual><geometry><box size=".040 .032 .012"/></geometry><material name="blade"><color rgba=".18 .23 .25 1"/></material></visual>
+  </link>
+  <joint name="window_prismatic_actual_stop" type="prismatic">
+    <parent link="tool_base"/><child link="window_blade"/>
+    <origin xyz="0 0 -.030"/><axis xyz="0 0 1"/>
+    <limit lower="0" upper=".070" effort="160" velocity=".08"/><dynamics damping="1.2" friction="0"/>
+  </joint>
+</robot>
