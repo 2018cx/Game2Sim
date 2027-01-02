@@ -220,7 +220,7 @@ def by_blender(text):
 N = r"\d+|one|two|three|four|five|six|seven|eight"
 KINDS = re.compile(rf"\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,4}}?(?:kinds?|types?)\b(?=[^.;\n]{{0,40}}action)"
                    rf"|\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,3}}?action[ \t]+(?:kinds?|types?)\b"
-                   r"|kinds of (?:physical )?action[^:\n]{0,60}:[ \t]*(\d+)(?=[ \t]*(?:[,;(，；（\n]|$))", re.I | re.A)
+                   r"|kinds of (?:physical )?action[^:\n]{0,60}:[ \t]*((?!1\b)\d+\b(?![.)、:])|1(?=[ \t]*(?:[,;(，；（\n]|$)))", re.I | re.A)
 
 
 def kinds(text):

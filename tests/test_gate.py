@@ -240,8 +240,9 @@ class Pulls(unittest.TestCase):
         self.assertEqual(4, gate.kinds("4 action types"))
         for text in ("Kinds of action: 1 driving, 2 opening, 3 pushing", "Kinds of action: 1: driving, 2: opening", "Kinds of action: 1 推, 2 拉"):
             self.assertIsNone(gate.kinds(text), text)
-        for text in ("Kinds of action: 2", "Kinds of action: 2 (pushing, opening)", "Kinds of action: 2\nmore below"):
+        for text in ("Kinds of action: 2", "Kinds of action: 2 (pushing, opening)", "Kinds of action: 2\nmore below", "**Kinds of action (without grasping and placing)**: `2` distinct physical actions, 1. driving, 2. pressing"):
             self.assertEqual(2, gate.kinds(text), text)
+        self.assertEqual(1, gate.kinds("Kinds of action: 1, pushing"))
 
 
 class Proposals(unittest.TestCase):
