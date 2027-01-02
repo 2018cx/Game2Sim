@@ -93,7 +93,14 @@ class Factory:
         for tag,(x,y) in self.xy.items():
             if tag=="plate_out":continue
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
-            self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
+            if tag=="belt_out1":
+                # Actual receiving support covers the outer side of the old
+                # socket, and powered rollers fill the other side to its edge.
+                # Native geometry is contiguous, with unobstructed center pickup.
+                rr=math.hypot(x,y);dx,dy=-x/rr,-y/rr
+                c,v=self._box_shapes((.0365,PAD_HALF,PAD_TOP/2),rgb)
+                self.pads[tag]=self.call("createMultiBody",0,c,v,(x-.0185*dx,y-.0185*dy,PAD_TOP/2),p.getQuaternionFromEuler((0,0,math.atan2(dy,dx))))
+            else:self.pads[tag]=self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
             self.call("changeVisualShape",self.pads[tag],-1,textureUniqueId=self.brushed)
         # Native open-top supply chests and finite stock bins.
@@ -195,10 +202,16 @@ class Factory:
         # Native rigid bodies/joints, no pose reset or direct material force.
         px,py=self.xy["belt_out1"];self.conveyor_direction=(-px/math.hypot(px,py),-py/math.hypot(px,py))
         angle=math.atan2(*self.conveyor_direction[::-1]);self.conveyor=self.call("loadURDF",str(Path(__file__).with_name("conveyor.urdf")),basePosition=(px,py,0),baseOrientation=p.getQuaternionFromEuler((0,0,angle)),useFixedBase=True,flags=p.URDF_USE_INERTIA_FROM_FILE)
-        self.conveyor_seen=set();self.conveyor_arrivals=set()
+        self.conveyor_seen=set();self.conveyor_arrivals=set();self.conveyor_running=False
         for j in range(self.call("getNumJoints",self.conveyor)):
             self.call("changeDynamics",self.conveyor,j,lateralFriction=1.2,frictionAnchor=0,restitution=0.,contactStiffness=5000,contactDamping=70)
-            self.call("setJointMotorControl2",self.conveyor,j,p.VELOCITY_CONTROL,targetVelocity=-5.,force=.08)
+            self.call("setJointMotorControl2",self.conveyor,j,p.VELOCITY_CONTROL,targetVelocity=0.,force=.08)
+
+    def _set_conveyor(self,running):
+        if self.conveyor_running==running:return
+        self.conveyor_running=running
+        for j in range(self.call("getNumJoints",self.conveyor)):
+            self.call("setJointMotorControl2",self.conveyor,j,p.VELOCITY_CONTROL,targetVelocity=-5. if running else 0.,force=.08)
 
     def _conveyor_sample(self,raw):
         # Independent native evidence of transport: rollers must actually touch
@@ -209,13 +222,19 @@ class Factory:
             if contact(self.conveyor):self.conveyor_seen.add(a["name"])
             if a["name"] in self.conveyor_seen and contact(self.pads["belt_out1"]):
                 px,py=self.xy["belt_out1"];q=self.pos(b);velocity=self.call("getBaseVelocity",b)[0]
-                if math.dist(q[:2],(px,py))<.065 and math.sqrt(sum(v*v for v in velocity))<.03:
-                    self.conveyor_arrivals.add(a["name"]);self.game.emit("native_conveyor_arrival",item=a["name"],material=a["kind"],physical_contact=True,pickup_center_m=list(q))
+                distance=math.dist(q[:2],(px,py))
+                # Sensor-controlled brake only after native support at the
+                # center; no set-pose, velocity reset, collision toggle or score.
+                if distance<.027:self._set_conveyor(False)
+                if distance<.035 and not self.conveyor_running and math.sqrt(sum(v*v for v in velocity))<.03:
+                    self.conveyor_arrivals.add(a["name"]);self.game.emit("native_conveyor_arrival",item=a["name"],material=a["kind"],physical_contact=True,pickup_center_m=list(q),pickup_offset_m=distance)
 
     def _spawn(self, kind, pad):
         self.counter += 1
         x,y = self.xy[pad]
-        if pad=="belt_out1":x+=.150*self.conveyor_direction[0];y+=.150*self.conveyor_direction[1]
+        if pad=="belt_out1":
+            x+=.150*self.conveyor_direction[0];y+=.150*self.conveyor_direction[1]
+            self._set_conveyor(True)
         b = self.call("createMultiBody", .06,self.part_collision,self.part_looks[kind],
                       (x,y,PAD_TOP+TOKEN_Z+.0008),p.getQuaternionFromEuler((0,0,math.atan2(y,x))))
         if kind in ("ore","coal"):

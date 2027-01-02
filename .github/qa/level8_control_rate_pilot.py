@@ -16,8 +16,8 @@ def measured(self,fn,*args,**kw):
  st=self.robot.joints();a['ticks']+=1;a['motion_ticks']+=int(self.steps>0)
  if hasattr(self,'conveyor'):
   if 'roller_peak_rad_s' not in a:
-   a['roller_peak_rad_s']=[0.]*5;a['roller_peak_Nm']=[0.]*5;a['roller_rate_overruns']=[0]*5;a['roller_effort_overruns']=[0]*5
-  for i,x in enumerate(orig(self,'getJointStates',self.conveyor,tuple(range(5)))):
+   a['roller_peak_rad_s']=[0.]*7;a['roller_peak_Nm']=[0.]*7;a['roller_rate_overruns']=[0]*7;a['roller_effort_overruns']=[0]*7
+  for i,x in enumerate(orig(self,'getJointStates',self.conveyor,tuple(range(7)))):
    m,v=abs(float(x[3])),abs(float(x[1]));assert math.isfinite(m) and math.isfinite(v);a['roller_peak_rad_s'][i]=max(a['roller_peak_rad_s'][i],v);a['roller_peak_Nm'][i]=max(a['roller_peak_Nm'][i],m);a['roller_rate_overruns'][i]+=int(v>12.+1e-8);a['roller_effort_overruns'][i]+=int(m>.10+1e-8)
 
  for i,x in enumerate(st[:len(ARM)]):

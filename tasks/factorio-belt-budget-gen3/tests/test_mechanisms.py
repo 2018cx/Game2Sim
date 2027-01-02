@@ -54,10 +54,10 @@ class PhysicalInterfaces(unittest.TestCase):
    import math
    b=w._spawn("belt","belt_out1")  # isolated diagnostic carrier, not a game trial
    start=w.pos(b)
-   w.wait(2.)
+   w.wait(6.)
    self.assertGreater(math.dist(start,w.pos(b)),.09)
    self.assertIn(w.items[b]["name"],w.conveyor_arrivals)
    self.assertEqual(w.game.score,0)
    self.assertGreaterEqual(sum(e["event"]=="native_conveyor_arrival" for e in w.game.events),1)
-   self.assertEqual(w.call("getNumJoints",w.conveyor),5)
+   self.assertEqual(w.call("getNumJoints",w.conveyor),7)
   finally:w.close()
