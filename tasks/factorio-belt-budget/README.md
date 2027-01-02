@@ -24,11 +24,13 @@ python -m env.trial --seed 42 --plan raw_delivery
 python -m env.trial --seed 42 --serve
 ```
 
-From repository root use `python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget --replay` or `--again`. `python skills/game2sim/scripts/check_task.py tasks/factorio-belt-budget --strict` verifies complete evidence. Renderer and controls are native PyBullet; externally shared records must identify this exact runtime.
+From repository root use `python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget --replay` or `--again`. `python skills/game2sim/scripts/check_task.py tasks/factorio-belt-budget --strict` verifies complete evidence. Renderer and controls are native PyBullet; externally shared records identify the exact runtime. Independent players receive only public game rules, native overview/wrist cameras and gauge, physical fixture positions, and the move/grasp/release/wait/observe/geometry interface. Frozen independent actor scripts and actual per-quota outcomes are provided in the first robot’s results/models folder; the external observer calls the same native action methods, without hidden reference-plan access.
 
 ## Results
 
+<!-- results -->
 Fresh exact complete-level evidence pending; previous first-belt results are not current.
+<!-- /results -->
 
 ## Work record
 

@@ -8,7 +8,7 @@ The arena uses physical real stock and typed supply chests, native articulated h
 
 ## Environment
 
-UFACTORY xArm6 six-joint arm with mechanically mounted named Franka Hand. Actual arm limits: 50/50/32/32/32/20 Nm; 2.40 rad/s; 0.05 m/s individual finger limit. The attached Franka Hand where applicable is physically mounted, not a gantry/floating gripper. Actual native roller model: seven 120g tubular-steel rolling elements, 16cm-scale transfer frame, command 5 rad/s and motor torque .08 Nm under the URDF 12 rad/s/.10 Nm limits. Original outdoor scene, contact shapes for physical surroundings, rigid standardized handled material carriers and native-only cameras. No real robot hardware certification claim.
+UFACTORY xArm6 six-joint arm with mechanically mounted named Franka Hand. Actual arm limits: 50/50/32/32/32/20 Nm; 2.40 rad/s; 0.05 m/s individual finger limit. The attached Franka Hand is physically mounted, not a gantry/floating gripper. Its opposed native fingers are mechanically synchronized by a compliant 8N gear constraint, with a 6mm empty closure clearance and 70mm nominal maximum opening; the actual conservative conveyor pickup close command is 35mm/s. The 50mm/s native individual-finger ceiling is independently measured, not widened. Actual native roller model: seven 120g tubular-steel rolling elements, 16cm-scale transfer frame, command 5 rad/s and motor torque .08 Nm under the URDF 12 rad/s/.10 Nm limits. Original outdoor scene, contact shapes for physical surroundings, rigid standardized handled material carriers and native-only cameras. No real robot hardware certification claim.
 
 ## Run it
 
@@ -24,11 +24,13 @@ python -m env.trial --seed 42 --plan raw_delivery
 python -m env.trial --seed 42 --serve
 ```
 
-From repository root use `python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget-xarm6 --replay` or `--again`. `python skills/game2sim/scripts/check_task.py tasks/factorio-belt-budget-xarm6 --strict` verifies complete evidence. Renderer and controls are native PyBullet; externally shared records must identify this exact runtime.
+From repository root use `python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget-xarm6 --replay` or `--again`. `python skills/game2sim/scripts/check_task.py tasks/factorio-belt-budget-xarm6 --strict` verifies complete evidence. Renderer and controls are native PyBullet; externally shared records identify the exact runtime. Independent players receive only public game rules, native overview/wrist cameras and gauge, physical fixture positions, and the move/grasp/release/wait/observe/geometry interface. Frozen independent actor scripts and actual per-quota outcomes are provided in the first robot’s results/models folder; the external observer calls the same native action methods, without hidden reference-plan access.
 
 ## Results
 
+<!-- results -->
 Fresh exact complete-level evidence pending; previous first-belt results are not current.
+<!-- /results -->
 
 ## Work record
 
