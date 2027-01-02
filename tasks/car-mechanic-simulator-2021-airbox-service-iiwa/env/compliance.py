@@ -7,8 +7,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 import pybullet as p
 
-def inertia(m,ix=.000002,origin=(0,0,0)):
-    return f'<inertial><origin xyz="{origin[0]} {origin[1]} {origin[2]}"/><mass value="{m}"/><inertia ixx="{ix}" ixy="0" ixz="0" iyy="{ix}" iyz="0" izz="{ix}"/></inertial>'
+def inertia(m,ix=.000002,origin=(0,0,0),iy=None,iz=None):
+    iy=ix if iy is None else iy;iz=ix if iz is None else iz
+    return f'<inertial><origin xyz="{origin[0]} {origin[1]} {origin[2]}"/><mass value="{m}"/><inertia ixx="{ix}" ixy="0" ixz="0" iyy="{iy}" iyz="0" izz="{iz}"/></inertial>'
 
 def shape(xyz,size,rgba):
     q=' '.join(str(x) for x in xyz); s=' '.join(str(x) for x in size); col=' '.join(str(x) for x in rgba)
@@ -35,7 +36,11 @@ def filter_body(call,condition,xyz,tag):
     frame=[((-.027,0,0),(.006,.054,.046),side),((.027,0,0),(.006,.054,.046),side),
            ((0,-.024,0),(.048,.006,.046),base),((0,.024,0),(.048,.006,.046),base),
            ((0,0,-.0205),(.048,.042,.005),base)]
-    xml='<link name="rigid_filter_frame">'+inertia(.046)+''.join(shape(*v) for v in frame)+'</link>'
+    # Distribution of authored rectangular members, each with same assumed
+    # effective density. Native inertia about the declared frame center.
+    V=[math.prod(dim) for _,dim,_ in frame];M=[.046*v/sum(V) for v in V]
+    I=[sum(m*((dim[(i+1)%3]**2+dim[(i+2)%3]**2)/12+xyz[(i+1)%3]**2+xyz[(i+2)%3]**2) for m,(xyz,dim,_) in zip(M,frame)) for i in range(3)]
+    xml='<link name="rigid_filter_frame">'+inertia(.046,I[0],iy=I[1],iz=I[2])+''.join(shape(*v) for v in frame)+'</link>'
     for i,y in enumerate((-.018,-.012,-.006,0.,.006,.012,.018)):
         name=f'pleat_{i}'
         xml+=f'<link name="{name}">'+inertia(.002,.0000004,(0,0,-.019))+shape((0,0,-.019),(.046,.0048,.041),dark)+'</link>'
