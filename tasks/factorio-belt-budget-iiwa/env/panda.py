@@ -23,10 +23,10 @@ class Panda:
         path=assembly("iiwa")
         self.call=call
         # Physical fixed mounting pedestal; robot base is not floating.
-        pc=call("createCollisionShape",p.GEOM_CYLINDER,radius=.105,height=.49)
-        pv=call("createVisualShape",p.GEOM_CYLINDER,radius=.105,length=.49,rgbaColor=(.34,.39,.41,1))
-        self.pedestal=call("createMultiBody",0,pc,pv,(0.,0,.245))
-        self.body=call("loadURDF",str(path),basePosition=(0.,0,.49),useFixedBase=True,
+        pc=call("createCollisionShape",p.GEOM_CYLINDER,radius=.105,height=.46)
+        pv=call("createVisualShape",p.GEOM_CYLINDER,radius=.105,length=.46,rgbaColor=(.34,.39,.41,1))
+        self.pedestal=call("createMultiBody",0,pc,pv,(-.04,0,.23))
+        self.body=call("loadURDF",str(path),basePosition=(-.04,0,.46),useFixedBase=True,
                        flags=p.URDF_USE_INERTIA_FROM_FILE|p.URDF_USE_SELF_COLLISION|p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
         # The URDF attaches link 8 rigidly through link 7 to link 6. Their
         # native collision meshes intentionally intersect; leave every
@@ -39,7 +39,7 @@ class Panda:
                   p.JOINT_GEAR,(1,0,0),(0,0,0),(0,0,0))
         call("changeConstraint",sync,gearRatio=-1,erp=.1,maxForce=20)
         self.scratch=p.connect(p.DIRECT)
-        self.ik=p.loadURDF(str(path),basePosition=(0.,0,.49),useFixedBase=True,
+        self.ik=p.loadURDF(str(path),basePosition=(-.04,0,.46),useFixedBase=True,
              flags=p.URDF_IGNORE_VISUAL_SHAPES|p.URDF_IGNORE_COLLISION_SHAPES,
              physicsClientId=self.scratch)
         path.unlink()
