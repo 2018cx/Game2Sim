@@ -1,7 +1,7 @@
-name: Market actual GPT-6.2 Astra best trial media
+name: Market actual GPT-6.2 Sol best trial media
 on:
   push:
-    branches: [validation/game2sim-market-day-model-best-astra-20270102]
+    branches: [validation/game2sim-market-day-model-best-sol-20270102]
 permissions:
   contents: write
 jobs:
@@ -28,6 +28,6 @@ jobs:
           python -m pip install -r env/requirements.txt
           python -m '${{ matrix.fetch }}'
           if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
-      - name: Actual Astra best native raw replay
+      - name: Actual Sol best native raw replay
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash .github/qa/market_actual_model_media.sh astra 53310457466 stretch 'GPT-6.2 Astra' supermarket-simulator-rush-shelf-recovery
+        run: bash .github/qa/market_actual_model_media.sh sol 53312031067 stretch 'GPT-6.2 Sol' supermarket-simulator-rush-shelf-recovery

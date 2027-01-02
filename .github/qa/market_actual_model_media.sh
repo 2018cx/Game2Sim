@@ -18,7 +18,7 @@ for name in ('actual-recording.jsonl.gz','public-result.json','submitted-actions
  assert f.isfile() and '/' not in f.name.removeprefix('./')
  (o/name).write_bytes(t.extractfile(f).read())
 r=json.loads((o/'public-result.json').read_text())
-assert r.get('robot')=='stretch' and len(r['scored_subgoals'])>=7,r
+assert r.get('robot')=='stretch' and len(r['scored_subgoals'])==12 and r['completed'] and r['day_closed'] and not r['timed_out'] and r['gross']==948 and r['day_ledger']['net_cents']==328,r
 print(r['completed'],r['timed_out'],r['seconds'],r['gross'])
 PY
 export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
