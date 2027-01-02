@@ -1,0 +1,39 @@
+name: House exact KUKA seed 105 native completion
+on:
+  push:
+    branches: [validation/game2sim-house-iiwa105-20270102]
+permissions:
+  contents: read
+jobs:
+  control:
+    name: native (house-flipper-2-utility-room-iiwa, 105-105, 35e77b32d0)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact pinned physics
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+      - name: Run exact native non-winning controls seed 105
+        run: python .github/qa/house_native_shard.py house-flipper-2-utility-room-iiwa 105-105 35e77b32d0
+  win:
+    name: native win (house-flipper-2-utility-room-iiwa, iiwa, 35e77b32d0, 105-105)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact pinned physics
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+      - name: Actual native winning trial, raw and physical validation
+        run: python .github/qa/house_ci_wins.py tasks/house-flipper-2-utility-room-iiwa skills/game2sim/scripts 35e77b32d0 105-105 /tmp/house-wins
+      - name: Stage only verified actual raw and receipts in private draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/house-wins/*
