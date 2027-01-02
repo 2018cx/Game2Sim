@@ -20,13 +20,13 @@
 
 - What draws the pictures for the model, and what draws the videos:
 - One picture each of the whole scene, a close-up of what the robot handles, the robot at work, and what the model sees:
-- Links to the videos, a win and a loss (for basic manipulation, a win and the shortcut), and a win with the second robot:
+- Links to the videos, a win and a loss (for basic manipulation, a win and the shortcut), and a win with each of the other robots:
 - What looks least real so far:
 
 ## Simulation
 
-- Simulator, and first robot with its model name:
-- Second robot of another kind, with its model name:
+- Simulator, and the robots with their model names, at least three:
+- Types of robots, if they differ, such as gripper and dexterous hand:
 - What the robot touches or moves that has no weight or no contact:
 - Soft things that the robot handles, and what computes them:
 
