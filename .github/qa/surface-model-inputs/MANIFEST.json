@@ -1,0 +1,35 @@
+{
+  "origin": "Independently authored prior GPT-6.2 Sol and Astra public action arrays, physically replayed unchanged on current cosmetic-only corrected source. Sol Stretch uses its own prior successful revised 238-action array. Compiled active geometry, body/joint/actuator/physics parameter hashes and native starts exact; current initial observations and explicit final/observe native camera frames are new source. No author policy or hidden truth. Independent current exact physical execution required; no prior outcomes imported.",
+  "runtime": {
+    "stretch": "abf4348c59",
+    "tiago": "a7b3c0b5dd",
+    "leap": "d0c29b4f00"
+  },
+  "current_packet_sha256": "6a73db039669067c0ecfb057bbbd3018579dd52860123c43a32defed8f49382f",
+  "action_files": {
+    "astra/leap.json": {
+      "actions": 292,
+      "sha256": "a2f28dc4c212b2e7df55efb39b8d4609abb865342a94d69dab6c54b3bb6560fd"
+    },
+    "astra/tiago.json": {
+      "actions": 292,
+      "sha256": "5416cf652ed8fa3098885e82e2f36b9556ee6a4c0d87767f67b4e8854daf541b"
+    },
+    "astra/stretch.json": {
+      "actions": 292,
+      "sha256": "a9082a902fdd9eb6e057450fdcf9a28e8cdb441d77af8696e59cef5ee8d145dc"
+    },
+    "sol/leap.json": {
+      "actions": 314,
+      "sha256": "bd2e6a68f3287b943304fb33df043e689b3f54988f0eba73da8059dff1cb94c5"
+    },
+    "sol/tiago.json": {
+      "actions": 314,
+      "sha256": "d1342c4e65722fca1981ba2115cbf517bdb50dcda2c908ddcba9c968f13d37e8"
+    },
+    "sol/stretch.json": {
+      "actions": 238,
+      "sha256": "feb98f1b4c6328e3587dcdb7e9fa1e0811079f8907afa3bccb41fdbbc98b8290"
+    }
+  }
+}

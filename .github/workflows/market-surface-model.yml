@@ -12,12 +12,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "sol"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "sol"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "sol"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "astra"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "astra"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "astra"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "sol", "display": "GPT-6.2 Sol"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "sol", "display": "GPT-6.2 Sol"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "sol", "display": "GPT-6.2 Sol"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "player": "astra", "display": "GPT-6.2 Astra"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "player": "astra", "display": "GPT-6.2 Astra"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "player": "astra", "display": "GPT-6.2 Astra"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -35,7 +35,7 @@ jobs:
           if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
       - name: Actual independent model plan via public tool dispatcher
         env: {MUJOCO_GL: egl, LIBGL_ALWAYS_SOFTWARE: '1', OPENBLAS_NUM_THREADS: '1', PYTHONDONTWRITEBYTECODE: '1'}
-        run: python .github/qa/play_day_public.py --robot '${{ matrix.role }}' --task 'tasks/${{ matrix.model }}' --expected '${{ matrix.digest }}' --model-label 'GPT-6.2 ${{ matrix.player }}' --actions './.github/qa/surface-model-inputs/${{ matrix.player }}/${{ matrix.role }}.json' --out /tmp/model-run
+        run: python .github/qa/play_day_public.py --robot '${{ matrix.role }}' --task 'tasks/${{ matrix.model }}' --expected '${{ matrix.digest }}' --model-label '${{ matrix.display }}' --actions './.github/qa/surface-model-inputs/${{ matrix.player }}/${{ matrix.role }}.json' --out /tmp/model-run
       - name: Draft only, preserve actual trial and public feedback
         env: {GH_TOKEN: '${{ github.token }}'}
         if: always()
