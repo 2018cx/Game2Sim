@@ -73,5 +73,5 @@ for p in sorted(target.iterdir()):
     a=after[p.name]
     assert a['digest']=='sha256:'+digest(p) and a['size']==p.stat().st_size
     receipt.append({'name':p.name,'bytes':a['size'],'sha256':a['digest'].split(':',1)[1],'asset_id':a['id'],'release_id':final})
-Path('gen3-oem-final-receipt.json').write_text(json.dumps({'preuploaded_assets':receipt,'verified_sha_bytes':len(receipt),'tag':tag,'runtime_digest':code,'source_commit':source},indent=2)+'\n')
+Path('gen3-handrate-final-receipt.json').write_text(json.dumps({'preuploaded_assets':receipt,'verified_sha_bytes':len(receipt),'tag':tag,'runtime_digest':code,'source_commit':source},indent=2)+'\n')
 print(f'Staged and independently verified {len(receipt)} immutable Gen3 arm/hand-rate assets (draft {final}, still unpublished).')
