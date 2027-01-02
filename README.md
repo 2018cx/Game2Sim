@@ -1,0 +1,1 @@
+Validation-only fork branch. Source hash declared in .github/qa/original-source.sha256. Portable drivers differ only by local path resolution. This branch does not alter the original contribution PR. The original whole-game source fidelity and model/human review remain independently pending.

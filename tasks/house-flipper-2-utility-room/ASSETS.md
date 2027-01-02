@@ -1,0 +1,1 @@
+Original authored primitive geometry and prior repository authored native materials. Installed pybullet_data named robot URDFs and existing repo arm-mount adapter; no commercial game files. KUKA fixed-source zero-mass root replaced by physically mounted base mass remainder from manufacturer 29.9kg arm total, approximate primitive inertia explicitly in source.
