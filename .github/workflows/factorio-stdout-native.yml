@@ -1,0 +1,120 @@
+name: Factorio exact native stdout-only compatibility equivalence
+on:
+  push:
+    branches: [validation/game2sim-factorio-stdout-native-20270102]
+permissions:
+  contents: read
+jobs:
+  actual:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 24
+      matrix:
+        model: [factorio-belt-budget, factorio-belt-budget-xarm6, factorio-belt-budget-gen3]
+        span: ['41-42','43-44','45-46','47-48','49-50','51-52','53-54','55-56']
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install original declared simulator dependencies
+        run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - name: Fetch SHA-locked previous native recordings for independent state equivalence
+        env:
+          GH_TOKEN: '${{ github.token }}'
+          MODEL: '${{ matrix.model }}'
+          SPAN: '${{ matrix.span }}'
+        run: |
+          set -euo pipefail
+          case "$MODEL" in
+            factorio-belt-budget) rid=988128444; sha=118075ea2684bf4a8d0332d6129e7f15ca0bf3b89c8c3420c7f6211f9f19c3f8; lid=988154079; lsha=d2b4e6c73743741a319d9f68febc1d0b33db7c1dee7abaefbf21dda23a1a8982;;
+            factorio-belt-budget-xarm6) rid=988159624; sha=a09d94d1de9b69ba584e995560029c473412afd5877eb3723e9353bdd1590504; lid=;;
+            factorio-belt-budget-gen3) rid=988194387; sha=c388a6c353ebcd27d92980426ab17050dbc14b3403a52bd72df29d6d9758808d; lid=988194243; lsha=d0eae5c191b1b1fa30bad1c9c31dd30fcc8b11773c53aa177528e79d19a13a02;;
+          esac
+          gh api repos/2018cx/Game2Sim/releases/assets/$rid -H 'Accept: application/octet-stream' > /tmp/factorio-old-recordings.tar.gz
+          echo "$sha  /tmp/factorio-old-recordings.tar.gz" | sha256sum -c -
+          if [[ $SPAN == 41-42 && -n $lid ]]; then
+            gh api repos/2018cx/Game2Sim/releases/assets/$lid -H 'Accept: application/octet-stream' > /tmp/factorio-old-lose-41.jsonl.gz
+            echo "$lsha  /tmp/factorio-old-lose-41.jsonl.gz" | sha256sum -c -
+          fi
+      - name: Genuine fresh official matrix rows, every native tick and exact previous physical-state equivalence
+        env:
+          GAME2SIM_MODEL: '${{ matrix.model }}'
+          GAME2SIM_SPAN: '${{ matrix.span }}'
+          GAME2SIM_CODE: "${{ matrix.model == 'factorio-belt-budget' && 'efe81e7238' || matrix.model == 'factorio-belt-budget-xarm6' && 'fced35adc9' || 'f18650a509' }}"
+          GAME2SIM_OLD_CODE: "${{ matrix.model == 'factorio-belt-budget' && '7a58f43c13' || matrix.model == 'factorio-belt-budget-xarm6' && 'c6602d7598' || 'b2aa9cae67' }}"
+          PYTHONUNBUFFERED: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          GAME2SIM_CAPTURE_DIR: /tmp/factorio-current-native
+          GAME2SIM_RECEIPT: /tmp/factorio-current-native/rates.jsonl
+        run: |
+          set -euo pipefail
+          task=tasks/$GAME2SIM_MODEL
+          mkdir -p /tmp/factorio-current-native /tmp/factorio-prior/results
+          cp "$task/results/trials.csv" /tmp/factorio-prior/trials.csv
+          cp -a "$task/results/traces" /tmp/factorio-prior/results/traces
+          if test -f /tmp/factorio-old-lose-41.jsonl.gz; then export GAME2SIM_LOSS_RAW=/tmp/factorio-current-native/lose-41.jsonl.gz; fi
+          python .github/qa/factorio_stdout_native_runner.py "$task" --again --seeds "$GAME2SIM_SPAN" --repeats 1
+          python .github/qa/factorio_stdout_native_compare.py
+      - name: Independent upstream official replay on fresh source and all eight current cases
+        env:
+          MODEL: '${{ matrix.model }}'
+          SPAN: '${{ matrix.span }}'
+          PYTHONUNBUFFERED: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          python skills/game2sim/scripts/run_trials.py tasks/$MODEL --replay --endings --seeds "$SPAN" | tee factorio-stdout-proof/official-replay.log
+          grep -F 'All 8 trials came out the same.' factorio-stdout-proof/official-replay.log
+      - name: Preserve exact compact current row and state-equivalence receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: stdout-native-proof-${{ matrix.model }}-${{ matrix.span }}
+          path: factorio-stdout-proof/
+      - name: Preserve actual diagnostics if equivalence fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stdout-native-diagnostic-${{ matrix.model }}-${{ matrix.span }}
+          path: |
+            tasks/${{ matrix.model }}/results/trials.csv
+            /tmp/factorio-current-native/rates.jsonl
+            factorio-stdout-proof/
+  unit-and-idle:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget, factorio-belt-budget-xarm6, factorio-belt-budget-gen3]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.9'}
+      - name: Dependency-free official static unit discovery
+        working-directory: tasks/${{ matrix.model }}
+        run: python -m unittest discover -s tests -v
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - name: Real native tests and upstream replay idle parser
+        env:
+          MODEL: '${{ matrix.model }}'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          (cd tasks/$MODEL && python -m unittest discover -s tests -v)
+          python skills/game2sim/scripts/run_trials.py tasks/$MODEL --try nothing 2>&1 | tee /tmp/factorio-idle.log
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          txt=Path('/tmp/factorio-idle.log').read_text();idle=re.search(r'(?m)^ +nothing +seed \S+ +(completed|not completed|crashed) +(.*)',txt)
+          assert idle and idle[1]=='not completed',txt
+          print(idle[0])
+          PY
