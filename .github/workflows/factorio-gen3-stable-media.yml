@@ -1,0 +1,39 @@
+name: Factorio Kinova Gen3 exact native playback
+on:
+  push:
+    branches: [validation/game2sim-factorio-gen3-stable-media-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact native dependencies
+        run: |
+          python -m pip install -r tasks/factorio-belt-budget-gen3/env/requirements.txt
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Download exact official frozen seed41 raw and manifest
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          for name in factorio-gen3-stable-41-42.tar.gz factorio-gen3-stable-41-42.manifest.json; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "/tmp/$name"
+          done
+      - name: Verify exact evidence and render read-only native playback
+        run: |
+          task=tasks/factorio-belt-budget-gen3
+          read raw_sha trace_sha < <(python .github/qa/extract_gen3_stable_media_seed.py /tmp/factorio-gen3-stable-41-42.tar.gz /tmp/factorio-gen3-stable-41-42.manifest.json)
+          python .github/qa/factorio_gen3_stable_media.py --task "$task" --raw "$task/downloads/recordings/win-41.jsonl.gz" --trace "$task/results/traces/win-41-0.jsonl" --raw-sha "$raw_sha" --trace-sha "$trace_sha" --out gen3-native-media
+      - name: Stage exact native video, camera manifest, native stills
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/unique
+          for f in gen3-native-media/*; do cp "$f" "/tmp/unique/factorio-gen3-stable-$(basename "$f")"; done
+          gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/unique/*
