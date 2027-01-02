@@ -1,42 +1,17 @@
-name: Car exact additional native matrix
+name: Exact Car iiwa native winning media
 on:
   push:
-    branches: [validation/game2sim-car-additional-matrix-iiwa-ae6f0f-20270102]
+    branches: [validation/game2sim-car-media-iiwa-ae6f0f-20270102]
 permissions:
   contents: write
 jobs:
-  actual-native:
+  native-media:
     strategy:
       fail-fast: false
-      max-parallel: 8
       matrix:
-        include:
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "81,82"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "83,84"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "85,86"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "87,88"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "89,90"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "91,92"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "93,94"
-          - suffix: iiwa
-            code: ae6f0fb5c8
-            seeds: "95,96"
+        mode: [win]
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 20
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -48,17 +23,30 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.11'
-      - name: Install actual pinned native robot
-        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}
+      - name: Pinned simulator and FFmpeg dependencies
         run: |
-          python -m pip install -r env/requirements.txt
-          if [ -f env/leap_mount.py ]; then python -m env.leap_mount; fi
-      - name: Official exact all-condition matrix and actual raw verification
-        run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }} "${{ matrix.seeds }}" /tmp/car-native-output "${{ matrix.code }}"
-      - name: Verify actual raw and SHA into draft
-        if: always()
+          python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service-iiwa/env/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Download exact verified native V9 original trace
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          span="${{ matrix.seeds }}"; span="${span/,/-}"
-          bash ci/upload_verified.sh /tmp/car-native-output "car-additional-${{ matrix.suffix }}-${span}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          mkdir -p /tmp/car-raw /tmp/car-media
+          gh release download game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim -p 'car-additional-iiwa-81-82-ae6f0fb5c8-53258334701-1.*' -D /tmp/car-raw
+          cd /tmp/car-raw
+          sha256sum -c *.SHA256SUM
+          tar -xzf *.tar.gz
+      - name: Native 720p renderer and independent decoded frame verification
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-iiwa
+        run: |
+          mode="${{ matrix.mode }}"
+          record="/tmp/car-raw/raw/${mode}-81.jsonl.gz"
+          python tools/media_timeline.py "$record" "$mode" "/tmp/car-media/car-final-iiwa-${mode}.mp4" --seed 81
+          python tools/verify_decoded_video.py "$record" "/tmp/car-media/car-final-iiwa-${mode}.mp4" "/tmp/car-media/car-final-iiwa-${mode}.json" > "/tmp/car-media/car-final-iiwa-${mode}-decoded.json"
+          if [ "$mode" = win ]; then python tools/record_stills.py "$record" --seed 81 --out /tmp/car-media/stills; fi
+          ffprobe -v error -show_streams -show_format "/tmp/car-media/car-final-iiwa-${mode}.mp4" > "/tmp/car-media/car-final-iiwa-${mode}-ffprobe.txt"
+      - name: Preserve verified exact native media in draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/upload_verified.sh /tmp/car-media "car-final-iiwa-media-${{ matrix.mode }}-ae6f0fb5c8-${{ github.run_id }}-${{ github.run_attempt }}"
