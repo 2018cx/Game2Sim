@@ -1,7 +1,7 @@
-name: Ghost v5f TIAGo exact full four-condition 16-seed matrix
+name: Ghost v5g real upholstered back exact full four-condition 16-seed matrix
 on:
   push:
-    branches: [validation/ghost-v5f-tiago-matrix-20270102-1616]
+    branches: [validation/ghost-v5g-seatback-exact-parallel-20270102-1630]
 permissions:
   contents: read
 jobs:
@@ -10,9 +10,9 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 16
       matrix:
-        robot: [tiago]
+        robot: [tidybot, stretch3, tiago]
         seed: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     env:
       OPENBLAS_NUM_THREADS: '1'
@@ -34,14 +34,14 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5f-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5g-frozen-audit-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.json
           if-no-files-found: ignore
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5f-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5g-frozen-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5

@@ -46,6 +46,20 @@ def apparatus_world(seed):
                     body.append(f'<joint name="{key}_flex" type="hinge" axis="0 1 0" limited="true" range="-.50 .50" stiffness=".25" damping=".06" armature=".0005"/>')
                     body.append(box(key,(0,0,-length/2),(.012,width/2-.002,length/2),color,collision+' mass=".020"'+material))
                 body.append('</body>'*segments)
+        elif kind=="backrest":
+            # A backed nine-cell foam panel. The visible front face is also
+            # the contacting face. Positive spring travel compresses away
+            # from the seat into the documented gap ahead of the frame.
+            n=3; ystep=2*size[1]/n; zstep=2*size[2]/n
+            sign=1 if pos[0]>0 else -1
+            for i in range(n):
+                for j in range(n):
+                    key=f"{name}_{i}_{j}"
+                    o=(pos[0],pos[1]+(i-1)*ystep,pos[2]+(j-1)*zstep)
+                    body.append(f'<body name="{key}" pos="{numbers(o)}">')
+                    body.append(f'<joint name="{key}_flex" type="slide" axis="{sign} 0 0" limited="true" range="-.002 .019" stiffness="120" damping="2.8" armature=".0008"/>')
+                    body.append(box(key,(0,0,0),(size[0],ystep/2-.001,zstep/2-.001),color,collision+' mass=".055"'+material))
+                    body.append('</body>')
         else:
             n=3; softness=kind=="cushion"
             xstep=2*size[0]/n;ystep=2*size[1]/n
@@ -105,8 +119,9 @@ def apparatus_world(seed):
 
             decor(f"table_edge_{room}_{i}",(x-side*.205,y,TOP-.042),(.001,.227,.026),(1,1,1,1),"skirtWood")
         decor(f"rug_{room}",(side*1.65,.76,.005),(.37,1,.005),(.43,.31,.27,1) if room=="B" else (.31,.38,.34,1),"carpetB" if room=="B" else "carpetA")
-        decor(f"sofa_base_{room}",(side*1.91,1.78,.24),(.24,.42,.24),(.45,.39,.28,1),"upholstery")
-        decor(f"sofa_back_{room}",(side*2.14,1.78,.58),(.07,.42,.33),(.45,.39,.28,1),"upholstery")
+        decor(f"sofa_base_{room}",(side*1.91,1.78,.24),(.24,.42,.24),(.45,.39,.28,1),"skirtWood")
+        decor(f"sofa_back_{room}_frame",(side*2.17,1.78,.58),(.04,.42,.33),(.45,.39,.28,1),"skirtWood")
+        soft(f"sofa_back_{room}_panel",(side*2.089,1.78,.793),(.019,.369,.117),(.58,.51,.39,1),"backrest","upholstery")
         decor(f"sofa_pad_{room}",(side*1.86,1.78,.50),(.242,.36,.065),(.62,.56,.43,1),"cushion")
         decor(f"room_sign_{room}",(side*2.18,.65,1.95),(.025,.31,.16),(1,1,1,1),"room"+room)
         # Grounded floor lamps: physical fixtures with no decorative/solid mismatch.
