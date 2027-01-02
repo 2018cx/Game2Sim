@@ -221,12 +221,17 @@ class Factory:
             if a["origin"]!="belt_out1" or a["name"] in self.conveyor_arrivals:continue
             contact=lambda target:any(c[9]>.02 and {c[1],c[2]}=={b,target} for c in raw)
             if contact(self.conveyor):self.conveyor_seen.add(a["name"])
-            if a["name"] in self.conveyor_seen and contact(self.pads["belt_out1"]):
+            # The pickup support includes the last powered roller, not just
+            # the adjacent fixed plate. A centered carrier can physically
+            # balance on the end roller before touching the plate.
+            first_roller=any(c[9]>.02 and abs(c[7][2])>.55 and ((c[1]==self.conveyor and c[3]==0 and c[2]==b) or (c[2]==self.conveyor and c[4]==0 and c[1]==b)) for c in raw)
+            supported=contact(self.pads["belt_out1"]) or first_roller
+            if a["name"] in self.conveyor_seen and supported:
                 px,py=self.xy["belt_out1"];q=self.pos(b);velocity=self.call("getBaseVelocity",b)[0]
                 distance=math.dist(q[:2],(px,py))
                 # Sensor-controlled brake only after native support at the
                 # center; no set-pose, velocity reset, collision toggle or score.
-                if distance<.027:self._set_conveyor(False)
+                if distance<.030:self._set_conveyor(False)
                 if distance<.035 and not self.conveyor_running and math.sqrt(sum(v*v for v in velocity))<.03:
                     self.conveyor_arrivals.add(a["name"]);self.game.emit("native_conveyor_arrival",item=a["name"],material=a["kind"],physical_contact=True,pickup_center_m=list(q),pickup_offset_m=distance)
 
@@ -323,6 +328,10 @@ class Factory:
         if z<.12 and math.hypot(x-px,y-py)<.12:
             if any(self.call("getClosestPoints",self.tool,self.conveyor,.004,linkIndexA=j,linkIndexB=k) for j in FINGERS for k in (-1,0,1)):
                 approach=True
+        if self.action.get("tool")=="release" and z<.14 and any(math.hypot(x-cx,y-cy)<.075 for cx,cy in self.chest_centers):
+            # Real low chest release may transmit load through a held carrier;
+            # use the existing native coupled-contact ceiling while opening.
+            approach=True
         if approach:
             self.finger_slow_hold=8
         elif self.finger_slow_hold:

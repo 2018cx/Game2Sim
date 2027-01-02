@@ -1,5 +1,6 @@
 """Replay controls use exact positions internally, never in the public API."""
 from env.layout import HOVER, PAD_TOP, TOKEN_Z, SELECTOR
+import math
 
 def transfer(sim, body, port):
     # Same closed-loop contact transfer for each material and condition.
@@ -18,7 +19,10 @@ def transfer(sim, body, port):
         sim.grip(True)
         sim.move(x,y,HOVER)
         sim.move(a,b,HOVER)
-        sim.move(a,b,PAD_TOP+TOKEN_Z+.015)
+        # Allow real gravity release above rigid rim rather than compress
+        # a physically held carrier onto the chest support.
+        over_chest=any(math.hypot(a-cx,b-cy)<1e-6 for cx,cy in sim.chest_centers)
+        sim.move(a,b,PAD_TOP+TOKEN_Z+(.025 if over_chest else .015))
         sim.grip(False)
         sim.wait(.20)
         sim.move(a,b,HOVER)
