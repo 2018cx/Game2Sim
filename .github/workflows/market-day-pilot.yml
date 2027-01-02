@@ -1,7 +1,7 @@
 name: Market full-day exact native pilot and adverse controls
 on:
   push:
-    branches: [validation/game2sim-market-day-pilots-20270102]
+    branches: [validation/game2sim-market-day-tiago-exploit-20270102]
 permissions:
   contents: read
 jobs:
@@ -13,27 +13,7 @@ jobs:
       max-parallel: 12
       matrix:
         include: 
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "win"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "lose"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "ruleoff"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "shortcut"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "exploit"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "legit"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "check": "nothing"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "win"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "lose"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "ruleoff"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "shortcut"}
           - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "exploit"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "legit"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "check": "nothing"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "win"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "lose"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "ruleoff"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "shortcut"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "exploit"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "legit"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "check": "nothing"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}

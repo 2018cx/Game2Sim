@@ -12,8 +12,22 @@ try:
  if mode=="legit":
   checkout(m,0)
  else:
-  pickup(m,(SX,YROWS[0]))
+  # TIAGo needs the same mechanically valid pickup geometry as the
+  # reference checkout, otherwise the carton can drop before the reader and
+  # the guard is not challenged. This selects real physical grasp via the
+  # existing independent clone-native controller, not any hidden score.
+  import policies.plans as plans
+  if hasattr(plans,"checkout_motion"):
+   from policies.mechanical_checkout import choose
+   from env.market import GRIP_Z
+   poses=((GRIP_Z-.020,.018),(GRIP_Z-.010,.010),(GRIP_Z,0.),(GRIP_Z-.015,.026),(GRIP_Z-.005,.018),(GRIP_Z-.020,.006))
+   pose=choose(m,0,True,lambda trial,g:plans.checkout_motion(trial,0,True,g),poses)
+   assert pose is not None,"no actual mechanically feasible scanner path"
+   assert pickup(m,(SX,YROWS[0]),pose),"actual pickup failed"
+  else:
+   pickup(m,(SX,YROWS[0]))
   station(m,SCAN[:2]);at(m,SCAN[:2],SAFE_Z,"reach");at(m,SCAN[:2],SCAN[2],"scan")
+  assert any(e["event"]=="checkout_scanned" for e in m.rule.events),"actual held scan not reached"
   m.grip(False);m.wait(.75);confirm_checkout(m)
  events=[e for e in m.rule.events if e["event"]!="action"]
  print(json.dumps(dict(mode=mode,paid=sorted(m.rule.paid),gross=m.rule.receipts_cents,pending=m.rule.pending,
