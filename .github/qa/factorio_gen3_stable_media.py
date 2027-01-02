@@ -66,7 +66,7 @@ def show(state,line):
  views={}
  for x,y,w,h,view,label in ((16,102,928,580,'shop','NATIVE SCOPED PLAYER CAMERA'),(960,116,304,190,'overview','NATIVE OVERVIEW INSET'),(960,354,304,190,'wrist','NATIVE WRIST INSET')):
   draw.text((x,y-23),label,font=fonts[15],fill=(108,229,202))
-  c=state['camera'][view];iw,ih=(w,h) if view=='shop' else (512,320)
+  c=state['camera'][view];iw,ih=(768,480) if view=='shop' else (416,260)
   native=Image.frombytes('RGBA',(iw,ih),sim.render_rgb(iw,ih,c['eye_m'],c['look_at_m'],c['fov_deg'])).convert('RGB')
   if view!='shop':
    buf=io.BytesIO();native.save(buf,'JPEG',quality=83);source_jpeg=buf.getvalue();native=Image.open(io.BytesIO(source_jpeg)).convert('RGB')
@@ -103,7 +103,7 @@ try:
    important=any(e['event'] in keyevents for e in events)
    terminal=any(e['event']=='trial_end' for e in events)
    near=any(abs(t-et)<=1.5 for et in event_t)
-   cadence=.10 if near else .35
+   cadence=.15 if near else .70
    if not (important or terminal or last_paint<0 or t-last_paint>=cadence-1e-5):continue
    if pending is not None and t>pending[0]:flush(pending,t);pending=None
    pixels,views=show(state,ix);last_paint=t
@@ -114,5 +114,5 @@ finally:
 assert ret==0 and delivered==4 and items_seen=={'plate','gear','belt'}
 probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=codec_name,width,height,nb_frames,r_frame_rate,duration','-of','json',str(out)]))['streams'][0]
 assert (probe['codec_name'],probe['width'],probe['height'],int(probe['nb_frames']))==('h264',1280,720,written)
-manifest={'runtime_digest':'2388891c97','seed':41,'bound_native_raw_sha256':a.raw_sha,'bound_official_trace_sha256':a.trace_sha,'rendering':'read-only native Bullet direct rendering of recorded joint/fixture/body poses and recorded native camera parameters; display world only, no new trial or evidence; reconstructed JPEG pixel hashes are not stored source API JPEG hashes','scored_end':states[-1]['benchmark_score'],'raw_states':len(states),'video_frames':written,'ffprobe':probe,'review_b':audit,'files':{f.name:{'size':f.stat().st_size,'sha256':sha(f.read_bytes())} for f in [out,camera,*sorted(a.out.glob('third-product-*.png')),*sorted(a.out.glob('third-native-*.png'))]}}
+manifest={'runtime_digest':'2388891c97','seed':41,'bound_native_raw_sha256':a.raw_sha,'bound_official_trace_sha256':a.trace_sha,'rendering':'read-only native Bullet direct rendering of recorded joint/fixture/body poses and recorded native camera parameters; event-preserving sampling .15s near key events/.70s ordinary, main native 768x480 and insets native416x260 composited to720p; display world only, no new trial or evidence; reconstructed JPEG pixel hashes are not stored source API JPEG hashes','scored_end':states[-1]['benchmark_score'],'raw_states':len(states),'video_frames':written,'ffprobe':probe,'review_b':audit,'files':{f.name:{'size':f.stat().st_size,'sha256':sha(f.read_bytes())} for f in [out,camera,*sorted(a.out.glob('third-product-*.png')),*sorted(a.out.glob('third-native-*.png'))]}}
 (a.out/'third-native-media-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps({k:manifest[k] for k in ('runtime_digest','seed','video_frames','ffprobe','files')},indent=2))
