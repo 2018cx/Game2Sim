@@ -32,6 +32,9 @@ jobs:
           T=tasks/phasmophobia-two-room-evidence-audit
           S=skills/game2sim/scripts
           mkdir -p "$GAME2SIM_GHOST_RECORD_DIR"
+          # Fresh official result table in the ephemeral CI checkout.
+          if [ -d "$T/results" ]; then mv "$T/results" /tmp/historical-ghost-results; fi
+          mkdir -p "$T/results"
           python "$S/run_trials.py" "$T" --seeds '${{ matrix.pair }}' | tee /tmp/ghost-matrix.log
       - name: Audit actual outcomes and native motor-force receipts, then package
         run: |
@@ -43,7 +46,7 @@ jobs:
           caps=[39]*4+[9]*3
           for r in rows:
               assert (r['completed']=='1')==(r['condition'] in ('win','lose_rule_off')),r
-              assert r['timed_out']=='0' and float(r['source_score'])==(100 if r['completed']=='1' else 0),r
+              assert not r['prohibited_action'] and r['timed_out']=='0' and float(r['source_score'])==(100 if r['completed']=='1' else 0),r
               m=re.search(r'native OEM arm maxima Nm (\[[^]]+\]), native audited ticks (\d+)', r['notes']);assert m,r
               f=json.loads(m[1]);assert len(f)==7 and int(m[2])>=125 and all(x<=c+1e-7 for x,c in zip(f,caps)),r
           assert len({r['code'] for r in rows})==1
