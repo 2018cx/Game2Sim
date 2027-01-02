@@ -1,0 +1,108 @@
+name: Factorio exact xArm6 OEM native c6602d aggregate and media
+on:
+  push:
+    branches: [validation/game2sim-factorio-xarm-settle-evidence-c6602d-20270102]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        model: [factorio-belt-budget-xarm6]
+        mode: [all, win]
+    env:
+      GAME2SIM_MODEL: '${{ matrix.model }}'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Gate on the exact xArm6 64 official native cases and independent native unit job
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh run view 53262184684 -R 2018cx/Game2Sim --json headSha,jobs > /tmp/matrix-gate.json
+          jq -e 'select(.headSha=="b2bacc215261e475d363655e44e0631eeca00a4f")|[.jobs[]|select((.name|startswith("native (factorio-belt-budget-xarm6, ")) or .name=="unit (factorio-belt-budget-xarm6)")]|length==9 and all(.[];.status=="completed" and .conclusion=="success")' /tmp/matrix-gate.json
+      - name: Install exact native dependencies and isolated qualified proof inputs
+        run: |
+          set -euo pipefail
+          task=tasks/"$GAME2SIM_MODEL"
+          python -m pip install -r "$task/env/requirements.txt"
+          if test "${{ matrix.mode }}" != all; then ffmpeg -version || (sudo apt-get update && sudo apt-get install -y ffmpeg); fi
+          if test -d "$task/results"; then mv "$task/results" /tmp/old-factorio-results; fi
+          if test -d "$task/downloads/recordings"; then mv "$task/downloads/recordings" /tmp/old-factorio-recordings; fi
+          mkdir -p "$task/results" "$task/downloads/recordings"
+      - name: Stream and independently hash exact current native staging assets on the GitHub runner
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/other-handrate-incoming
+          prefix=factorio-panda-handrate; if test "$GAME2SIM_MODEL" != factorio-belt-budget; then prefix=factorio-xarm6-handrate-c6602d; fi
+          spans=41-42
+          if test "${{ matrix.mode }}" = all; then spans="41-42 43-44 45-46 47-48 49-50 51-52 53-54 55-56"; fi
+          gh api repos/2018cx/Game2Sim/releases/507258479 > /tmp/staged-factorio.json
+          for span in $spans; do
+            for ext in tar.gz manifest.json; do
+              name="$prefix-$span.$ext"
+              asset=$(jq -c --arg name "$name" '.assets[]|select(.name==$name)' /tmp/staged-factorio.json)
+              test -n "$asset"; id=$(jq -r .id <<< "$asset"); hash=$(jq -r .digest <<< "$asset")
+              test "${hash#sha256:}" != "$hash"
+              dest="/tmp/other-handrate-incoming/$name"
+              gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$dest"
+              echo "${hash#sha256:}  $dest" | sha256sum -c -
+              test "$(stat -c %s "$dest")" = "$(jq -r .size <<< "$asset")"
+            done
+          done
+      - name: Exact fresh matrix, 16 independent raw wins, strict current native results
+        if: matrix.mode == 'all'
+        run: |
+          set -euo pipefail
+          role=first; if test "$GAME2SIM_MODEL" != factorio-belt-budget; then role=second; fi
+          task="tasks/$GAME2SIM_MODEL"
+          python .github/qa/factorio_other_handrate_import.py all /tmp/other-handrate-incoming
+          git add -f "$task/results/trials.csv" "$task/results/traces"
+          python skills/game2sim/scripts/check_task.py "$task" --strict --write | tee "other-handrate-aggregate/$role-strict.log"
+          mkdir -p /tmp/factorio-final-current
+          cp "other-handrate-aggregate/$role-motor-review-b.json" "other-handrate-aggregate/$role-strict.log" /tmp/factorio-final-current/
+          tar -C "$task" -czf "/tmp/factorio-final-current/$role-recordings.tar.gz" downloads/recordings
+          tar -C "$task" -czf "/tmp/factorio-final-current/$role-compact-evidence.tar.gz" results/trials.csv results/traces README.md
+          cd /tmp/factorio-final-current; sha256sum * > "$role-aggregate-SHA256SUMS.txt"; sha256sum -c "$role-aggregate-SHA256SUMS.txt"
+      - name: Verify genuine raw current cases and render native win or independently replayed exact loss
+        if: matrix.mode != 'all'
+        run: |
+          set -euo pipefail
+          role=first; if test "$GAME2SIM_MODEL" != factorio-belt-budget; then role=second; fi
+          task="tasks/$GAME2SIM_MODEL"; mode="${{ matrix.mode }}"
+          read raw_sha trace_sha < <(python .github/qa/factorio_other_handrate_import.py media /tmp/other-handrate-incoming)
+          if test "$mode" = lose; then
+            cp "$task/results/traces/lose-41-0.jsonl" /tmp/other-official-lose-replay.jsonl
+            export GAME2SIM_OEM_LOSS_RAW="/tmp/lose-41.jsonl.gz" GAME2SIM_OEM_RECEIPT="/tmp/lose-41-native-motor.jsonl"
+            python .github/qa/factorio_other_handrate_runner.py "$task" --again --only lose --seeds 41 --repeats 1
+            cmp /tmp/other-official-lose-replay.jsonl "$task/results/traces/lose-41-0.jsonl"
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          row=json.loads(Path('/tmp/lose-41-native-motor.jsonl').read_text())
+          assert not row['completed'] and not row['timed_out'] and row['benchmark_score']==0 and row['source_score']==0 and not any(row['force_overruns']+row['speed_overruns']+row['finger_speed_overruns'])
+          PY
+            raw=/tmp/lose-41.jsonl.gz; raw_sha=$(sha256sum "$raw" | cut -d' ' -f1)
+            trace_sha=$(sha256sum /tmp/other-official-lose-replay.jsonl | cut -d' ' -f1)
+          else
+            raw="$task/downloads/recordings/win-41.jsonl.gz"
+          fi
+          mkdir -p /tmp/factorio-final-current
+          python .github/qa/factorio_other_handrate_media.py --condition "$mode" --task "$task" --raw "$raw" --trace "$task/results/traces/$mode-41-0.jsonl" --raw-sha "$raw_sha" --trace-sha "$trace_sha" --out /tmp/factorio-final-current
+          if test "$mode" = lose; then cp "$raw" "/tmp/factorio-final-current/$role-rendered-lose-41.jsonl.gz"; cp /tmp/lose-41-native-motor.jsonl "/tmp/factorio-final-current/$role-lose-41-native-motor.jsonl"; fi
+          cd /tmp/factorio-final-current; sha256sum * > "$role-$mode-SHA256SUMS.txt"; sha256sum -c "$role-$mode-SHA256SUMS.txt"
+      - name: Upload current exact uniquely named model proof and native media to final still-unpublished draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          gh api repos/2018cx/Game2Sim/releases/507321327 --jq 'select(.draft and .tag_name=="game2sim-factorio-three-robot-oem-hand-20270102")|.id' | grep -Fx 507321327
+          gh release upload game2sim-factorio-three-robot-oem-hand-20270102 -R 2018cx/Game2Sim /tmp/factorio-final-current/*
