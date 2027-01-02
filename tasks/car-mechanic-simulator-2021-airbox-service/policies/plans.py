@@ -4,7 +4,7 @@ from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TR
 def bonnet(a,opening):
     # Follow the actual known revolute arc using ordinary Cartesian move
     # and the native jaw. There is no command that writes the hood angle.
-    q0=a.mech.q("hood");goal=HOOD_MAX-.018 if opening else .016
+    q0=a.mech.q("hood");goal=HOOD_MAX-.045 if opening else .037
     x,y,z=hood_handle_xyz(a.xy,q0)
     a.move(x,y,min(.475,z+.065));a.move(x,y,z);a.grip(True)
     n=max(1,int(abs(goal-q0)/.10)+1)
@@ -17,7 +17,7 @@ def bonnet(a,opening):
 def retainer(a,tag,pull):
     # Native prismatic travel orthogonal to the opposing fingers' closing
     # axis. Pull against the passive detent, not against a free carried item.
-    q0=a.mech.q(tag);q1=SLIDE_TRAVEL-.002 if pull else .002
+    q0=a.mech.q(tag);q1=SLIDE_TRAVEL-.005 if pull else .004
     x,y,z=retainer_handle_xyz(a.xy,tag,q0)
     a.move(x,y,HOVER);a.move(x,y,z);a.grip(True)
     n=max(1,int(abs(q1-q0)/.007)+1)
@@ -32,8 +32,11 @@ def press(a,tag):
     a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
 def transfer(a,b,tag,z):
     x,y,h=a.pos(b);u,v=a.xy[tag]
-    a.move(x,y,HOVER);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,HOVER)
-    a.move(u,v,HOVER);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,HOVER)
+    # Carry at real clearance above the opened physical hood (~0.407m).
+    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    clear=.460
+    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
+    a.move(u,v,clear);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,clear)
 
 def repair(a,condition_ok):
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)

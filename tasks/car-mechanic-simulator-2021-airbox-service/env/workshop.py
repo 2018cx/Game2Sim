@@ -253,7 +253,8 @@ class Workshop:
                 cond=self.parts[seated[0]]["condition"] if len(seated)==1 else None
                 closed=(self.lid_seated() and self.lid_constraint is not None
                         and self.mech.closed_enough()
-                        and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right")))
+                        and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right"))
+                        and self.old_removed and self.reinstalled and self.fitted is not None and self.hood_closed_after_service)
                 self.game.submit(cond,closed)
         for tag,verb,q,duration in self.mech.contact_events(raw,self.tool,set(FINGERS)):
             if tag=="hood":

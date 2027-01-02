@@ -10,7 +10,11 @@ a=Workshop(o.seed,recording=out/'risk-recording.jsonl.gz')
 def report(stage):
     r={'stage':stage,'sim_seconds':a.game.t,'goals':sorted(a.game.goals),'completed':a.game.completed,
        'mechanism_state':{k:list(v[:2]) for k,v in a.mech.states().items()},'contacts':len(a.call('getContactPoints')),
-       'events':a.game.events[-12:],'tool_xyz':a.ee(),'actual_limit_audit':a.speed_audit()}
+       'events':a.game.events[-12:],'tool_xyz':a.ee(),'actual_limit_audit':a.speed_audit(),
+       'parts':{v['name']:{'xyz':a.pos(b),'velocity':a.call('getBaseVelocity',b)[0]} for b,v in a.parts.items()},
+       'body_names':{str(a.tool):'robot',**{str(b):v['name'] for b,v in a.parts.items()},**{str(b):k for k,b in a.mech.ids.items()},**{str(b):k for k,b in a.pads.items()},**{str(b):k for k,b in a.buttons.items()}},
+       'held_now':[a.parts[b]['name'] for b in a.scratch()[1]],
+       'flags':{'old_removed':a.old_removed,'reinstalled':a.reinstalled,'hood_closed_after_service':a.hood_closed_after_service}}
     print(json.dumps(r),flush=True)
     (out/(stage+'.json')).write_text(json.dumps(r,indent=2)+'\n')
     return r

@@ -121,13 +121,18 @@ class Mechanisms:
         # positive near open. Native gravity and URDF joint hard stops
         # determine actual equilibrium. No target angle or result branch.
         q,w=self.a.call("getJointState",self.ids["hood"],0)[:2]
-        t=max(-.5,min(.5,.13+.12*math.sin(q)-.12*w))
+        # Compliant physical end stops inside the unchanged hard limits:
+        # a passive strut plus rubber-bumper torsion, zero target/reset.
+        # The spring rest positions avoid driving into the hard stops.
+        bump=24.*max(0.,.050-q)-24.*max(0.,q-(HOOD_MAX-.060))
+        t=max(-.5,min(.5,.13+.12*math.sin(q)+bump-.24*w))
         self.a.call("setJointMotorControl2",self.ids["hood"],0,p.TORQUE_CONTROL,force=t)
         self.passive_effort["hood"]=max(self.passive_effort["hood"],abs(t))
         for tag in ("left","right"):
             q,w=self.a.call("getJointState",self.ids[tag],0)[:2]
             # Weak over-center spring detent, passive at closed/open ends.
-            f=(-60*q if q<SLIDE_TRAVEL/2 else 60*(SLIDE_TRAVEL-q))-.30*w
+            rest=.004 if q<SLIDE_TRAVEL/2 else SLIDE_TRAVEL-.005
+            f=80.*(rest-q)-1.0*w
             f=max(-2.,min(2.,f))
             self.a.call("setJointMotorControl2",self.ids[tag],0,p.TORQUE_CONTROL,force=f)
             self.passive_effort[tag]=max(self.passive_effort[tag],abs(f))
