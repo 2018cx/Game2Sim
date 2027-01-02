@@ -1,7 +1,7 @@
 name: Car exact additional native matrix
 on:
   push:
-    branches: [validation/game2sim-car-additional-matrix-xarm7cfa10-20270102]
+    branches: [validation/game2sim-car-additional-matrix-xarma40d73-20270102]
 permissions:
   contents: write
 jobs:
@@ -35,28 +35,28 @@ jobs:
       matrix:
         include:
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "81,82"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "83,84"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "85,86"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "87,88"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "89,90"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "91,92"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "93,94"
           - suffix: xarm6
-            code: 7cfa107c68
+            code: a40d733574
             seeds: "95,96"
     runs-on: ubuntu-24.04
     timeout-minutes: 22

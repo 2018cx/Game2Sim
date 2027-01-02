@@ -79,34 +79,28 @@ def reseat_by_native_push(a,tag):
     # positive-Y exposed side. Earlier iiwa close attempts wedged a
     # pinched grasp and dragged the clip back open on withdrawal.
     # Here both actual closed fingertip surfaces push the real face,
-    # then back away from it before any jaw-opening or lift.
+    # then unload the fingertips before leaving at the original approach height.
     for attempt in range(3):
         q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
         a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
         a.move(x,y+.042,z)
-        for _ in range(16):
+        target=(x,y+.042,z)
+        for step in range(16):
             q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
             if q<=.0065 and a.game.locked[tag]:
                 a.wait(.16);break
-            # Actual measured guided travel, approach from +Y. Face
-            # offset gradually reduces if compliant hand remains clear.
-            off=max(.006,.022-.003*_)
-            a.move(x,y+off,z);a.wait(.12)
-        # The closed fingertips press the real +Y face. Release the load
-        # in two stages: first a very short horizontal outward jog, then
-        # open the fingers across X to clear the top before longer +Y
-        # travel. The V11 +50 mm/+6 mm diagonal let the fingertips snag
-        # under the cap and physically unlock the slide during retreat.
-        from env.workshop import FINGERS
-        face=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag])
-              if c[3] in FINGERS and c[4]==0 and c[9]>.05]
-        f=sum(c[9] for c in face)
-        ny=sum(c[9]*c[7][1] for c in face)/max(f,1e-9)
-        if ny>.55:
-            x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
-        a.grip(False);a.wait(.18)
-        x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
-        x,y,z=a.ee();a.move(x,y,HOVER)
+            # Positional target, not the loaded TCP: its actual FK position
+            # can deflect upwards and sideways while the handle pushes back.
+            target=(x,y+max(.006,.022-.003*step),z)
+            a.move(*target);a.wait(.12)
+        # Opening across the handle face while the last arm-servo target
+        # is held releases the two physical fingertip contacts without
+        # pulling the slider. Using the loaded FK height as the next
+        # commanded path caused upward interference with the handle cap.
+        a.grip(False);a.wait(.16)
+        x,y,z=target
+        a.move(x,y+.035,z);a.wait(.12)
+        a.move(x,y+.035,HOVER)
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
     raise RuntimeError("native direct physical retainer reseat failed: "+tag)
 
