@@ -26,7 +26,7 @@ SAYS = {
     "Link to the recordings": LINK,
 }
 TOLD = {1: "3 robots, 16 seeds", 2: "12 trials played again", 3: "11 ways tried", 4: "38 kinds of things, 36 pass", 5: "model A 6 of 6 and 3 of 6 sub-goals, model B 2 of 6 and 1 of 6", 6: "level 4 of 5, pictures 4 of 5, 63% close to the game. No yes yet: 3 and 7", 7: "Ann: the tap had no handle"}
-GOOD = f"Panda, UR5e, Kinova Gen3\n![the corner]({LINK}1.png)"
+GOOD = f"Panda, UR5e, Kinova Gen3, and the level {LINK}level\n![the corner]({LINK}1.png)"
 FIRST = [("Rules and robot", "Robots, at least three different models that exist, or one with a dexterous hand"), ("Rules and robot", "What draws the pictures")]
 
 
@@ -133,11 +133,13 @@ class Pulls(unittest.TestCase):
         self.assertEqual(["card", "actions"], lacks(body=two, tasks=dict.fromkeys("abc", {**folder(), "card": None})))
 
     def test_one_robot_with_a_dexterous_hand_is_enough(self):
-        for hand in ("Allegro hand, right", "LEAP Hand", "Unitree Dex3-1", "Inspire RH56"):
+        for hand in ("Allegro hand, right", "LEAP Hand", "Unitree Dex3-1", "Inspire RH56", "ORCA Hand"):
             self.assertEqual([], lacks(tasks={"a": folder(hand=hand)}), hand)
         for hand in ("Franka Hand", "Robotiq 2F-85", "Stretch gripper with two fingers", "two-finger hand"):
             self.assertEqual(["robots"], lacks(tasks={"a": folder(hand=hand)}), hand)
-        self.assertEqual([], lacks(tasks={"a": folder(hand="ORCA hand")}, body=filled(Simulator="MuJoCo 3.3, Unitree G1 with two dexterous hands")))
+        self.assertEqual([], lacks(tasks={"a": folder(hand="our own name for it")}, body=filled(Simulator="MuJoCo 3.3, Unitree G1 with two dexterous hands, not grippers")))
+        for words in ("no dexterous hand", "without any dexterous hand", "没有灵巧手"):
+            self.assertEqual(["robots"], lacks(tasks={"a": folder()}, body=filled(Simulator=f"MuJoCo 3.3, Franka Panda with the Franka Hand, {words}")), words)
         self.assertIn("needs at least two: a win and a loss with the first robot. For", dict(judged(tasks={"a": folder(hand="Allegro")}, body=filled(Links_to_the_videos=f"{LINK}1.mp4"))["miss"])["videos"])
 
     def test_every_item_of_the_self_check_says_yes(self):
@@ -188,6 +190,9 @@ class Pulls(unittest.TestCase):
         for words in ("Ann: nothing", "I watched both videos, and the tap had no handle", "王芳看过，水龙头没有把手", "李明：没问题"):
             self.assertEqual([], result(7, words), words)
 
+    def test_a_list_inside_an_answer_stays_there(self):
+        self.assertEqual([], lacks(body=filled(Links_to_the_videos=f"\n  - Links to the videos of the wins: {LINK}1.mp4 {LINK}2.mp4 {LINK}3.mp4\n  - Links to the videos of the loss: https://youtu.be/b")))
+
     def test_films_and_pictures_are_counted(self):
         self.assertEqual(["videos"], lacks(body=filled(Links_to_the_videos=f"{LINK}1.mp4")))
         for text in (f"win {LINK}1.mp4, loss {LINK}2.mp4, UR5e {LINK}3.mp4, and Gen3 {LINK}4.mp4.", f"赢：{LINK}1.mp4，输：{LINK}2.mp4、{LINK}3.mp4；{LINK}4.mp4。", f"{LINK}1.mp4,{LINK}2.mp4,{LINK}3.mp4?download=true | `{LINK}4.mp4`",
@@ -204,6 +209,7 @@ class Pulls(unittest.TestCase):
             self.assertTrue(gate.by_blender(text), text)
         for text in ("No Blender renders.", "Blender is only used to build the 3D models.", "Isaac Sim draws the pictures. Blender authored meshes. Pillow draws the meters.",
                      "All views use MuJoCo, not Blender rendering.", "The video shows eight cycles.", "Blender no longer draws anything.",
+                     "Nothing is rendered in Blender.", "Blender doesn't draw any pictures.", "We don't use Blender for the videos.", "Blender isn’t used for any picture", "Pictures from Blender: none",
                      f"{ASK} MuJoCo, Blender only for building 3D models", f"{ASK} Isaac Sim, and Blender for the meshes", "We model the assets in Blender, and MuJoCo renders all pictures and videos.", "MuJoCo renders meshes that were made in Blender",
                      "Isaac Sim renders the pictures and videos, with meshes modelled in Blender.", "Assets: meshes made in Blender, pictures for the posters from Poly Haven", "furniture modelled in Blender, rendered live by MuJoCo"):
             self.assertFalse(gate.by_blender(text), text)
@@ -214,7 +220,15 @@ class Pulls(unittest.TestCase):
         self.assertEqual(["Franka Panda", "UR5e", "Fetch"], gate.arms("Franka Panda, UR5e, Fetch"))
         self.assertEqual(["Stretch", "PiPER", "RB-Y1"], gate.arms("AgileX Piper, Stretch SE3, and RB-Y1"))
         self.assertEqual(["UR10e", "UR16e", "Toyota HSR"], gate.arms("UR10e, UR16e, Toyota HSR"))
-        self.assertEqual([], gate.arms("Fetch the box. One digit, on the spot."))
+        for text in ("Franka Panda, UR5e and Fetch", "- Franka Panda\n- UR5e\n- Fetch\n", "Fetch and UR5e, Franka Panda", "Franka Panda | UR5e | Fetch |"):
+            self.assertEqual(["Franka Panda", "UR5e", "Fetch"], gate.arms(text), text)
+        for text in ("Fetch the box. One digit, on the spot.", "- Fetch: the parcel from the shelf", "Fetch and carry"):
+            self.assertEqual([], gate.arms(text), text)
+
+    def test_no_robot_counts_twice(self):
+        for text, names in {"Franka Panda, Galbot G1": ["Franka Panda", "Galbot"], "AgiBot Genie G1, Unitree G1": ["Unitree G1", "AgiBot Genie"], "Rainbow Robotics RB-Y1": ["RB-Y1"], "RB-Y1 (Rainbow Robotics)": ["RB-Y1"],
+                            "Rainbow Robotics RB5-850, RB-Y1": ["RB-Y1", "Rainbow RB"], "an arm from Rainbow Robotics": ["Rainbow RB"]}.items():
+            self.assertEqual(names, gate.arms(text), text)
 
     def test_kinds_of_action(self):
         self.assertEqual(3, gate.kinds("five sub-goals. Three kinds of action: driving, opening, and pushing"))
@@ -224,11 +238,17 @@ class Pulls(unittest.TestCase):
         self.assertIsNone(gate.kinds("6 sub-goals in level 1-1\n  Kinds of action:\n  1. driving\n  2. opening\n  3. pushing"))
         self.assertEqual(2, gate.kinds("Sub-goals: 6. Kinds of action: 2, pushing and opening"))
         self.assertEqual(4, gate.kinds("4 action types"))
+        for text in ("Kinds of action: 1 driving, 2 opening, 3 pushing", "Kinds of action: 1: driving, 2: opening", "Kinds of action: 1 推, 2 拉"):
+            self.assertIsNone(gate.kinds(text), text)
+        for text in ("Kinds of action: 2", "Kinds of action: 2 (pushing, opening)", "Kinds of action: 2\nmore below", "**Kinds of action (without grasping and placing)**: `2` distinct physical actions, 1. driving, 2. pressing"):
+            self.assertEqual(2, gate.kinds(text), text)
+        self.assertEqual(1, gate.kinds("Kinds of action: 1, pushing"))
 
 
 class Proposals(unittest.TestCase):
     def test_three_models_a_picture_and_a_live_renderer(self):
         self.assertEqual([], wants(idea(GOOD)))
+        self.assertEqual(["link"], wants(idea(GOOD.replace(f"{LINK}level", "of the game"))))  # the picture of the scene shows no level of the game
         self.assertEqual(["robots", "picture"], wants(idea(f"One Panda, see {LINK}")))
         self.assertEqual(["picture"], wants(idea(f"One Panda with a LEAP Hand, see {LINK}")))
         self.assertEqual(["robots", "picture"], wants(idea(f"- {FIRST[0][1]}: one Panda, see {LINK}")))  # the words of the form are no answer
@@ -255,7 +275,7 @@ class Proposals(unittest.TestCase):
         self.assertEqual([], wants(idea(f"{GOOD}\nBlender draws the pictures.", now)))
         quoted = {**now, "body": "> **Renderer.** Blender draws the pictures here.\n> or one robot with a dexterous hand\n\nFixed, MuJoCo draws everything."}
         self.assertEqual([], wants(idea(GOOD, quoted)))
-        self.assertEqual(["robots"], wants(idea(f"One Panda\n![the corner]({LINK}1.png)", quoted)))
+        self.assertEqual(["robots"], wants(idea(f"One Panda, see {LINK}\n![the corner]({LINK}1.png)", quoted)))
 
 
 class Steps(unittest.TestCase):

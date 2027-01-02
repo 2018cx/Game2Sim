@@ -110,13 +110,13 @@ def first(words):
 
 
 def answers(asked, text):
-    """The answer to each question. It stands behind the question or on the lines below it. Somebody may have cut the question short, such as "Game and level:". If two questions begin alike, they come in the order of the form."""
+    """The answer to each question. It stands behind the question or on the lines below it. Somebody may have cut the question short, such as "Game and level:". If two questions begin alike, they come in the order of the form. A line with a space in front belongs to the answer above it."""
     every, got, now = [q for _, q in asked], {}, None
     for line in tidy(text).split("\n"):
         said = plain(line)
         full = max((q for q in every if said.startswith(plain(q))), key=len, default=None)
         head, sign, rest = re.match(r"([^:：]*)([:：]?)(.*)", line).groups()
-        begin = first(head) if sign and not full else []
+        begin = first(head) if sign and not full and not line[:1].isspace() else []
         fits = [q for q in every if begin and first(q)[: len(begin)] == begin]
         short = fits[0] if len(fits) == 1 else next((q for q in fits if q not in got), None) if len(begin) > 1 else None
         if full or short:
@@ -177,13 +177,13 @@ ARMS = [(name, re.compile(pattern, re.A)) for name, pattern in [
     ("Franka Panda", r"(?i)\bPanda\b|Franka(?! Research| ?FR3| Hand)"), ("Franka Research 3", r"(?i)\bFR3\b|Franka Research 3"), ("UR3e", r"(?i)\bUR3e?\b"), ("UR5e", r"(?i)\bUR5e?\b"),
     ("UR10e", r"(?i)\bUR10e?\b"), ("UR16e", r"(?i)\bUR16e?\b"), ("UR20", r"(?i)\bUR20\b"), ("UR30", r"(?i)\bUR30\b"), ("KUKA iiwa", r"(?i)\biiwa\b"), ("Kinova Gen3", r"(?i)\bGen ?3\b|TidyBot"), ("Kinova Jaco", r"(?i)\bJaco\b"),
     ("xArm5", r"(?i)\bx-?arm ?5\b"), ("xArm6", r"(?i)\bx-?arm ?6\b"), ("xArm7", r"(?i)\bx-?arm ?7\b"), ("Lite 6", r"(?i)\bLite ?6\b"), ("Stretch", r"(?i)\bStretch (?:[23]|SE ?3|RE ?\d)\b|Hello Robot"),
-    ("TIAGo", r"(?i)\bTIAGo\b"), ("Unitree G1", r"\bG1\b"), ("Unitree H1", r"\bH1(?:-2)?\b"), ("Unitree R1", r"(?i)Unitree R1"), ("Unitree Z1", r"\bZ1\b"),
+    ("TIAGo", r"(?i)\bTIAGo\b"), ("Unitree G1", r"(?<!(?i:galbot|agibot)[ -])(?<!(?i:genie)[ -])\bG1\b"), ("Unitree H1", r"\bH1(?:-2)?\b"), ("Unitree R1", r"(?i)Unitree R1"), ("Unitree Z1", r"\bZ1\b"),
     ("Unitree B2", r"(?i)Unitree B2"), ("Unitree Go2", r"(?i)Unitree Go2"), ("Marvin", r"(?i)\bMarvin\b"), ("PiPER", r"(?i)\bPiPER\b"), ("ARX", r"(?i)\bR5a?\b|ARX ?L5|ARX ?X5"), ("Sawyer", r"(?i)\bSawyer\b"),
     ("Baxter", r"(?i)\bBaxter\b"), ("ViperX", r"(?i)\bViperX|ALOHA"), ("WidowX", r"(?i)\bWidowX"), ("AgiBot Genie", r"(?i)Genie G\d|AgiBot"), ("Fourier GR", r"(?i)\bGR-?[123]\b|Fourier"),
     ("Flexiv Rizon", r"(?i)\bRizon|Flexiv"), ("Apptronik Apollo", r"(?i)Apptronik"), ("Galaxea", r"(?i)Galaxea"), ("Doosan", r"(?i)Doosan|\bM0609\b"), ("ABB", r"(?i)\bYuMi\b|\bABB\b"),
-    ("FANUC", r"(?i)\bFANUC\b|\bCRX\b"), ("PR2", r"\bPR2\b"), ("Fetch", r"\b(?:[Aa]|[Tt]he|[Oo]ne) Fetch\b|Fetch (?:Robotics|robot|mobile)|[,、，] ?(?:and )?Fetch\b(?! \w)"), ("RB-Y1", r"(?i)\bRB-?Y1"),
+    ("FANUC", r"(?i)\bFANUC\b|\bCRX\b"), ("PR2", r"\bPR2\b"), ("Fetch", r"(?m)\b(?:[Aa]|[Tt]he|[Oo]ne) Fetch\b|\bFetch (?:Robotics|robot|mobile|(?:and|or) [A-Z])|(?:[,、，/+]|\b(?:and|or|plus)) *Fetch\b(?! \w)|\bFetch(?= *(?:$|[(,;|（，；、]))"), ("RB-Y1", r"(?i)\bRB-?Y1"),
     ("SO-101", r"(?i)\bSO-?(?:ARM)?10[01]\b"), ("Digit", r"(?i)Agility(?: Robotics)? Digit"), ("Spot", r"(?i)Boston Dynamics|\bSpot (?:arm|robot)"), ("Booster T1", r"(?i)Booster T1"),
-    ("UBTECH Walker", r"(?i)UBTECH|Walker S"), ("Denso", r"(?i)\bDenso\b"), ("Rainbow RB", r"(?i)Rainbow Robotics"), ("Techman", r"(?i)\bTM5\b|Techman"), ("AUBO", r"(?i)\bAUBO\b"),
+    ("UBTECH Walker", r"(?i)UBTECH|Walker S"), ("Denso", r"(?i)\bDenso\b"), ("Rainbow RB", r"(?is)\bRB-?(?:3|5|6|10|16|20)\b|\A(?!.*\bRB-?Y1).*Rainbow Robotics"), ("Techman", r"(?i)\bTM5\b|Techman"), ("AUBO", r"(?i)\bAUBO\b"),
     ("Dobot", r"(?i)\bDobot\b"), ("JAKA", r"(?i)\bJAKA\b"), ("Elfin", r"(?i)\bElfin\b"), ("RealMan", r"(?i)RealMan|\bRM[67]5\b"),
     ("Toyota HSR", r"\bHSR\b"), ("Reachy", r"(?i)\bReachy\b"), ("OpenArm", r"(?i)\bOpenArm\b"), ("YAM", r"\bYAM\b"), ("Galbot", r"(?i)\bGalbot\b"), ("Kuavo", r"(?i)\bKuavo\b"),
     ("UFACTORY 850", r"(?i)UFACTORY ?850|\bUF ?850\b"), ("Yaskawa", r"(?i)Yaskawa|Motoman"),
@@ -195,13 +195,18 @@ def arms(text):
 
 
 # One robot with such a hand is enough, and "hand" alone says nothing, because the Franka Hand is a gripper.
-DEXTEROUS = re.compile(r"(?i)dext(?:e|)rous|dexhand|\bAllegro\b|\bLEAP\b|\bShadow (?:Dext|Hand)|\bInspire\b|\bx-?hand\b|\bDex-?[1-9]|Linker ?Hand|Ability Hand|BrainCo|\bMANO\b|\bWuji\b|(?:five|5|four|4|three|3|multi)-?\s?finger(?:ed)?\b(?! tip)|灵巧手", re.A)
+DEXTEROUS = re.compile(r"(?i)dext(?:e|)rous|dexhand|\bAllegro\b|\bLEAP\b|\bShadow (?:Dext|Hand)|\bInspire\b|\bx-?hand\b|\bDex-?[1-9]|Linker ?Hand|Ability Hand|BrainCo|\bMANO\b|\bWuji\b|\bORCA ?Hand|(?:five|5|four|4|three|3|multi)-?\s?finger(?:ed)?\b(?! tip)|灵巧手", re.A)
+
+
+def dexterous(text):
+    """Whether a robot has such a hand. "No dexterous hand" says that it has none."""
+    return bool(DEXTEROUS.search(re.sub(r"(?i)\b(?:no|not|nor|without)\b(?:\s+[\w-]+){0,2}?\s+(?:dext(?:e|)rous|(?:five|multi)-?\s?finger)|(?:没有?|不用|不是|无)灵巧手", "", text)))
 
 
 LIVE = re.compile("Isaac|Omniverse|RTX|MuJoCo|Filament|PyBullet|TinyRenderer|SAPIEN|ManiSkill|Genesis|Gazebo|Webots|Drake|Newton|PhysX", re.I)
 BLENDER = re.compile(r"[Bb]lender|\bCycles\b|\bEEVEE\b", re.A)
 DRAWS = re.compile(r"\b(?:draws?|drawn|drew|renders?|rendered|re-rendered|renderer|films?|videos?|frames?|pictures?|images?|stills?)\b", re.I | re.A)
-DENIES = re.compile(r"\b(?:no|not|zero|without|never|neither|nor|instead|rather|only used|only builds?)\b", re.I | re.A)
+DENIES = re.compile(r"\b(?:no|not|nothing|none|cannot|zero|without|never|neither|nor|instead|rather|only used|only builds?)\b|n['’]t\b", re.I | re.A)
 MODELS = re.compile(r"blender[- ](?:authored|made|built|modell?ed|models?|mesh\w*|assets?)\b|\boriginal blender\b|\b(?:authored|modell?ed|built) (?:in|with) blender"
                     r"|\b(?:mesh\w*|assets?|3d models?)\b(?:(?!render|draw)[^\n]){0,30}\bblender|\bto (?:build|model|make)\b|\bfor (?:building|making|modell?ing)\b", re.I | re.A)
 
@@ -215,7 +220,7 @@ def by_blender(text):
 N = r"\d+|one|two|three|four|five|six|seven|eight"
 KINDS = re.compile(rf"\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,4}}?(?:kinds?|types?)\b(?=[^.;\n]{{0,40}}action)"
                    rf"|\b({N})[ \t]+(?:(?!(?:{N})\b)[\w/-]+[ \t]+){{0,3}}?action[ \t]+(?:kinds?|types?)\b"
-                   r"|kinds of (?:physical )?action[^:\n]{0,60}:[ \t]*(\d+)\b(?![.)、])", re.I | re.A)
+                   r"|kinds of (?:physical )?action[^:\n]{0,60}:[ \t]*((?!1\b)\d+\b(?![.)、:])|1(?=[ \t]*(?:[,;(，；（\n]|$)))", re.I | re.A)
 
 
 def kinds(text):
@@ -242,7 +247,7 @@ def judge_pull(pull, asked):
     cards = [t["card"] for t in tasks if isinstance(t["card"], dict)]
     robots = [card["robot"] for card in cards if card.get("robot")]
     named = arms(at("Simulator, and the robots") + " " + json.dumps(robots, ensure_ascii=False, separators=(",", ":")))
-    fingers = any(DEXTEROUS.search(words) for words in [at("Simulator, and the robots"), *(json.dumps(robot, ensure_ascii=False) for robot in robots)])
+    fingers = any(dexterous(words) for words in [at("Simulator, and the robots"), *(json.dumps(robot, ensure_ascii=False) for robot in robots)])
     least = len(tasks) if fingers else LEAST["robots"]
     if len(tasks) < least:
         say("robots", f"**Robots.** This pull request has {many(len(tasks), 'task folder')}. A task needs {THREE}, each with a folder of its own, and all folders go into the same pull request.")
@@ -311,7 +316,7 @@ def judge_proposal(issue, asked):
     named, said = arms("\n".join(c["body"] for c in own)), "\n".join(c["body"] for c in own)
     for _, q in asked:
         said = said.replace(q, "")  # the form speaks of dexterous hands itself
-    if len(named) < LEAST["robots"] and not (named and DEXTEROUS.search(said)):
+    if len(named) < LEAST["robots"] and not (named and dexterous(said)):
         found = f"We find {many(len(named), 'model')} here: {', '.join(named)}." if named else "We find no robot with the name of its model here."
         say("robots", f"**Robots.** {found} A task needs {THREE}, and every robot has to exist. Name all of them, also those that come later.")
     pictures = len({u for c in own for u in [*shown(c["body"]), *dropped(c["body"]), *(u for u in links(c["body"]) if re.search(r"(?i)\.(?:png|jpe?g|webp|gif|mp4|webm|mov)(?:$|[?#])", u))]})
@@ -320,7 +325,8 @@ def judge_proposal(issue, asked):
     draws = [c for c in own if BLENDER.search(tidy(c["body"]))]
     if draws and by_blender(draws[-1]["body"]):  # what the author said last counts
         say("blender", f"**Renderer.** Blender draws the pictures here. {ONE}")
-    if not links(said):
+    scene = {u for c in own for u in shown(c["body"])}  # a picture of the scene is no link to the level
+    if not {*links(said)} - scene:
         say("link", "**Level.** Link a video or a page that shows the level.")
     return {"miss": miss, "named": named, "pictures": pictures, "open": len(unanswered(asked, body))}
 
