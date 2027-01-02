@@ -1,0 +1,44 @@
+name: Factorio xArm6 exact seed41 native media
+on:
+  push:
+    branches: [validation/game2sim-factorio-xarm-media-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact native dependencies
+        run: |
+          python -m pip install -r tasks/factorio-belt-budget-xarm6/env/requirements.txt
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Download exact official frozen seed41 evidence
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          task=tasks/factorio-belt-budget-xarm6
+          mkdir -p "$task/downloads/recordings" "$task/results/traces"
+          for name in factorio-xarm6-seed41-native.jsonl.gz factorio-xarm6-seed41-official.jsonl; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "/tmp/$name"
+          done
+          mv /tmp/factorio-xarm6-seed41-native.jsonl.gz "$task/downloads/recordings/win-41.jsonl.gz"
+          mv /tmp/factorio-xarm6-seed41-official.jsonl "$task/results/traces/win-41-0.jsonl"
+      - name: Render exact raw pose/cameras using native Bullet scene
+        run: |
+          task=tasks/factorio-belt-budget-xarm6
+          python .github/qa/factorio_xarm_native_media.py --task "$task" --raw "$task/downloads/recordings/win-41.jsonl.gz" --trace "$task/results/traces/win-41-0.jsonl" --raw-sha 1c1b67271a44c3ad42a728f3e20877ee29154e321074add5a60e74443a978fd0 --trace-sha 96402c85ce28dee6386e4fd011bf1677bd0d3493ddf322090f83535cf330132e --out xarm-native-media
+      - name: Stage only verified native outputs
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/unique
+          cp xarm-native-media/second-win-41.mp4 /tmp/unique/factorio-xarm6-native-win.mp4
+          cp xarm-native-media/second-win-41.camera.jsonl /tmp/unique/factorio-xarm6-native-win.camera.jsonl
+          cp xarm-native-media/second-native-media-manifest.json /tmp/unique/factorio-xarm6-native-media-manifest.json
+          for kind in plate gear belt; do cp "xarm-native-media/second-product-$kind.png" "/tmp/unique/factorio-xarm6-native-product-$kind.png"; done
+          gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/unique/*
