@@ -1,0 +1,20 @@
+[
+  {
+    "model": "GPT-6.2 Sol",
+    "role": "leap",
+    "actions": 314,
+    "sha256": "bd2e6a68f3287b943304fb33df043e689b3f54988f0eba73da8059dff1cb94c5"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "role": "tiago",
+    "actions": 314,
+    "sha256": "d1342c4e65722fca1981ba2115cbf517bdb50dcda2c908ddcba9c968f13d37e8"
+  },
+  {
+    "model": "GPT-6.2 Sol",
+    "role": "stretch",
+    "actions": 314,
+    "sha256": "7c334320a6a3ed94eeff29d10d205eed2cb4ed150ca0b06f20ec327a8306ef7b"
+  }
+]

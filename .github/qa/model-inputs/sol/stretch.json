@@ -1,0 +1,2495 @@
+[
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.021,
+      "y_m": -1.735,
+      "yaw_rad": 0.0,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.128,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.258,
+      "z_m": 0.945,
+      "mode": "press",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.3,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.128,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.08,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": 0.059,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.08,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": -1.639,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": -1.639,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.159,
+      "y_m": 1.504,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.184,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.245,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.184,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.99,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.401,
+      "y_m": 1.606,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.95,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.45,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.99,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.159,
+      "y_m": 1.679,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.13,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.253,
+      "z_m": 0.945,
+      "mode": "press",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.35,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.13,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.66,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": 0.639,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.66,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": 1.261,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": 1.261,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.159,
+      "y_m": 1.504,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.184,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.245,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.184,
+      "z_m": 0.9,
+      "mode": "scan",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.99,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.679,
+      "y_m": 1.606,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.95,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.45,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.99,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.159,
+      "y_m": 1.679,
+      "yaw_rad": 3.141593,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.13,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.253,
+      "z_m": 0.945,
+      "mode": "press",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.35,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.13,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -0.5,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": -0.521,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -0.5,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.08,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": -1.059,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.08,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.08,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": -1.101,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.08,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -0.5,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": -0.479,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -0.5,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": 1.219,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 1.24,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.08,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": 0.101,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.08,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": -0.766,
+      "y_m": -1.681,
+      "yaw_rad": 4.712389,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.25,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": -1.66,
+      "yaw_rad": 4.712389,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.766,
+      "y_m": 0.681,
+      "yaw_rad": 1.570796,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.212,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.42,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.085,
+      "z_m": 0.793,
+      "mode": "place",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0,
+      "y_m": 0.66,
+      "yaw_rad": 1.570796,
+      "camera": "nav"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 6,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "drive",
+    "args": {
+      "x_m": 0.021,
+      "y_m": -1.735,
+      "yaw_rad": 0.0,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": true,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.128,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.258,
+      "z_m": 0.945,
+      "mode": "press",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 0.3,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.128,
+      "z_m": 0.945,
+      "mode": "reach",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "arm",
+    "args": {
+      "extension_m": 0.045,
+      "z_m": 0.912,
+      "mode": "lift",
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "gripper",
+    "args": {
+      "closed": false,
+      "camera": "wrist"
+    }
+  },
+  {
+    "tool": "wait",
+    "args": {
+      "seconds": 1.0,
+      "camera": "head"
+    }
+  },
+  {
+    "tool": "observe",
+    "args": {
+      "camera": "head"
+    }
+  }
+]
