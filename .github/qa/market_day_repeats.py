@@ -22,7 +22,7 @@ for seed in [0,9]:
   fields=['completed','source_score','timed_out','prohibited_action','start','code']
   assert all(r[k]==old[k] for k in fields),(seed,r['condition'],[(k,old[k],r[k]) for k in fields if old[k]!=r[k]])
   newev=[json.loads(x) for x in (folder/r['trace_ref']).read_text().splitlines()]
-  oldev=[json.loads(x) for x in (target.parent.parent/old['trace_ref']).read_text().splitlines()]
+  oldev=[json.loads(x) for x in (target.parent/pathlib.PurePosixPath(old['trace_ref']).relative_to('results')).read_text().splitlines()]
   assert newev==oldev,(seed,r['condition'],newev[-1],oldev[-1])
   selected.append({'seed':seed,'condition':r['condition'],'source_score':r['source_score'],'completed':r['completed'],'start':r['start'],'actual_trace_sha256':hashlib.sha256((folder/r['trace_ref']).read_bytes()).hexdigest(),'exact_events_equal':True})
 receipt={'role':role,'code':code,'separate_actual_calls':[0,9],'compared':selected,'reference_run':53309586623,'source_commit':os.environ['GITHUB_SHA'],'actual_run':os.environ['GITHUB_RUN_ID']}
