@@ -1,0 +1,47 @@
+name: Factorio current exact validated role draft staging
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-stage-current-roles-20270102]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {role: panda-win, artifact: '18474638537', sha: '838148ca112485e9c31c2159e58dc56a2de509f9aca58c5ef07a54a7e2b83213', runtime: '6057baf495', kind: media, score: '100', complete: 'true', actor: ''}
+          - {role: panda-loss, artifact: '18474664505', sha: '2db0b91975db776c3c3f9770099911d4ae2997121c4fd1cce4cb5e51b5a56e88', runtime: '6057baf495', kind: media, score: '84.61538461538461', complete: 'false', actor: ''}
+          - {role: gen3-win, artifact: '18475356354', sha: '90ca4bba22dba94c20751a208265fa00ef97d78b6a30d6df1665231a9b40ea1a', runtime: 'a3350eea2e', kind: media, score: '100', complete: 'true', actor: ''}
+          - {role: model-astra, artifact: '18474983370', sha: 'd5e226ea0ff31c64d5f9c7123fd6ec45790f50c1bc1e83401a1769bbcf5843ec', runtime: '6057baf495', kind: media, score: '100', complete: 'true', actor: '889a2586a323e710a3388af30c3a43c08e20c0b6436a2992c16ac6ae165b3e7f'}
+          - {role: model-sol, artifact: '18475760120', sha: 'c933f69b582028fa0942abacf20bbff7d5fb13d91de02b9d2024bf9376de6dfe', runtime: '6057baf495', kind: media, score: '61.53846153846154', complete: 'false', actor: '065fc5c8cc0261c91cf4f490c4a19876fd8f4e9b859ea4b92a124d4e7826c61d'}
+          - {role: panda-aggregate, artifact: '18474793719', sha: '3de06e9e03ba37930615479de4e1b960fcc43d1e8444edaaadccb5cc1b4542ec', runtime: '6057baf495', kind: aggregate, score: '', complete: '', actor: ''}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Verify immutable archive and per-member bytes and stage only to checked draft
+        env:
+          GH_TOKEN: '${{github.token}}'
+          ROLE: '${{matrix.role}}'
+          ARTIFACT: '${{matrix.artifact}}'
+          SHA: '${{matrix.sha}}'
+          RUNTIME: '${{matrix.runtime}}'
+          KIND: '${{matrix.kind}}'
+          SCORE: '${{matrix.score}}'
+          COMPLETE: '${{matrix.complete}}'
+          ACTOR: '${{matrix.actor}}'
+        run: |
+          set -euo pipefail
+          args=(--role "$ROLE" --artifact "$ARTIFACT" --sha "$SHA" --runtime "$RUNTIME" --kind "$KIND" --receipt staging/verified-release-receipt.json)
+          if [[ "$KIND" == media ]]; then args+=(--expected-score "$SCORE" --expected-complete "$COMPLETE"); fi
+          if [[ -n "$ACTOR" ]]; then args+=(--actor-sha "$ACTOR"); fi
+          python .github/qa/stage_factorio_current_release.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 'factorio-current-draft-staged-${{matrix.role}}'
+          path: staging/
+          retention-days: 14
