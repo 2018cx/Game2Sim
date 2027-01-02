@@ -98,8 +98,15 @@ class Workshop:
         # task-success signal. A low-speed interlock remains active through
         # approach, sustained contact, and retraction past the clearance.
         x,y,z=xyz
-        if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
-            return True
+        if hasattr(self,"mech"):
+            if math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
+                return True
+            # Actual native proximity of hand/arm to the front-hinged
+            # panel invokes the physical contact-rate ceiling through
+            # withdrawal. This uses no score/part condition/goal state.
+            if z>.18 and y<self.xy["box"][1]-.045 and abs(x-self.xy["box"][0])<.26:
+                if self.call("getClosestPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"],distance=.025):
+                    return True
         # Keep the native low-speed contact protection at control surfaces.
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed

@@ -52,6 +52,11 @@ def bonnet(a,opening):
             q=a.mech.q("hood")
             if a.hood_opened and a.mech.open_enough():
                 a.grip(False)
+                # Front-hinged open panel lies on the far side of the
+                # robot. Native previous-contact evidence showed lifting at
+                # loaded x/y scraped that panel. Retract toward the robot
+                # first along its clear positive-Y normal, then rise.
+                x,y,z=a.ee();a.move(x,y+.090,z);a.wait(.15)
                 x,y,z=a.ee();a.move(x,y,min(.475,z+.065))
                 if a.hood_opened and a.mech.open_enough():return
                 break
@@ -224,6 +229,11 @@ def repair(a,condition_ok):
     transfer(a,a.lid,"park",PAD_TOP+.017)
     x,y,_=a.pos(a.old)
     a.move(x,y,.25);a.wait(.4)
+    # Alternate actual camera viewpoints when the front-hinged bonnet
+    # obscures the first native line of sight. No state or goal is written.
+    for dx,dy,z in ((0.,.12,.23),(-.04,.12,.24),(.04,.10,.22)):
+        if a.game.filter_examined:break
+        a.move(x+dx,y+dy,z);a.wait(.4)
     if not a.game.filter_examined:raise RuntimeError("physical wrist inspection has no observed filter yet")
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)

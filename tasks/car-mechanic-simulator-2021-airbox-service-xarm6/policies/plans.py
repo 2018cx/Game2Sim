@@ -230,6 +230,11 @@ def repair(a,condition_ok):
     transfer(a,a.lid,"park",PAD_TOP+.017)
     x,y,_=a.pos(a.old)
     a.move(x,y,.25);a.wait(.4)
+    # Alternate actual camera viewpoints when the front-hinged bonnet
+    # obscures the first native line of sight. No state or goal is written.
+    for dx,dy,z in ((0.,.12,.23),(-.04,.12,.24),(.04,.10,.22)):
+        if a.game.filter_examined:break
+        a.move(x+dx,y+dy,z);a.wait(.4)
     if not a.game.filter_examined:raise RuntimeError("physical wrist inspection has no observed filter yet")
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)

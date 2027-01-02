@@ -74,7 +74,45 @@ def bonnet(a,opening):
             a.grip(False)
     raise RuntimeError("native bonnet grip/angle not achieved")
 
+def reseat_by_native_push(a,tag):
+    # Advance the two closed fingertip faces against the native +Y slide.
+    # A previously closed but not yet certified slide requires real
+    # bilateral reseat contact; never write the joint or logical latch.
+    for attempt in range(4):
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+        q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+        a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
+        a.move(x,y+.042,z)
+        for step in range(10):
+            q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+            if q<=.0065 and a.game.locked[tag]:
+                a.wait(.10);break
+            # Do not bury fingertips into the guide after the passive
+            # detent already seated: measured low-force contact at the
+            # closed face is sufficient for the native latch witness.
+            if q<=.0065:off=max(.016,.022-.002*min(step,3))
+            else:off=max(.016,.022-.002*step)
+            a.move(x,y+off,z);a.wait(.12)
+        # Retract just a few millimetres along the measured outward
+        # face normal, without lifting across the grip.  Open the
+        # native fingers across X before longer travel.  v14 showed
+        # that upward+forward motion scraped the cap and reopened it.
+        x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
+        a.grip(False);a.wait(.18)
+        if attempt:
+            # A repeated lock-then-pull indicates the opened finger catches
+            # the slider edge during low horizontal departure. First clear
+            # the upper guide vertically at current measured XY; the native
+            # fingertip and latch signals still govern the outcome.
+            x,y,z=a.ee();a.move(x,y,z+.055);a.wait(.12)
+        else:
+            x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
+        x,y,z=a.ee();a.move(x,y,HOVER)
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+    raise RuntimeError("native direct physical retainer reseat failed: "+tag)
+
 def retainer(a,tag,pull):
+    if not pull:return reseat_by_native_push(a,tag)
     # Read true guided travel, stop early within hard travel limits, and
     # confirm actual state after release/retraction. Detent equilibrium
     # remains physical, not a task command setting q.
@@ -160,6 +198,11 @@ def repair(a,condition_ok):
     transfer(a,a.lid,"park",PAD_TOP+.017)
     x,y,_=a.pos(a.old)
     a.move(x,y,.25);a.wait(.4)
+    # Alternate actual camera viewpoints when the front-hinged bonnet
+    # obscures the first native line of sight. No state or goal is written.
+    for dx,dy,z in ((0.,.12,.23),(-.04,.12,.24),(.04,.10,.22)):
+        if a.game.filter_examined:break
+        a.move(x+dx,y+dy,z);a.wait(.4)
     if not a.game.filter_examined:raise RuntimeError("physical wrist inspection has no observed filter yet")
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)
