@@ -1,0 +1,46 @@
+name: Factorio complete level V9 true native live reviewer films
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-native-media-20270102]
+permissions:
+  contents: read
+jobs:
+  live-native-film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: factorio-belt-budget, condition: win}
+          - {model: factorio-belt-budget, condition: lose}
+          - {model: factorio-belt-budget-xarm6, condition: win}
+          - {model: factorio-belt-budget-gen3, condition: win}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install declared native physics and verify video encoder
+        run: |
+          python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+          ffmpeg -version | head -1
+      - name: Genuine live-native replay and full native physics evidence
+        env:
+          MODEL: '${{matrix.model}}'
+          CONDITION: '${{matrix.condition}}'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          python .github/qa/level8_native_live_media.py "$PWD" "$MODEL" "$CONDITION" 42 "$PWD/native-film"
+      - name: Preserve full native video, state and native stills
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: factorio-level8-native-film-${{matrix.model}}-${{matrix.condition}}
+          path: native-film/
+          compression-level: 0
+          retention-days: 14
