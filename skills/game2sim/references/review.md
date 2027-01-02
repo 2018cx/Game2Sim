@@ -66,7 +66,7 @@ Look for each of them, one by one. When a person finds a new kind of fault, add 
 | Only the title names the game, or a sign in the scene. Without it, nobody would know which one it is | Question 1 |
 | An arm on a table picks up a few blocks and puts them down, although the game is about something else. This is what an assistant tends to build when nobody guides it | Question 4, and the kinds of action in the README |
 | The robot does not exist: a gantry, a hand that floats, or arms without a model name. A named arm on a plain wheeled base is fine if the README says so | The pictures, and the robot file in `env/` |
-| Only one robot plays the level, or the two have the same kind of base and the same kind of hand. [Two kinds](robot.md#the-second-robot) are a must | `robot` in the `task.json` of both folders, and both results tables |
+| Fewer than [three robots of different models](robot.md#three-robots) play the level. The same arm on another base or with another hand is still one model | The README and the results table of each folder |
 | The gripper does not touch what it carries, or the thing is fastened to it | The video at each grasp. In the code, a weld, an attachment, or a position that is set during a trial |
 | The robot uses a tool without holding it | The video at each use |
 | Something counts that nobody can see, such as warmth or a fill level. A number on the screen is fine if the model gets it too | The events of the trace next to the video |
@@ -85,7 +85,7 @@ Keep it to one page, in this order:
 
 ```
 Level 3 of 5. Pictures 4 of 5. Close to the game: 63% (10 lines kept, 5 changed, 5 missing).
-Robots: the model, the base, and the hand of both, and whether each one played all trials.
+Robots: the model, the base, and the hand of each, and whether it played all trials.
 What is good: one to three sentences.
 What to change first: at most three points, the most important one first. For each, what you see, where, and what it takes for a yes.
 

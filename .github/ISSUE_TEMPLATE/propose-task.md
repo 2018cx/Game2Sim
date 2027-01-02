@@ -23,8 +23,8 @@ labels: proposed
 ## Rules and robot
 
 - The most important rules, with a source for each:
-- First robot, with the name of a model that exists, and how many of them work at the same time:
-- Second robot, of another kind, see [two robots](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/robot.md#the-second-robot):
+- Robots, at least [three different models](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/robot.md#three-robots) that exist:
+- How many of them work at the same time:
 - Simulator and version, and the computer you have:
 - What draws the pictures, see [the renderer](https://github.com/primorLee/Game2Sim/blob/main/skills/game2sim/references/scene.md#the-renderer):
 
