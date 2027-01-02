@@ -32,10 +32,11 @@ def pack(paths,base,out):
  with tarfile.open(out,'w:gz',compresslevel=1) as t:
   for p in sorted(set(paths)):t.add(p,arcname=p.relative_to(base).as_posix(),recursive=False)
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('mode',choices=('shard','aggregate'));ap.add_argument('model');ap.add_argument('code');ap.add_argument('span');ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('mode',choices=('shard','aggregate'));ap.add_argument('model');ap.add_argument('code');ap.add_argument('span');ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);ap.add_argument('--source-run-id',required=True);ap.add_argument('--source-commit',required=True);a=ap.parse_args()
  repo=P(__file__).resolve().parents[2];root=repo/'tasks'/a.model;runner=repo/'skills/game2sim/scripts';out=a.out.resolve();out.mkdir(parents=True,exist_ok=True)
  trials=exact(root,runner,a.code);src=source_files(root);commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip();rates=root/'results/rate-audit';record=root/'recordings';rates.mkdir(parents=True,exist_ok=True);record.mkdir(parents=True,exist_ok=True)
- common={'task':a.model,'runtime':a.code,'source_commit':commit,'github_run_id':os.environ.get('GITHUB_RUN_ID',''),'github_run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT',''),'official_runner_sha256':{k:sha(runner/k) for k in ('trials.py','run_trials.py','check_task.py')},'source_file_sha256':src}
+ assert a.mode=='aggregate';actual_aggregate_commit=commit;commit=a.source_commit
+ common={'task':a.model,'runtime':a.code,'source_commit':commit,'github_run_id':a.source_run_id,'github_run_attempt':'1','official_runner_sha256':{k:sha(runner/k) for k in ('trials.py','run_trials.py','check_task.py')},'source_file_sha256':src}
  if a.mode=='shard':
   seeds=seeds_of(a.span);assert not (root/'results/trials.csv').exists()
   env={**os.environ,'GAME2SIM_CAPTURE_DIR':str(record),'GAME2SIM_SPEED_AUDIT_DIR':str(rates),'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'};env.pop('GAME2SIM_VIDEO_CAPTURE_DIR',None);env.pop('GAME2SIM_CAPTURE_LOSS',None)
@@ -77,13 +78,20 @@ def main():
   starts={}
   for r in allrows:
    seed=int(r["seed"]);starts.setdefault(seed,r["start"]);assert starts[seed]==r["start"]
-  strict=out/f'{LABELS[a.model]}-strict.log'
-  with strict.open('w') as f:call(sys.executable,runner/'check_task.py',root,'--write','--strict',stdout=f,stderr=subprocess.STDOUT)
+  label='fast-'+LABELS[a.model]
+  unitprefix=f'house-lh-units-{a.source_run_id}-{a.model}'
+  call('gh','release','download',a.staging_tag,'-R','2018cx/Game2Sim','-p',unitprefix+'.log','-p',unitprefix+'.json','-D',out)
+  ufile=out/(unitprefix+'.json');ulog=out/(unitprefix+'.log');u=json.loads(ufile.read_text())
+  tests={x.relative_to(root).as_posix():sha(x) for x in sorted((root/'tests').rglob('*.py'))}
+  assert (u['model'],u['runtime'],u['original_matrix_source_commit'],u['original_matrix_run_id'],u['source_file_sha256'],u['test_files'])==(a.model,a.code,a.source_commit,a.source_run_id,src,tests)
+  t=ulog.read_text();m=re.search(r"Ran (\d+) tests?.*?\n\s*OK(?=\s|$)",t,re.S)
+  assert u['native_tests_sha256']==sha(ulog) and u['actual_exit_zero_no_skips'] and m and int(m.group(1))==u['tests'] and 'skipped=' not in t
+  assert u['actual_unit_source_commit']==actual_aggregate_commit
+  strict=out/f'{label}-strict.log'
+  with strict.open('w') as f:call(sys.executable,runner/'check_task.py',root,'--write','--strict','--no-tests',stdout=f,stderr=subprocess.STDOUT)
   print(strict.read_text(),flush=True)
-  label=LABELS[a.model]
-  text=strict.read_text();m=re.search(r"tests\s+Ran (\d+) tests?.*?OK(?=\s|,|$)",text,re.S)
-  assert m and "The folder is ready for a review." in text, text
-  strict_receipt={'tests':int(m.group(1)),'log_sha256':sha(strict),'runtime':a.code,'csv_sha256':sha(root/'results/trials.csv'),'test_files':{x.relative_to(root).as_posix():sha(x) for x in sorted((root/'tests').rglob('*.py'))}}
+  assert "The folder is ready for a review." in strict.read_text()
+  strict_receipt={'tests':u['tests'],'log_sha256':sha(strict),'runtime':a.code,'csv_sha256':sha(root/'results/trials.csv'),'test_files':tests,'native_tests_asset':ulog.name,'native_tests_sha256':sha(ulog),'native_tests_receipt_asset':ufile.name,'native_tests_receipt_sha256':sha(ufile)}
   (out/f'{label}-strict-receipt.json').write_text(json.dumps(strict_receipt,indent=2))
   rawpack=out/f'{label}-recordings.tar.gz';pack(list(record.glob('win-*.jsonl.gz')),record,rawpack)
   rawindex={}
@@ -95,9 +103,9 @@ def main():
     rawindex[member.name]={'sha256':digest,'bytes':member.size,'seed':seed,'runtime':a.code}
   assert len(rawindex)==16
   (out/f'{label}-archive-members.json').write_text(json.dumps(rawindex,indent=2,sort_keys=True))
-  audit={**common,'official_actual_rows':64,'actual_physical_win_count':16,'wins':proof,'paired_starts':starts,'shard_receipts':receipts,'recordings_pack_sha256':sha(rawpack),'recordings_pack_bytes':rawpack.stat().st_size}
-  auditfile=out/f'{LABELS[a.model]}-long-horizon-proof.json';auditfile.write_text(json.dumps(audit,indent=2,sort_keys=True))
-  compact=out/f'{LABELS[a.model]}-long-horizon-results.tar.gz';pack([root/'README.md',root/'results/trials.csv',*[root/r['trace_ref'] for r in allrows],*rates.glob('*.json')],root,compact)
+  audit={**common,'actual_independent_aggregate_commit':actual_aggregate_commit,'actual_independent_aggregate_run':os.environ['GITHUB_RUN_ID'],'official_actual_rows':64,'actual_physical_win_count':16,'wins':proof,'paired_starts':starts,'shard_receipts':receipts,'recordings_pack_sha256':sha(rawpack),'recordings_pack_bytes':rawpack.stat().st_size}
+  auditfile=out/f'{label}-long-horizon-proof.json';auditfile.write_text(json.dumps(audit,indent=2,sort_keys=True))
+  compact=out/f'{label}-long-horizon-results.tar.gz';pack([root/'README.md',root/'results/trials.csv',*[root/r['trace_ref'] for r in allrows],*rates.glob('*.json')],root,compact)
   manifest={p.name:{'sha256':sha(p),'bytes':p.stat().st_size} for p in out.iterdir() if p.is_file()}
   (out/f'{label}-long-horizon-manifest.json').write_text(json.dumps({**common,'assets':manifest},indent=2,sort_keys=True))
   print('HOUSE_LH_AGGREGATE',json.dumps({'task':a.model,'runtime':a.code,'actual_rows':len(allrows),'actual_native_wins':len(proof),'proof_sha256':sha(auditfile),'recordings_pack_sha256':sha(rawpack),'results_sha256':sha(compact),'strict_sha256':sha(strict),'manifest_sha256':sha(out/f'{label}-long-horizon-manifest.json')},sort_keys=True),flush=True)
