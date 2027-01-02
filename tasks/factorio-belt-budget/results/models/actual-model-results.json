@@ -1,0 +1,353 @@
+{
+  "exact_combined_source": "039f6044b3ead3c8e403bd223dad58d676472dbb",
+  "player_info": "Only public rules, native seed41 camera/gauge/geometry and public move/grasp/release/wait/observe/geometry API were supplied to fresh independent models. Frozen scripts execute actual current native source. After xArm controller corrections, both actors were independently replayed on exact V16 (public packet byte identity verified); earlier xArm source outcomes not used.",
+  "actual_rounds": [
+    {
+      "independent_actor": "sol",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget",
+      "exact_runtime_digest": "6057baf495",
+      "seed": 41,
+      "script": "sol-round01-panda.py",
+      "script_sha256": "065fc5c8cc0261c91cf4f490c4a19876fd8f4e9b859ea4b92a124d4e7826c61d",
+      "actual_score_percent": 61.53846153846154,
+      "actual_source_points": 0,
+      "actual_completed": false,
+      "actual_timed_out": false,
+      "physical_elapsed_s": 519.15,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 0,
+          "target": 3
+        },
+        "science": {
+          "actual": 1,
+          "target": 1
+        },
+        "belt": {
+          "actual": 0,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 471,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 25,
+        "stock_dispensed": 15,
+        "recipe_started": 18,
+        "recipe_finished": 18,
+        "delivered": 8,
+        "selector_pressed": 4,
+        "recipe_selected": 4,
+        "trial_end": 1
+      },
+      "public_calls": 471,
+      "error": null,
+      "actual_nonterminal_event_sha256": "bd61cddfb4736e769610e061e543f7aec25d0cfc8f1e58714285003e821b662d",
+      "actual_public_action_sha256": "5da988f8911acf054b5f64ffb88932159c06c746c7ea46980d7c81a59f51033f",
+      "selected_model_id": "gpt-6.2-sol"
+    },
+    {
+      "independent_actor": "sol",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget-xarm6",
+      "exact_runtime_digest": "0f8ea4f477",
+      "seed": 41,
+      "script": "sol-round01-xarm6.py",
+      "script_sha256": "624e0cc2970f57009b5ed5aec26006a5d00700fbc46b0a1189c26cc4e44104dc",
+      "actual_score_percent": 61.53846153846154,
+      "actual_source_points": 0,
+      "actual_completed": false,
+      "actual_timed_out": false,
+      "physical_elapsed_s": 585.38,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 0,
+          "target": 3
+        },
+        "science": {
+          "actual": 1,
+          "target": 1
+        },
+        "belt": {
+          "actual": 0,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 462,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 25,
+        "stock_dispensed": 15,
+        "recipe_started": 18,
+        "recipe_finished": 18,
+        "delivered": 8,
+        "selector_pressed": 4,
+        "recipe_selected": 4,
+        "trial_end": 1
+      },
+      "public_calls": 462,
+      "error": null,
+      "actual_nonterminal_event_sha256": "35bdbd96981c1b8fc6d21ec661b76bab2528a4ff69f37f3b17b7e1e1fb781dd5",
+      "actual_public_action_sha256": "bb6a26aecfc45cd14a930188a617da2e8e648e21db99125752a2ff80f3722cf5",
+      "selected_model_id": "gpt-6.2-sol"
+    },
+    {
+      "independent_actor": "sol",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget-gen3",
+      "exact_runtime_digest": "a3350eea2e",
+      "seed": 41,
+      "script": "sol-round01-gen3.py",
+      "script_sha256": "eda235bd83546a65dab6f5748169e1114903ec9772daadcc7d0a969608726591",
+      "actual_score_percent": 61.53846153846154,
+      "actual_source_points": 0,
+      "actual_completed": false,
+      "actual_timed_out": false,
+      "physical_elapsed_s": 733.22,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 0,
+          "target": 3
+        },
+        "science": {
+          "actual": 1,
+          "target": 1
+        },
+        "belt": {
+          "actual": 0,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 467,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 25,
+        "stock_dispensed": 15,
+        "recipe_started": 18,
+        "recipe_finished": 18,
+        "delivered": 8,
+        "selector_pressed": 4,
+        "recipe_selected": 4,
+        "trial_end": 1
+      },
+      "public_calls": 467,
+      "error": null,
+      "actual_nonterminal_event_sha256": "fb4009d94b62246595756bbf6ba0981512a8da8672ecc68ccef6c02b9acae1d6",
+      "actual_public_action_sha256": "a828a45623ea9f77da2ec956f9c77a4a538e408ff66a615abcbc232f69160210",
+      "selected_model_id": "gpt-6.2-sol"
+    },
+    {
+      "independent_actor": "astra",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget",
+      "exact_runtime_digest": "6057baf495",
+      "seed": 41,
+      "script": "astra-round01-panda.py",
+      "script_sha256": "889a2586a323e710a3388af30c3a43c08e20c0b6436a2992c16ac6ae165b3e7f",
+      "actual_score_percent": 100.0,
+      "actual_source_points": 347.084,
+      "actual_completed": true,
+      "actual_timed_out": false,
+      "physical_elapsed_s": 1129.05,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 3,
+          "target": 3
+        },
+        "science": {
+          "actual": 1,
+          "target": 1
+        },
+        "belt": {
+          "actual": 2,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 934,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 58,
+        "stock_dispensed": 23,
+        "recipe_started": 39,
+        "recipe_finished": 39,
+        "delivered": 13,
+        "selector_pressed": 32,
+        "recipe_selected": 32,
+        "native_conveyor_arrival": 6,
+        "trial_end": 1
+      },
+      "public_calls": 936,
+      "error": null,
+      "actual_nonterminal_event_sha256": "3cf5babd6d357b491899639a922e83e6507f238a2f247f35271ded1517637a4b",
+      "actual_public_action_sha256": "9594150727a227e7c81bc6388eb82d28244db47412ef0dd58c99c84883342774",
+      "selected_model_id": "gpt-6.2-astra"
+    },
+    {
+      "independent_actor": "astra",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget-xarm6",
+      "exact_runtime_digest": "0f8ea4f477",
+      "seed": 41,
+      "script": "astra-round01-xarm6.py",
+      "script_sha256": "7503859853a34a9712d380c8513f2f7ed0d642093b25f468c84968bb156440ce",
+      "actual_score_percent": 100.0,
+      "actual_source_points": 270.3440000000001,
+      "actual_completed": true,
+      "actual_timed_out": false,
+      "physical_elapsed_s": 1235.63,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 3,
+          "target": 3
+        },
+        "science": {
+          "actual": 1,
+          "target": 1
+        },
+        "belt": {
+          "actual": 2,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 925,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 58,
+        "stock_dispensed": 23,
+        "recipe_started": 39,
+        "recipe_finished": 39,
+        "delivered": 13,
+        "selector_pressed": 32,
+        "recipe_selected": 32,
+        "native_conveyor_arrival": 6,
+        "trial_end": 1
+      },
+      "public_calls": 927,
+      "error": null,
+      "actual_nonterminal_event_sha256": "d63495c0dd23bcbc85325f78560b5162d5433d79a7d30f988747fb58d221ba3f",
+      "actual_public_action_sha256": "e687e67dcbaa3e0e3f282b909497668c349e3a54120679725517c38016de3fc7",
+      "selected_model_id": "gpt-6.2-astra"
+    },
+    {
+      "independent_actor": "astra",
+      "round": 1,
+      "actual_named_robot": "factorio-belt-budget-gen3",
+      "exact_runtime_digest": "a3350eea2e",
+      "seed": 41,
+      "script": "astra-round01-gen3.py",
+      "script_sha256": "2dd170b65f4fca720b2f21ecc43cde15fbde7129afc079865f44be3c09b06541",
+      "actual_score_percent": 76.92307692307692,
+      "actual_source_points": 0,
+      "actual_completed": false,
+      "actual_timed_out": true,
+      "physical_elapsed_s": 1500.0,
+      "quota_unit_results": {
+        "plate": {
+          "actual": 4,
+          "target": 4
+        },
+        "gear": {
+          "actual": 3,
+          "target": 3
+        },
+        "circuit": {
+          "actual": 3,
+          "target": 3
+        },
+        "science": {
+          "actual": 0,
+          "target": 1
+        },
+        "belt": {
+          "actual": 0,
+          "target": 2
+        }
+      },
+      "actual_event_counts": {
+        "command": 844,
+        "furnace_access_opened": 1,
+        "output_drawer_pulled": 1,
+        "loaded": 51,
+        "stock_dispensed": 21,
+        "recipe_started": 34,
+        "recipe_finished": 33,
+        "delivered": 10,
+        "selector_pressed": 31,
+        "recipe_selected": 31,
+        "native_conveyor_arrival": 5,
+        "benchmark_timeout": 1,
+        "trial_end": 1
+      },
+      "public_calls": 989,
+      "error": null,
+      "actual_nonterminal_event_sha256": "0342a80eeb447062f0e81c9bf1ed5eab52d5d14796d5b3863e5f0b6fdce5009c",
+      "actual_public_action_sha256": "734021f3fd4f0ab95b48464ae2407a38b605cef4f30bdc6796b3925682ae96af",
+      "selected_model_id": "gpt-6.2-astra"
+    }
+  ],
+  "best_trial_by_actor": {
+    "astra": {
+      "robot": "panda",
+      "score": 100,
+      "source_points": 347.084,
+      "evidence_runtime": "6057baf495"
+    },
+    "sol": {
+      "robot": "panda",
+      "score": 61.53846153846154,
+      "source_points": 0,
+      "reason": "equal scored-item totals on three robots; shortest physical trajectory t519.15, source points0"
+    }
+  },
+  "dispatched_model_ids": {
+    "sol": "gpt-6.2-sol",
+    "astra": "gpt-6.2-astra"
+  },
+  "model_identity_note": "These are the two model IDs explicitly selected by the root orchestrator for fresh independent model sessions, not unverified model self-report. Neither model was shown hidden task code, reference solutions or scores."
+}
