@@ -1,7 +1,7 @@
 name: Corrected exact native model trajectory media
 on:
   push:
-    branches: [validation/game2sim-market-surface-model-media-20270103]
+    branches: [validation/game2sim-market-surface-astra-media-20270103]
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {"role":"stretch","model":"supermarket-simulator-rush-shelf-recovery","digest":"abf4348c59","fetch":"env.fetch_stretch","player":"sol","display":"GPT-6.2 Sol"}
+          - {"role":"stretch","model":"supermarket-simulator-rush-shelf-recovery","digest":"abf4348c59","fetch":"env.fetch_stretch","player":"astra","display":"GPT-6.2 Astra"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
