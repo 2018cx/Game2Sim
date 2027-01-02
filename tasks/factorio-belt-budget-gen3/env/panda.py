@@ -16,7 +16,7 @@ MAX_NATIVE=1.2
 CONTACT_NATIVE=.049
 OPEN=.039
 CLOSED=.001
-MAX_FINGER_SPEED=.047
+MAX_FINGER_SPEED=.044
 FINGER_FORCE=16.
 SELF_LINKS_6_8=(6,8)  # Authored fixed wrist shells, same rigid assembly.
 class Panda:
