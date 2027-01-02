@@ -36,14 +36,14 @@ def encode(directory,recording,out,member=None,expected_sha=None):
             if t not in wanted:continue
             key=(t,sha(json.dumps(s['soft_nodes'],sort_keys=True).encode()))
             raw.setdefault(key,[]).append(dict(t=t,score=s['benchmark_score'],held=tuple(sorted(s['held'])),events=sorted(set(ev)),completed=bool(s['source_score']),
-                 trash=len(s['trash']),stains=len(s['stains']),paint=len(s['paint']),terminal_reason=last_reason))
+                 trash=len(s['trash']),stains=len(s['stains']),paint=len(s['paint']),dust_cleaned=bool(s['vacuum_physical']['dust_cleaned']),vacuum_on=bool(s['vacuum_physical']['motor_on']),terminal_reason=last_reason))
     assert len(captures)>50 and captures[0]['simulation_t']==0
     matches=[]
     for row in captures:
         path=root/row['frame'];assert sha(path.read_bytes())==row['composed_sha256']
         assert Image.open(path).size==(1280,720)
         matched=[a for a in raw[(row['simulation_t'],row['soft_mesh_sha256'])]
-                 if (a['score'],a['held'],a['events'],a['completed'])==(row['score'],tuple(row['held']),row['events'],row['completed'])]
+                 if (a['score'],a['held'],a['events'],a['completed'],a['dust_cleaned'],a['vacuum_on'])==(row['score'],tuple(row['held']),row['events'],row['completed'],row['dust_cleaned'],row['vacuum_on'])]
         assert matched,(row['simulation_t'],row['events'])
         matches.append(matched[-1])
     assert 'trial_end' in captures[-1]['events']

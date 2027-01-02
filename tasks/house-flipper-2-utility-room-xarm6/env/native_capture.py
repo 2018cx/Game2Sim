@@ -33,14 +33,14 @@ class Capture:
         model='UFACTORY-XARM6'
         d.text((680,22),f'{model} | {self.plan.upper()} | SEED {self.seed}',font=self.fonts[20],fill=(229,232,237))
         d.text((680,48),f'PHYSICS CLOCK {t:.2f}s',font=self.fonts[20],fill=(229,232,237))
-        d.text((24,638),f'RUBBISH {len(state["trash"])}/3   STAINS {len(state["stains"])}/3   PAINTED {len(state["paint"])}/4',font=self.fonts[20],fill=(227,231,235))
-        d.text((24,672),f'ACTIVE COMMAND {state["action"]["tool"].upper()}    CLIENT FINISH {room.game.request.upper()}',font=self.fonts[20],fill=(149,184,201))
+        d.text((24,638),f'RUBBISH {len(state["trash"])}/3   STAINS {len(state["stains"])}/3   PAINTED {len(state["paint"])}/4   DUST {int(state["vacuum_physical"]["dust_cleaned"])}/1',font=self.fonts[20],fill=(227,231,235))
+        d.text((24,672),f'ACTIVE COMMAND {state["action"]["tool"].upper()}    CLIENT FINISH {room.game.request.upper()}    VACUUM {str(state["vacuum_physical"]["motor_on"]).upper()}',font=self.fonts[20],fill=(149,184,201))
         suffix=' ACCEPTED' if terminal and state['source_score'] else (' REJECTED' if terminal else '')
         d.text((923,644),f'SCORE {state["benchmark_score"]}/100'+suffix,font=self.fonts[20],fill=(151,219,178))
         file=self.root/f'{self.index:05d}.jpg';composed.save(file,quality=88)
         row={'frame':file.name,'simulation_t':t,'overview_model_jpeg_sha256':sha(raw['overview']),
              'wrist_model_jpeg_sha256':sha(raw['wrist']),'composed_sha256':sha(file.read_bytes()),
              'soft_mesh_sha256':sha(json.dumps(state['soft_nodes'],sort_keys=True).encode()),'score':state['benchmark_score'],
-             'held':hold,'events':sorted(event_names),'completed':bool(state['source_score'])}
+             'held':hold,'events':sorted(event_names),'dust_cleaned':bool(state['vacuum_physical']['dust_cleaned']),'vacuum_on':bool(state['vacuum_physical']['motor_on']),'completed':bool(state['source_score'])}
         with self.manifest.open('a') as f:f.write(json.dumps(row)+'\n')
         self.prior=t;self.held=hold;self.index+=1

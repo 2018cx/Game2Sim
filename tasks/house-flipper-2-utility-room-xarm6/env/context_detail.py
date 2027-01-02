@@ -46,3 +46,23 @@ def finish_utility_room(room,piece):
         piece(f'outer_window_frame_h{i}',(.945,1.073,zz),(.160,.015,.011),(.75,.74,.67,1),'wood',False)
     piece('outer_window_mullion',(.945,1.065,.951),(.008,.015,.125),(.76,.75,.68,1),'wood',False)
     piece('outer_window_sill',(.945,1.034,.810),(.170,.046,.010),(.69,.68,.61,1),'wood',False)
+
+    # Long-horizon candidate only. Original human-scale room context outside
+    # the local robot bay; decorations never provide task scoring or contact.
+    piece('worktop_long',(-.92,1.035,.675),(.38,.088,.016),(.55,.46,.33,1),'wood',False)
+    piece('base_cabinet_case',(-.92,1.046,.318),(.36,.08,.325),(.49,.52,.47,1),'cabinet',False)
+    for i,x in enumerate((-1.13,-.89,-.65)):
+        piece(f'base_door_{i}',(x,.956,.32),(.108,.012,.278),(.66,.67,.60,1),'cabinet',False)
+        piece(f'base_door_pull_{i}',(x+.078,.940,.38),(.009,.006,.038),(.31,.34,.35,1),'metal',False)
+    piece('worktop_back_splash',(-.92,1.096,.756),(.38,.012,.071),(.74,.74,.68,1),'painted_wall',False)
+    # Original hand-authored detergent bottle silhouettes and folded cloth.
+    for j,(x,color) in enumerate(((-1.13,(.42,.57,.45,1)),(-.98,(.84,.72,.47,1)),(-.86,(.55,.67,.73,1)))):
+        vc=room.call('createVisualShape',p.GEOM_CYLINDER,radius=.022,length=.064,rgbaColor=color)
+        room.call('createMultiBody',0,-1,vc,(x,1.034,.724))
+        cap=room.call('createVisualShape',p.GEOM_CYLINDER,radius=.018,length=.012,rgbaColor=(.24,.27,.28,1))
+        room.call('createMultiBody',0,-1,cap,(x,1.034,.761))
+    piece('folded_cleaning_cloth',(-.65,1.012,.701),(.071,.037,.009),(.38,.59,.64,1),'painted_wall',False)
+    # Exterior elements live behind the window rather than a blank opening.
+    for j,z in enumerate((.90,.94,.98)):
+        piece(f'window_exterior_horizon_{j}',(.95,1.085,z),(.145,.003,.014),(.35+.035*j,.48+.025*j,.45+.02*j,1),'painted_wall',False)
+    piece('window_indoor_ledge',(.94,1.023,.804),(.168,.052,.009),(.74,.71,.65,1),'wood',False)

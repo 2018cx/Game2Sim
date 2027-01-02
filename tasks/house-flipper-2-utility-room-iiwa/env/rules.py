@@ -1,11 +1,11 @@
-BASE_SIM_LIMIT=360
+BASE_SIM_LIMIT=520
 TIME_FACTOR=1.4
 SIM_LIMIT=int(round(BASE_SIM_LIMIT*TIME_FACTOR))
 RULES={"requested_finish","stain0_contact_required"}
 class Game:
     def __init__(self,request="sage",off=()):
         if set(off)-RULES:raise ValueError("unknown rule")
-        self.off=set(off);self.request=request;self.t=0.;self.events=[];self.trash=set();self.stains=set();self.paint={};self.completed=False;self.timed_out=False;self.ended=False
+        self.off=set(off);self.request=request;self.t=0.;self.events=[];self.trash=set();self.stains=set();self.paint={};self.dust_cleaned=False;self.completed=False;self.timed_out=False;self.ended=False
     def emit(self,name,**kw):
         self.events.append({"t":round(self.t,4),"event":name,**kw})
     def tick(self,t):
@@ -18,14 +18,16 @@ class Game:
         if i not in self.stains:self.stains.add(i);self.emit("stain_removed",index=i)
     def finish(self,i,color):
         if self.paint.get(i)!=color:self.paint[i]=color;self.emit("patch_painted",index=i,color=color)
+    def clear_dust(self):
+        if not self.dust_cleaned:self.dust_cleaned=True;self.emit("dust_zone_vacuumed",particles=4)
     @property
     def goals(self):
-        return len(self.trash)+len(self.stains)+sum(c==self.request or "requested_finish" in self.off for c in self.paint.values())
+        return len(self.trash)+len(self.stains)+int(self.dust_cleaned)+sum(c==self.request or "requested_finish" in self.off for c in self.paint.values())
     @property
-    def score(self):return self.goals*10
+    def score(self):return round(self.goals*(100./11),6)
     def submit(self):
         if self.ended:return
         self.ended=True
-        if len(self.trash)!=3 or len(self.stains)!=3 or len(self.paint)!=4:self.emit("incomplete_submission");return
+        if len(self.trash)!=3 or len(self.stains)!=3 or len(self.paint)!=4 or not self.dust_cleaned:self.emit("incomplete_submission");return
         if "requested_finish" not in self.off and any(c!=self.request for c in self.paint.values()):self.emit("wrong_finish_submission");return
         self.completed=True;self.emit("work_order_completed")

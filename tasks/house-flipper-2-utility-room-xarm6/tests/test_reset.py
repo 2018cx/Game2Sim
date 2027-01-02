@@ -12,7 +12,8 @@ class Physics(unittest.TestCase):
   from env.trial import run
   w=run("win",101);l=run("lose",101);o=run("lose",101,["requested_finish"]);s=run("shortcut",101)
   self.assertEqual([x["completed"] for x in (w,l,o,s)],[True,False,True,False])
-  self.assertEqual([x["benchmark_score"] for x in (w,l,o,s)],[100,60,100,0])
+  self.assertEqual([x["benchmark_score"] for x in (w,l,o,s)],[100,round(7*100./11,6),100,0])
+  self.assertTrue(any(e["event"]=="dust_zone_vacuumed" for e in w["events"]));self.assertTrue(any(e["event"]=="dust_zone_vacuumed" for e in l["events"]));self.assertFalse(any(e["event"]=="dust_zone_vacuumed" for e in s["events"]))
   self.assertEqual(w["start"],l["start"]);self.assertEqual(w["start"],o["start"]);self.assertEqual(w["start"],s["start"])
  def test_idle_and_reset(self):
   from env.room import Room

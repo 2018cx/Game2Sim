@@ -12,7 +12,7 @@ def encode_hud(image,meta,deadline,factor,terminal):
     held=', '.join(meta['held']) if meta['held'] else 'nothing'
     # Top band does not overlap actual overview/wrist camera (y starts 85).
     d.rectangle((680,70,1279,84),fill=(26,32,31))
-    d.text((683,70),f'GAME TIME LEFT {left:.1f}s  |  HELD {held.upper()}',font=font(12),fill=(225,233,227))
+    d.text((683,70),f'GAME TIME LEFT {left:.1f}s  |  VACUUM {str(meta["vacuum_on"]).upper()}  |  HELD {held.upper()}',font=font(12),fill=(225,233,227))
     if terminal:
         d.rectangle((0,622,1279,719),fill=(18,27,25))
         color=(131,224,167) if meta['completed'] else (250,180,91)
@@ -26,10 +26,10 @@ def encode_hud(image,meta,deadline,factor,terminal):
         }.get(meta['terminal_reason'],meta['terminal_reason'].replace('_',' '))
         assert reason,'Actual source terminal reason required'
         d.text((24,670),reason,font=font(19),fill=(239,245,237))
-        d.text((24,699),f'RUBBISH {meta["trash"]}/3  |  STAINS {meta["stains"]}/3  |  PAINTED {meta["paint"]}/4',font=font(14),fill=(225,233,227))
+        d.text((24,699),f'RUBBISH {meta["trash"]}/3  |  STAINS {meta["stains"]}/3  |  PAINTED {meta["paint"]}/4  |  DUST {int(meta["dust_cleaned"])}/1',font=font(14),fill=(225,233,227))
     else:
         d.rectangle((0,698,1279,719),fill=(26,32,31))
-        d.text((24,700),f'HELD {held.upper()}  |  GAME TIME {t/factor:.1f}s  |  TIME LEFT {left:.1f}s',font=font(13),fill=(174,213,194))
+        d.text((24,700),f'HELD {held.upper()}  |  GAME TIME {t/factor:.1f}s  |  TIME LEFT {left:.1f}s  |  VACUUM {str(meta["vacuum_on"]).upper()}',font=font(13),fill=(174,213,194))
     assert ImageChops.difference(original.crop((0,85,1280,622)),im.crop((0,85,1280,622))).getbbox() is None
     dst=io.BytesIO();im.save(dst,'JPEG',quality=94,subsampling=0)
     return dst.getvalue()

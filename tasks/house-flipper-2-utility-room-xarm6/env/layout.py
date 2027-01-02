@@ -13,10 +13,12 @@ def layout(seed):
         patches["stain"+str(i)]=(round(x+dx,4),.15)
     for i,x in enumerate((-.36,-.13,.10,.33)):
         patches["paint"+str(i)]=(round(x+dx,4),.34)
-    return {"trash":trash,"tools":tools,"patches":patches,"request":r.choice(COLORS),"slots":[(.41,-.14),(.41,-.02),(.41,.10)],"submit":(-.49,.01)}
+    dust_rng=random.Random(0x564143+seed);dust=[(round(.015+dx+dust_rng.uniform(-.0018,.0018),4),round(.13+dy+dust_rng.uniform(-.0018,.0018),4)) for dx,dy in ((-.019,-.015),(.005,-.013),(-.015,.016),(.018,.011))]
+    return {"vacuum_rack":(-.43,-.12),"dust_positions":dust,"trash":trash,"tools":tools,"patches":patches,"request":r.choice(COLORS),"slots":[(.41,-.14),(.41,-.02),(.41,.10)],"submit":(-.49,.01)}
 def describe(seed):
     l=layout(seed)
-    coords=l["trash"]+list(l["tools"].values())+l["slots"]+[l["submit"]]
+    coords=l["trash"]+list(l["tools"].values())+l["slots"]+[l["submit"],l["vacuum_rack"]]
     problems=[] if all(abs(x)<.70 and abs(y)<.48 for x,y in coords) else ["reach"]
     if any(abs(a[0]-b[0])<.09 and abs(a[1]-b[1])<.09 for i,a in enumerate(coords) for b in coords[i+1:]):problems.append("overlap")
-    return {"objects":6,"problems":problems,"layout":l}
+    if any(not(-.04<x<.07 and .09<y<.18) for x,y in l["dust_positions"]):problems.append("dust_zone")
+    return {"objects":11,"problems":problems,"layout":l}

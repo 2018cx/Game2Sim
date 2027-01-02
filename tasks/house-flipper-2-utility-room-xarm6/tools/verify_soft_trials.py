@@ -8,7 +8,7 @@ from env import softface
 from env.room import FINGERS as FINGER_LINKS
 rows={(x['condition'],int(x['seed'])):x for x in csv.DictReader((root/'results/trials.csv').open())}
 seeds=range(101,117)
-expected={'win':(1,100,''),'lose':(0,60,'wrong_finish_submission'),'lose_rule_off':(1,100,''),'shortcut':(0,0,'incomplete_submission')}
+expected={'win':(1,100,''),'lose':(0,round(7*100./11,6),'wrong_finish_submission'),'lose_rule_off':(1,100,''),'shortcut':(0,0,'incomplete_submission')}
 assert set(rows)=={(c,s) for c in expected for s in seeds}
 digests={r['code'] for r in rows.values()};assert len(digests)==1,digests
 expected_code=sys.argv[2] if len(sys.argv)>2 else next(iter(digests));assert digests=={expected_code}
@@ -31,13 +31,13 @@ actuator_caps=[50, 50, 32, 32, 32, 20, 20, 20]
 peak_recorded_motor_load=[0.]*len(actuator_caps)
 for seed in seeds:
     path=root/f'recordings/win-{seed}.jsonl.gz'
-    n=0;accepted=0;motion=0;soft_cells=defaultdict(set);jam=0;events=[];held_frames=0;last_t=-1.;trash_proof={};button_proof=[]
+    n=0;accepted=0;motion=0;soft_cells=defaultdict(set);jam=0;events=[];held_frames=0;last_t=-1.;trash_proof={};button_proof=[];dust_proof=[];dust_native_contact=set();dust_native_force=set();dust_native_lift=set();previous_vac=None;previous_t=None
     compressed=path.open('rb') if path.is_file() else archive.extractfile(path.name)
     with compressed, gzip.open(compressed,'rt') as raw:
         for line in raw:
             r=json.loads(line);n+=1
             assert r['t']>=last_t;last_t=r['t']
-            assert len(r['joints'])==8 and len(r['poses'])==6
+            assert len(r['joints'])==8 and len(r['poses'])==11
             for j,state in enumerate(r['joints']):
                 load=abs(state[3]);peak_recorded_motor_load[j]=max(peak_recorded_motor_load[j],load)
                 assert load<=actuator_caps[j]+.005,(seed,r['t'],j,load,actuator_caps[j])
@@ -50,6 +50,38 @@ for seed in seeds:
             for key,values in r['coverage'].items():
                 tag,material=ast.literal_eval(key)
                 if tag.startswith(('paint','stain')):soft_cells[tag].update(values)
+            # Author-side raw audit of actual native suction, contact, lift
+            # and physical stable waste support, separate from wiping/press.
+            v=r['vacuum_physical'];assert len(v['force_ticks'])==len(v['intake_contact_ticks'])==4
+            assert all(0<=z<=v['force_ticks'][j] for j,z in enumerate(v['intake_contact_ticks']))
+            if previous_vac is not None:
+                delta_ticks=max(0,round((r['t']-previous_t)*240))+1
+                for k in ('force_ticks','intake_contact_ticks'):
+                    assert all(0<=x-y<=delta_ticks for x,y in zip(v[k],previous_vac[k])),(seed,r['t'],k)
+            previous_vac=v;previous_t=r['t']
+            if v['actual_force_samples']:
+                assert v['motor_on'] and v['actual_held'] and 'vacuum_body' in r['held']
+            for j,f,position in v['actual_force_samples']:
+                assert 0<=j<4 and 0<math.sqrt(sum(x*x for x in f))<=.03600001
+                dust_native_force.add(j)
+                assert all(math.isfinite(x) for x in position)
+            for j in range(4):
+                tag='dust'+str(j)
+                if r['poses'][tag][0][2]>=.028 and v['force_ticks'][j]>0:dust_native_lift.add(j)
+                if v['motor_on'] and any(set(c[:2])=={tag,'vacuum_body'} and c[6]>0 for c in r['contacts']):dust_native_contact.add(j)
+            for event in r['events']:
+                if event['event']=='dust_zone_vacuumed':
+                    assert event['particles']==4 and v['dust_cleaned'] and not v['motor_on'] and v['currently_supported']==[0,1,2,3]
+                    assert all(x>=20 for x in v['force_ticks']) and all(x>=20 for x in v['intake_contact_ticks']) and all(x>=.028 for x in v['max_lift_m'])
+                    assert all(x>=8 for x in v['cup_support_ticks'])
+                    samples=[]
+                    for j in range(4):
+                        tag='dust'+str(j);x,y,z=r['poses'][tag][0]
+                        speed=math.sqrt(sum(k*k for k in r['velocities'][tag][0]))
+                        c=[q for q in r['contacts'] if set(q[:2])=={tag,'dust_cup'} and q[6]>.0001]
+                        assert abs(x-.41)<.046 and abs(y-.214)<.034 and .029<z<.065 and speed<.03 and c,(seed,r['t'],j)
+                        samples.append({'particle':j,'native_pos_m':[x,y,z],'speed_m_s':speed,'physical_cup_normal_N':max(q[6] for q in c)})
+                    dust_proof.append({'t':r['t'],'force_ticks':v['force_ticks'],'native_intake_contact_ticks':v['intake_contact_ticks'],'native_lift_m':v['max_lift_m'],'stable_cup_support_ticks':v['cup_support_ticks'],'actual_particles':samples})
             # Count only independently scored subgoals, and validate the
             # non-grasp/place action kinds from actual native trace evidence.
             for event in r['events']:
@@ -91,22 +123,23 @@ for seed in seeds:
     assert set(trash_proof)=={'trash0','trash1','trash2'}
     assert set(soft_cells)=={*(f'stain{i}' for i in range(3)),*(f'paint{i}' for i in range(4))}
     assert all(v=={0,1,2} for v in soft_cells.values())
-    assert len(button_proof)==1
+    assert len(button_proof)==1 and len(dust_proof)==1
+    assert dust_native_force==dust_native_contact==dust_native_lift==set(range(4)),(seed,dust_native_force,dust_native_contact,dust_native_lift)
     assert {e['index'] for e in events if e['event']=='trash_collected'}=={0,1,2}
     assert {e['index'] for e in events if e['event']=='stain_removed'}=={0,1,2}
     assert {e['index'] for e in events if e['event']=='patch_painted'}=={0,1,2,3}
     # Wiping and applying paint share one independent low-level compliance
     # mechanism. Press is a second distinct button action. Grasp, place,
     # carry and ordinary arm motion are not counted as independent kinds.
-    independent_action_kinds=['force-validated compliant surface wiping/application','physical submit-button press']
-    scoring_subgoals=10
+    independent_action_kinds=['force-validated compliant surface wiping/application','native suction-powered dust removal','physical submit-button press']
+    scoring_subgoals=11
 
     source=path.open('rb') if path.is_file() else archive.extractfile(path.name)
     with source as raw:
         digest=hashlib.sha256()
         while chunk:=raw.read(1024*1024):digest.update(chunk)
         sha=digest.hexdigest()
-    assets.append({'file':path.name,'sha256':sha,'obs_frames':n,'held_frames':held_frames,'actual_measured_soft_contacts':accepted,'max_mesh_edge_deformation_m':motion,'seconds':last_t,'scored_subgoals':scoring_subgoals,'independent_action_kinds':independent_action_kinds,'trace_ref':rows[('win',seed)]['trace_ref'],'trash_contact_proof':trash_proof,'button_contact_proof':button_proof,'physical_surface_bins':{k:sorted(v) for k,v in soft_cells.items()}})
+    assets.append({'file':path.name,'sha256':sha,'obs_frames':n,'held_frames':held_frames,'actual_measured_soft_contacts':accepted,'max_mesh_edge_deformation_m':motion,'seconds':last_t,'scored_subgoals':scoring_subgoals,'independent_action_kinds':independent_action_kinds,'trace_ref':rows[('win',seed)]['trace_ref'],'trash_contact_proof':trash_proof,'button_contact_proof':button_proof,'dust_native_physical_proof':dust_proof,'physical_surface_bins':{k:sorted(v) for k,v in soft_cells.items()}})
 print(json.dumps({'runtime':expected_code,'trials':len(rows),'win_results':16,'lose_results':16,'rule_off_results':16,'shortcut_results':16,
                   'recordings':assets,'actual_integrator_ticks':sum(v['solver_ticks_including_settle'] for v in rate_records),
                   'max_joint_rates':[max(v['actual_native_peak'][i] for v in rate_records) for i in range(8)],

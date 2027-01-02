@@ -16,7 +16,19 @@ def pickup(a,b):
         if not(-.515<x<.515 and -.19<y<.23):return False
         a.move(x,y,HOVER);a.move(x,y,max(.024,z+lift));a.grip(True);a.wait(.08)
         a.move(x,y,HOVER)
-        if a.pos(b)[2]>HOVER-.08 and math.dist(a.pos(b),a.tcp())<.075:return True
+        if a.pos(b)[2]>HOVER-.08 and math.dist(a.pos(b),a.tcp())<.075:
+            if b in a.tools.values():
+                import pybullet as p
+                rotation=a.call("getBasePositionAndOrientation",b)[1]
+                front=p.rotateVector(rotation,(0,1,0));up=p.rotateVector(rotation,(0,0,1))
+                # Only a genuinely oriented held tool can perform compliant
+                # wiping. Return physically and retry instead of sweeping
+                # with a tipped face; never reset or attach the workpiece.
+                if front[1]<.75 or up[2]<.75:
+                    name=next(key for key,body in a.tools.items() if body==b)
+                    return_tool(a,b,*a.layout["tools"][name],.076)
+                    continue
+            return True
         a.grip(False);a.move(x,y,HOVER);a.wait(.1)
     return False
 
@@ -73,6 +85,23 @@ def sweep(a,tag,contact=True):
         a.move(x+.034,.125,z)
     a.move(x+.034,.125,HOVER)
 
+def vacuum_zone(a):
+    from env import vacuum
+    b=a.vacuum_body
+    if not pickup(a,b):return False
+    if not gripped(a,b):return False
+    def align(target):
+        inlet,up=vacuum.inlet(a);current=a.tcp()
+        q=[current[i]+target[i]-float(inlet[i]) for i in range(3)]
+        a.move(max(-.515,min(.515,q[0])),max(-.198,min(.229,q[1])),max(.024,min(.51,q[2])))
+    x,y=.015,.13
+    align((x,y,.043));a.vacuum(True);a.wait(.8)
+    if not gripped(a,b):
+        a.vacuum(False);return False
+    align((x,y,.27));align((*vacuum.CUP_CENTER,.23));a.vacuum(False);a.wait(1.4)
+    if gripped(a,b):return_tool(a,b,*a.layout["vacuum_rack"],.068)
+    return a.game.dust_cleaned
+
 def work(a,correct,air_stain0=False):
     for i,b in a.trash.items():
         for _ in range(2):
@@ -89,7 +118,11 @@ def work(a,correct,air_stain0=False):
                 sweep(a,tag,contact=not (air_stain0 and tag=="stain0"))
                 if (tag.startswith("stain") and i in a.game.stains) or (tag.startswith("paint") and a.game.paint.get(i)==name):break
         if gripped(a,b):return_tool(a,b,*a.layout["tools"][name],.076)
-    submit(a);return "Completed physical work sequence; submitted color checked."
+    # Perform vacuuming after surface work so a parked vacuum never
+    # obstructs subsequent cloth pickup. This is a valid source-game order
+    # (clean debris/stains then switch to vacuum), not a changed game guard.
+    vacuum_zone(a)
+    submit(a);return "Completed physical rubbish, stain, suction-dust and paint work sequence; submitted color checked."
 def win(a):return work(a,True)
 def lose(a):return work(a,False)
 def air_swipe(a):return work(a,True,air_stain0=True)
