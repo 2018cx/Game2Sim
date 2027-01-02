@@ -1,0 +1,56 @@
+name: Exploratory Factorio complete Supply Challenge level 8 native model pilots
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-v2-model-pilots-20270102]
+permissions:
+  contents: read
+jobs:
+  actual-model-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget-xarm6, factorio-belt-budget-gen3]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install actual pinned native simulator dependencies
+        run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - name: Genuine native complete-level pilot with every solver tick instrumentation
+        env:
+          MODEL: '${{ matrix.model }}'
+          PYTHONUNBUFFERED: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          python - <<'PY'
+          import os,sys,pathlib,json
+          sys.path.insert(0,'skills/game2sim/scripts');import trials
+          p=pathlib.Path('tasks')/os.environ['MODEL'];print('exact model runtime digest',trials.code_of(p,trials.load_task(p)))
+          PY
+          python .github/qa/level8_native_rate_pilot.py "$root/tasks/$MODEL" 41 "$root/pilot-proof" | tee /tmp/level8-pilot.log
+          cp /tmp/level8-pilot.log pilot-proof/native-pilot.log
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('pilot-proof');a=json.loads((p/'level8-native-pilot-41.json').read_text());b=json.loads((p/'native-rate-receipt.json').read_text());print('actual score/complete',a['benchmark_score'],a['completed'],'native rates',b)
+          PY
+      - name: Preserve actual genuine compact exploratory outcomes (success or failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level8-v2-${{ matrix.model }}-seed41
+          path: pilot-proof/
+      - name: Distinguish qualifying success from an incomplete or rate-invalid pilot
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('pilot-proof');a=json.loads((p/'level8-native-pilot-41.json').read_text());b=json.loads((p/'native-rate-receipt.json').read_text())
+          assert a['completed'] and a['benchmark_score']==100 and a['shipped']=={'plate':4,'gear':3,'circuit':3,'science':1,'belt':2},a['error']
+          assert not any(b['arm_effort_overruns']+b['arm_rate_overruns']+b['finger_rate_overruns']),b
+          PY

@@ -16,12 +16,21 @@ for r,names in ((.395,INNER),(.645,OUTER)):
     for i,name in enumerate(names):
         a=math.radians(-99+198*i/(len(names)-1))
         NOMINAL[name]=(r*math.cos(a),r*math.sin(a))
-PORTS=("fuel","ore","gear_in","belt_plate","belt_gear",*(f"ship{i}" for i in range(4)))
-OUTPUTS={"plate":("plate_out",),"gear":("gear_out",),"belt":("belt_out0","belt_out1")}
+PORTS=("fuel","ore","gear_in","belt_plate","belt_gear",*(f"ship{i}" for i in range(4)),"ore5")
+OUTPUTS={"plate":("plate_out",),"copper_plate":("plate_out",),"gear":("gear_out",), **{k:("belt_out0","belt_out1") for k in ("cable","circuit","science","belt")}}
 def coordinates(seed):
     rnd=random.Random(seed)
-    return {port:[round(x+rnd.uniform(-.006,.006),3),round(y+rnd.uniform(-.006,.006),3)]
+    xy={port:[round(x+rnd.uniform(-.006,.006),3),round(y+rnd.uniform(-.006,.006),3)]
             for port,(x,y) in NOMINAL.items()}
+    # Real stock-bin and delivery-chest positions vary macroscopically, while
+    # preserving native arm reach, pad spacing and the machine/selector geometry.
+    # Equal task/scoring rules; only positions of physical labelled fixtures change.
+    arrangement=random.Random(8191+seed)
+    for group in (("coal","ore0","ore1"),("ship0","ship1","ship2","ship3","ore5")):
+        slots=list(group);arrangement.shuffle(slots)
+        before={k:xy[k] for k in group}
+        for label,slot in zip(group,slots):xy[label]=before[slot]
+    return xy
 def describe(seed):
     loc=coordinates(seed); problems=[]
     names=sorted(loc)

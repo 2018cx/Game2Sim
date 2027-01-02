@@ -13,7 +13,7 @@ import pybullet as p
 
 from env.detect import SettledContacts
 from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, SELECTOR, X_LIMIT, Y_LIMIT, Z_LIMIT
-from env.rules import Game
+from env.rules import Game, DEADLINE, TIME_FACTOR, DEMAND
 from env.visuals import decorate_panda, part_shape, shape, box, SLATE, STEEL, LIGHT
 from env.panda import Panda, FINGERS, MOVABLE, OPEN, CLOSED, MAX_NATIVE, CONTACT_NATIVE, ARM
 
@@ -36,7 +36,7 @@ class Factory:
         self.xy = coordinates(seed)
         self.game = Game(rules_off)
         self.detector = SettledContacts(minimum_steps=4)
-        self.press_samples = 0
+        self.press_samples = 0; self.press_latched=False; self.stock_remaining={"coal":1,"ore0":17,"ore1":5}
         self.hatch_open=False; self.tray_pulled=False; self.hatch_contact=False; self.tray_contact=False
         self.pads = {}
         self.items = {}
@@ -92,19 +92,26 @@ class Factory:
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
             self.call("changeVisualShape",self.pads[tag],-1,textureUniqueId=self.brushed)
+        # Real open-top rigid supply chests and finite stock bins: the actual
+        # pad/body underneath remains the sole score-bearing settled support.
+        self.chest_walls=[]
+        for name in ("coal","ore0","ore1","ship0","ship1","ship2","ship3","ore5"):
+            x,y=self.xy[name];color=(.35,.17,.12,1) if name.startswith("ship") or name=="ore5" else (.27,.37,.43,1)
+            for dx,dy,hx,hy in ((-.065,0,.004,.061),(.065,0,.004,.061),(0,-.065,.061,.004),(0,.065,.061,.004)):
+                self.chest_walls.append(self._box((x+dx,y+dy,.054),(hx,hy,.016),color))
         decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.concrete,self.brushed)
         self._mechanisms()
         self._selector()
         self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
-        self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
+        self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","copper_ore","plate","copper_plate","gear","belt","cable","circuit","science")}
         self.part_collision = self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.023,height=2*TOKEN_Z)
         self.robot=Panda(self.call)
         self.tool=self.robot.body
         self.robot.reset(START)
         self.goal=START
         self._spawn("coal","coal")
-        for i in range(6):
-            self._spawn("ore",f"ore{i}")
+        self._spawn("ore","ore0")
+        self._spawn("copper_ore","ore1")
         from env.visuals import decorate_industrial_context
         decorate_industrial_context(self.call,self.concrete,self.brushed)
         from env.visuals import decorate_distinct_machine_faces
@@ -153,17 +160,21 @@ class Factory:
                   force=2.2, maxVelocity=.35, positionGain=.28,velocityGain=1.)
 
     def _press_sample(self, raw):
-        if self.game.belt_configured:
-            return
         q=self.call("getJointState",self.selector,0)[0]
+        if q>-.001:
+            self.press_latched=False
+        if self.press_latched:
+            return
         hit=any(c[9]>.12 and ((c[1]==self.tool and c[2]==self.selector and c[3] in FINGERS and c[4]==0)
                    or (c[2]==self.tool and c[1]==self.selector and c[4] in FINGERS and c[3]==0))
                 for c in raw)
         self.press_samples=self.press_samples+1 if hit and q<-.009 else 0
         if self.press_samples>=4:
             self.game.emit("selector_pressed",deflection_m=round(-q,5),contact_s=round(4*4*STEP,4))
-            self.game.configure_belt()
-            self.call("changeVisualShape",self.selector,0,rgbaColor=(.22,.77,.38,1))
+            self.press_latched=True
+            if self.game.configure_belt():
+                colors={"cable":(.77,.42,.18,1),"circuit":(.18,.65,.24,1),"science":(.72,.14,.14,1),"belt":(.90,.70,.21,1)}
+                self.call("changeVisualShape",self.selector,0,rgbaColor=colors[self.game.current_recipe])
 
     def _spawn(self, kind, pad):
         self.counter += 1
@@ -287,8 +298,13 @@ class Factory:
                     obj = self.items.get(b)
                     if port=="fuel" and (not self.hatch_open or self.call("getJointState",self.hatch,0)[0]<.112):continue
                     if obj and self.game.accept(port,obj["kind"],obj["name"]):
+                        origin=obj["origin"];kind=obj["kind"]
                         self.call("removeBody",b)
                         del self.items[b]
+                        if self.stock_remaining.get(origin,0)>0:
+                            self.stock_remaining[origin]-=1
+                            self._spawn(kind,origin)
+                            self.game.emit("stock_dispensed",origin=origin,material=kind,remaining=self.stock_remaining[origin])
                 if any(self.game.outputs.values()):
                     self._output()
                 if self.steps%12==0 or len(self.game.events)!=event_n:
@@ -373,8 +389,8 @@ class Factory:
                  "hatch_joint_m":round(self.call("getJointState",self.hatch,0)[0],5),
                  "drawer_joint_m":round(self.call("getJointState",self.drawer,0)[0],5),
                  "selector_joint_m":round(self.call("getJointState",self.selector,0)[0],5),
-                 "belt_recipe_configured":self.game.belt_configured,
-                 "source_score":self.game.produced["belt"],
+                 "belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
+                 "source_score":self.game.source_score,
                  "benchmark_score":self.game.score,
                  "events": self.game.events[self.mask_n:] if hasattr(self,"mask_n") else self.game.events[:],
                  "camera": {view: {"eye_m": eye, "look_at_m": target, "fov_deg": fov}
@@ -426,8 +442,8 @@ class Factory:
             images[view]=base64.b64encode(buf.getvalue()).decode("ascii")
         return {"images_jpeg_base64":images,"panda_tcp_xyz_m":[round(v,3) for v in self.joints()[:3]],
                 "panda_joint_rad_or_m":[round(s[0],4) for s in self.robot.joints()],
-                "elapsed_s":round(self.game.t,2),"clock_limit_s":210,
+                "elapsed_s":round(self.game.t,2),"clock_limit_s":DEADLINE,"source_elapsed_s":round(self.game.t/TIME_FACTOR,2),"source_clock_limit_s":300,"game_clock_factor":TIME_FACTOR,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
-                "quota":4, "belt_recipe_configured":self.game.belt_configured,
+                "quota":sum(DEMAND.values()), "belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
                 "furnace_access_open": self.hatch_open, "output_drawer_open":self.tray_pulled,
                 "done":self.game.completed or self.game.timed_out}

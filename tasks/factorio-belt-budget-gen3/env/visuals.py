@@ -44,8 +44,16 @@ def shape(call,primitives):
                 radii=[v[3] for v in primitives],lengths=[v[4] for v in primitives],
                 rgbaColors=[v[5] for v in primitives],visualFrameOrientations=[v[6] for v in primitives])
 
-def visual(call,primitives,xyz=(0,0,0)):
-    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=-1,
+def visual(call,primitives,xyz=(0,0,0), *, surface_mark=False):
+    # Fixed scene solids have native matching collision primitives. Only
+    # flat surface markings (paint/labels on an existing support) are exempt.
+    collision=-1 if surface_mark else call("createCollisionShapeArray",
+                shapeTypes=[v[0] for v in primitives],
+                collisionFramePositions=[v[1] for v in primitives],
+                halfExtents=[v[2] for v in primitives],
+                radii=[v[3] for v in primitives],lengths=[v[4] for v in primitives],
+                collisionFrameOrientations=[v[6] for v in primitives])
+    return call("createMultiBody",baseMass=0,baseCollisionShapeIndex=collision,
                 baseVisualShapeIndex=shape(call,primitives),basePosition=xyz)
 
 def stencil(call,text,xyz,scale=.009):
@@ -61,7 +69,7 @@ def stencil(call,text,xyz,scale=.009):
                 if on=="1":
                     bricks.append(box((dx+(col-1)*scale,(2-row)*scale,0),
                                         (.44*scale,.44*scale,.0007),WHITE))
-        visual(call,bricks,xyz)
+        visual(call,bricks,xyz,surface_mark=True)
 
 def decorate_floor(call, xy, concrete, brushed):
     # The work cell sits in a separate concrete bay, not in a white void.
@@ -82,19 +90,19 @@ def decorate_floor(call, xy, concrete, brushed):
                          box((x,y,.080),(.086,.052,.028),STEEL),
                          box((x,y,.112),(.063,.049,.005),BRASS)])
     for x in (-1.14,-.84,-.54,-.24,.06,.36,.66,.96,1.14):
-        visual(call,[box((x,0,.0008),(.0015,.735,.001),(0.19,.24,.28,1))])
+        visual(call,[box((x,0,.0008),(.0015,.735,.001),(0.19,.24,.28,1))],surface_mark=True)
     for y in (-.72,-.32,0,.32,.72):
-        visual(call,[box((0,y,.0011),(1.21,.0016,.001),(0.19,.24,.28,1))])
+        visual(call,[box((0,y,.0011),(1.21,.0016,.001),(0.19,.24,.28,1))],surface_mark=True)
     for x in (-1.16,1.16):
-        visual(call,[box((x,0,.004),(.012,.69,.002),BRASS),box((x,0,.007),(.007,.65,.001),BLACK)])
+        visual(call,[box((x,0,.004),(.012,.69,.002),BRASS),box((x,0,.007),(.007,.65,.001),BLACK)],surface_mark=True)
     for i in range(11):
         x=-1.06+i*.21
-        visual(call,[box((x,-.286,.004),(.06,.008,.002),BRASS)])
+        visual(call,[box((x,-.286,.004),(.06,.008,.002),BRASS)],surface_mark=True)
     for i in range(13):
         x=-1.17+i*.197
-        visual(call,[box((x,.707,.004),(.055,.01,.002),BRASS)])
+        visual(call,[box((x,.707,.004),(.055,.01,.002),BRASS)],surface_mark=True)
     # Peripheral, always behind the working row. The robot's collision
-    # model remains the tabletop and sockets; this framing is decorative.
+    # model remains the tabletop and sockets; the fixed frame has matching collision geometry.
     for x in (-1.228,1.228):
         for y in (-.744,.744):
             visual(call,[box((x,y,.18),(.031,.027,.18),STEEL),
@@ -130,7 +138,7 @@ def decorate_floor(call, xy, concrete, brushed):
                      box((x-.059,y,.038),(.005,.060,.0017),color),
                      box((x+.059,y,.038),(.005,.060,.0017),color),
                      box((x,y+.059,.038),(.060,.005,.0017),color),
-                     box((x,y-.059,.038),(.060,.005,.0017),color)])
+                     box((x,y-.059,.038),(.060,.005,.0017),color)],surface_mark=True)
 
 def part_primitives(kind):
     """Original material-display tops on the common smooth gripper fixture."""
@@ -154,6 +162,26 @@ def part_primitives(kind):
             un += [box((x,0,.025),(.0027,.017,.0025),(.95,.69,.19,1))]
         for y in (-.012,-.006,0,.006,.012):
             un += [box((0,y,.025),(.019,.00145,.0017),(.53,.60,.63,1))]
+    elif kind in ("copper_ore","copper_plate","cable","circuit","science"):
+        colors={"copper_ore":(.64,.29,.13,1),"copper_plate":(.83,.43,.18,1),"cable":(.86,.51,.12,1),"circuit":(.18,.58,.23,1),"science":(.72,.13,.17,1)}
+        color=colors[kind]
+        # Rigid physical standardized material carrier with embossed color identity,
+        # not a loose cable or liquid. All new carriers share the native grip band.
+        un += [cylinder((0,0,.020),.022,.005,color)]
+        if kind=="copper_ore":
+            for x,y,r in ((-.009,.008,.004),(.010,.005,.005),(-.002,-.011,.006)):
+                un += [sphere((x,y,.022),r,(.60,.24,.09,1))]
+        elif kind=="copper_plate":
+            for j in range(3):un += [box((.002*j,0,.022+j*.001),(.018,.014,.0008),(.64+.08*j,.30+.045*j,.16,1))]
+        elif kind=="cable":
+            for j in range(12):
+                t=j*math.tau/12;un += [box((.012*math.cos(t),.012*math.sin(t),.023),(.004,.003,.0017),(.96,.59,.21,1),t)]
+        elif kind=="circuit":
+            un += [box((0,0,.023),(.018,.015,.0019),(.12,.50,.22,1)),box((-.003,.002,.025),(.008,.007,.0014),BLACK)]
+            for x in (-.010,0,.010):un += [box((x,-.009,.025),(.001,.005,.0007),BRASS)]
+        elif kind=="science":
+            # Sealed rigid vial-like symbol on the standardized carrier; no fluid transfer.
+            un += [cylinder((0,0,.023),.009,.006,(.68,.10,.15,1)),cylinder((0,0,.027),.004,.003,LIGHT)]
     else:
         raise ValueError(kind)
     # Match the original native 46 mm carrier and do not widen the grasp bands.
@@ -196,7 +224,7 @@ def decorate_panda(call, xy, concrete, brushed):
         for i in range(8):
             visual(call,[box((-.386,y-.15+i*.043,.19),(.006,.008,.065),STEEL)])
         # Dark panel seam, four screw heads, and side hood give the
-        # machine bank recognizable workshop construction without touchable props.
+        # machine bank recognizable workshop construction with matching fixed collision props.
         visual(call,[box((-.563,y,.347),(.142,.209,.0014),(.23,.29,.32,1)),
                      box((-.405,y,.328),(.013,.210,.008),STEEL),
                      box((-.411,y,.327),(.004,.203,.006),BLACK),
@@ -211,20 +239,20 @@ def decorate_panda(call, xy, concrete, brushed):
             box((x-.047,y,.038),(.004,.047,.002),STEEL),
             box((x+.047,y,.038),(.004,.047,.002),STEEL),
             box((x,y-.047,.038),(.047,.004,.002),STEEL),
-            box((x,y+.047,.038),(.047,.004,.002),STEEL)])
+            box((x,y+.047,.038),(.047,.004,.002),STEEL)],surface_mark=True)
     labels={"fuel":"COAL","ore":"ORE","plate_out":"PLATE","gear_in":"GEAR IN",
-        "gear_out":"GEAR","belt_plate":"PLATE IN","belt_gear":"GEAR IN",
+        "gear_out":"GEAR","belt_plate":"INPUT A","belt_gear":"INPUT B",
         "belt_out0":"BELT","belt_out1":"BELT","coal":"COAL"}
     for name,(x,y) in xy.items():
-        label=labels.get(name,"SHIP" if name.startswith("ship") else "ORE")
+        label={"ore0":"IRON ORE","ore1":"COPPER","ore5":"BELT SHIP","ship0":"IRON SHIP","ship1":"GEAR SHIP","ship2":"CIRCUIT SHIP","ship3":"SCIENCE SHIP"}.get(name,labels.get(name,"BUFFER"))
         stencil(call,label,(x,y-.054,.043),.0021)
     stencil(call,"SELECT",(*SELECTOR[:1],SELECTOR[1]-.044,.045),.003)
     for i in range(12):
-        visual(call,[box((-.06+i*.070,-.756,.001),(.025,.012,.002),BRASS)])
+        visual(call,[box((-.06+i*.070,-.756,.001),(.025,.012,.002),BRASS)],surface_mark=True)
 
 def decorate_industrial_context(call, concrete, brushed):
     """Backdrop on existing perimeter wall, outside the two robots' workcell;
-    visual shapes have no new collision geometry or gameplay roles.
+    fixed scene solids have matching native collision geometry; surface paint has no separate collider.
     """
     gray=(.40,.45,.46,1); edge=(.16,.22,.24,1); steel=(.57,.65,.66,1)
     paint=(.18,.39,.40,1); glow=(.83,.91,.92,1); copper=(.54,.29,.13,1)
@@ -286,7 +314,7 @@ def decorate_industrial_context(call, concrete, brushed):
     # Flush dark wear bands and paint markings only beyond the working surface.
     for x in (-1.44,1.44):
         for j in range(7):
-            visual(call,[box((x,-.65+j*.21,-.038),(.03,.070,.001),(.70,.52,.19,1),math.pi/5)])
+            visual(call,[box((x,-.65+j*.21,-.038),(.03,.070,.001),(.70,.52,.19,1),math.pi/5)],surface_mark=True)
 
 def decorate_distinct_machine_faces(call):
     """Identity of the already-present source-inspired machine bank.
