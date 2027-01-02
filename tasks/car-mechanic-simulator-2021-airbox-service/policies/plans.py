@@ -75,41 +75,36 @@ def bonnet(a,opening):
     raise RuntimeError("native bonnet grip/angle not achieved")
 
 def reseat_by_native_push(a,tag):
-    # Advance the two closed fingertip faces against the native +Y slide.
-    # A previously closed but not yet certified slide requires real
-    # bilateral reseat contact; never write the joint or logical latch.
-    for attempt in range(4):
+    # A genuine guided clip is closed by pushing its outward face.
+    # Panda's old nominal handle-centre target scraped its top/back edge
+    # and sometimes moved the slide in the wrong direction. Approach a
+    # lower horizontal face from positive Y, and unload actual contact
+    # before opening/retracting the fingertips.
+    from env.workshop import FINGERS
+    def retract():
+        raw=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]) if c[3] in FINGERS and c[4]==0 and c[9]>.1]
+        x,y,z=a.ee()
+        if raw:
+            n=[sum(c[9]*c[7][i] for c in raw) for i in range(3)]
+            nn=sum(w*w for w in n)**.5
+            if nn>1e-8:a.move(x+.012*n[0]/nn,y+.012*n[1]/nn,max(.035,z+.012*n[2]/nn))
+        a.grip(False);a.wait(.10)
+        x,y,z=a.ee();a.move(x,y,min(HOVER,z+.060))
+        x,y,z=a.ee();a.move(x,y,HOVER)
+    for dz in (-.008,-.012,-.004):
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
         q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
-        a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
-        a.move(x,y+.042,z)
-        for step in range(10):
+        a.grip(False);a.move(x,y+.055,HOVER);a.grip(True)
+        a.move(x,y+.055,z+dz)
+        for off in (.045,.038,.033,.029,.025,.022,.019,.016,.013,.010):
             q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
-            if q<=.0065 and a.game.locked[tag]:
-                a.wait(.10);break
-            # Do not bury fingertips into the guide after the passive
-            # detent already seated: measured low-force contact at the
-            # closed face is sufficient for the native latch witness.
-            if q<=.0065:off=max(.016,.022-.002*min(step,3))
-            else:off=max(.016,.022-.002*step)
-            a.move(x,y+off,z);a.wait(.12)
-        # Retract just a few millimetres along the measured outward
-        # face normal, without lifting across the grip.  Open the
-        # native fingers across X before longer travel.  v14 showed
-        # that upward+forward motion scraped the cap and reopened it.
-        x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
-        a.grip(False);a.wait(.18)
-        if attempt:
-            # A repeated lock-then-pull indicates the opened finger catches
-            # the slider edge during low horizontal departure. First clear
-            # the upper guide vertically at current measured XY; the native
-            # fingertip and latch signals still govern the outcome.
-            x,y,z=a.ee();a.move(x,y,z+.055);a.wait(.12)
-        else:
-            x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
-        x,y,z=a.ee();a.move(x,y,HOVER)
+            if q<=.0065 and a.game.locked[tag]:break
+            a.move(x,y+off,z+dz)
+            if a.mech.q(tag)>.0365:break
+            a.wait(.10)
+        retract()
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
-    raise RuntimeError("native direct physical retainer reseat failed: "+tag)
+    raise RuntimeError("native face-guided retainer reseat failed: "+tag)
 
 def retainer(a,tag,pull):
     if not pull:return reseat_by_native_push(a,tag)

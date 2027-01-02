@@ -95,8 +95,15 @@ class Workshop:
         # task-success signal. A low-speed interlock remains active through
         # approach, sustained contact, and retraction past the clearance.
         x,y,z=xyz
-        if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
-            return True
+        if hasattr(self,"mech"):
+            if math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
+                return True
+            # Native closest-distance guard includes the actual panel,
+            # not only its handle. The earlier measured rate spikes
+            # were at near-panel contact during the opening arc.
+            if z>.16 and abs(x-self.xy["box"][0])<.26 and abs(y-self.xy["box"][1])<.34:
+                if self.call("getClosestPoints",bodyA=self.tool,bodyB=self.mech.ids["hood"],distance=.028):
+                    return True
         # Keep the native low-speed contact protection at control surfaces.
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed
@@ -116,7 +123,37 @@ class Workshop:
             # arm travels more slowly as well. Reserve physically sufficient
             # motion time rather than changing targets or snapping state.
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
-        self.step(n)
+        # Real geometric safety reflex for the two physical slide guides.
+        # No score, condition or reference state is consulted. Read actual
+        # travel every tick during low near-slider motion; an outward
+        # excursion beyond the interior safety margin unloads the native
+        # contact in its measured normal direction before the hard stop.
+        sliders=[k for k in ("left","right") if xyz[2]<.145
+                 and abs(xyz[0]-self.xy[k][0])<.070 and abs(xyz[1]-self.xy[k][1])<.100]
+        if not sliders:
+            self.step(n);return True
+        prev={k:self.mech.q(k) for k in sliders}
+        for _ in range(n):
+            self.step(1)
+            for k in sliders:
+                q=self.mech.q(k)
+                if q>.0358 and q>prev[k]+1e-6:
+                    raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
+                    if not raw:
+                        prev[k]=q;continue
+                    normal=[sum(c[9]*c[7][i] for c in raw) for i in range(3)]
+                    size=math.sqrt(sum(x*x for x in normal))
+                    if size<1e-8:
+                        prev[k]=q;continue
+                    origin=self.ee()
+                    target=[v+.020*w/size for v,w in zip(origin,normal)]
+                    target[2]=max(.035,min(.48,target[2]))
+                    self.game.emit("native_contact_guard",retainer=k,actual_travel_m=q,retreat_target_m=target)
+                    self.set_native_ceiling(CONTACT_NATIVE_MAX)
+                    self.arm(target);self.jaws(OPEN);self.step(72)
+                    return False
+                prev[k]=q
+        return True
     def jaws(self,q,effort_N=FINGER_FORCE):
         for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=effort_N,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
@@ -348,7 +385,7 @@ class Workshop:
         n=max(1,math.ceil(distance/.025))
         for k in range(1,n+1):
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
-            self.motion_waypoint(v,30)
+            if self.motion_waypoint(v,30) is False:return
         self.motion_waypoint(q,60)
     def grip(self,closed,effort_N=None):
         if self.game.completed or self.game.timed_out:return
