@@ -221,3 +221,129 @@ def decorate_panda(call, xy, concrete, brushed):
     stencil(call,"SELECT",(*SELECTOR[:1],SELECTOR[1]-.044,.045),.003)
     for i in range(12):
         visual(call,[box((-.06+i*.070,-.756,.001),(.025,.012,.002),BRASS)])
+
+def decorate_industrial_context(call, concrete, brushed):
+    """Backdrop on existing perimeter wall, outside the two robots' workcell;
+    visual shapes have no new collision geometry or gameplay roles.
+    """
+    gray=(.40,.45,.46,1); edge=(.16,.22,.24,1); steel=(.57,.65,.66,1)
+    paint=(.18,.39,.40,1); glow=(.83,.91,.92,1); copper=(.54,.29,.13,1)
+    # Existing rear X wall is at -0.95; its inner surface is -0.91.
+    # These cladding panels remain behind the machine bank and at x < -0.87.
+    for j in range(6):
+        y=-1.34+j*.53
+        surf=visual(call,[box((-.908,y,.91),(.001,.260,.48),gray)])
+        call("changeVisualShape",surf,-1,textureUniqueId=concrete)
+        visual(call,[box((-.903,y-.261,.92),(.006,.005,.48),edge),
+                     box((-.902,y,.48),(.007,.255,.006),paint)])
+    # Industrial windows, recessed frame and translucent-looking sky.
+    # They are graphical wall details, not traversable windows.
+    for y in (-.88,0,.88):
+        frame=[box((-.899,y,1.11),(.004,.34,.246),edge),
+               box((-.892,y,1.11),(.002,.308,.207),glow)]
+        for u in (-.309,0,.309):
+            frame.append(box((-.887,y+u,1.11),(.007,.009,.207),edge))
+        for v in (-.207,0,.207):
+            frame.append(box((-.887,y,1.11+v),(.007,.308,.010),edge))
+        visual(call,frame)
+        # thin sill, window's visible thickness, exterior lit upper panes
+        visual(call,[box((-.882,y,.887),(.019,.34,.009),steel),
+                     box((-.886,y+.143,1.203),(.001,.136,.083),(.76,.85,.89,1)),
+                     box((-.886,y-.143,1.203),(.001,.136,.083),(.76,.85,.89,1))])
+    # Pipes lie above machine covers and beyond working contact space.
+    orient_y=p.getQuaternionFromEuler((math.pi/2,0,0))
+    for z,clr in ((.61,copper),(.69,steel),(.77,paint)):
+        visual(call,[cylinder((-.882,0,z),.012,2.38,clr,orient_y)])
+        for y in (-1.0,-.53,0,.53,1.0):
+            visual(call,[cylinder((-.881,y,z),.017,.025,steel,orient_y),
+                         box((-.889,y,z),(.016,.011,.030),edge)])
+    # The adjacent Y wall is at y=1.36, outside the physical worktop.
+    for x in (-.23,.22,.67,1.09):
+        surf=visual(call,[box((x,1.308,.93),(.219,.001,.49),gray)])
+        call("changeVisualShape",surf,-1,textureUniqueId=concrete)
+        visual(call,[box((x-.22,1.301,.93),(.005,.006,.49),edge)])
+    # Large ventilation grille and fan on service wall (not on tabletop).
+    oy=p.getQuaternionFromEuler((math.pi/2,0,0))
+    for x in (-.14,.55):
+        visual(call,[box((x,1.295,1.03),(.182,.008,.182),edge),
+                     cylinder((x,1.277,1.03),.153,.018,steel,oy),
+                     cylinder((x,1.264,1.03),.137,.009,edge,oy),
+                     cylinder((x,1.253,1.03),.022,.010,steel,oy)])
+        blades=[]
+        for j in range(7):
+            theta=j*math.tau/7
+            q=p.getQuaternionFromEuler((0,theta,0))
+            blades.append((p.GEOM_BOX,(x+.065*math.sin(theta),1.247,1.03+.065*math.cos(theta)),(.018,.004,.045),0.,0.,paint,q))
+        visual(call,blades)
+        grille=[box((x+i*.020,1.241,1.03),(.002,.002,.145),steel) for i in range(-7,8)]
+        visual(call,grille[:8]);visual(call,grille[8:])
+    # Power-conduit across the top of the service wall.
+    ox=p.getQuaternionFromEuler((0,math.pi/2,0))
+    for z,clr in ((1.30,copper),(1.365,edge)):
+        visual(call,[cylinder((.20,1.285,z),.015,1.76,clr,ox)])
+        for x in (-.50,-.10,.30,.70):
+            visual(call,[cylinder((x,1.285,z),.020,.028,steel,ox)])
+    # Flush dark wear bands and paint markings only beyond the working surface.
+    for x in (-1.44,1.44):
+        for j in range(7):
+            visual(call,[box((x,-.65+j*.21,-.038),(.03,.070,.001),(.70,.52,.19,1),math.pi/5)])
+
+def decorate_distinct_machine_faces(call):
+    """Identity of the already-present source-inspired machine bank.
+    All additions are fixed scenic shell details outside the working pads.
+    We do not depict a functioning feeder or extend a fake conveyor into
+    the workspace; actual material routing still uses the documented sockets.
+    """
+    soot=(.12,.15,.16,1); brick=(.48,.36,.25,1); iron=(.35,.44,.46,1)
+    yellow=(.76,.55,.17,1); teal=(.15,.36,.37,1); orange=(.79,.32,.12,1)
+    # Furnace: brick courses and a dark blast-facing aperture in existing
+    # housing, plus a rear extraction stack, all away from input/output pads.
+    y=-.70
+    bricks=[]
+    for j,z in enumerate((.115,.143,.171,.199,.227,.255)):
+        for i in range(9):
+            yy=y-.208+i*.051+(j%2)*.012
+            if abs(yy-y)<.079 and z<.205:continue
+            bricks.append(box((-.374,yy,z),(.003,.0235,.0125),brick if (i+j)%3 else (.40,.30,.23,1)))
+    for i in range(0,len(bricks),12):visual(call,bricks[i:i+12])
+    visual(call,[box((-.368,y,.154),(.002,.077,.045),soot),
+                 box((-.365,y,.122),(.003,.071,.008),orange),
+                 box((-.369,y,.205),(.003,.093,.006),iron)])
+    visual(call,[cylinder((-.68,y,.425),.046,.15,soot),
+                 cylinder((-.68,y,.506),.056,.013,iron),
+                 cylinder((-.68,y,.516),.040,.012,soot),
+                 box((-.68,y,.342),(.072,.064,.014),iron)])
+    # Gear cell: distinctive cast casing and fixed mechanical display, with
+    # real tooth profiles and central shaft visible rather than generic vent.
+    def cog(cx,cy,cz,r,teeth,col):
+        orient=p.getQuaternionFromEuler((0,math.pi/2,0))
+        objs=[cylinder((cx,cy,cz),r*.8,.012,col,orient),
+              cylinder((cx+.008,cy,cz),r*.23,.012,soot,orient)]
+        for j in range(teeth):
+            t=j*math.tau/teeth
+            q=p.getQuaternionFromEuler((t,0.,0.))
+            objs.append((p.GEOM_BOX,(cx,cy+r*.84*math.cos(t),cz+r*.84*math.sin(t)),(.006,.012,.010),0.,0.,col,q))
+        return objs
+    visual(call,[box((-.371,0,.19),(.007,.165,.105),teal),
+                 box((-.362,0,.19),(.003,.145,.088),soot)])
+    for args in ((-.353,-.049,.19,.060,12,iron),(-.353,.051,.19,.048,10,yellow)):
+        objs=cog(*args)
+        for j in range(0,len(objs),12):visual(call,objs[j:j+12])
+    # Belt assembler: fixed ribbed roller display mounted in machine fascia.
+    # The rollers sit inside the far shell (no simulated external conveyor).
+    y=.70
+    visual(call,[box((-.372,y,.19),(.008,.17,.105),teal),
+                 box((-.362,y,.19),(.006,.151,.086),soot),
+                 box((-.352,y-.152,.19),(.004,.009,.083),yellow),
+                 box((-.352,y+.152,.19),(.004,.009,.083),yellow)])
+    roller_orient=p.getQuaternionFromEuler((math.pi/2,0,0))
+    for z in (.114,.143,.172,.201,.230,.259):
+        visual(call,[cylinder((-.351,y,z),.009,.279,iron,roller_orient)])
+    # Visible closed feeder/utility trunks link the original installations
+    # behind them. They are high on the backdrop, not an actionable belt.
+    orient_y=p.getQuaternionFromEuler((math.pi/2,0,0))
+    visual(call,[cylinder((-.746,0,.405),.024,1.38,iron,orient_y)])
+    for y in (-.70,0,.70):
+        visual(call,[cylinder((-.746,y,.405),.031,.037,soot,orient_y),
+                     cylinder((-.746,y,.363),.019,.082,teal),
+                     box((-.746,y,.325),(.031,.031,.010),iron)])

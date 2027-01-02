@@ -1,8 +1,0 @@
-Clearpath Robotics Inc., Dingo revision 68806fdffabfd612a3414b7e8d6cb19c496f8a0e.
-https://github.com/dingo-cpr/dingo/tree/68806fdffabfd612a3414b7e8d6cb19c496f8a0e/dingo_description
-See env/dingo/LICENSE, BSD-3-Clause.
-Original source hashes follow; Dingo model transformed/assembled as described in ASSETS.md.
-8e337a13e83aa17ee67fe6c57716d84bf3e19f9856ffb6f192857072abd27915  diff_chassis.dae
-a3bc51252e5e9b49fac6b1e81589b15b329aa8ae788ee26260a0f5692206d296  diff_chassis_collision.stl
-1b4a7172e634854348d74274baf572ab0e9b498747e1cc811745cb0439b996c0  wheel.stl
-e34c69f90b1a9a2d519b8199d0df1aa357734340a7b075a20be5454fa74d9d35  dingo-d.xacro

@@ -1,3 +1,0 @@
-# Preserve the byte-identical published replay mesh assets in the runtime digest.
-env/dingo/diff_chassis.mtl whitespace=-blank-at-eof
-env/models/minerals.mtl whitespace=-blank-at-eof

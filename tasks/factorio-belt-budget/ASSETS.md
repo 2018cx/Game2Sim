@@ -18,3 +18,6 @@ The older robot-revision media are available in the [fixed public archive](https
 
 
 The new robot-revision media are available in the [fixed public archive](https://github.com/2018cx/Game2Sim/releases/tag/game2sim-factorio-panda-conformance-v3-20270101) tagged at `d01944d799ccd1318cb46ec01b3d591cbce1a75b`, with [verified SHA-256 checksums](https://github.com/2018cx/Game2Sim/releases/download/game2sim-factorio-panda-conformance-v3-20270101/game2sim-factorio-panda-conformance-v3-20270101-SHA256SUMS.txt). Original task evidence is Apache-2.0; separately sourced robot assets retain the licenses and provenance described above. Files exceeding 10 MB are external to the task folder.
+
+### Industrial visual context candidate
+Procedurally authored window framing, wall cladding, pipes, service brackets, fan grilles, conduit and outer floor paint by the contributor with AI assistance (see env/visuals.py, decorate_industrial_context). No game content, no external asset or copied product image. The original already licensed concrete and brushed-metal textures are reused. New decoration lies outside the commanded workcell or on existing far-wall surfaces; it contains no collision shapes and does not modify gameplay objects.

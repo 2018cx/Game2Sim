@@ -37,6 +37,7 @@ class Factory:
         self.game = Game(rules_off)
         self.detector = SettledContacts(minimum_steps=4)
         self.press_samples = 0
+        self.hatch_open=False; self.tray_pulled=False; self.hatch_contact=False; self.tray_contact=False
         self.pads = {}
         self.items = {}
         self.counter = 0
@@ -85,11 +86,13 @@ class Factory:
         self.brushed=self.call("loadTexture",str(matpath/"brushed-steel.png"))
         self.call("changeVisualShape",floor,-1,textureUniqueId=self.concrete)
         for tag,(x,y) in self.xy.items():
+            if tag=="plate_out":continue
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
             self.pads[tag] = self._box((x,y,PAD_TOP/2),(PAD_HALF,PAD_HALF,PAD_TOP/2),rgb)
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
             self.call("changeVisualShape",self.pads[tag],-1,textureUniqueId=self.brushed)
-        decorate_panda(self.call,self.xy,self.concrete,self.brushed)
+        decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.concrete,self.brushed)
+        self._mechanisms()
         self._selector()
         self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
         self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","plate","gear","belt")}
@@ -101,7 +104,44 @@ class Factory:
         self._spawn("coal","coal")
         for i in range(6):
             self._spawn("ore",f"ore{i}")
+        from env.visuals import decorate_industrial_context
+        decorate_industrial_context(self.call,self.concrete,self.brushed)
+        from env.visuals import decorate_distinct_machine_faces
+        decorate_distinct_machine_faces(self.call)
 
+    def _mechanisms(self):
+        base=Path(__file__).with_name("mechanisms")
+        fx,fy=self.xy["fuel"];fa=math.atan2(fy,fx)
+        px,py=self.xy["plate_out"];pa=math.atan2(py,px)
+        self.hatch=self.call("loadURDF",str(base/"hatch.urdf"),basePosition=(fx,fy,0),baseOrientation=p.getQuaternionFromEuler((0,0,fa)),useFixedBase=True)
+        self.drawer=self.call("loadURDF",str(base/"drawer.urdf"),basePosition=(px+.12*math.cos(pa),py+.12*math.sin(pa),0),baseOrientation=p.getQuaternionFromEuler((0,0,pa)),useFixedBase=True)
+        self.pads["plate_out"]=self.drawer
+        for b in (self.hatch,self.drawer):
+            self.call("setJointMotorControl2",b,0,p.VELOCITY_CONTROL,targetVelocity=0.,force=.45)
+            self.call("changeDynamics",b,0,lateralFriction=1.2,frictionAnchor=0,restitution=0.,contactStiffness=8000,contactDamping=80)
+    def mechanism_handle(self,name):
+        b=self.hatch if name=="hatch" else self.drawer
+        x=(-.070 if name=="hatch" else -.078);z=(.11 if name=="hatch" else .062)
+        pos,ori=self.call("getLinkState",b,0,computeForwardKinematics=1)[4:6]
+        return p.multiplyTransforms(pos,ori,(x,0,z),(0,0,0,1))[0]
+    def _mechanism_sample(self,raw):
+        fingers={self.hatch:set(),self.drawer:set()}
+        for c in raw:
+            if c[9]<.05:continue
+            a,b,ja,jb=c[1],c[2],c[3],c[4]
+            if b==self.tool:a,b,ja,jb=b,a,jb,ja
+            if a==self.tool and ja in FINGERS and b in fingers and jb==0:
+                fingers[b].add(ja)
+        self.hatch_contact=self.hatch_contact or bool(fingers[self.hatch])
+        self.tray_contact=self.tray_contact or (fingers[self.drawer]==set(FINGERS))
+        h=self.call("getJointState",self.hatch,0)[0]
+        t=self.call("getJointState",self.drawer,0)[0]
+        if not self.hatch_open and bool(fingers[self.hatch]) and h>=.112:
+            self.hatch_open=True
+            self.game.emit("furnace_access_opened",travel_m=round(h,5),physical_contact=True)
+        if not self.tray_pulled and fingers[self.drawer]==set(FINGERS) and t>=.105:
+            self.tray_pulled=True
+            self.game.emit("output_drawer_pulled",travel_m=round(t,5),physical_bilateral_contact=True)
     def _selector(self):
         x,y=SELECTOR
         self._box((x,y,.024),(.035,.033,.024),(.24,.31,.32,1))
@@ -173,6 +213,8 @@ class Factory:
             for port in ports:
                 if not self.game.outputs[mat]:
                     break
+                if port=="plate_out" and (not self.tray_pulled or self.call("getJointState",self.drawer,0)[0]<.105):
+                    continue
                 x,y = self.xy[port]
                 any_item = any(abs(self.pos(b)[0]-x)<.074 and abs(self.pos(b)[1]-y)<.070
                                and self.pos(b)[2]<PAD_TOP+TOKEN_Z+.070 for b in self.items)
@@ -191,8 +233,10 @@ class Factory:
             if self.steps % 4 == 0:
                 raw,held,reading = self._contacts()
                 self._press_sample(raw)
+                self._mechanism_sample(raw)
                 for b,port in list(self.detector.see(reading)):
                     obj = self.items.get(b)
+                    if port=="fuel" and (not self.hatch_open or self.call("getJointState",self.hatch,0)[0]<.112):continue
                     if obj and self.game.accept(port,obj["kind"],obj["name"]):
                         self.call("removeBody",b)
                         del self.items[b]
@@ -256,6 +300,8 @@ class Factory:
                 return "franka_panda"
             if b==self.selector:
                 return "recipe_selector"
+            if b==self.hatch:return "furnace_hatch"
+            if b==self.drawer:return "output_drawer"
             if b in self.items:
                 return self.items[b]["name"]
             return next((f"pad:{n}" for n,k in self.pads.items() if k==b),f"static:{b}")
@@ -271,6 +317,8 @@ class Factory:
                  "contacts":[[label(c[1]),label(c[2]),c[3],c[4],list(c[5]),list(c[7]),round(c[9],4)]
                              for c in raw if c[1] in self.items or c[2] in self.items or
                              c[1]==self.tool or c[2]==self.tool],
+                 "hatch_joint_m":round(self.call("getJointState",self.hatch,0)[0],5),
+                 "drawer_joint_m":round(self.call("getJointState",self.drawer,0)[0],5),
                  "selector_joint_m":round(self.call("getJointState",self.selector,0)[0],5),
                  "belt_recipe_configured":self.game.belt_configured,
                  "source_score":self.game.produced["belt"],
@@ -328,4 +376,5 @@ class Factory:
                 "elapsed_s":round(self.game.t,2),"clock_limit_s":210,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
                 "quota":4, "belt_recipe_configured":self.game.belt_configured,
+                "furnace_access_open": self.hatch_open, "output_drawer_open":self.tray_pulled,
                 "done":self.game.completed or self.game.timed_out}

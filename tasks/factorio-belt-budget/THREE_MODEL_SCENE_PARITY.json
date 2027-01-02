@@ -1,0 +1,23 @@
+{
+  "ready": true,
+  "model_digests": {
+    "first": "cb870a9c06",
+    "second": "2f944db5c2",
+    "third": "2388891c97"
+  },
+  "same_geometry_hashes": {
+    "layout.py": "36f53e67b9892c468ace3b5814c9f2e89f14be743f12b84ccd0c2de533693a5a",
+    "visuals.py": "5596594f8d90ef97ac29768bdc81171e2d7b850f9d9831529e4fcba7a73a5f55",
+    "selector.urdf": "34be29fcb329088561f71122c9a67787fd2c378a48adfc24389b760f9f0eebf6",
+    "mechanisms/hatch.urdf": "7403e786c1c45fde1fa6e778d719f59fc9cfae8fa4cc4ec844d42d5cc74bb226",
+    "mechanisms/drawer.urdf": "1269f7ce17d46225c912ef93a3374dc3e1afec6575db17968422af7229bd7e37"
+  },
+  "same_seeds_plans_tested_rule_prohibited_trial": true,
+  "rule_logic_exact_except_Gen3_uniform_clock_factor": 1.5,
+  "note": "Exact selected stable sources; same task scene/rules as documented with Gen3 uniform physical/source clock factor. No original title recognition claim.",
+  "model_dirs": {
+    "first": "/workspace/shared/game2sim-dual-jan2/factorio/mechanism-freeze-v3/panda-risk49-52/factorio-belt-budget",
+    "second": "/workspace/shared/game2sim-dual-jan2/factorio/mechanism-freeze-v3/factorio-belt-budget-xarm6",
+    "third": "/workspace/shared/game2sim-dual-jan2/factorio/mechanism-freeze-v3/gen3-lane/factorio-belt-budget-gen3"
+  }
+}

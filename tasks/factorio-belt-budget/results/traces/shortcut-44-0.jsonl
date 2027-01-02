@@ -32,7 +32,7 @@
 {"t": 24.4708, "event": "command", "tool": "move", "target_m": [0.1, 0.632, 0.235]}
 {"t": 24.9625, "event": "command", "tool": "wait", "seconds": 0.1}
 {"t": 25.0625, "event": "command", "tool": "move", "target_m": [0.576, -0.287, 0.235]}
-{"t": 27.0625, "event": "command", "tool": "move", "target_m": [0.576, -0.287, 0.06095462334570804]}
+{"t": 27.0625, "event": "command", "tool": "move", "target_m": [0.576, -0.287, 0.06091640469059252]}
 {"t": 27.5708, "event": "command", "tool": "grasp"}
 {"t": 28.4708, "event": "command", "tool": "move", "target_m": [0.576, -0.287, 0.235]}
 {"t": 28.9792, "event": "command", "tool": "move", "target_m": [-0.098, 0.64, 0.235]}
