@@ -1,3 +1,5 @@
+# Historical Panda-only geometry helper, retained for prior experiments.
+# For current Gen3 joint-rate evidence use tools/audit_runtime_speed.py.
 """Check captured grasp points and sampled Panda AABBs against the scenic set."""
 import argparse
 import gzip

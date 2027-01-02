@@ -47,7 +47,7 @@ def build():
    ET.SubElement(joint,'axis',xyz=j.attrib.get('axis','0 0 1'))
    lo,hi=j.attrib.get('range',f'{-2*math.pi} {2*math.pi}').split()
    k=int(j.attrib['name'].split('_')[-1])
-   ET.SubElement(joint,'limit',lower=lo,upper=hi,effort='60' if k<=4 else '25',velocity='1.2')
+   ET.SubElement(joint,'limit',lower=lo,upper=hi,effort='39' if k<=4 else '9',velocity='1.2')
   parent=name
   if name=='bracelet_link':break
   body=body.find('body')

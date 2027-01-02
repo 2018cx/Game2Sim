@@ -15,7 +15,7 @@ from env.detect import SettledContacts
 from env.layout import coordinates, PAD_HALF, PAD_TOP, TOKEN_Z, PORTS, OUTPUTS, START, SELECTOR, X_LIMIT, Y_LIMIT, Z_LIMIT
 from env.rules import Game
 from env.visuals import decorate_panda, part_shape, shape, box, SLATE, STEEL, LIGHT
-from env.panda import Panda, FINGERS, MOVABLE, OPEN, CLOSED
+from env.panda import Panda, FINGERS, MOVABLE, OPEN, CLOSED, MAX_NATIVE, CONTACT_NATIVE, ARM
 
 HZ = 240
 STEP = 1 / HZ
@@ -42,6 +42,7 @@ class Factory:
         self.items = {}
         self.counter = 0
         self.steps = 0
+        self.finger_slow_hold=0
         self.action = "reset"
         self._world()
         for _ in range(36):
@@ -222,12 +223,60 @@ class Factory:
                     self._spawn(mat,port)
                     self.game.outputs[mat] -= 1
 
+    def _supported_finger_control(self):
+        # Use only native pose and real surface proximity to the two exposed
+        # mechanism handles. No score state, object-class labels, or outcomes.
+        x,y,z=self.robot.position()
+        approach=False
+        for kind,body,top in (("hatch",self.hatch,.145),):
+            hx,hy,_=self.mechanism_handle(kind)
+            if z>top or math.hypot(x-hx,y-hy)>.100:
+                continue
+            for j in FINGERS:
+                if self.call("getClosestPoints",self.tool,body,.007,linkIndexA=j,linkIndexB=0):
+                    approach=True
+                    break
+        if approach:
+            self.finger_slow_hold=8
+        elif self.finger_slow_hold:
+            self.finger_slow_hold-=1
+        self.robot.native_ceiling(CONTACT_NATIVE if self.finger_slow_hold else MAX_NATIVE)
+
+    def _arm_contact_waypoint(self, actual, q):
+        # A common normalized progress for all joints prevents a Cartesian
+        # elbow sweep as individual axes saturate at the native low ceiling.
+        span=max(abs(a-b) for a,b in zip(actual,q))
+        if span<1e-8:return
+        stride=4
+        u=0.
+        prior_slow=False
+        limit=max(66,math.ceil(span/.045*HZ*1.22)+60)
+        for _ in range(0,limit,stride):
+            if self.game.completed or self.game.timed_out:
+                break
+            self._supported_finger_control()
+            rate=.045 if self.finger_slow_hold else .66
+            u=min(1.,u+stride/HZ*rate/span)
+            self.robot.set([a+u*(b-a) for a,b in zip(actual,q)])
+            self._step(stride)
+            if u>=1.:
+                break
+        self._step(16)
+
+    def _close_to_mechanism(self, xyz):
+        for kind,top in (("hatch",.145),):
+            hx,hy,_=self.mechanism_handle(kind)
+            if xyz[2]<=top and math.hypot(xyz[0]-hx,xyz[1]-hy)<=.095:
+                return True
+        return False
+
     def _step(self,n):
         event_n = len(self.game.events)
         for _ in range(n):
             if self.game.completed or self.game.timed_out:
                 break
             self.steps += 1
+            self._supported_finger_control()
             self.call("stepSimulation")
             self.game.advance(self.steps*STEP)
             if self.steps % 4 == 0:
@@ -261,15 +310,19 @@ class Factory:
         a0,a1=math.atan2(current[1],current[0]),math.atan2(y,x)
         r0,r1=math.hypot(*current[:2]),math.hypot(x,y)
         distance=math.dist(current,xyz)
-        n=max(1,math.ceil(max(distance/.12,abs(a1-a0)/.21)))
+        res=.035 if self._close_to_mechanism(current) or self._close_to_mechanism(xyz) else .12
+        n=max(1,math.ceil(max(distance/res,abs(a1-a0)/.21)))
         for i in range(1,n+1):
             t=i/n; a=(1-t)*a0+t*a1; r=(1-t)*r0+t*r1
             point=(r*math.cos(a),r*math.sin(a),(1-t)*current[2]+t*z)
             q=self.robot.solve(point)
             actual=[s[0] for s in self.robot.joints()[:7]]
-            self.robot.set(q)
-            dt=max(abs(v-w) for v,w in zip(q,actual))/1.9
-            self._step(max(28,round((dt+.10)*HZ)))
+            if self._close_to_mechanism(self.robot.position()) or self._close_to_mechanism(point):
+                self._arm_contact_waypoint(actual,q)
+            else:
+                self.robot.set(q)
+                dt=max(abs(v-w) for v,w in zip(q,actual))/1.9
+                self._step(max(28,round((dt+.10)*HZ)))
         self._step(30)
         self.goal=xyz
 

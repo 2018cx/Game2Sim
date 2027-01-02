@@ -5,7 +5,7 @@ import heapq
 
 # Candidate robot-specific global clock factor; source time = live time / 1.5.
 # Ratio of energy to each recipe cost stays invariant.
-TIME_FACTOR = 1.5
+TIME_FACTOR = 1.85
 SMELT = 3.2 * TIME_FACTOR
 GEAR = 0.5 * TIME_FACTOR
 BELT = 0.5 * TIME_FACTOR

@@ -1,3 +1,5 @@
+# Historical Panda-only geometry helper, retained for prior experiments.
+# For current Gen3 joint-rate evidence use tools/audit_runtime_speed.py.
 """Measure native trajectory envelope, with an offline nonadjacent self-contact check."""
 import argparse
 import gzip
