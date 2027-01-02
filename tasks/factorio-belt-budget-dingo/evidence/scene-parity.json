@@ -1,0 +1,13 @@
+{
+  "fixed_panda_public_head":"a3ce7c07ff7553b4ebe58c871e012e6b89b1a5e6",
+  "tested_seeds":[41,50,56],
+  "captured_fields":["seed","pads_m","products","selector_xyz_m"],
+  "both_independent_resets_sha256":"4fe9d1856c25be09e6df32642e50e1fc1abeab1f410c6862e4f2e7cf49b500b4",
+  "byte_identical":["env/detect.py","env/layout.py","env/rules.py","env/selector.urdf","env/visuals.py","policies/plans.py"],
+  "validated_operator":{
+    "tools":["drive","move"],
+    "base_x_m":[-0.24003,-0.09503,-0.09493],
+    "clock_seconds":[0.0,1.46,2.0],
+    "camera_keys":["overview","wrist"]
+  }
+}
