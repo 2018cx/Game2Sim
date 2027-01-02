@@ -1,5 +1,5 @@
 from env.layout import HOVER,PAD_TOP
-from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL
+from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL,HOOD_BREAKAWAY
 
 def real_grip(a,tag):
     # Genuine current native contact, not a synthetic attachment.
@@ -23,8 +23,8 @@ def engage(a,tag,position):
 def bonnet(a,opening):
     # Move from live hinge measurements, not an open-loop assumed angle.
     # Stop at a safe interior goal as soon as actual event conditions hold.
-    reached=lambda q:q>=1.89 if opening else q<=.068
-    goal=1.92 if opening else .060
+    reached=lambda q:q>=1.87 if opening else q<HOOD_BREAKAWAY-.025
+    goal=1.885 if opening else HOOD_BREAKAWAY-.055
     for attempt in range(3):
         q=a.mech.q("hood")
         engage(a,"hood",hood_handle_xyz(a.xy,q))
@@ -33,7 +33,7 @@ def bonnet(a,opening):
             q=a.mech.q("hood")
             if reached(q):
                 a.wait(.12)
-                if reached(a.mech.q("hood")) and real_grip(a,"hood"):break
+                if reached(a.mech.q("hood")) and (a.hood_opened if opening else a.mech.closure_initiated):break
             if not real_grip(a,"hood"):
                 stall+=1
                 if stall>=2:break
@@ -45,8 +45,13 @@ def bonnet(a,opening):
             # Contact event uses native actual state and consecutive samples.
             a.wait(.16)
             a.grip(False)
-            x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood"));a.move(x,y,min(.475,z+.055))
-            if reached(a.mech.q("hood")) and (a.hood_opened if opening else a.hood_closed_after_service):return
+            x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood")) if opening else a.ee()
+            a.move(x,y,min(.475,z+.065))
+            if not opening:
+                # Gravity-compensated over-centre detent physically settles.
+                a.wait(4.)
+                if a.hood_closed_after_service and a.mech.closed_enough():return
+            elif reached(a.mech.q("hood")) and a.hood_opened:return
         else:
             a.grip(False)
     raise RuntimeError("native bonnet grip/angle not achieved")
@@ -65,7 +70,7 @@ def retainer(a,tag,pull):
             q=a.mech.q(tag)
             if reached(q):
                 a.wait(.12)
-                if reached(a.mech.q(tag)) and real_grip(a,tag):break
+                if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):break
             if not real_grip(a,tag):
                 stall+=1
                 if stall>=2:break

@@ -19,6 +19,7 @@ HOOD_MAX=2.02
 HOOD_OPEN=1.85
 HOOD_CLOSED=.085
 HOOD_RATE_CAP=1.15
+HOOD_BREAKAWAY=1.58
 SLIDE_TRAVEL=.038
 SLIDE_OPEN=.030
 SLIDE_CLOSED=.007
@@ -80,7 +81,7 @@ def retainer_handle_xyz(xy,tag,q):
 
 class Mechanisms:
     def __init__(self,workshop):
-        self.a=workshop;self.ids={};self.press_evidence=Stable(4)
+        self.a=workshop;self.ids={};self.press_evidence=Stable(4);self.closure_evidence=Stable(4);self.closure_initiated=False
         self.angle_peak=0.;self.slide_peaks={k:0. for k in ("left","right")}
         self.rates={k:0. for k in ("hood","left","right")}
         self.limit_outliers={k:0 for k in self.rates}
@@ -124,8 +125,15 @@ class Mechanisms:
         # Compliant physical end stops inside the unchanged hard limits:
         # a passive strut plus rubber-bumper torsion, zero target/reset.
         # The spring rest positions avoid driving into the hard stops.
-        bump=24.*max(0.,.050-q)-24.*max(0.,q-(HOOD_MAX-.060))
-        t=max(-.5,min(.5,.13+.12*math.sin(q)+bump-.24*w))
+        bump=24.*max(0.,.020-q)-24.*max(0.,q-(HOOD_MAX-.025))
+        # Counterbalance cancels the modeled gravity moment of the native
+        # .23kg bonnet COM, plus a physical over-centre hinge detent.
+        # It is passive and depends only on measured mechanical q, dq.
+        # After physical breakaway below 1.58rad, the spring closes the hood.
+        gravity_comp=.23*9.81*(.110*math.cos(q)-.003*math.sin(q))
+        rest=.045 if q<HOOD_BREAKAWAY else 1.90
+        detent=max(-.16,min(.16,.60*(rest-q)))
+        t=max(-.5,min(.5,gravity_comp+detent+bump-.42*w))
         self.a.call("setJointMotorControl2",self.ids["hood"],0,p.TORQUE_CONTROL,force=t)
         self.passive_effort["hood"]=max(self.passive_effort["hood"],abs(t))
         for tag in ("left","right"):
@@ -153,13 +161,23 @@ class Mechanisms:
             if a!=tool or ja not in fingers or jb!=0 or n<=.05:continue
             for tag,id_ in self.ids.items():
                 if b==id_:bilateral[tag].add(ja)
+        # Initiate assisted closing only if an actually touching native
+        # finger moves the bonnet down after rebuilt/locked assembly.
+        # The subsequent counterbalanced passive settling is physical.
+        q,w=self.a.call("getJointState",self.ids["hood"],0)[:2]
+        if (self.a.hood_opened and self.a.reinstalled and all(self.a.game.locked.values())
+                and not self.closure_initiated and bilateral["hood"] and q<1.75 and w<-.035):
+            self.closure_initiated=True
+            self.a.game.emit("hood_closing_contact",actual_angle_rad=q,actual_rate_rad_s=w)
+        if self.closure_evidence.update({"closed"} if self.closure_initiated and q<=HOOD_CLOSED and abs(w)<.09 else set()):
+            yield "hood","closed",float(q),4/60.
         cand=set()
         for tag,j in bilateral.items():
             if j!=set(fingers):continue
             q=self.q(tag)
             if tag=="hood":
                 if q>=HOOD_OPEN:cand.add((tag,"opened"))
-                if q<=HOOD_CLOSED:cand.add((tag,"closed"))
+
             else:
                 if q>=SLIDE_OPEN:cand.add((tag,"pulled"))
                 if q<=SLIDE_CLOSED:cand.add((tag,"reseated"))

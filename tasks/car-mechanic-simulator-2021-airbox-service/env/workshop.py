@@ -263,7 +263,7 @@ class Workshop:
                     self.game.emit("hood_opened",actual_angle_rad=q,bilateral_contact_s=duration)
                 elif verb=="closed" and self.hood_opened and self.reinstalled and all(self.game.locked.values()) and not self.hood_closed_after_service:
                     self.hood_closed_after_service=True
-                    self.game.emit("hood_closed_after_service",actual_angle_rad=q,bilateral_contact_s=duration)
+                    self.game.emit("hood_closed_after_service",actual_angle_rad=q,settled_contact_initiated=True,settled_s=duration)
                 continue
             # Both precondition and state change follow measured motion/contact.
             if not self.mech.open_enough() or not self.hood_opened:
