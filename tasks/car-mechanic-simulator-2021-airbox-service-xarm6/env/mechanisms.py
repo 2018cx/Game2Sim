@@ -187,15 +187,14 @@ class Mechanisms:
         self.pin_released=True;self.closure_initiated=True
         self.a.game.emit("hood_prop_released",actual_angle_rad=self.q("hood"),
                          physical_pin_deflection_m=-actual_deflection,contact_s=4/60.)
-    def contact_events(self,raw,tool,fingers,opposed=None):
-        bilateral={tag:{} for tag in self.ids}
+    def contact_events(self,raw,tool,fingers):
+        bilateral={tag:set() for tag in self.ids}
         for c in raw:
             a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9]
-            normal=c[7]
-            if b==tool:a,b,ja,jb=b,a,jb,ja;normal=tuple(-v for v in normal)
+            if b==tool:a,b,ja,jb=b,a,jb,ja
             if a!=tool or ja not in fingers or jb!=0 or n<=.05:continue
             for tag,id_ in self.ids.items():
-                if b==id_:bilateral[tag].setdefault(ja,[]).append(normal)
+                if b==id_:bilateral[tag].add(ja)
         # Initiate assisted closing only if an actually touching native
         # finger moves the bonnet down after rebuilt/locked assembly.
         # The subsequent counterbalanced passive settling is physical.
@@ -204,7 +203,7 @@ class Mechanisms:
             yield "hood","closed",float(q),4/60.
         cand=set()
         for tag,j in bilateral.items():
-            if not (opposed(j) if opposed else set(j)==set(fingers)):continue
+            if j!=set(fingers):continue
             q=self.q(tag)
             if tag=="hood":
                 if q>=HOOD_OPEN:cand.add((tag,"opened"))

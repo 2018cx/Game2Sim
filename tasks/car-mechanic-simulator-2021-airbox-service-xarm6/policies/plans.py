@@ -14,10 +14,9 @@ def real_grip(a,tag):
 def engage(a,tag,position):
     a.grip(False)
     x,y,z=position
-    if tag=="hood":z+=.010
     a.move(x,y,min(.475,max(.32,z+.048)))
     a.move(x,y,z)
-    a.grip(True,"narrow")
+    a.grip(True)
     a.wait(.12)
     return real_grip(a,tag)
 
@@ -40,7 +39,7 @@ def bonnet(a,opening):
     for attempt in range(3):
         q=a.mech.q("hood")
         engage(a,"hood",hood_handle_xyz(a.xy,q))
-        stall=0;lag=0;last_q=q
+        stall=0;last_q=q
         for _ in range(42):
             q=a.mech.q("hood")
             if reached(q):
@@ -49,7 +48,7 @@ def bonnet(a,opening):
             if reached(q):
                 # Actual reached angle but contact event absent: hold or
                 # reacquire at the measured handle, without an extra arc.
-                hx,hy,hz=hood_handle_xyz(a.xy,q);a.move(hx,hy,hz+.010);a.grip(True,"narrow");a.wait(.16)
+                a.move(*hood_handle_xyz(a.xy,q));a.grip(True);a.wait(.16)
                 if (a.hood_opened if opening else a.mech.closure_initiated):break
             progress=(q-last_q)*(1 if opening else -1)
             if not real_grip(a,"hood") and progress<.010:
@@ -57,16 +56,9 @@ def bonnet(a,opening):
                 if stall>=3:break
                 if stall==2:engage(a,"hood",hood_handle_xyz(a.xy,q))
             else:stall=0
-            # Actual V9 raw trace had genuine opposing thumb/index force
-            # (9–14N / 2.7–5N) but fixed 0.09rad lead stalled at q≈.09:
-            # the dexterous finger chain compliantly absorbed the travel.
-            # Increase lead only on low measured hinge progression, keeping
-            # native motor/velocity bounds and true handle contact.
-            lag=min(5,lag+1) if progress<.025 else max(0,lag-1)
-            lead=min(.30,.13+.035*lag)
             last_q=q
-            new=q+max(-lead,min(lead,goal-q))
-            hx,hy,hz=hood_handle_xyz(a.xy,new);a.move(hx,hy,hz+.010)
+            new=q+max(-.09,min(.09,goal-q))
+            a.move(*hood_handle_xyz(a.xy,new))
         if reached(a.mech.q("hood")):
             # Contact event uses native actual state and consecutive samples.
             a.wait(.16)
@@ -105,12 +97,23 @@ def retainer(a,tag,pull):
             new=q+max(-.003,min(.003,goal-q))
             a.move(*retainer_handle_xyz(a.xy,tag,new))
         if reached(a.mech.q(tag)):
-            a.wait(.16);a.grip(False);a.wait(.36)
-            for _ in range(3):
-                if not real_grip(a,tag):break
-                a.wait(.20)
-            x,y,z=a.ee();a.move(x,y,min(HOVER,z+.035));a.wait(.25)
-            x,y,z=a.ee();a.move(x,y,HOVER);a.wait(.20)
+            a.wait(.16)
+            if not pull:
+                # Same native Franka two-finger tool, different real arm.
+                # The actual iiwa raw trace showed same-face closing
+                # pressure must back away along contact normal before
+                # opening; true opposition must release before retreat.
+                from env.workshop import FINGERS
+                contacts=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag]) if c[3] in FINGERS and c[4]==0 and c[9]>.05]
+                total=sum(c[9] for c in contacts)
+                n=[sum(c[9]*c[7][i] for c in contacts)/max(total,1e-9) for i in range(3)]
+                x,y,z=a.ee()
+                if n[1]>.55:a.move(x,y+.040,z+.004)
+                elif n[1]<-.55:a.move(x,y-.040,z+.004)
+                a.wait(.15)
+            a.grip(False);a.wait(.30)
+            x,y,z=a.ee();a.move(x,y,min(HOVER,z+.035));a.wait(.15)
+            x,y,z=a.ee();a.move(x,y,HOVER);a.wait(.15)
             if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
         else:
             a.grip(False)
@@ -119,7 +122,7 @@ def retainer(a,tag,pull):
 def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
-    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.102);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
+    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
 def transfer(a,b,tag,z):
     x,y,h=a.pos(b);u,v=a.xy[tag]
     # Carry at real clearance above the opened physical hood (~0.407m).

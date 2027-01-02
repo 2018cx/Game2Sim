@@ -5,7 +5,7 @@
   "ability": "Understanding mechanisms",
   "robot": {
     "base": "Fixed-base UFACTORY xArm6 (6 articulated revolute joints)",
-    "hand": "LEAP Hand 16 native independently actuated revolute joints (native MIT source pin 150bc3d4b; physical 30mm mount adapter)",
+    "hand": "Franka Hand (native 2 force-limited prismatic fingers; mechanical 30mm adapter)",
     "robots": 1
   },
   "simulator": "PyBullet 3.2.7 CPU DIRECT",
@@ -42,8 +42,7 @@
   "on_github": {
     "python": "3.11",
     "setup": [
-      "pip install -r env/requirements.txt",
-      "python -m env.leap_mount"
+      "pip install -r env/requirements.txt"
     ]
   }
 }
