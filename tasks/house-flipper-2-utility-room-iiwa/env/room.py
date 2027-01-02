@@ -357,7 +357,13 @@ class Room:
         # low rack as a contact zone. This prevents an impact-induced hand
         # slider excursion without modifying measured state or its rate.
         rack_return=(self.jaws_commanded_closed and -.378<=x<=.239 and -.166<=y<=-.052 and z<=.135)
-        return y>=.176 or bin_contact or rack_return or (z<=.150 and math.hypot(x-bx,y-by)<=.085)
+        # Loose rubbish lives on the exposed positive-y support row.
+        # Its pickup, contact/load transfer and initial vertical removal
+        # require the same native articulated low-rate safety interlock.
+        # The fixed workcell envelope covers the entire trash collection
+        # row, not any hidden state, part identity, seed, or score.
+        trash_contact=(-.390<=x<=.190 and .015<=y<=.120 and z<=.125)
+        return y>=.176 or bin_contact or rack_return or trash_contact or (z<=.150 and math.hypot(x-bx,y-by)<=.085)
     def waypoint(self,q,normal_ticks):
         current_xyz=self.tcp()
         slow=self.contact_zone(current_xyz) or self.contact_zone(q)

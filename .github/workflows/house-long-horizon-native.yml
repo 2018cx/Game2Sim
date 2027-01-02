@@ -1,7 +1,7 @@
-name: House Long-horizon physical all-condition validation
+name: House KUKA-v2 exact native matrix independent units and actual media
 on:
   push:
-    branches: ['validation/game2sim-house-long-horizon-20270102']
+    branches: ['validation/game2sim-house-iiwa-c4da-20270102']
 permissions:
   contents: write
 jobs:
@@ -10,109 +10,90 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 24
+      max-parallel: 8
       matrix:
-        include:
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "101-102"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "103-104"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "105-106"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "107-108"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "109-110"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "111-112"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "113-114"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "span": "115-116"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "101-102"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "103-104"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "105-106"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "107-108"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "109-110"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "111-112"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "113-114"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "span": "115-116"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "101-102"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "103-104"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "105-106"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "107-108"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "109-110"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "111-112"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "113-114"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "span": "115-116"}
-
+        span: ['101-102','103-104','105-106','107-108','109-110','111-112','113-114','115-116']
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.11'}
-      - name: Install exact pinned simulator
-        run: python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
-      - name: Actual native all four conditions including full win recordings
-        run: python .github/qa/house_lh_matrix.py shard '${{ matrix.model }}' '${{ matrix.code }}' '${{ matrix.span }}' /tmp/house-lh-shard --staging-tag 'game2sim-ci-native-media-staging-20270102' --prefix 'house-lh-v1-${{ github.run_id }}-${{ github.run_attempt }}'
-      - name: Upload only actual verified shard and receipt to dedicated draft staging
+      - name: Install exactly pinned native simulator
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+      - name: Exact new KUKA actual all four conditions and raw
+        run: python .github/qa/house_lh_parallel_diagnostic.py shard house-flipper-2-utility-room-iiwa c4da7d6d5d '${{ matrix.span }}' /tmp/house-lh-shard --staging-tag game2sim-ci-native-media-staging-20270102 --prefix 'house-lh-v2-${{ github.run_id }}-${{ github.run_attempt }}'
+      - name: Stage immutable native shard and result receipt
         env: {GH_TOKEN: '${{ github.token }}'}
         run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/house-lh-shard/*
-  independent_aggregate:
-    needs: native
-    if: ${{ always() && !cancelled() }}
+      - name: Preserve only failed native diagnostic artifacts (never qualify)
+        if: ${{ failure() }}
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          shopt -s nullglob
+          files=(/tmp/house-lh-shard/diagnostic-*)
+          if (("${#files[@]}")); then gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim "${files[@]}"; fi
+  unit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 3
-      matrix:
-        include:
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e"}
-
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.11'}
       - name: Install exact pinned simulator
-        run: python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
-      - name: Download and independently verify every shard, run strict, assemble exact recordings
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+      - name: Complete exact actual native unit tests
+        run: python .github/qa/house_lh_units.py house-flipper-2-utility-room-iiwa c4da7d6d5d /tmp/house-lh-unit --source-run-id '${{ github.run_id }}' --source-commit '${{ github.sha }}'
+      - name: Stage actual test log and receipt
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: python .github/qa/house_lh_matrix.py aggregate '${{ matrix.model }}' '${{ matrix.code }}' '101-116' /tmp/house-lh-final --staging-tag 'game2sim-ci-native-media-staging-20270102' --prefix 'house-lh-v1-${{ github.run_id }}-${{ github.run_attempt }}'
-      - name: Publish immutable verified model archives and receipts in final draft
-        env: {GH_TOKEN: '${{ github.token }}'}
-        run: gh release upload game2sim-house-three-robot-long-horizon-20270102 -R 2018cx/Game2Sim /tmp/house-lh-final/*
-
-  native_media:
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/house-lh-unit/*
+  aggregate:
+    needs: [native,unit]
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        include:
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "role": "first", "plan": "win"}
-          - {"model": "house-flipper-2-utility-room", "code": "a79463a55b", "role": "first", "plan": "lose"}
-          - {"model": "house-flipper-2-utility-room-xarm6", "code": "332418de32", "role": "second", "plan": "win"}
-          - {"model": "house-flipper-2-utility-room-iiwa", "code": "d0f862bf6e", "role": "third", "plan": "win"}
-
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.11'}
-      - name: Install exact pinned simulator and media tools
+      - name: Install exact pinned simulator
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+      - name: Independently verify native 64 and 16 raw recordings, unit receipt, strict structural checks
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python .github/qa/house_lh_fast_aggregate.py aggregate house-flipper-2-utility-room-iiwa c4da7d6d5d 101-116 /tmp/house-lh-final --staging-tag game2sim-ci-native-media-staging-20270102 --prefix 'house-lh-v2-${{ github.run_id }}-${{ github.run_attempt }}' --source-run-id '${{ github.run_id }}' --source-commit '${{ github.sha }}'
+      - name: Upload only verified exact KUKA candidate
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-house-three-robot-long-horizon-20270102 -R 2018cx/Game2Sim /tmp/house-lh-final/*
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        plan: ['win']
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install media and native simulator
         run: |
-          python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
-          command -v ffmpeg
-      - name: Wait for this exact model first official shard (not other models)
+          python -m pip install -r tasks/house-flipper-2-utility-room-iiwa/env/requirements.txt
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - name: Await only exact seed101 first native shard
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set -e
-          asset='house-lh-v1-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.model }}-101-102.sha256.json'
-          for attempt in $(seq 1 120); do
+          asset='house-lh-v2-${{ github.run_id }}-${{ github.run_attempt }}-house-flipper-2-utility-room-iiwa-101-102.sha256.json'
+          for attempt in $(seq 1 160); do
             if gh release view game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim --json assets --jq '.assets[].name' | grep -Fx "$asset"; then exit 0; fi
             sleep 15
           done
-          echo "Exact native seed101 shard not available"; exit 1
-      - name: Read-only native camera video from exact actual raw official trajectory
+          exit 1
+      - name: Actual exact recorded read-only native view and video
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: python .github/qa/house_lh_replay.py '${{ matrix.model }}' '${{ matrix.code }}' '${{ matrix.role }}' '${{ matrix.plan }}' /tmp/house-lh-media --staging-tag 'game2sim-ci-native-media-staging-20270102' --prefix 'house-lh-v1-${{ github.run_id }}-${{ github.run_attempt }}'
-      - name: Stage exact genuine native video and camera proof only
+        run: python .github/qa/house_lh_replay.py house-flipper-2-utility-room-iiwa c4da7d6d5d third-v2 '${{ matrix.plan }}' /tmp/house-lh-media --staging-tag game2sim-ci-native-media-staging-20270102 --prefix 'house-lh-v2-${{ github.run_id }}-${{ github.run_attempt }}' --source-run-id '${{ github.run_id }}' --source-commit '${{ github.sha }}'
+      - name: Stage native video and exact raw binding
         env: {GH_TOKEN: '${{ github.token }}'}
         run: gh release upload game2sim-house-three-robot-long-horizon-20270102 -R 2018cx/Game2Sim /tmp/house-lh-media/*

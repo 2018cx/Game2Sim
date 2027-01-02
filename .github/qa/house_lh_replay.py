@@ -62,39 +62,46 @@ def render(root, raw, official, trace, out, role):
  out.mkdir(parents=True,exist_ok=True);seed=int(official['seed']);plan=official['condition'];assert seed==101 and plan in ('win','lose')
  expected_events=[json.loads(x) for x in trace.read_text().splitlines()]
  room=Room(seed);initial={b:room.call('getBasePositionAndOrientation',b) for marks in room.stain_marks.values() for b in marks}
- capture=Capture(out/'native-frames',plan,seed);last=-999.;held=None;all_events=[];state_count=0;anchors=[];selected=[]
+ capture=Capture(out/'native-frames',plan,seed);last=-999.;held=None;all_events=[];state_count=0;anchors=[];selected=[];stills={}
  try:
   with gzip.open(raw,'rt') as f:
    for line in f:
     state=json.loads(line);state_count+=1;all_events+=state['events'];t=state['t'];events=[e['event'] for e in state['events'] if e['event']!='command'];current=tuple(sorted(state['held']))
-    if state_count>1 and not events and current==held and t-last<.85:continue
+    active_suction=bool(state['vacuum_physical']['motor_on'] and state['vacuum_physical']['actual_held'] and state['vacuum_physical']['actual_force_samples'])
+    want_suction=active_suction and 'held-suction' not in stills
+    if state_count>1 and not events and current==held and t-last<.85 and not want_suction:continue
     poseproof=restore(room,state,initial)
     before=capture.index;capture(room,state)
+    def take_stills(tag):
+     ob=room.observe();items=[]
+     for k,data in ob['images_jpeg_base64'].items():
+      path=out/f'{role}-{plan}-titlefree-{tag}-{k}.jpg';path.write_bytes(base64.b64decode(data));items.append({'file':path.name,'sha256':sha(path),'camera':k,'raw_line_number':state_count,'raw_line_sha256':hashlib.sha256(line.encode()).hexdigest(),'native_simulation_t':t,'actual_held':current,'vacuum_motor_on':state['vacuum_physical']['motor_on'],'actual_suction_samples':state['vacuum_physical']['actual_force_samples']})
+     stills[tag]=items
+    if want_suction:take_stills('held-suction')
     if capture.index!=before:
      row={'frame':before,'simulation_t':t,'raw_line_number':state_count,'raw_line_sha256':hashlib.sha256(line.encode()).hexdigest(),'events':events,'held':current,**poseproof};selected.append(row)
      if events:anchors.extend(events)
      if len(selected)==1:
-      ob=room.observe();
-      for k,data in ob['images_jpeg_base64'].items():(out/f'{role}-{plan}-titlefree-entry-{k}.jpg').write_bytes(base64.b64decode(data))
+      take_stills('entry')
      if 'dust_zone_vacuumed' in events or 'patch_painted' in events or 'trial_end' in events:
-      ob=room.observe();tag='dust' if 'dust_zone_vacuumed' in events else ('terminal' if 'trial_end' in events else 'paint')
-      for k,data in ob['images_jpeg_base64'].items():(out/f'{role}-{plan}-titlefree-{tag}-{k}.jpg').write_bytes(base64.b64decode(data))
+      tag='dust' if 'dust_zone_vacuumed' in events else ('terminal' if 'trial_end' in events else 'paint');take_stills(tag)
      last=t;held=current
   assert all_events==expected_events and state['benchmark_score']==float(official['benchmark_score']) and bool(state['source_score'])==bool(int(official['completed']))
   assert set(e['event'] for e in all_events if e['event']!='command')<=set(anchors)
-  assert len(selected)>50 and 'dust_zone_vacuumed' in anchors
+  assert len(selected)>50 and 'dust_zone_vacuumed' in anchors and 'held-suction' in stills
  finally:room.close()
  stem=f'{role}-{plan}-101';video=out/f'{stem}.mp4'
  result=json.loads(subprocess.check_output([sys.executable,str(root/'tools/encode_native.py'),str(capture.root),str(raw),str(video),'--sha',sha(raw)],text=True))
  assert result['terminal_score']==float(official['benchmark_score']) and result['terminal_completed']==bool(int(official['completed'])) and result['source_recording_sha256']==sha(raw)
  native_manifest=capture.root/'frames.jsonl';frameproof=out/f'{stem}.native-camera.jsonl.gz';frameproof.write_bytes(gzip.compress(native_manifest.read_bytes(),mtime=0))
  rows=out/f'{stem}.raw-view-binding.jsonl.gz';rows.write_bytes(gzip.compress(('\n'.join(json.dumps(q,sort_keys=True) for q in selected)+'\n').encode(),mtime=0))
- result.update({'origin':'native read-only Bullet visualization of exact actual official raw state stream; no resimulation or outcome changes','actual_official_row':official,'native_raw_sha256':sha(raw),'official_trace_sha256':sha(trace),'actual_raw_states':state_count,'native_camera_samples':len(selected),'all_actual_raw_events_equal_official_trace':True,'event_names_mapped':sorted(set(anchors)),'raw_camera_binding_asset':rows.name,'raw_camera_binding_sha256':sha(rows),'native_frame_manifest_asset':frameproof.name,'native_frame_manifest_sha256':sha(frameproof),'button_joint_logged_all_frames':all(q['button_joint_logged'] for q in selected),'paint_cell_colors_logged_all_frames':all(q['paint_cell_colors_logged'] for q in selected)})
+ stillproof=out/f'{stem}.native-stills-proof.json';stillproof.write_text(json.dumps({'runtime':official['code'],'native_raw_sha256':sha(raw),'shots':stills},indent=2,sort_keys=True))
+ result.update({'native_stills_proof_asset':stillproof.name,'native_stills_proof_sha256':sha(stillproof),'origin':'native read-only Bullet visualization of exact actual official raw state stream; no resimulation or outcome changes','actual_official_row':official,'native_raw_sha256':sha(raw),'official_trace_sha256':sha(trace),'actual_raw_states':state_count,'native_camera_samples':len(selected),'all_actual_raw_events_equal_official_trace':True,'event_names_mapped':sorted(set(anchors)),'raw_camera_binding_asset':rows.name,'raw_camera_binding_sha256':sha(rows),'native_frame_manifest_asset':frameproof.name,'native_frame_manifest_sha256':sha(frameproof),'button_joint_logged_all_frames':all(q['button_joint_logged'] for q in selected),'paint_cell_colors_logged_all_frames':all(q['paint_cell_colors_logged'] for q in selected)})
  proof=out/f'{stem}.native-media-proof.json';proof.write_text(json.dumps(result,indent=2,sort_keys=True))
  shutil.rmtree(out/'native-frames')
  print('HOUSE_LH_MEDIA',json.dumps({'role':role,'plan':plan,'video_sha256':sha(video),'proof_sha256':sha(proof),'native_raw_sha256':sha(raw),'actual_native_camera_samples':len(selected)},sort_keys=True),flush=True)
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('code');ap.add_argument('role');ap.add_argument('plan',choices=['win','lose']);ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('code');ap.add_argument('role');ap.add_argument('plan',choices=['win','lose']);ap.add_argument('out',type=P);ap.add_argument('--staging-tag',required=True);ap.add_argument('--prefix',required=True);ap.add_argument('--source-run-id',required=True);ap.add_argument('--source-commit',required=True);a=ap.parse_args()
  repo=P(__file__).resolve().parents[2];root=repo/'tasks'/a.model;sys.path[:0]=[str(root),str(repo/'skills/game2sim/scripts')];import trials
  assert trials.code_of(root,trials.load_task(root))==a.code
  prefix=f'{a.prefix}-{a.model}-101-102'
@@ -103,7 +110,9 @@ def main():
   tar=stage/(prefix+'.tar.gz');receipt=json.loads((stage/(prefix+'.sha256.json')).read_text());assert sha(tar)==receipt['sha256']
   with tarfile.open(tar) as t:
    members=t.getmembers();assert all(m.isfile() and not P(m.name).is_absolute() and '..' not in P(m.name).parts for m in members);t.extractall(stage,filter='data')
-  r=stage/'shard-receipt.json';assert sha(r)==receipt['receipt_sha256'];proof=json.loads(r.read_text());assert proof['runtime']==a.code and proof['task']==a.model and proof['github_run_id']==os.environ['GITHUB_RUN_ID']
+  r=stage/'shard-receipt.json';assert sha(r)==receipt['receipt_sha256'];proof=json.loads(r.read_text());assert proof['runtime']==a.code and proof['task']==a.model and proof['github_run_id']==a.source_run_id and proof['source_commit']==a.source_commit
+  source_files={p.relative_to(root).as_posix():sha(p) for d in ('env','policies') for p in (root/d).rglob('*') if p.is_file() and '__pycache__' not in p.parts}|{'task.json':sha(root/'task.json')}
+  assert source_files==proof['source_file_sha256']
   official=next(q for q in csv.DictReader((stage/'results/trials.csv').open()) if q['seed']=='101' and q['condition']==a.plan)
   raw=stage/f'recordings/{a.plan}-101.jsonl.gz';trace=stage/official['trace_ref'];assert sha(raw)==proof['assets'][raw.relative_to(stage).as_posix()] and sha(trace)==proof['assets'][official['trace_ref']]
   render(root,raw,official,trace,a.out.resolve(),a.role)

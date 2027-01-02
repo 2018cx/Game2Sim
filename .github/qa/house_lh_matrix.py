@@ -40,7 +40,14 @@ def main():
   seeds=seeds_of(a.span);assert not (root/'results/trials.csv').exists()
   env={**os.environ,'GAME2SIM_CAPTURE_DIR':str(record),'GAME2SIM_SPEED_AUDIT_DIR':str(rates),'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1'};env.pop('GAME2SIM_VIDEO_CAPTURE_DIR',None);env.pop('GAME2SIM_CAPTURE_LOSS',None)
   if a.model==BASE and a.span=='101-102':env['GAME2SIM_CAPTURE_LOSS']='1'
-  call(sys.executable,'-u',runner/'run_trials.py',root,'--only','win,lose,lose_rule_off,shortcut','--seeds',a.span,'--repeats','1',env=env)
+  # Official disjoint part interface: each of four workers owns unique
+  # condition/seed rows, native traces, rates and raw paths. No duplicated
+  # physical trials; merge only after all exact child processes succeed.
+  command=[sys.executable,'-u',str(runner/'run_trials.py'),str(root),'--only','win,lose,lose_rule_off,shortcut','--seeds',a.span,'--repeats','1']
+  shares=min(4,max(1,os.cpu_count() or 1))
+  procs=[subprocess.Popen([*command,'--part',f'{k}/{shares}'],env=env) for k in range(1,shares+1)]
+  statuses=[p.wait() for p in procs];assert statuses==[0]*shares,statuses
+  call(sys.executable,runner/'run_trials.py',root,'--merge',env=env)
   assert exact(root,runner,a.code) and source_files(root)==src
   rows=trials.read_rows(root/'results/trials.csv');proof,starts=validate_rows(root,rows,seeds,a.code,commit,rates,record)
   prefix=f'{a.prefix}-{a.model}-{a.span}';files=[root/'results/trials.csv']+[root/r['trace_ref'] for r in rows]+[rates/f"{r['condition']}-{r['seed']}.json" for r in rows]+[record/f'win-{s}.jsonl.gz' for s in seeds]
