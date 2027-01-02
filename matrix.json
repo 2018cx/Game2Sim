@@ -1,170 +1,170 @@
 [
   {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "0-1",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "2-3",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "4-5",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "6-7",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "8-9",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "10-11",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "12-13",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "tiago",
-    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
-    "span": "14-15",
-    "digest": "77fd9f2e60",
-    "fetch": "env.fetch_tiago"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "0-1",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "2-3",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "4-5",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "6-7",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "8-9",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "10-11",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "12-13",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
-  },
-  {
-    "role": "leap",
-    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
-    "span": "14-15",
-    "digest": "ac97cc1a78",
-    "fetch": "env.fetch_leap"
+    "role": "stretch",
+    "model": "supermarket-simulator-rush-shelf-recovery",
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "0-1"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "0-1",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "2-3"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "2-3",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "4-5"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "4-5",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "6-7"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "6-7",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "8-9"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "8-9",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "10-11"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "10-11",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "12-13"
   },
   {
     "role": "stretch",
     "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "12-13",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "digest": "0c0ef0517d",
+    "fetch": "env.fetch_stretch",
+    "span": "14-15"
   },
   {
-    "role": "stretch",
-    "model": "supermarket-simulator-rush-shelf-recovery",
-    "span": "14-15",
-    "digest": "d4af527990",
-    "fetch": "env.fetch_stretch"
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "0-1"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "2-3"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "4-5"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "6-7"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "8-9"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "10-11"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "12-13"
+  },
+  {
+    "role": "tiago",
+    "model": "supermarket-simulator-rush-shelf-recovery-tiago",
+    "digest": "6180a36ac3",
+    "fetch": "env.fetch_tiago",
+    "span": "14-15"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "0-1"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "2-3"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "4-5"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "6-7"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "8-9"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "10-11"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "12-13"
+  },
+  {
+    "role": "leap",
+    "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap",
+    "digest": "b233ade1c0",
+    "fetch": "env.fetch_leap",
+    "span": "14-15"
   }
 ]

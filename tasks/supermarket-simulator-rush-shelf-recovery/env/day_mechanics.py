@@ -21,9 +21,14 @@ def add_day_mechanics(xml):
     # Accessible entrance service sign mechanism. Backing is secured to a
     # physical stand, not a floating label.
     geom(world,"day_sign_stand","box",(0,-2.46,.43),(.09,.05,.43),rgba=".23 .26 .25 1")
-    geom(world,"day_sign_back","box",(0,-2.425,.95),(.13,.028,.14),rgba=".22 .28 .27 1")
+    geom(world,"day_sign_back","box",(0,-2.410,.95),(.13,.028,.14),rgba=".22 .28 .27 1",solref=".004 1",solimp=".99 .999 .0001")
+    # Actual front retaining shoulders stop outward spring rebound. Leave the
+    # central finger engagement area open; the two outer edges of the key
+    # touch the physical shoulders before it can leave its guide.
+    for side in (-1,1):
+        geom(world,f"day_sign_front_stop_{side}","box",(side*.068,-2.3239,.945),(.009,.010,.045),rgba=".18 .23 .22 1",solref=".004 1",solimp=".99 .999 .0001")
     b=ET.SubElement(world,"body",name="day_toggle_body",pos="0 -2.35 .945")
-    ET.SubElement(b,"joint",name="day_toggle_slide",type="slide",axis="0 -1 0",range="0 .018",limited="true",stiffness="100",damping="2")
+    ET.SubElement(b,"joint",name="day_toggle_slide",type="slide",axis="0 -1 0",range="0 .018",limited="true",stiffness="100",damping="3",solreflimit=".004 1",solimplimit=".98 .999 .0001")
     geom(b,"day_toggle_key","box",(0,0,0),(.07,.016,.045),mass=.04,rgba=".22 .73 .35 1")
     # Lightweight physical character representation: each capsule/ellipsoid is
     # part of a 65kg body. Two planar rails have bounded actuated force, and

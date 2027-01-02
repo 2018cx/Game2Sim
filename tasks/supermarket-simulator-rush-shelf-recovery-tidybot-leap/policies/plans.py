@@ -153,7 +153,7 @@ def sign_press(m):
     m.arm_to(retract,.945,"reach")
     m.grip(True)
     m.arm_to(EXT,.945,"reach")
-    target=EXT+.012*.22/(RAD-.26)
+    target=EXT+.0075*.22/(RAD-.26)
     m.arm_to(target,.945,"press")
     m.arm_to(target,.945,"press")
     m.arm_to(retract,.945,"reach")
