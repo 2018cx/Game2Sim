@@ -139,7 +139,7 @@ class Workshop:
             self.step(1)
             for k in sliders:
                 q=self.mech.q(k)
-                if (q>.0358 and q>prev[k]+1e-6) or (q<.0005 and q<prev[k]-1e-6):
+                if q>.0358 and q>prev[k]+1e-6:
                     raw=[c for c in self.call("getContactPoints",bodyA=self.tool,bodyB=self.mech.ids[k]) if c[4]==0 and c[9]>.1]
                     if not raw:
                         prev[k]=q;continue
