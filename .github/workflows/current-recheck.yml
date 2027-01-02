@@ -1,0 +1,62 @@
+name: Ghost exact independent multi-condition replay
+on:
+  push:
+    branches: [validation/ghost-v5c-independent-official-recheck-20270102-1625]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        robot: [tidybot, stretch3]
+        seed: [0, 9, 15]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install source-matched native runtime
+        run: |
+          R='${{ matrix.robot }}'
+          python -m pip install -r "$R/env/requirements.txt"
+          python ci/verify.py "$R"
+          case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; esac
+          python "$R/env/$asset.py"
+      - name: Repeat four plans in this clean checkout
+        run: |
+          timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out recheck
+      - name: Compare outcomes, score, native timed events and initial layout with immutable prior work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          R='${{ matrix.robot }}'
+          S='${{ matrix.seed }}'
+          gh run download 53317775199 -R "$GITHUB_REPOSITORY" -n "ghost-v5c-frozen-audit-$R-$S" -D expected
+          mkdir audited
+          python - <<'PY'
+          from pathlib import Path
+          import json
+          checks=[]
+          for condition in ('win', 'lose', 'lose_rule_off', 'shortcut'):
+              new=json.loads(Path('recheck',condition+'.json').read_text())
+              old=json.loads(Path('expected',condition+'.json').read_text())
+              fields=('robot','seed','condition','start','score','completed','events','seconds','timed_out','prohibited','functional_ok','hardware_ok')
+              for f in fields: assert old[f]==new[f], (condition,f)
+              assert new['functional_ok'] and new['hardware_ok']
+              checks.append(dict(robot=new['robot'],seed=new['seed'],condition=condition,score=new['score'],seconds=new['seconds'],matching_fields=fields,num_matching_events=len(new['events'])))
+          Path('audited/reproduction.json').write_text(json.dumps(checks,indent=2)+'\n')
+          print('All four exact controls match original start, outcome, scores, clock and native events')
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ghost-clean-recheck-${{matrix.robot}}-${{matrix.seed}}
+          path: audited/
+          if-no-files-found: error
+          retention-days: 7
