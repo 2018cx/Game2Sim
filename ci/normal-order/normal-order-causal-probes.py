@@ -16,7 +16,15 @@ try:
     elif name=='locked-lid':
         plans.press(a,'submit');a.move(0.,-.16,.35);plans.bonnet(a,True)
         x,y,z=a.pos(a.lid);a.move(x,y,.46);a.move(x,y,z+.034)
-        a.grip(True,4.);a.move(x,y,z+.052);a.wait(.2);a.grip(False)
+        a.grip(True,4.)
+        # Apply the same genuine 18mm attempted upward pull to a captive
+        # cover in three settled 6mm strokes. The former abrupt 18mm
+        # diagnostic itself induced a single native finger rate spike,
+        # though the real lid correctly remained locked. Do not weaken
+        # the actual fixture or score; exercise it in a hardware-safe way.
+        for dz in (.040,.046,.052):
+            a.move(x,y,z+dz);a.wait(.15)
+        a.grip(False)
         # Actual locked fixture must still support the original lid.
         assert a.lid_constraint is not None and a.lid_seated()
         assert a.game.locked=={'left':True,'right':True}

@@ -1,0 +1,37 @@
+name: Car exact KUKA V17 mechanically safe incomplete physical control rerun
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-iiwa-v17-safe-incomplete-20270102]
+permissions: {contents: write}
+jobs:
+  actual-incomplete-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102
+      DRAFT_RELEASE_ID: '507705783'
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    strategy:
+      fail-fast: false
+      matrix: {probe: [locked-lid, incomplete, incomplete-off-minimum]}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Exact native source and genuine independent probe
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          set -euo pipefail
+          task=tasks/car-mechanic-simulator-2021-airbox-service-iiwa
+          python -m pip install -r "$task/env/requirements.txt"
+          mkdir -p /tmp/probe-output
+          PYTHONPATH="$task:skills/game2sim/scripts" python - <<'PY'
+          from pathlib import Path
+          from trials import code_of,load_task
+          p=Path('tasks/car-mechanic-simulator-2021-airbox-service-iiwa');actual=code_of(p,load_task(p));assert actual=='3c7a4a7c64';print(actual)
+          PY
+          PYTHONPATH="$task" python ci/normal-order/normal-order-causal-probes.py '${{ matrix.probe }}' 81 | tee /tmp/probe-output/probe.log
+          bash ci/normal-order/upload_verified.sh /tmp/probe-output "car-normal-iiwa-v17-causal-safe-${{ matrix.probe }}-${{ github.run_id }}-${{ github.run_attempt }}"
