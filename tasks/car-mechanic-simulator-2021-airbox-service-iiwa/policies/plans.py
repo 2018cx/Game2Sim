@@ -75,7 +75,33 @@ def bonnet(a,opening):
             a.grip(False)
     raise RuntimeError("native bonnet grip/angle not achieved")
 
+def reseat_by_native_push(a,tag):
+    # Closing a spring-detent retainer is naturally a push from its
+    # positive-Y exposed side. Earlier iiwa close attempts wedged a
+    # pinched grasp and dragged the clip back open on withdrawal.
+    # Here both actual closed fingertip surfaces push the real face,
+    # then back away from it before any jaw-opening or lift.
+    for attempt in range(3):
+        q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+        a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
+        a.move(x,y+.042,z)
+        for _ in range(16):
+            q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+            if q<=.0065 and a.game.locked[tag]:
+                a.wait(.16);break
+            # Actual measured guided travel, approach from +Y. Face
+            # offset gradually reduces if compliant hand remains clear.
+            off=max(.006,.022-.003*_)
+            a.move(x,y+off,z);a.wait(.12)
+        x,y,z=a.ee()
+        a.move(x,y+.050,z+.006);a.wait(.2)
+        a.grip(False);a.wait(.25)
+        x,y,z=a.ee();a.move(x,y,HOVER)
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+    raise RuntimeError("native direct physical retainer reseat failed: "+tag)
+
 def retainer(a,tag,pull):
+    if not pull:return reseat_by_native_push(a,tag)
     # Read true guided travel, stop early within hard travel limits, and
     # confirm actual state after release/retraction. Detent equilibrium
     # remains physical, not a task command setting q.
