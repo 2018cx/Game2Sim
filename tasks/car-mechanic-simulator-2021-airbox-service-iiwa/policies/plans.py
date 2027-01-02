@@ -33,49 +33,67 @@ def bonnet(a,opening):
             a.wait(3.)
         if a.hood_closed_after_service and a.mech.closed_enough():return
         raise RuntimeError("physical support-release pin or settled bonnet closure not achieved")
-    # Move from live hinge measurements, not an open-loop assumed angle.
-    # Stop at a safe interior goal as soon as actual event conditions hold.
-    reached=lambda q:q>=1.85 if opening else q<HOOD_BREAKAWAY-.025
-    goal=1.88 if opening else HOOD_BREAKAWAY-.055
-    for attempt in range(3):
+    # Offset a few millimeters outward from the measured sphere to keep
+    # downward fingertips clear of the rising bonnet panel. Use measured
+    # hinge position and do not chase it backwards after a slip.
+    import math
+    def safe_center(q):
+        x,y,z=hood_handle_xyz(a.xy,q)
+        return x,y+.010*math.sin(q),z+.010*math.cos(q)
+    for _ in range(2):
+        a.grip(False)
         q=a.mech.q("hood")
-        engage(a,"hood",hood_handle_xyz(a.xy,q))
-        stall=0;last_q=q
-        for _ in range(42):
+        x,y,z=safe_center(q)
+        a.move(x,y,min(.475,max(.32,z+.075)))
+        x,y,z=safe_center(a.mech.q("hood"))
+        a.move(x,y,z);a.grip(True);a.wait(.12)
+        stalled=0
+        for __ in range(28):
             q=a.mech.q("hood")
-            if reached(q):
-                a.wait(.12)
-                if reached(a.mech.q("hood")) and (a.hood_opened if opening else a.mech.closure_initiated):break
-            if reached(q):
-                # Actual reached angle but contact event absent: hold or
-                # reacquire at the measured handle, without an extra arc.
-                a.move(*hood_handle_xyz(a.xy,q));a.grip(True);a.wait(.16)
-                if (a.hood_opened if opening else a.mech.closure_initiated):break
-            progress=(q-last_q)*(1 if opening else -1)
-            if not real_grip(a,"hood") and progress<.010:
-                stall+=1
-                if stall>=3:break
-                if stall==2:engage(a,"hood",hood_handle_xyz(a.xy,q))
-            else:stall=0
-            last_q=q
-            new=q+max(-.09,min(.09,goal-q))
-            a.move(*hood_handle_xyz(a.xy,new))
-        if reached(a.mech.q("hood")):
-            # Contact event uses native actual state and consecutive samples.
-            a.wait(.16)
-            a.grip(False)
-            x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood")) if opening else a.ee()
-            a.move(x,y,min(.475,z+.065))
-            if not opening:
-                # Gravity-compensated over-centre detent physically settles.
-                a.wait(4.)
-                if a.hood_closed_after_service and a.mech.closed_enough():return
-            elif reached(a.mech.q("hood")) and a.hood_opened:return
-        else:
-            a.grip(False)
+            if a.hood_opened and a.mech.open_enough():
+                a.grip(False)
+                x,y,z=a.ee();a.move(x,y,min(.475,z+.065))
+                if a.hood_opened and a.mech.open_enough():return
+                break
+            a.move(*safe_center(min(q+.075,1.915)))
+            if a.mech.q("hood")<q+.010:
+                stalled+=1
+                if stalled>=3:break
+            else:stalled=0
     raise RuntimeError("native bonnet grip/angle not achieved")
 
+def reseat_by_native_push(a,tag):
+    # Advance the two closed fingertip faces against the native +Y slide.
+    # A previously closed but not yet certified slide requires real
+    # bilateral reseat contact; never write the joint or logical latch.
+    for attempt in range(4):
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+        q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+        a.grip(False);a.move(x,y+.042,HOVER);a.grip(True)
+        a.move(x,y+.042,z)
+        for step in range(10):
+            q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
+            if q<=.0065 and a.game.locked[tag]:
+                a.wait(.10);break
+            # Do not bury fingertips into the guide after the passive
+            # detent already seated: measured low-force contact at the
+            # closed face is sufficient for the native latch witness.
+            if q<=.0065:off=max(.016,.022-.002*min(step,3))
+            else:off=max(.016,.022-.002*step)
+            a.move(x,y+off,z);a.wait(.12)
+        # Retract just a few millimetres along the measured outward
+        # face normal, without lifting across the grip.  Open the
+        # native fingers across X before longer travel.  v14 showed
+        # that upward+forward motion scraped the cap and reopened it.
+        x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
+        a.grip(False);a.wait(.18)
+        x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
+        x,y,z=a.ee();a.move(x,y,HOVER)
+        if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
+    raise RuntimeError("native direct physical retainer reseat failed: "+tag)
+
 def retainer(a,tag,pull):
+    if not pull:return reseat_by_native_push(a,tag)
     # Read true guided travel, stop early within hard travel limits, and
     # confirm actual state after release/retraction. Detent equilibrium
     # remains physical, not a task command setting q.
@@ -127,11 +145,21 @@ def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
     hover=.25 if tag=="submit" else HOVER
-    a.move(x,y,hover);a.grip(True);a.move(x,y,.081);a.wait(.2)
-    # Break the physical spring/fingertip contact before retracting the arm
-    # to full height; prevents the real moving spring cap following pinched
-    # jaws and applying an impulse to the prismatic fingers.
-    a.move(x,y,.116);a.grip(False);a.move(x,y,hover)
+    nominal=a.orientation
+    try:
+        if tag=="prop_release":
+            # Enter outside the swept panel and cant the actual KUKA wrist
+            # away from its outboard edge before the vertical pin press.
+            # The native spring and sustained fingertip detector decide release.
+            import math
+            a.move(.46,-.06,.43)
+            a.orientation=a.call("getQuaternionFromEuler",(math.pi+.27,0,math.pi/2))
+        a.move(x,y,hover);a.grip(True);a.move(x,y,.081);a.wait(.2)
+        # Break native spring contact before opening the jaws and retracting.
+        a.move(x,y,.116);a.grip(False);a.move(x,y,hover)
+    finally:
+        a.orientation=nominal
+
 def transfer(a,b,tag,z):
     x,y,h=a.pos(b);u,v=a.xy[tag]
     # Carry at real clearance above the opened physical hood (~0.407m).
