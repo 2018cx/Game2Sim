@@ -188,8 +188,12 @@ def transfer(a,b,tag,z):
     a.grip(False);a.wait(.12);a.move(u,v,clear)
 
 def repair(a,condition_ok):
+    press(a,"submit") # physical offer acceptance at order terminal
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
+    x,y,_=a.pos(a.old)
+    a.move(x,y,.25);a.wait(.4)
+    if not a.game.filter_examined:raise RuntimeError("physical wrist inspection has no observed filter yet")
     transfer(a,a.old,"scrap",PAD_TOP+.024)
     i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)
     transfer(a,a.stock[i],"box",PAD_TOP+.024)
@@ -198,7 +202,7 @@ def repair(a,condition_ok):
     return "Service sequence completed; work-order threshold checked."
 def qualifying_spare(a):return repair(a,True)
 def under_condition_spare(a):return repair(a,False)
-def submit_untouched(a):press(a,"submit");return "Tried to submit without servicing."
+def submit_untouched(a):press(a,"submit");press(a,"submit");return "Tried to submit without servicing."
 def nothing(a):a.wait(60);return "Idle."
 
 def premature_assembly(a):

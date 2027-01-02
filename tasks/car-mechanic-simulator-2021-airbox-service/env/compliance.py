@@ -1,0 +1,71 @@
+"""Small native compliant assemblies from authored geometry.
+Paper filter slats and mounted rubber tread sectors have real bounded joints,
+finite inertia and passive restorative forces. No task state or goal is read.
+"""
+import math,tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+import pybullet as p
+
+def inertia(m,ix=.000002):
+    return f'<inertial><mass value="{m}"/><inertia ixx="{ix}" ixy="0" ixz="0" iyy="{ix}" iyz="0" izz="{ix}"/></inertial>'
+
+def shape(xyz,size,rgba):
+    q=' '.join(str(x) for x in xyz); s=' '.join(str(x) for x in size); col=' '.join(str(x) for x in rgba)
+    return f'<visual><origin xyz="{q}"/><geometry><box size="{s}"/></geometry><material name="mat{col.replace(" ","_")}"><color rgba="{col}"/></material></visual><collision><origin xyz="{q}"/><geometry><box size="{s}"/></geometry></collision>'
+
+def native(call,name,xml,xyz,*,fixed=False,k,damping,limit,tag):
+    with tempfile.NamedTemporaryFile(prefix='car-native-compliance-',suffix='.urdf',mode='w',delete=False) as f:
+        root=ET.fromstring(f'<robot name="{name}">{xml}</robot>'); ET.indent(root); f.write('<?xml version="1.0"?>\n'+ET.tostring(root,encoding='unicode')); path=Path(f.name)
+    try:
+        b=call("loadURDF",str(path),xyz,useFixedBase=fixed,flags=p.URDF_USE_INERTIA_FROM_FILE)
+    finally:path.unlink()
+    j=tuple(range(call("getNumJoints",b)))
+    assert j
+    call("setJointMotorControlArray",b,j,p.VELOCITY_CONTROL,targetVelocities=[0.]*len(j),forces=[0.]*len(j))
+    for ix in j:
+        call("changeDynamics",b,ix,lateralFriction=1.2,restitution=0,contactStiffness=4000,contactDamping=75)
+    call.__self__.compliant[tag]={"body":b,"joints":j,"stiffness":k,"damping":damping,"force_limit":limit}
+    return b
+
+def filter_body(call,condition,xyz,tag):
+    """A rigid outer frame and seven genuinely spring-supported pleated leaf panels."""
+    dark=(.67,.49,.24,1) if condition>=80 else (.31,.22,.14,1)
+    side=(.2,.29,.33,1); base=(.045,.06,.075,1)
+    frame=[((-.027,0,0),(.006,.054,.046),side),((.027,0,0),(.006,.054,.046),side),
+           ((0,-.024,0),(.048,.006,.046),base),((0,.024,0),(.048,.006,.046),base),
+           ((0,0,-.0205),(.048,.042,.005),base)]
+    xml='<link name="rigid_filter_frame">'+inertia(.046)+''.join(shape(*v) for v in frame)+'</link>'
+    for i,y in enumerate((-.018,-.012,-.006,0.,.006,.012,.018)):
+        name=f'pleat_{i}'
+        xml+=f'<link name="{name}">'+inertia(.002,.0000004)+shape((0,0,-.019),(.046,.0048,.041),dark)+'</link>'
+        xml+=f'<joint name="paper_compliance_{i}" type="prismatic"><parent link="rigid_filter_frame"/><child link="{name}"/><origin xyz="0 {y} .0215"/><axis xyz="0 0 1"/><limit lower="-.004" upper=".0005" effort="6" velocity=".08"/><dynamics damping=".15" friction=".03"/></joint>'
+    b=native(call,"framed_air_filter",xml,xyz,k=60.,damping=.20,limit=.3,tag=tag)
+    root=Path(__file__).resolve().parent/"materials"/"visual-polish"
+    tex=call("loadTexture",str(root/("filter-paper-clean.png" if condition>=80 else "filter-paper-worn.png")))
+    for j in range(7):call("changeVisualShape",b,j,textureUniqueId=tex,rgbaColor=(1.,1.,1.,1.))
+    return b
+
+def tire(call,center,side):
+    """Mounted rubber tread ring as 16 radial compliant sectors on a fixed hub."""
+    orient=p.getQuaternionFromEuler((0,math.pi/2,0))
+    # Native fixed hub/rim cylinders plus physical tread sectors.
+    rim=(f'<visual><origin rpy="0 {math.pi/2} 0"/><geometry><cylinder radius=".090" length=".10"/></geometry><material name="rim"><color rgba=".68 .79 .81 1"/></material></visual>'
+         f'<collision><origin rpy="0 {math.pi/2} 0"/><geometry><cylinder radius=".090" length=".10"/></geometry></collision>')
+    xml='<link name="mounted_wheel_hub">'+inertia(.5,.001)+rim+'</link>'
+    for i in range(16):
+        ang=i*math.tau/16.;r=.132
+        name=f'tread_{i}'
+        xml+=f'<link name="{name}">'+inertia(.018,.000004)+shape((0,0,0),(.10,.026,.056),(.064,.076,.078,1))+'</link>'
+        xml+=f'<joint name="rubber_compliance_{i}" type="prismatic"><parent link="mounted_wheel_hub"/><child link="{name}"/><origin xyz="0 {r*math.cos(ang)} {r*math.sin(ang)}" rpy="{ang} 0 0"/><axis xyz="0 1 0"/><limit lower="-.006" upper=".0005" effort="30" velocity=".10"/><dynamics damping=".1" friction=".02"/></joint>'
+    return native(call,"mounted_radial_tire",xml,center,fixed=True,k=350.,damping=.65,limit=4.,tag=f'wheel_{side}')
+
+def step(call,assemblies):
+    for item in assemblies.values():
+        b,j=item['body'],item['joints']
+        states=call("getJointStates",b,j)
+        f=[max(-item["force_limit"],min(item["force_limit"],-item["stiffness"]*s[0]-item["damping"]*s[1])) for s in states]
+        call("setJointMotorControlArray",b,j,p.TORQUE_CONTROL,forces=f)
+
+def record(call,assemblies):
+    return {tag:call("getJointStates",item["body"],item["joints"]) for tag,item in assemblies.items()}

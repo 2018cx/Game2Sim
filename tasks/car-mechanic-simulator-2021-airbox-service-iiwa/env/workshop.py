@@ -5,6 +5,7 @@ import pybullet as p
 from env.layout import *
 from env.rules import Game
 from env.detect import Stable
+from env import compliance
 from env.visuals import *
 from env.mechanisms import Mechanisms,hood_handle_xyz,retainer_handle_xyz,HOOD_OPEN,HOOD_CLOSED,SLIDE_CLOSED,SLIDE_OPEN
 
@@ -33,8 +34,8 @@ class Workshop:
         self.id=p.connect(p.DIRECT);self.xy,self.conditions=coordinates(seed)
         self.seed=seed;self.game=Game(rules_off)
         self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.speed_when=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.speed_outliers=[];self.motor_peak=[0.]*(len(ARM_JOINTS)+len(FINGERS));self.motor_beyond=[0]*(len(ARM_JOINTS)+len(FINGERS));self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
-        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set()
-        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None
+        self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set();self.inspection=Stable(4)
+        self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={}
         self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
@@ -46,6 +47,7 @@ class Workshop:
 
     def call(self,n,*a,**k):
         if n=="stepSimulation" and hasattr(self,"mech"):self.mech.passive()
+        if n=="stepSimulation" and self.compliant:compliance.step(self.call,self.compliant)
         result=getattr(p,n)(*a,physicsClientId=self.id,**k)
         if n=="stepSimulation" and hasattr(self,"mech"):self.mech.record_tick()
         # Native post-solver measurement at every physics tick, including settling.
@@ -129,10 +131,10 @@ class Workshop:
             c=self.call("createCollisionShapeArray",shapeTypes=[p.GEOM_BOX,p.GEOM_BOX],
                         halfExtents=[half,(.030,.027,.023)],
                         collisionFramePositions=[(0,0,0),(0,0,.034)])
+            b=self.call("createMultiBody",.09,c,part_shape(self.call,kind,condition),xyz)
+            polish_part_visual(self.call,b,kind,condition)
         else:
-            c=self.call("createCollisionShape",p.GEOM_BOX,halfExtents=half)
-        b=self.call("createMultiBody",.09 if kind=="lid" else .06,c,part_shape(self.call,kind,condition),xyz)
-        polish_part_visual(self.call,b,kind,condition)
+            b=compliance.filter_body(self.call,condition,xyz,name)
         self.call("changeDynamics",b,-1,lateralFriction=1.5,spinningFriction=.04,contactStiffness=8000,contactDamping=80,restitution=0)
         self.parts[b]={"name":name,"kind":kind,"condition":condition}
         return b
@@ -261,6 +263,9 @@ class Workshop:
             self.game.emit("control_pressed",control=tag,deflection_m=round(-q,5),contact_s=round(16*STEP,4))
             if tag=="prop_release":self.mech.release_from_pin(q)
             if tag=="submit":
+                if not self.game.order_accepted:
+                    self.game.accept()
+                    continue
                 seated=[b for b,a in self.parts.items() if a["kind"]=="filter" and self.filter_seated(b)]
                 cond=self.parts[seated[0]]["condition"] if len(seated)==1 else None
                 closed=(self.lid_seated() and self.lid_constraint is not None
@@ -268,6 +273,22 @@ class Workshop:
                         and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right"))
                         and self.old_removed and self.reinstalled and self.fitted is not None and self.hood_closed_after_service)
                 self.game.submit(cond,closed)
+        # Real inspection requires the physically exposed, unheld old element and
+        # a current camera line of sight into it. This exposes the actual record;
+        # it does not set a part pose, condition, fixture or score externally.
+        examine=set()
+        if self.game.order_accepted and self.parked and self.hood_opened and not self.old_removed and self.old not in held and self.filter_seated(self.old):
+            eye,target,_=self.camera("wrist")
+            old=self.pos(self.old)
+            top=(old[0],old[1],old[2]+.021)
+            direct=[b-a for a,b in zip(eye,target)]
+            sight=[b-a for a,b in zip(eye,top)]
+            dot=sum(a*b for a,b in zip(direct,sight))/(math.sqrt(sum(x*x for x in direct))*math.sqrt(sum(x*x for x in sight)))
+            if math.dist(self.ee(),old)<=.24 and dot>=math.cos(math.radians(32.5)):
+                hit=self.call("rayTest",eye,top)[0][0]
+                if hit==self.old:examine.add("old")
+        for _ in self.inspection.update(examine):
+            self.game.examine(self.parts[self.old]["condition"],True)
         for tag,verb,q,duration in self.mech.contact_events(raw,self.tool,set(FINGERS)):
             if tag=="hood":
                 if verb=="opened" and not self.hood_opened:
@@ -361,6 +382,12 @@ class Workshop:
         # work light; low residual diffuse fill is a TinyRenderer approximation.
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,lightDirection=(-.73,-1.37,1.65),lightAmbientCoeff=.66,lightDiffuseCoeff=.62,lightSpecularCoeff=.28,flags=p.ER_NO_SEGMENTATION_MASK)
         return rgba.tobytes()
+    def public_mechanism_contacts(self):
+        contacts={}
+        raw=self.call("getContactPoints",bodyA=self.tool)
+        for tag,b in self.mech.ids.items():
+            contacts[tag]=sorted({c[3] for c in raw if c[2]==b and c[3] in FINGERS and c[4]==0 and c[9]>.05})
+        return contacts
     def observe(self):
         from PIL import Image
         images={}
@@ -369,7 +396,8 @@ class Workshop:
             images[view]=base64.b64encode(f.getvalue()).decode()
         return {"images_jpeg_base64":images,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"robot_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
-                "minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
+                "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","customer_request":"Check poor intake airflow and replace the required filter","old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
+                "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
@@ -383,9 +411,9 @@ class Workshop:
                "velocities":{a["name"]:self.call("getBaseVelocity",b) for b,a in self.parts.items()},
                "held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.tool or c[2]==self.tool],
                "button_joints":{k:self.call("getJointState",v,0) for k,v in self.buttons.items()},
-               "mechanism_joints":self.mech.states(),
+               "mechanism_joints":self.mech.states(),"compliance_joints":compliance.record(self.call,self.compliant),
                "locked":dict(self.game.locked),"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},
-               "source_score":int(self.game.completed),"benchmark_score":self.game.score,
+               "source_score":int(self.game.completed),"benchmark_score":self.game.score,"normal_order":{"accepted":self.game.order_accepted,"examined":self.game.filter_examined,"credits":self.game.credits},
                "events":self.game.events[self.last_event:]}
         self.last_event=len(self.game.events)
         if self.record:self.record.write(json.dumps(state,separators=(",",":"))+"\n")
