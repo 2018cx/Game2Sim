@@ -27,6 +27,9 @@ def run(plan, seed, rules_off=(), recording=None, frame_sink=None):
                 "notes":notes}
     finally:
         sim.close()
+        # Bullet URDF diagnostics can leave the console mid-line. Finish that
+        # line before the calling CLI prints its independent trial summary.
+        print(flush=True)
 
 def serve(seed):
     from env.factory import Factory
