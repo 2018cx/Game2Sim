@@ -1,3 +1,4 @@
+import math
 from env.layout import PAD_TOP
 HOVER=.30
 from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL,HOOD_BREAKAWAY
@@ -247,10 +248,26 @@ def transfer(a,b,tag,z):
         a.move(u,v,clear)
         if b not in a.scratch()[1]:
             a.grip(False);continue
-        # Physical support is below the part: a small release clearance
-        # allows it to settle under gravity, without pressing into soft leaves.
-        a.move(u,v,z+d+(.018 if b==a.lid and tag=="park" else .010 if b==a.lid else .008))
-        a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
+        # For the rigid lid, use the actual measured in-hand pose rather
+        # than assuming a nominal gripper-to-part offset. Physically align
+        # its center with the real supporting rim/pad and release just
+        # above that support, without driving the lid into it.
+        if b==a.lid:
+            ex,ey,ez=a.ee();px,py,pz=a.pos(b)
+            rx,ry,rz=u+(ex-px),v+(ey-py),z+(ez-pz)+.014
+            a.move(rx,ry,rz)
+            if b not in a.scratch()[1]:
+                a.grip(False);continue
+            ex,ey,ez=a.ee();px,py,pz=a.pos(b)
+            if math.hypot(u-px,v-py)>.006 or abs(z+.014-pz)>.006:
+                a.move(ex+u-px,ey+v-py,ez+z+.014-pz)
+            if b not in a.scratch()[1]:
+                a.grip(False);continue
+            a.grip(False);a.wait(.45);ex,ey,_=a.ee();a.move(ex,ey,clear);a.wait(.20)
+        else:
+            # The supported cartridge uses its original native fixed pose.
+            a.move(u,v,z+d+.008)
+            a.grip(False);a.wait(.35);a.move(u,v,clear);a.wait(.18)
         h=a.pos(b)[2]
         if a.near(b,tag,.019) and abs(h-z)<.010:return
     raise RuntimeError("native part transfer failed: "+a.parts[b]["name"]+" to "+tag)

@@ -111,10 +111,21 @@ class Workshop:
         # Do not impose the articulated-wide crawl on transport of a supported
         # cartridge; that destabilized its physical grip. Jaw command speed
         # and manufacturer force/velocity audit remain active at every tick.
-        if z<=.150 and math.hypot(x-self.xy["park"][0],y-self.xy["park"][1])<=.080:
-            # The rigid enclosure is parked on a real support. Cap the
-            # native rate through its final low approach and release.
-            return True
+        if hasattr(self,"lid") and hasattr(self,"tool") and z<=.190:
+            # Measure the rigid enclosure's real current clearance from
+            # its supporting surface. During transport, predict its
+            # near-term clearance from the measured in-hand TCP offset.
+            # Apply low-rate contact protection only near real contact,
+            # not the entire parking envelope.
+            lx,ly,lz=self.pos(self.lid)
+            for key,seat in (("park",PAD_TOP+.016),("box",.120)):
+                ux,uy=self.xy[key]
+                if math.hypot(lx-ux,ly-uy)>.090 or math.hypot(x-lx,y-ly)>.095:continue
+                gap=lz-seat
+                raw=self.call("getContactPoints",bodyA=self.tool,bodyB=self.lid)
+                fingers={c[3] for c in raw if c[3] in FINGERS and c[9]>.05}
+                predicted=z+(lz-self.ee()[2])-seat if fingers==set(FINGERS) else gap
+                if  min(gap,predicted)<=.018 and z<=.160:return True
         return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
     def motion_waypoint(self,xyz,settle=30):
         near=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
