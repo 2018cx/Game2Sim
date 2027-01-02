@@ -1,7 +1,7 @@
 name: Ghost frozen exact native independent model trials
 on:
   push:
-    branches: [validation/ghost-v5e-tiago-matrix-and-paired-models-20270102-1604]
+    branches: [validation/ghost-v5e-tiago-only-model-pairs-20270102-1611]
 permissions:
   contents: read
 jobs:
