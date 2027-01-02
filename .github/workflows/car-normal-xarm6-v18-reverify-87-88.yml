@@ -1,0 +1,42 @@
+name: Car Normal Order xArm6 V18 actual immutable native witness reverification
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-xarm6-v18-reverify-87-88-20270102]
+permissions: {contents: write}
+jobs:
+  reverify-existing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102
+      DRAFT_RELEASE_ID: '507705783'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Verify original actual archive and exact unchanged source
+        run: |
+          set -euo pipefail
+          repo=2018cx/Game2Sim
+          old=car-normal-xarm6-v18-failure-87-88-4a1f6b91fc-53321572292-1
+          mkdir -p /tmp/old-archive /tmp/reverify-actual
+          gh release download "$DRAFT_TAG" -R "$repo" -p "$old.tar.gz" -p "$old.SHA256SUM" --dir /tmp/old-archive
+          (cd /tmp/old-archive; sha256sum -c "$old.SHA256SUM"; printf '%s  %s\n' '90f60e05b1ab2b825636499bcd7ba2958a90fb3c5c9d28f9bd69c3e4a7f15c37' "$old.tar.gz" | sha256sum -c)
+          tar -xz -f "/tmp/old-archive/$old.tar.gz" -C /tmp/reverify-actual
+          task=tasks/car-mechanic-simulator-2021-airbox-service-xarm6
+          mkdir -p "$task/results"; cp -a /tmp/reverify-actual/results/. "$task/results/"
+          # All 8 native rows/rates and 2 actual full recordings are checked again,
+          # with unrounded native position exactly as recorded and original
+          # threshold intact; no simulation, rerender, source or raw changes.
+          PYTHONPATH=skills/game2sim/scripts python ci/normal-order/verify_native_unrounded.py matrix "$task" /tmp/reverify-actual 87,88 4a1f6b91fc
+          python - <<'PY'
+          import json,os,pathlib,hashlib
+          p=pathlib.Path('/tmp/reverify-actual')
+          r=json.loads((p/'verified-receipt.json').read_text())
+          proof={'runtime':'4a1f6b91fc','original_native_matrix_run':53321572292,'original_archive_asset_id':990594799,'original_sha256':'90f60e05b1ab2b825636499bcd7ba2958a90fb3c5c9d28f9bd69c3e4a7f15c37','reverification_run':os.environ['GITHUB_RUN_ID'],'correction':'unrounded_native_submit_witness','native_seed88_acceptance_q_m':-0.008001808386090816,'rounded_display_event_m':0.008,'unchanged_strict_threshold_m':0.008,'raw_wins':r['raw_wins'],'native_source_changed':False,'raw_recordings_changed':False}
+          (p/'REVERIFICATION.json').write_text(json.dumps(proof,indent=2)+'\n')
+          print(json.dumps(proof,indent=2))
+          PY
+          bash ci/normal-order/upload_verified.sh /tmp/reverify-actual "car-normal-xarm6-v18-reverified-87-88-4a1f6b91fc-53321572292-1"
