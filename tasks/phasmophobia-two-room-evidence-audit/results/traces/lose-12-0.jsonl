@@ -72,4 +72,13 @@
 {"t": 83.008, "event": "action", "action": "lift"}
 {"t": 83.884, "event": "action", "action": "lift"}
 {"t": 84.596, "event": "action", "action": "drive"}
-{"t": 89.736, "event": "unsolved", "guess": "Shade", "corroborated": false}
+{"t": 89.736, "event": "action", "action": "lift"}
+{"t": 90.448, "event": "action", "action": "drive"}
+{"t": 97.108, "event": "action", "action": "grasp"}
+{"t": 98.128, "event": "action", "action": "reach"}
+{"t": 98.84, "event": "action", "action": "press"}
+{"t": 99.272, "event": "journal_selected", "choice": "Shade"}
+{"t": 99.552, "event": "action", "action": "reach"}
+{"t": 100.264, "event": "action", "action": "lift"}
+{"t": 100.976, "event": "action", "action": "release"}
+{"t": 101.996, "event": "unsolved", "guess": "Shade", "corroborated": false, "journal_confirmed": true}

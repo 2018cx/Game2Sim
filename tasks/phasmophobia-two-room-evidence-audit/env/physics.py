@@ -8,6 +8,7 @@ from pathlib import Path
 from env.graphics import scene_assets
 from env.detect import supported_slot, survey_zone
 from env.rules import Investigation, INSTRUMENTS
+from env.journal import journal_init, journal_tick, journal_snapshot
 from env.scene import build_layout
 from env.tidybot_model import combined
 from env.native_control import NativeControl
@@ -54,6 +55,8 @@ class FieldRobot(NativeControl):
         self.scan_dwell={}
         self.scan_latched=set()
         self.last_hold=set()
+        journal_init(self, ("left_pad1", "left_pad2", "right_pad1", "right_pad2"))
+        self.journal_metrics={"max_travel_m": [0.0,0.0,0.0], "hand_contacts":0, "hand_peak_normal_N":0.0, "other_peak_normal_N":0.0}
         self.renderer=None
         self.write_frame()
 
@@ -104,6 +107,17 @@ class FieldRobot(NativeControl):
         for i in sorted(holding-self.last_hold):self.rule.record("grip_contact",instrument=INSTRUMENTS[i])
         for i in sorted(self.last_hold-holding):self.rule.record("grip_contact_lost",instrument=INSTRUMENTS[i])
         self.last_hold=holding
+        journal_tick(self)
+        if self.action=="press":
+            self.journal_metrics["max_travel_m"]=[max(v,float(self.data.qpos[q])) for v,q in zip(self.journal_metrics["max_travel_m"],self.journal_qids)]
+            force=self.np.zeros(6)
+            for k,c in enumerate(self.data.contact):
+                if not any(g in c.geom for g in self.journal_geom_ids):continue
+                other=int(c.geom2) if c.geom1 in self.journal_geom_ids else int(c.geom1)
+                self.mj.mj_contactForce(self.model,self.data,k,force)
+                metric="hand_peak_normal_N" if other in self.journal_hand_ids else "other_peak_normal_N"
+                self.journal_metrics[metric]=max(self.journal_metrics[metric],float(force[0]))
+                self.journal_metrics["hand_contacts"]+=int(other in self.journal_hand_ids)
         self.rule.collect(DT*2,float(self.base[0]))
         if self.rule.evidence!=getattr(self,"display_values",None):
             self.update_displays(self.rule.evidence);self.display_values=dict(self.rule.evidence)
@@ -128,14 +142,14 @@ class FieldRobot(NativeControl):
              "camera_pos":n.round(self.data.cam_xpos,6).tolist(),"camera_axes":n.round(self.data.cam_xmat,6).tolist(),
              "body_pos":n.round(self.data.xpos,6).tolist(),"body_quat":n.round(self.data.xquat,7).tolist(),
              "grip_skus":sorted(self.last_hold),"contacts":contacts,"survey":self.rule.survey,"deployed":{str(k):v for k,v in self.rule.deployed.items()},
-             "evidence":self.rule.evidence,"score":100 if self.rule.complete else 0,
+             "evidence":self.rule.evidence,"journal_state":journal_snapshot(self),"journal_metrics":self.journal_metrics,"score":100 if self.rule.complete else 0,
              "events":self.rule.events[self.event_cursor:]}
         self.event_cursor=len(self.rule.events)
         self.recording.write(json.dumps(row,separators=(",",":"))+"\n")
 
     def advance_native(self,target, seconds, action, args=(), record=True):
         if self.rule.over:return
-        self.action=action;self.arg=list(args);self.camera_choice="wrist" if action in ("reach","grasp","release","scan","place","lift") else "base"
+        self.action=action;self.arg=list(args);self.camera_choice="wrist" if action in ("reach","grasp","release","scan","place","lift","press") else "base"
         old=self.data.ctrl.copy();target=self.np.array(target,float);count=max(1,math.ceil(seconds/DT))
         if record and action!="wait":self.rule.record("action",action=action)
         for k in range(1,count+1):
@@ -162,7 +176,7 @@ class FieldRobot(NativeControl):
     def arm_to(self,x,y,z,action="reach"):
         if self.rule.over:return
         if not(-.8<=x<=.8 and -.63<=y<=.63 and .765<=z<=1.30):raise ValueError("mast target outside reach")
-        if action not in ("reach","lift","place","scan"):raise ValueError("unknown arm motion")
+        if action not in ("reach","lift","place","scan","press"):raise ValueError("unknown arm motion")
         h=self.target_base[2]
         if abs(x)<.025 and abs(y)<.025:
             x=.36*math.cos(h);y=.36*math.sin(h)
@@ -211,7 +225,7 @@ class FieldRobot(NativeControl):
                 "journal":self.journal()}
 
     def journal(self):
-        return {"survey_c":dict(self.rule.survey),"evidence":dict(self.rule.evidence),
+        return {**journal_snapshot(self),"survey_c":dict(self.rule.survey),"evidence":dict(self.rule.evidence),
                 "clock_s":round(self.rule.seconds,3),"ended":self.rule.over,"complete":self.rule.complete}
 
     def close(self):

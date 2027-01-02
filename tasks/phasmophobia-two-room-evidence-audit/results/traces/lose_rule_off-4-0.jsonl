@@ -75,4 +75,13 @@
 {"t": 90.752, "event": "evidence_observed", "instrument": "thermometer", "reading": -5.2, "room": "B", "scored_subgoal": true}
 {"t": 91.448, "event": "evidence_observed", "instrument": "emf", "reading": 5, "room": "B", "scored_subgoal": true}
 {"t": 92.152, "event": "evidence_observed", "instrument": "book", "reading": true, "room": "B", "scored_subgoal": true}
-{"t": 94.216, "event": "identified", "guess": "Shade", "corroborated": true}
+{"t": 94.216, "event": "action", "action": "lift"}
+{"t": 94.928, "event": "action", "action": "drive"}
+{"t": 99.74, "event": "action", "action": "grasp"}
+{"t": 100.76, "event": "action", "action": "reach"}
+{"t": 101.472, "event": "action", "action": "press"}
+{"t": 101.904, "event": "journal_selected", "choice": "Shade"}
+{"t": 102.184, "event": "action", "action": "reach"}
+{"t": 102.896, "event": "action", "action": "lift"}
+{"t": 103.608, "event": "action", "action": "release"}
+{"t": 104.628, "event": "identified", "guess": "Shade", "corroborated": true, "journal_confirmed": true}

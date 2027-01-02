@@ -29,7 +29,25 @@ def scene_assets():
  written=book.copy();d=ImageDraw.Draw(written)
  for x in (21,91):
   for y in (46,70,94,118):d.line([(x+i*5,y+rng.randrange(-4,5)) for i in range(9)],fill=(72,55,53),width=2)
- mats={"roomA":panel("ROOM A","READING ROOM",(60,75,61)),"roomB":panel("ROOM B","GUEST ROOM",(77,54,52)),
+ # Opaque architectural backdrop: original twilight garden illustration,
+ # not a captured game image or an additional navigable outdoor area.
+ garden=Image.new("RGB",(256,192))
+ dp=ImageDraw.Draw(garden)
+ for y in range(192):
+  t=y/191;dp.line((0,y,255,y), fill=(int(66-37*t),int(92-45*t),int(115-56*t)))
+ g=random.Random(921)
+ # Distant hedges and sparse branch silhouettes.
+ for k in range(70):
+  x=g.randrange(256);r=g.randrange(8,24);cy=g.randrange(104,156)
+  dp.ellipse((x-r,cy-r,x+r,cy+r),fill=(17+g.randrange(13),37+g.randrange(14),34+g.randrange(14)))
+ dp.rectangle((0,149,255,191),fill=(22,36,37))
+ for x in range(0,256,23):
+  dp.polygon([(x,186),(x,120),(x+6,111),(x+12,120),(x+12,186)],fill=(53,57,54))
+ for y in (139,168):dp.rectangle((0,y,255,y+5),fill=(47,53,49))
+ for x,y in ((45,91),(209,97)):
+  dp.ellipse((x-3,y-3,x+3,y+3),fill=(184,160,87))
+  dp.ellipse((x-1,y-1,x+1,y+1),fill=(228,206,140))
+ mats={"journalPanel":panel("GHOST JOURNAL","SELECT ONE",(52,42,35)),"journalShade":panel("SHADE","PRESS",(61,70,76)),"journalMyling":panel("MYLING","PRESS",(64,75,57)),"journalRevenant":panel("REVENANT","PRESS",(85,51,47)),"garden":garden,"roomA":panel("ROOM A","READING ROOM",(60,75,61)),"roomB":panel("ROOM B","GUEST ROOM",(77,54,52)),
        "station":panel("FIELD KIT","INVESTIGATION",(46,48,50)),"thermo":panel("THERMO","C / HOLD",(31,65,77)),
        "emf":panel("EMF METER","1 2 3 4 5",(34,79,54)),"book":book,"written":written,"freezing":panel("-5.2 C","FREEZING",(27,79,101)),"nonfreezing":panel("1.4 C","COLD",(33,76,89)),"emf5":panel("EMF 5","EVENT",(90,45,26)),"emf2":panel("EMF 2","EVENT",(36,80,54))}
  # Original, seeded surface details shared by the native and replay cameras.
@@ -46,7 +64,7 @@ def scene_assets():
     elif kind=="fabric":
      v=2.5*((x%3==0)+(y%3==0))-2+rr.gauss(0,1.7)
     else:
-     v=1.3*sin(x*.05+y*.069)+1.6*sin(y*.137)+rr.gauss(0,1.7)
+     v=2.2*sin(x*.05+y*.069)+2.5*sin(y*.137)+rr.gauss(0,2.4)
     px[x,y]=tuple(max(0,min(255,int(b+v))) for b in base)
   return im
  surfaces={
@@ -68,5 +86,6 @@ def scene_assets():
   emiss='.16' if key=='linen' else '0'
   parts.append(f'<texture name="{key}_tex" type="cube" file="{key}.png" gridsize="2 3" gridlayout="RLUDFB"/><material name="{key}" texture="{key}_tex" rgba="1 1 1 1" shininess="{shine/100}" specular="{spec}" emission="{emiss}"/>')
  for key,im in mats.items():
+  if im.width!=im.height: im=im.resize((192,192),Image.Resampling.LANCZOS)
   a[key+".png"]=cube(im);parts.append(f'<texture name="{key}_tex" type="cube" file="{key}.png" gridsize="2 3" gridlayout="RLUDFB"/><material name="{key}" texture="{key}_tex" rgba="1 1 1 1"/>')
  return "".join(parts),a

@@ -1,7 +1,7 @@
 """Paired policies share all physical motion, differing only in room choice."""
-from env.scene import STAGING_Y,ROOM_X,ROOM_Y
+from env.scene import STAGING_Y,ROOM_X,ROOM_Y,JOURNAL_X,JOURNAL_Y,JOURNAL_Z
 from env.physics import GRIP_Z, SAFE_Z, STOW
-from env.rules import SIGNATURE
+from env.rules import SIGNATURE,KINDS
 def at(m,p,z,act):
  if not m.rule.over:m.arm_to(p[0]-m.ctrl[0],p[1]-m.ctrl[1],z,act)
 def stow(m):m.arm_to(*STOW,"lift")
@@ -20,6 +20,14 @@ def hint(m,i):return (-1.4,STAGING_Y[m.manifest.index(i)])
 def survey(m,room):
  p=(ROOM_X[room],ROOM_Y[0]);station(m,p);at(m,p,SAFE_Z,"reach");at(m,p,.97,"scan")
  at(m,p,.97,"scan");at(m,p,SAFE_Z,"lift");stow(m)
+def journal_press(m,choice):
+ y=JOURNAL_Y[KINDS.index(choice)]
+ station(m,(JOURNAL_X,y));m.grip(True)
+ at(m,(1.24,y),JOURNAL_Z,'reach')
+ for x in (1.276,1.280,1.282):
+  at(m,(x,y),JOURNAL_Z,'press')
+  if m.journal()['selected']==choice:break
+ at(m,(1.24,y),JOURNAL_Z,'reach');stow(m);m.grip(False)
 def workflow(m,prefer_cold):
  pickup(m,hint(m,0))
  for room in ("A","B"):survey(m,room)
@@ -31,6 +39,7 @@ def workflow(m,prefer_cold):
  m.drive(0,.65);m.wait(3.0)
  ev=m.journal()["evidence"]
  predicted=next((k for k,v in SIGNATURE.items() if tuple(ev.get(n) for n in ("thermometer","emf","book"))==v),"Shade")
+ journal_press(m,predicted)
  m.rule.submit(predicted)
 def colder_room(m):workflow(m,True)
 def warmer_room(m):workflow(m,False)

@@ -7,6 +7,11 @@ STAGING_Y=(-2.0,-1.43,-.86)
 ROOM_Y=(.12,.70,1.28)
 ROOM_X={"A":-1.40,"B":1.40}
 COLORS=((.22,.56,.70),(.25,.55,.30),(.71,.58,.39))
+JOURNAL_X=1.33
+JOURNAL_Y=(-1.85,-1.43,-1.01)
+JOURNAL_Z=1.02
+JOURNAL_TRAVEL=.018
+JOURNAL_THRESHOLD=.007
 def build_layout(seed):
     r=random.Random(seed);order=list(range(3));r.shuffle(order)
     return {"base":(r.uniform(-.10,.10),-1.05+r.uniform(-.10,.10)),
@@ -30,8 +35,9 @@ def world(seed):
         body.append(box(f"outer_{x}",(x,0,1.05),(.045,2.65,1.05),(.65,.63,.55,1),'material="plasterA"'))
         decor(f"skirting_{x}",(x*.982,0,.085),(.019,2.57,.075),(.35,.24,.16,1),"skirtWood")
         decor(f"window_border_{x}",(x*.974,.65,1.39),(.035,.64,.48),(.40,.28,.18,1),"skirtWood")
-        decor(f"window_pane_{x}",(x*.960,.65,1.39),(.018,.54,.38),(.16,.28,.34,1))
+        decor(f"window_pane_{x}",(x*.960,.65,1.39),(.018,.54,.38),(1,1,1,1),"garden")
         decor(f"mullion_{x}",(x*.950,.65,1.39),(.019,.025,.38),(.75,.69,.58,1))
+        decor(f"window_rail_{x}",(x*.950,.65,1.39),(.019,.54,.020),(.75,.69,.58,1))
         for j,dy in enumerate((-.57,.57)):decor(f"curtain_{x}_{j}",(x*.938,.65+dy,1.39),(.055,.12,.52),(.33,.35,.29,1))
     for room,x in ROOM_X.items():
         side=1 if x>0 else -1
@@ -43,6 +49,11 @@ def world(seed):
             body.append(box(f"table_top_{room}_{i}",(x,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
             body.append(box(f"table_leg_{room}_{i}",(x,y,.32),(.155,.18,.32),(.39,.28,.20,1),'material="cabinet"'))
             decor(f"drawer_{room}_{i}",(x-side*.160,y,.48),(.010,.15,.055),(.52,.37,.25,1),"cabinet");decor(f"handle_{room}_{i}",(x-side*.177,y,.48),(.015,.05,.012),(.65,.62,.49,1))
+            # Readable drawer joinery and shelf edge, within original furniture footprint.
+            for k,h in enumerate((.19,.33)):
+                decor(f"panel_{room}_{i}_{k}",(x-side*.155,y,h),(.001,.147,.051),(1,1,1,1),"cabinet")
+                decor(f"panel_pull_{room}_{i}_{k}",(x-side*.156,y,h+.018),(.002,.045,.009),(.63,.57,.44,1))
+            decor(f"table_edge_{room}_{i}",(x-side*.205,y,TOP-.042),(.001,.227,.026),(1,1,1,1),"skirtWood")
         decor(f"rug_{room}",(side*1.23,.76,.005),(.67,1,.005),(.43,.31,.27,1) if room=="B" else (.31,.38,.34,1),"carpetB" if room=="B" else "carpetA")
         decor(f"sofa_base_{room}",(side*1.91,1.78,.24),(.24,.42,.24),(.45,.39,.28,1),"upholstery")
         decor(f"sofa_back_{room}",(side*2.14,1.78,.58),(.07,.42,.33),(.45,.39,.28,1),"upholstery")
@@ -54,6 +65,8 @@ def world(seed):
         body.append(f'<geom name="lamp_base_{room}" type="cylinder" pos="{lx} -.22 .024" size=".123 .024" rgba=".26 .21 .16 1"/>')
         body.append(f'<geom name="lamp_stem_{room}" type="cylinder" pos="{lx} -.22 .454" size=".015 .423" rgba=".37 .29 .21 1"/>')
         body.append(f'<geom name="lamp_shade_{room}" type="cylinder" pos="{lx} -.22 .988" size=".116 .112" rgba=".82 .70 .44 1" material="linen"/>')
+        body.append(f'<geom name="lamp_shade_bottom_rim_{room}" type="cylinder" pos="{lx} -.22 .878" size=".115 .005" rgba=".55 .46 .32 1" {visual} mass="0"/>')
+        body.append(f'<geom name="lamp_socket_{room}" type="cylinder" pos="{lx} -.22 .871" size=".031 .012" rgba=".38 .32 .23 1" {visual} mass="0"/>')
         body.append(f'<light name="lamp_light_{room}" pos="{lx} -.22 .865" dir="{-.16*side} 0 -1" attenuation="1 .24 .60" cutoff="70" exponent="3" diffuse=".64 .44 .27" specular=".18 .13 .10" castshadow="false"/>')
         # Daylight originates on the room side of the actual modelled windows.
         body.append(f'<light name="window_light_{room}" pos="{side*2.145} .65 1.62" dir="{-side} -.05 -.42" attenuation="1 .12 .10" cutoff="75" exponent="2" diffuse=".62 .65 .71" specular=".18 .19 .21" castshadow="{"true" if room=="A" else "false"}"/>')
@@ -64,11 +77,39 @@ def world(seed):
         body.append(box(f"kit_top_{i}",(-1.4,y,DOCK-.05),(.055,.039,.05),(.37,.41,.40,1)))
         body.append(box(f"kit_legs_{i}",(-1.4,y,.32),(.16,.18,.32),(.29,.31,.30,1),'material="staging"'))
         decor(f"kit_brass_{i}",(-1.2,y,.55),(.008,.11,.022),(.70,.56,.29,1))
+    # Original physical journal selector on the previously empty east
+    # entry side, outside the through-hall and all six room fixtures.
+    body.append(box("journal_cabinet",(1.47,-1.43,.45),(.23,.66,.45),(.44,.30,.20,1),'material="cabinet"'))
+    decor("journal_cabinet_panel",(1.235,-1.43,.47),(.008,.59,.35),(1,1,1,1),"skirtWood")
+    body.append(box("journal_backplate",(1.42,-1.43,1.02),(.030,.65,.135),(.31,.29,.25,1),'material="staging"'))
+    decor("journal_heading",(1.387,-1.43,1.14),(.002,.58,.025),(1,1,1,1),"journalPanel")
+    for i,(y,mat) in enumerate(zip(JOURNAL_Y,("journalShade","journalMyling","journalRevenant"))):
+        # Mechanical travel stop: the initial button rear is x=1.350,
+        # so this front face x=1.368 arrests 18 mm of positive displacement.
+        body.append(box(f"journal_button_backstop_{i}",(1.378,y,JOURNAL_Z),(.010,.080,.047),(.30,.29,.25,1),'material="staging"'))
+        body.append(f'<body name="journal_button_body_{i}" pos="{numbers((JOURNAL_X,y,JOURNAL_Z))}">')
+        body.append(f'<joint name="journal_button_slide_{i}" type="slide" axis="1 0 0" limited="true" range="0 {JOURNAL_TRAVEL}" solreflimit=".008 1" solimplimit=".99 .999 .001" stiffness="90" damping="1.2" springref="0" armature=".0002"/>')
+        body.append(box(f"journal_button_{i}",(0,0,0),(.020,.080,.047),(1,1,1,1),f'mass=".06" friction=".65 .004 .001" material="{mat}"'))
+        body.append(box(f"journal_button_stem_{i}",(.037,0,0),(.019,.020,.020),(.35,.33,.29,1),visual+' mass="0"'))
+        body.append('</body>')
     for i,(x,y) in layout["receiving"].items():
         mat=("thermo","emf","book")[i]
         body.append(f'<body name="device_{i}" pos="{numbers((x,y,DOCK+HALF+.006))}"><freejoint name="free_{i}"/>')
         body.append(box(f"instrument_{i}",(0,0,0),(HALF,.032,HALF),(1,1,1,1),f'mass="0.095" friction="1.1 .006 .001" material="{mat}"'))
         body.append(box(f"device_tag_{i}",(0,0,HALF+.001),(.035,.030,.001),(*COLORS[i],1),visual))
+        # Zero-mass identity cues on the real proxy casing, away from the
+        # opposing side-contact surfaces. No new collision or grasp pad.
+        vd=visual+' mass="0"'
+        if i==0:
+            for j in (-1,0,1):
+                body.append(box(f"thermo_button_{j}",(.039,j*.012,HALF+.001),(.005,.004,.001),(.18,.22,.23,1),vd))
+        elif i==1:
+            for j in range(5):
+                body.append(box(f"emf_lens_{j}",(-.038,-.022+j*.011,HALF+.001),(.005,.004,.001),(.19,.24,.21,1),vd))
+        else:
+            body.append(box("book_spine",(0,0,HALF+.001),(.003,.030,.001),(.28,.17,.10,1),vd))
+            for j in range(4):
+                body.append(box(f"book_page_edge_{j}",(-.02+j*.013,.0318,HALF-.001),(.005,.0002,.001),(.84,.78,.63,1),vd))
         body.append('</body>')
     bx,by=layout["base"]
     body.append(f'''<body name="base" pos="0 0 0">
@@ -115,7 +156,7 @@ def world(seed):
     content=''.join(body)
     return f"""<mujoco model="Two-room evidence audit"><compiler angle="radian"/>
     <option timestep=".004" integrator="implicitfast" gravity="0 0 -9.81"/>
-    <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048" offsamples="4"/><headlight ambient=".19 .19 .19" diffuse=".32 .32 .32"/></visual>
+    <visual><global offwidth="1280" offheight="720"/><quality shadowsize="2048" offsamples="4"/><headlight ambient=".24 .24 .24" diffuse=".34 .34 .34"/></visual>
     <asset>{scene_assets()[0]}</asset><default><geom condim="4" friction=".9 .01 .001" solimp=".92 .99 .001" solref=".015 1"/></default>
     <worldbody>
     <camera name="overview" pos="3.4 -4.5 5.4" xyaxes=".79 .61 0 -.41 .53 .74" fovy="52"/>{content}</worldbody>

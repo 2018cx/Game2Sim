@@ -12,6 +12,7 @@ def case(seed):
 class Investigation:
  seed:int
  rules_off:tuple=()
+ time_scale:float=1.0
  seconds:float=0.
  complete:bool=False
  timed_out:bool=False
@@ -21,6 +22,7 @@ class Investigation:
  evidence:dict=field(default_factory=dict)
  events:list=field(default_factory=list)
  guess_value:str=""
+ journal_selected:str=""
  dwell:float=0.
  def __post_init__(self):
   self.active,self.ghost=case(self.seed)
@@ -43,7 +45,7 @@ class Investigation:
  def tick(self,t):
   if self.over:return
   self.seconds=t
-  if t>=TIME_LIMIT:
+  if t>=TIME_LIMIT*self.time_scale:
    self.timed_out=self.over=True;self.record("investigation_timeout")
  def collect(self,elapsed,base_x):
   if self.over:return
@@ -54,14 +56,20 @@ class Investigation:
    self.dwell=0.;return
   self.dwell+=elapsed
   for i,(name,value) in enumerate(zip(INSTRUMENTS,SIGNATURE[self.ghost])):
-   if self.dwell>=.7+.7*i and name not in self.evidence:
+   if self.dwell>=(.7+.7*i)*self.time_scale and name not in self.evidence:
     self.evidence[name]=value;self.record("evidence_observed",instrument=name,reading=value,room=room,scored_subgoal=True)
+ def mark_journal(self,choice):
+  if self.over or choice not in KINDS:return
+  if self.journal_selected!=choice:
+   self.journal_selected=choice;self.record("journal_selected",choice=choice)
  def submit(self,guess):
   if self.over:return
   self.guess_value=guess;checked=set(self.survey)=={"A","B"} and len(self.evidence)==3
-  if guess==self.ghost and (checked or "require_evidence" in self.rules_off):
+  selected=self.journal_selected==guess or "journal_press" in self.rules_off
+  if guess==self.ghost and selected and (checked or "require_evidence" in self.rules_off):
    if not checked:self.record("uncorroborated_credit")
+   if self.journal_selected!=guess:self.record("unpressed_credit")
    self.complete=True
-  self.over=True;self.record("identified" if self.complete else "unsolved",guess=guess,corroborated=checked)
+  self.over=True;self.record("identified" if self.complete else "unsolved",guess=guess,corroborated=checked,journal_confirmed=self.journal_selected==guess)
  def stop(self):
   if not self.over:self.over=True;self.record("stopped")

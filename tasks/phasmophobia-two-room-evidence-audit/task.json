@@ -37,7 +37,8 @@
   "tested_rule": "local_evidence",
   "why_no_rule_off": "",
   "prohibited_events": [
-    "uncorroborated_credit"
+    "uncorroborated_credit",
+    "unpressed_credit"
   ],
   "on_github": {
     "python": "3.12",

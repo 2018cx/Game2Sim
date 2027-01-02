@@ -1,0 +1,2966 @@
+{
+  "runtime": "cd37f74383",
+  "current_rows": 64,
+  "completion": {
+    "win": 16,
+    "lose": 0,
+    "lose_rule_off": 16,
+    "shortcut": 0
+  },
+  "replay": {
+    "win-00.jsonl.gz": {
+      "frames": 2101,
+      "final_s": 100.772,
+      "opposed_contact_object_frames": 1072,
+      "selected_event": {
+        "t": 98.048,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 98.064,
+        "button": 2,
+        "travel_m": 0.008812,
+        "peak_normal_N": 0.40187
+      },
+      "sha256": "c0774c5592f9daf84eb5a9bb6e713651f7cdbd7ff432161310889535b2fe4ec3"
+    },
+    "win-01.jsonl.gz": {
+      "frames": 2168,
+      "final_s": 103.968,
+      "opposed_contact_object_frames": 1058,
+      "selected_event": {
+        "t": 101.24,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.232,
+        "button": 1,
+        "travel_m": 0.007641,
+        "peak_normal_N": 0.34799
+      },
+      "sha256": "f8a98c01dc3abd389da99014f7571eae1b456c487520e406ade05465d9d062c9"
+    },
+    "win-02.jsonl.gz": {
+      "frames": 2166,
+      "final_s": 103.916,
+      "opposed_contact_object_frames": 1058,
+      "selected_event": {
+        "t": 101.192,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.184,
+        "button": 1,
+        "travel_m": 0.007863,
+        "peak_normal_N": 0.36447
+      },
+      "sha256": "5727b5c4e239da4ec668718ef984c966fd27c83e51a114175b722934956c4746"
+    },
+    "win-03.jsonl.gz": {
+      "frames": 2143,
+      "final_s": 102.776,
+      "opposed_contact_object_frames": 1072,
+      "selected_event": {
+        "t": 100.048,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 100.032,
+        "button": 1,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.31789
+      },
+      "sha256": "952ae9b00d5840d8fcda41171c03624b0465100fde99e2b888ed2fc6a2e09571"
+    },
+    "win-04.jsonl.gz": {
+      "frames": 2155,
+      "final_s": 103.352,
+      "opposed_contact_object_frames": 1071,
+      "selected_event": {
+        "t": 100.624,
+        "event": "journal_selected",
+        "choice": "Shade"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 100.608,
+        "button": 0,
+        "travel_m": 0.007129,
+        "peak_normal_N": 0.31791
+      },
+      "sha256": "0be445422c60272a92d83c2918ea7ab09157cce7faa0342396b2e49d605edb18"
+    },
+    "win-05.jsonl.gz": {
+      "frames": 2100,
+      "final_s": 100.716,
+      "opposed_contact_object_frames": 1073,
+      "selected_event": {
+        "t": 97.992,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 98.016,
+        "button": 2,
+        "travel_m": 0.009026,
+        "peak_normal_N": 0.40476
+      },
+      "sha256": "d55742a121028a32fe9af3ca2d36f19ba377ddd1c8cc30217d2ed160559b53fd"
+    },
+    "win-06.jsonl.gz": {
+      "frames": 2111,
+      "final_s": 101.26,
+      "opposed_contact_object_frames": 1073,
+      "selected_event": {
+        "t": 98.536,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 98.544,
+        "button": 2,
+        "travel_m": 0.008554,
+        "peak_normal_N": 0.38098
+      },
+      "sha256": "da7a72864d7d0ea089994823aaf541239c0281dd397a3340f301ad7c6fdbaf58"
+    },
+    "win-07.jsonl.gz": {
+      "frames": 2111,
+      "final_s": 101.232,
+      "opposed_contact_object_frames": 1073,
+      "selected_event": {
+        "t": 98.504,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 98.496,
+        "button": 2,
+        "travel_m": 0.007641,
+        "peak_normal_N": 0.33254
+      },
+      "sha256": "e0e8dfd4e470c9549a2f613399799a7df196bb009edf92316f805e872e2ef51b"
+    },
+    "win-08.jsonl.gz": {
+      "frames": 2187,
+      "final_s": 104.896,
+      "opposed_contact_object_frames": 1059,
+      "selected_event": {
+        "t": 102.168,
+        "event": "journal_selected",
+        "choice": "Shade"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 102.192,
+        "button": 0,
+        "travel_m": 0.008926,
+        "peak_normal_N": 0.43711
+      },
+      "sha256": "b78e3c84adcc25d49ff3eb894c83b52e447dd74bedb68d0c5f3dbe20e4a74943"
+    },
+    "win-09.jsonl.gz": {
+      "frames": 2142,
+      "final_s": 102.728,
+      "opposed_contact_object_frames": 1060,
+      "selected_event": {
+        "t": 100.0,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 99.984,
+        "button": 2,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.33899
+      },
+      "sha256": "a12b10b174b58b7bc2150a8b1932f60e60687ad018293e544ed98f98adea5fde"
+    },
+    "win-10.jsonl.gz": {
+      "frames": 2137,
+      "final_s": 102.504,
+      "opposed_contact_object_frames": 1060,
+      "selected_event": {
+        "t": 99.776,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 99.792,
+        "button": 2,
+        "travel_m": 0.008688,
+        "peak_normal_N": 0.3847
+      },
+      "sha256": "efe76bb5d51ef063f1040e300444ade5dd92077413cf0ca1011449dce529d37b"
+    },
+    "win-11.jsonl.gz": {
+      "frames": 2173,
+      "final_s": 104.252,
+      "opposed_contact_object_frames": 1061,
+      "selected_event": {
+        "t": 101.528,
+        "event": "journal_selected",
+        "choice": "Shade"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.52,
+        "button": 0,
+        "travel_m": 0.007862,
+        "peak_normal_N": 0.35643
+      },
+      "sha256": "d2a3fd446b627b236ad2ad77a41ea73652422e5a2e3b173e84bb56d72eb5c610"
+    },
+    "win-12.jsonl.gz": {
+      "frames": 2158,
+      "final_s": 103.532,
+      "opposed_contact_object_frames": 1059,
+      "selected_event": {
+        "t": 100.808,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 100.8,
+        "button": 1,
+        "travel_m": 0.007862,
+        "peak_normal_N": 0.35546
+      },
+      "sha256": "1d76f8ee2b83c5433f1d0d326ca4786b36713637515efc82a02c21ba7a52f0ce"
+    },
+    "win-13.jsonl.gz": {
+      "frames": 2113,
+      "final_s": 101.34,
+      "opposed_contact_object_frames": 1072,
+      "selected_event": {
+        "t": 98.616,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 98.64,
+        "button": 1,
+        "travel_m": 0.009031,
+        "peak_normal_N": 0.40733
+      },
+      "sha256": "5032b2c018a2118d1f601ecf5c419e917375fe784f367aa5ec8afdd931682bef"
+    },
+    "win-14.jsonl.gz": {
+      "frames": 2168,
+      "final_s": 103.976,
+      "opposed_contact_object_frames": 1059,
+      "selected_event": {
+        "t": 101.248,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.232,
+        "button": 1,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.33285
+      },
+      "sha256": "24da0da6a2ef44adf751f58306dfb61c10e320094b1d8d121b99cea0eb53426a"
+    },
+    "win-15.jsonl.gz": {
+      "frames": 2169,
+      "final_s": 104.052,
+      "opposed_contact_object_frames": 1059,
+      "selected_event": {
+        "t": 101.328,
+        "event": "journal_selected",
+        "choice": "Myling"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.328,
+        "button": 1,
+        "travel_m": 0.008244,
+        "peak_normal_N": 0.37012
+      },
+      "sha256": "0698e3a69cbbc2fc3270b78a1a89c9a000111f30a36d9b6c8149eb7dd630ba1e"
+    },
+    "loss-00.jsonl.gz": {
+      "frames": 2174,
+      "final_s": 104.284,
+      "opposed_contact_object_frames": 1059,
+      "selected_event": {
+        "t": 101.56,
+        "event": "journal_selected",
+        "choice": "Shade"
+      },
+      "cabinet_contact_samples": 0,
+      "cabinet_peak_normal_N": 0.0,
+      "physical_press_sample": {
+        "t": 101.568,
+        "button": 0,
+        "travel_m": 0.008552,
+        "peak_normal_N": 0.38313
+      },
+      "sha256": "2b9b21d4a4e705029befa8808fd6dd6a600da9567afc4cf282881753cb2bf538"
+    }
+  },
+  "physical_journal_metrics": {
+    "win-0": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8114336594327328,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010063764684259673
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-1": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8786982461332051,
+      "max_travel_m": [
+        0.0,
+        0.010092437652895213,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-2": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8798623481497544,
+      "max_travel_m": [
+        0.0,
+        0.010095507700538136,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-3": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7598309640685509,
+      "max_travel_m": [
+        0.0,
+        0.010050329191235146,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-4": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7634976699499909,
+      "max_travel_m": [
+        0.010051307106286668,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-5": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8117148765156686,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0100642508716329
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-6": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8108203366609203,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010064659301783225
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-7": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7599938420325865,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010051547868774676
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-8": {
+      "hand_contacts": 101,
+      "hand_peak_normal_N": 0.8819915177484337,
+      "max_travel_m": [
+        0.010092174559321293,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-9": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8819792366641818,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.01009619585688127
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-10": {
+      "hand_contacts": 101,
+      "hand_peak_normal_N": 0.8824070026069789,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010093869955628802
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-11": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8782016639713524,
+      "max_travel_m": [
+        0.01009624820561428,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-12": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8801303890919424,
+      "max_travel_m": [
+        0.0,
+        0.010095396585196197,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-13": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8117708818888691,
+      "max_travel_m": [
+        0.0,
+        0.010064169217427647,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-14": {
+      "hand_contacts": 103,
+      "hand_peak_normal_N": 0.8753922949584532,
+      "max_travel_m": [
+        0.0,
+        0.010096618673145893,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "win-15": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8780642656195685,
+      "max_travel_m": [
+        0.0,
+        0.010094625114884388,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-0": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8797083123137285,
+      "max_travel_m": [
+        0.010094839323219666,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-1": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7598183981823832,
+      "max_travel_m": [
+        0.010050772610900299,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-2": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.8012836878447406,
+      "max_travel_m": [
+        0.010063791120805972,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-3": {
+      "hand_contacts": 101,
+      "hand_peak_normal_N": 0.8808629180618679,
+      "max_travel_m": [
+        0.010093775360671025,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-4": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8802841323396209,
+      "max_travel_m": [
+        0.010095340444290208,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-5": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8800595577946432,
+      "max_travel_m": [
+        0.010095924452765928,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-6": {
+      "hand_contacts": 101,
+      "hand_peak_normal_N": 0.8778472975343857,
+      "max_travel_m": [
+        0.010095549912168588,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-7": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8782475216979012,
+      "max_travel_m": [
+        0.010092427106263886,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-8": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8127456056848567,
+      "max_travel_m": [
+        0.010063406853055382,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-9": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7632200014710995,
+      "max_travel_m": [
+        0.010050677159324619,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-10": {
+      "hand_contacts": 111,
+      "hand_peak_normal_N": 0.8746632506632747,
+      "max_travel_m": [
+        0.010084611074481909,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-11": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7601308237334236,
+      "max_travel_m": [
+        0.010050651206004579,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-12": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8112585459568397,
+      "max_travel_m": [
+        0.010063455380642008,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-13": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8763913048960333,
+      "max_travel_m": [
+        0.010095963143089564,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-14": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7599392729684968,
+      "max_travel_m": [
+        0.010051276842727906,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose-15": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.812507164397101,
+      "max_travel_m": [
+        0.010063399809588765,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-0": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.877003252140257,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010092174911898918
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-1": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8011292916406924,
+      "max_travel_m": [
+        0.0,
+        0.01006336813433836,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-2": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7598523026524858,
+      "max_travel_m": [
+        0.0,
+        0.010051420603859558,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-3": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8783641635016067,
+      "max_travel_m": [
+        0.0,
+        0.010095356826894055,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-4": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8802841323396209,
+      "max_travel_m": [
+        0.010095340444290208,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-5": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8787576335211867,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010092445260927731
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-6": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8808909709125404,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010092899079142393
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-7": {
+      "hand_contacts": 100,
+      "hand_peak_normal_N": 0.8782245626118967,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010095273869684932
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-8": {
+      "hand_contacts": 109,
+      "hand_peak_normal_N": 0.8127456056848567,
+      "max_travel_m": [
+        0.010063406853055382,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-9": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.8013666340762711,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010063984753371228
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-10": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.8012319369882419,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.010064801571193896
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-11": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7601308237334236,
+      "max_travel_m": [
+        0.010050651206004579,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-12": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.760135957635729,
+      "max_travel_m": [
+        0.0,
+        0.010051178943458174,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-13": {
+      "hand_contacts": 102,
+      "hand_peak_normal_N": 0.8777863501067588,
+      "max_travel_m": [
+        0.0,
+        0.01009321577837349,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-14": {
+      "hand_contacts": 110,
+      "hand_peak_normal_N": 0.8096142389784766,
+      "max_travel_m": [
+        0.0,
+        0.010063726829661366,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "lose_rule_off-15": {
+      "hand_contacts": 108,
+      "hand_peak_normal_N": 0.7598851800608671,
+      "max_travel_m": [
+        0.0,
+        0.0100521383698623,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-0": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-1": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-2": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-3": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-4": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-5": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-6": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-7": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-8": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-9": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-10": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-11": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-12": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-13": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-14": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    },
+    "shortcut-15": {
+      "hand_contacts": 0,
+      "hand_peak_normal_N": 0.0,
+      "max_travel_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "other_peak_normal_N": 0.0
+    }
+  },
+  "winning_progress": {
+    "0": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.912,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.92,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.216,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.61,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.992,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.936,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.36,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.368,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.064,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.768,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-0-0.jsonl",
+      "raw_record": "win-00.jsonl.gz",
+      "raw_record_sha256": "c0774c5592f9daf84eb5a9bb6e713651f7cdbd7ff432161310889535b2fe4ec3",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.912,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.92,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.904,
+            "frame": 373,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.216,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.61,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 28.224,
+            "frame": 588,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 98.064,
+        "button": 2,
+        "travel_m": 0.008812,
+        "peak_normal_N": 0.40187
+      },
+      "journal_selection_event": {
+        "t": 98.048,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "1": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.656,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.71,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.968,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.76,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.456,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.576,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.736,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.752,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.448,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.152,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-1-0.jsonl",
+      "raw_record": "win-01.jsonl.gz",
+      "raw_record_sha256": "f8a98c01dc3abd389da99014f7571eae1b456c487520e406ade05465d9d062c9",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.656,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.71,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.648,
+            "frame": 326,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.968,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.76,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 25.968,
+            "frame": 541,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 101.232,
+        "button": 1,
+        "travel_m": 0.007641,
+        "peak_normal_N": 0.34799
+      },
+      "journal_selection_event": {
+        "t": 101.24,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "2": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.608,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.73,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.912,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.23,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.4,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.552,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.728,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.704,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.4,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.104,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-2-0.jsonl",
+      "raw_record": "win-02.jsonl.gz",
+      "raw_record_sha256": "5727b5c4e239da4ec668718ef984c966fd27c83e51a114175b722934956c4746",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.608,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.73,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.6,
+            "frame": 325,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.23,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 25.92,
+            "frame": 540,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 101.184,
+        "button": 1,
+        "travel_m": 0.007863,
+        "peak_normal_N": 0.36447
+      },
+      "journal_selection_event": {
+        "t": 101.192,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "3": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.696,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 6.34,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.0,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 17.24,
+          "scored_subgoal": true
+        },
+        {
+          "t": 37.768,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.296,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 82.736,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.712,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.408,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.112,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-3-0.jsonl",
+      "raw_record": "win-03.jsonl.gz",
+      "raw_record_sha256": "952ae9b00d5840d8fcda41171c03624b0465100fde99e2b888ed2fc6a2e09571",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.696,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.34,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.696,
+            "frame": 327,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.0,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.24,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.016,
+            "frame": 542,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 100.032,
+        "button": 1,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.31789
+      },
+      "journal_selection_event": {
+        "t": 100.048,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "4": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.616,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.79,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.92,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.59,
+          "scored_subgoal": true
+        },
+        {
+          "t": 37.696,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.416,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 82.688,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.632,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.328,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.032,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-4-0.jsonl",
+      "raw_record": "win-04.jsonl.gz",
+      "raw_record_sha256": "0be445422c60272a92d83c2918ea7ab09157cce7faa0342396b2e49d605edb18",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.79,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.6,
+            "frame": 325,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.92,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 25.92,
+            "frame": 540,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 100.608,
+        "button": 0,
+        "travel_m": 0.007129,
+        "peak_normal_N": 0.31791
+      },
+      "journal_selection_event": {
+        "t": 100.624,
+        "event": "journal_selected",
+        "choice": "Shade"
+      }
+    },
+    "5": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.856,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.62,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.168,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.69,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.936,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.68,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.36,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.312,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.008,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.712,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-5-0.jsonl",
+      "raw_record": "win-05.jsonl.gz",
+      "raw_record_sha256": "d55742a121028a32fe9af3ca2d36f19ba377ddd1c8cc30217d2ed160559b53fd",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.856,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.62,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.856,
+            "frame": 372,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.168,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.69,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 28.176,
+            "frame": 587,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 98.016,
+        "button": 2,
+        "travel_m": 0.009026,
+        "peak_normal_N": 0.40476
+      },
+      "journal_selection_event": {
+        "t": 97.992,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "6": {
+      "scored_subgoal_events": [
+        {
+          "t": 16.616,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 6.27,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.928,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.57,
+          "scored_subgoal": true
+        },
+        {
+          "t": 38.696,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 61.184,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.88,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.856,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.552,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.256,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-6-0.jsonl",
+      "raw_record": "win-06.jsonl.gz",
+      "raw_record_sha256": "da7a72864d7d0ea089994823aaf541239c0281dd397a3340f301ad7c6fdbaf58",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 16.616,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 6.27,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 16.608,
+            "frame": 346,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.928,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.57,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.928,
+            "frame": 561,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 98.544,
+        "button": 2,
+        "travel_m": 0.008554,
+        "peak_normal_N": 0.38098
+      },
+      "journal_selection_event": {
+        "t": 98.536,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "7": {
+      "scored_subgoal_events": [
+        {
+          "t": 16.592,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.64,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.896,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 16.7,
+          "scored_subgoal": true
+        },
+        {
+          "t": 38.672,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 57.64,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.888,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.824,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.52,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 88.224,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-7-0.jsonl",
+      "raw_record": "win-07.jsonl.gz",
+      "raw_record_sha256": "e0e8dfd4e470c9549a2f613399799a7df196bb009edf92316f805e872e2ef51b",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 16.592,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.64,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 16.608,
+            "frame": 346,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.896,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 16.7,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.88,
+            "frame": 560,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 98.496,
+        "button": 2,
+        "travel_m": 0.007641,
+        "peak_normal_N": 0.33254
+      },
+      "journal_selection_event": {
+        "t": 98.504,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "8": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.88,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.68,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.192,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.02,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.648,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.064,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.048,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.024,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.72,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.424,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-8-0.jsonl",
+      "raw_record": "win-08.jsonl.gz",
+      "raw_record_sha256": "b78e3c84adcc25d49ff3eb894c83b52e447dd74bedb68d0c5f3dbe20e4a74943",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.68,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.888,
+            "frame": 331,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.192,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.02,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.208,
+            "frame": 546,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 102.192,
+        "button": 0,
+        "travel_m": 0.008926,
+        "peak_normal_N": 0.43711
+      },
+      "journal_selection_event": {
+        "t": 102.168,
+        "event": "journal_selected",
+        "choice": "Shade"
+      }
+    },
+    "9": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.672,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.36,
+          "scored_subgoal": true
+        },
+        {
+          "t": 27.976,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.0,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.424,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.992,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.2,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.168,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.864,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.568,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-9-0.jsonl",
+      "raw_record": "win-09.jsonl.gz",
+      "raw_record_sha256": "a12b10b174b58b7bc2150a8b1932f60e60687ad018293e544ed98f98adea5fde",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.672,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.36,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.664,
+            "frame": 368,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 27.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.0,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 27.984,
+            "frame": 583,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 99.984,
+        "button": 2,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.33899
+      },
+      "journal_selection_event": {
+        "t": 100.0,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "10": {
+      "scored_subgoal_events": [
+        {
+          "t": 16.6,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.94,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.912,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.87,
+          "scored_subgoal": true
+        },
+        {
+          "t": 34.368,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 60.52,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 84.968,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 89.944,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.64,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.344,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-10-0.jsonl",
+      "raw_record": "win-10.jsonl.gz",
+      "raw_record_sha256": "efe76bb5d51ef063f1040e300444ade5dd92077413cf0ca1011449dce529d37b",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 16.6,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.94,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 16.608,
+            "frame": 346,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.912,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.87,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.928,
+            "frame": 561,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 99.792,
+        "button": 2,
+        "travel_m": 0.008688,
+        "peak_normal_N": 0.3847
+      },
+      "journal_selection_event": {
+        "t": 99.776,
+        "event": "journal_selected",
+        "choice": "Revenant"
+      }
+    },
+    "11": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.88,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.25,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.184,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.9,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.648,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.216,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.376,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.376,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": -5.2,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.072,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.776,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-11-0.jsonl",
+      "raw_record": "win-11.jsonl.gz",
+      "raw_record_sha256": "d2a3fd446b627b236ad2ad77a41ea73652422e5a2e3b173e84bb56d72eb5c610",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.88,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.25,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.856,
+            "frame": 372,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.184,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.9,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 28.176,
+            "frame": 587,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 101.52,
+        "button": 0,
+        "travel_m": 0.007862,
+        "peak_normal_N": 0.35643
+      },
+      "journal_selection_event": {
+        "t": 101.528,
+        "event": "journal_selected",
+        "choice": "Shade"
+      }
+    },
+    "12": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.816,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.75,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.128,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 5.6,
+          "scored_subgoal": true
+        },
+        {
+          "t": 35.568,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.136,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.352,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.32,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.016,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.72,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-12-0.jsonl",
+      "raw_record": "win-12.jsonl.gz",
+      "raw_record_sha256": "1d76f8ee2b83c5433f1d0d326ca4786b36713637515efc82a02c21ba7a52f0ce",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.816,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.75,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.808,
+            "frame": 371,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 5.6,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 28.128,
+            "frame": 586,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 100.8,
+        "button": 1,
+        "travel_m": 0.007862,
+        "peak_normal_N": 0.35546
+      },
+      "journal_selection_event": {
+        "t": 100.808,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "13": {
+      "scored_subgoal_events": [
+        {
+          "t": 17.824,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 5.56,
+          "scored_subgoal": true
+        },
+        {
+          "t": 28.128,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 17.2,
+          "scored_subgoal": true
+        },
+        {
+          "t": 39.888,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 58.84,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 81.32,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.28,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 86.976,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "A",
+          "scored_subgoal": true
+        },
+        {
+          "t": 87.68,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "A",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-13-0.jsonl",
+      "raw_record": "win-13.jsonl.gz",
+      "raw_record_sha256": "5032b2c018a2118d1f601ecf5c419e917375fe784f367aa5ec8afdd931682bef",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 17.824,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 5.56,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 17.808,
+            "frame": 371,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 28.128,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 17.2,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 28.128,
+            "frame": 586,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 98.64,
+        "button": 1,
+        "travel_m": 0.009031,
+        "peak_normal_N": 0.40733
+      },
+      "journal_selection_event": {
+        "t": 98.616,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "14": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.664,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 16.59,
+          "scored_subgoal": true
+        },
+        {
+          "t": 25.976,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.45,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.432,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.608,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.76,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.76,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.456,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.16,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-14-0.jsonl",
+      "raw_record": "win-14.jsonl.gz",
+      "raw_record_sha256": "24da0da6a2ef44adf751f58306dfb61c10e320094b1d8d121b99cea0eb53426a",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.664,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 16.59,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.648,
+            "frame": 326,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 25.976,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.45,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 25.968,
+            "frame": 541,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 101.232,
+        "button": 1,
+        "travel_m": 0.00713,
+        "peak_normal_N": 0.33285
+      },
+      "journal_selection_event": {
+        "t": 101.248,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    },
+    "15": {
+      "scored_subgoal_events": [
+        {
+          "t": 15.744,
+          "event": "survey_sample",
+          "room": "A",
+          "celsius": 17.27,
+          "scored_subgoal": true
+        },
+        {
+          "t": 26.048,
+          "event": "survey_sample",
+          "room": "B",
+          "celsius": 6.14,
+          "scored_subgoal": true
+        },
+        {
+          "t": 33.536,
+          "event": "instrument_deployed",
+          "instrument": "thermometer",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 59.696,
+          "event": "instrument_deployed",
+          "instrument": "emf",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 85.832,
+          "event": "instrument_deployed",
+          "instrument": "book",
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 90.84,
+          "event": "evidence_observed",
+          "instrument": "thermometer",
+          "reading": 1.4,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 91.536,
+          "event": "evidence_observed",
+          "instrument": "emf",
+          "reading": 5,
+          "room": "B",
+          "scored_subgoal": true
+        },
+        {
+          "t": 92.24,
+          "event": "evidence_observed",
+          "instrument": "book",
+          "reading": true,
+          "room": "B",
+          "scored_subgoal": true
+        }
+      ],
+      "scored_subgoal_count": 8,
+      "unique_scored_subgoals": 8,
+      "qualifying_action_counts": {
+        "drive": 10,
+        "scan": 4,
+        "press": 1
+      },
+      "qualifying_action_kind_count": 3,
+      "trace_ref": "results/traces/win-15-0.jsonl",
+      "raw_record": "win-15.jsonl.gz",
+      "raw_record_sha256": "0698e3a69cbbc2fc3270b78a1a89c9a000111f30a36d9b6c8149eb7dd630ba1e",
+      "physical_held_scan_evidence": [
+        {
+          "event": {
+            "t": 15.744,
+            "event": "survey_sample",
+            "room": "A",
+            "celsius": 17.27,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 15.744,
+            "frame": 328,
+            "pad_names": [
+              "left_pad1",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        },
+        {
+          "event": {
+            "t": 26.048,
+            "event": "survey_sample",
+            "room": "B",
+            "celsius": 6.14,
+            "scored_subgoal": true
+          },
+          "nearest_actual_held_native_contact": {
+            "t": 26.064,
+            "frame": 543,
+            "pad_names": [
+              "left_pad1",
+              "left_pad2",
+              "right_pad1",
+              "right_pad2"
+            ]
+          }
+        }
+      ],
+      "physical_journal_press_evidence": {
+        "t": 101.328,
+        "button": 1,
+        "travel_m": 0.008244,
+        "peak_normal_N": 0.37012
+      },
+      "journal_selection_event": {
+        "t": 101.328,
+        "event": "journal_selected",
+        "choice": "Myling"
+      }
+    }
+  },
+  "minimum_unique_scored_subgoals": 8,
+  "minimum_qualifying_action_kinds": 3,
+  "total_frames": 36476
+}

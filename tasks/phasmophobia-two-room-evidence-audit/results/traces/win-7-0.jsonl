@@ -75,4 +75,13 @@
 {"t": 86.824, "event": "evidence_observed", "instrument": "thermometer", "reading": -5.2, "room": "A", "scored_subgoal": true}
 {"t": 87.52, "event": "evidence_observed", "instrument": "emf", "reading": 2, "room": "A", "scored_subgoal": true}
 {"t": 88.224, "event": "evidence_observed", "instrument": "book", "reading": true, "room": "A", "scored_subgoal": true}
-{"t": 90.288, "event": "identified", "guess": "Revenant", "corroborated": true}
+{"t": 90.288, "event": "action", "action": "lift"}
+{"t": 91.0, "event": "action", "action": "drive"}
+{"t": 96.344, "event": "action", "action": "grasp"}
+{"t": 97.364, "event": "action", "action": "reach"}
+{"t": 98.076, "event": "action", "action": "press"}
+{"t": 98.504, "event": "journal_selected", "choice": "Revenant"}
+{"t": 98.788, "event": "action", "action": "reach"}
+{"t": 99.5, "event": "action", "action": "lift"}
+{"t": 100.212, "event": "action", "action": "release"}
+{"t": 101.232, "event": "identified", "guess": "Revenant", "corroborated": true, "journal_confirmed": true}
