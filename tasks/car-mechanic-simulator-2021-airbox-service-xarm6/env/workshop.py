@@ -97,18 +97,11 @@ class Workshop:
         x,y,z=xyz
         if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
             return True
-        controls = z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
-        # Actual compliant part proximity, rather than slowing unrelated rigid
-        # lid grasping or station-free arm motion. The native paper/frame is
-        # within 60mm of the TCP and below the low transfer-clearance plane.
-        low_part=False
-        if z<=.235:
-            for b,obj in self.parts.items():
-                if obj["kind"]!="filter":continue
-                u,v,w=self.pos(b)
-                if math.hypot(x-u,y-v)<=.060 and abs(z-w)<=.060:
-                    low_part=True;break
-        return controls or low_part
+        # Keep the native low-speed contact protection at control surfaces.
+        # Do not impose the articulated-wide crawl on transport of a supported
+        # cartridge; that destabilized its physical grip. Jaw command speed
+        # and manufacturer force/velocity audit remain active at every tick.
+        return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
     def motion_waypoint(self,xyz,settle=30):
         near=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
         if near:self.contact_slow_until=max(self.contact_slow_until,self.steps+60)
@@ -124,8 +117,8 @@ class Workshop:
             # motion time rather than changing targets or snapping state.
             n=max(n,math.ceil(max(abs(a-b) for a,b in zip(current,target))/CONTACT_NATIVE_MAX*HZ*1.15)+20)
         self.step(n)
-    def jaws(self,q):
-        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=FINGER_FORCE,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
+    def jaws(self,q,effort_N=FINGER_FORCE):
+        for j in FINGERS:self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,force=effort_N,maxVelocity=FINGER_COMMAND_MAX,positionGain=.4,velocityGain=1.)
     def button(self,name,x,y):
         self.solid((x,y,.028),(.035,.035,.028),(.17,.20,.22,1))
         self.solid((x,y,.066),(.023,.023,.010),BLACK)
@@ -369,13 +362,15 @@ class Workshop:
             v=[a+(b-a)*k/n for a,b in zip(start,q)]
             self.motion_waypoint(v,30)
         self.motion_waypoint(q,60)
-    def grip(self,closed):
+    def grip(self,closed,effort_N=None):
         if self.game.completed or self.game.timed_out:return
-        self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action)
+        effort=FINGER_FORCE if effort_N is None else float(effort_N)
+        if not math.isfinite(effort) or not 0.5<=effort<=FINGER_FORCE:raise ValueError("physical grip force outside limit")
+        self.action={"tool":"grasp" if closed else "release","effort_N":effort};self.game.emit("command",**self.action)
         # During a stationary jaw command a conservative native articulated
         # rate ceiling also bounds contact-induced finger transients. Restore
         # ordinary arm speed only outside the fixed contact envelope.
-        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(240)
+        self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN,effort);self.step(240)
         if not self.button_contact_zone(self.ee()):self.set_native_ceiling(ARM_NATIVE_MAX)
     def wait(self,s):
         if self.game.completed or self.game.timed_out:return

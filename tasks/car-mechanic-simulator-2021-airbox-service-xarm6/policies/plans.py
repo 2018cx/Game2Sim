@@ -189,7 +189,7 @@ def transfer(a,b,tag,z):
         if abs(x)>.60 or abs(y)>.53:break
         a.grip(False)
         a.move(x,y,clear)
-        d=.034 if b==a.lid else .018
+        d=.034 if b==a.lid else 0.
         a.move(x+xoff,y+yoff,max(.035,h+d+zoff));a.grip(True);a.wait(.18)
         if b not in a.scratch()[1]:
             a.grip(False);a.move(x+xoff,y+yoff,clear);continue

@@ -33,9 +33,13 @@ def filter_body(call,condition,xyz,tag):
     """A rigid outer frame and seven genuinely spring-supported pleated leaf panels."""
     dark=(.67,.49,.24,1) if condition>=80 else (.31,.22,.14,1)
     side=(.2,.29,.33,1); base=(.045,.06,.075,1)
-    frame=[((-.027,0,0),(.006,.054,.046),side),((.027,0,0),(.006,.054,.046),side),
-           ((0,-.024,0),(.048,.006,.046),base),((0,.024,0),(.048,.006,.046),base),
-           ((0,0,-.0205),(.048,.042,.005),base)]
+    # A rigid cartridge core supports the paper on a real shallow spring
+    # cavity. The exposed compliant faces have 5mm air clearance beneath
+    # before the 4mm compression stop. It avoids loading or grasping the
+    # independent delicate leaves as part of the main gripping envelope.
+    frame=[((0,0,-.0065),(.060,.054,.033),side),
+           ((-.027,0,.0165),(.006,.054,.013),side),((.027,0,.0165),(.006,.054,.013),side),
+           ((0,-.024,.0165),(.048,.006,.013),base),((0,.024,.0165),(.048,.006,.013),base)]
     # Distribution of authored rectangular members, each with same assumed
     # effective density. Native inertia about the declared frame center.
     V=[math.prod(dim) for _,dim,_ in frame];M=[.046*v/sum(V) for v in V]
@@ -43,8 +47,8 @@ def filter_body(call,condition,xyz,tag):
     xml='<link name="rigid_filter_frame">'+inertia(.046,I[0],iy=I[1],iz=I[2])+''.join(shape(*v) for v in frame)+'</link>'
     for i,y in enumerate((-.018,-.012,-.006,0.,.006,.012,.018)):
         name=f'pleat_{i}'
-        xml+=f'<link name="{name}">'+inertia(.002,.0000004,(0,0,-.019))+shape((0,0,-.019),(.046,.0048,.041),dark)+'</link>'
-        xml+=f'<joint name="paper_compliance_{i}" type="prismatic"><parent link="rigid_filter_frame"/><child link="{name}"/><origin xyz="0 {y} .0215"/><axis xyz="0 0 1"/><limit lower="-.004" upper=".0005" effort="6" velocity=".08"/><dynamics damping=".15" friction=".03"/></joint>'
+        xml+=f'<link name="{name}">'+inertia(.002,.0000004,(0,0,-.002))+shape((0,0,-.002),(.046,.0048,.008),dark)+'</link>'
+        xml+=f'<joint name="paper_compliance_{i}" type="prismatic"><parent link="rigid_filter_frame"/><child link="{name}"/><origin xyz="0 {y} .021"/><axis xyz="0 0 1"/><limit lower="-.004" upper=".0005" effort="6" velocity=".08"/><dynamics damping=".15" friction=".03"/></joint>'
     b=native(call,"framed_air_filter",xml,xyz,k=60.,damping=.20,limit=.3,tag=tag)
     root=Path(__file__).resolve().parent/"materials"/"visual-polish"
     tex=call("loadTexture",str(root/("filter-paper-clean.png" if condition>=80 else "filter-paper-worn.png")))
