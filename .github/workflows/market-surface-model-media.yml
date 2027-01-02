@@ -1,0 +1,33 @@
+name: Corrected exact native model trajectory media
+on:
+  push:
+    branches: [validation/game2sim-market-surface-model-media-20270103]
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"role":"stretch","model":"supermarket-simulator-rush-shelf-recovery","digest":"abf4348c59","fetch":"env.fetch_stretch","player":"sol","display":"GPT-6.2 Sol"}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Native EGL and encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libglvnd0 libgles2 libgbm1 libgl1 ffmpeg
+      - name: Install native task runtime and exact source robot assets
+        working-directory: tasks/${{ matrix.model }}
+        run: |
+          python -m pip install -r env/requirements.txt
+          python -m '${{ matrix.fetch }}'
+          if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
+      - name: Exact current-source actual model native raw replay
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash .github/qa/market_actual_model_media.sh '${{ matrix.player }}' 53318470916 '${{ matrix.role }}' '${{ matrix.display }}' '${{ matrix.model }}' '${{ matrix.digest }}'
