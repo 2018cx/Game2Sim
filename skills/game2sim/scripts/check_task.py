@@ -165,7 +165,7 @@ def failed_tests(words, folder):
     near = {path.stem for path in [*folder.iterdir(), *folder.glob("tests/*")]} | {"tasks", "examples", "skills"}
     for block in re.split(r"(?m)^={70}\n", words)[1:]:
         block = re.split(r"(?m)^-{70}\n(?=Ran \d)", block)[0].strip()
-        named = {name.split(".")[0] for name in re.findall(r"(?:No module named '|No package metadata was found for )([\w.]+)", block)}
+        named = {name.split(".")[0] for name in re.findall(r"(?:No module named '|PackageNotFoundError: (?:No package metadata was found for )?)([\w.-]+)", block)}
         foreign = {name for name in named if name not in own and not difflib.get_close_matches(name, near, 1, 0.8)}  # a lost or misspelled file of the task itself is a fault
         missing |= foreign
         if not foreign:
