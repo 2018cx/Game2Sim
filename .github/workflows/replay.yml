@@ -1,0 +1,44 @@
+name: Ghost v4 TIAGo native validation only
+on:
+  push:
+    branches: [validation/ghost-tiago-v4-20270102-1428]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - name: Install pinned simulator
+        run: python -m pip install -r task/env/requirements.txt
+      - name: Verify exact candidate source and native robot
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          d=Path('task')
+          expected=json.loads(Path('ci/runtime-sources.json').read_text())['tiago']
+          actual={p.relative_to(d).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for x in ('env','policies') for p in (d/x).glob('**/*.py')}
+          assert actual==expected,(actual,expected)
+          print('Exact source verified:',len(actual),'files')
+          PY
+          python task/env/fetch_tiago.py
+      - name: Native trial with separate stage recording
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -o pipefail
+          PYTHONPATH=task timeout 2040 python -u ci/stage_trace.py | tee stage.log
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v4-tiago-native-diagnostic
+          path: stage.log
+          if-no-files-found: ignore
+          retention-days: 2
