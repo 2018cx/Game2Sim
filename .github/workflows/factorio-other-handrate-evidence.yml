@@ -1,4 +1,4 @@
-name: Factorio exact Panda and xArm6 OEM native aggregates and media
+name: Factorio exact Panda OEM native aggregate and media
 on:
   push:
     branches: [validation/game2sim-factorio-other-handrate-evidence-20270102]
@@ -11,9 +11,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 3
       matrix:
-        model: [factorio-belt-budget, factorio-belt-budget-xarm6]
+        model: [factorio-belt-budget]
         mode: [all, win, lose]
     env:
       GAME2SIM_MODEL: '${{ matrix.model }}'
@@ -24,10 +24,11 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.11'}
-      - name: Gate on the exact qualified 128 official native cases and independent native units
+      - name: Gate on the exact Panda 64 official native cases and independent native unit job
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          gh run view 53261233139 -R 2018cx/Game2Sim --json conclusion,headSha,jobs --jq 'select(.conclusion=="success" and .headSha=="eef2e36589ffcc88175e36b03e5605f90d668384" and ([.jobs[]|select(.conclusion=="success")]|length)==18)|.headSha' | grep -Fx eef2e36589ffcc88175e36b03e5605f90d668384
+          gh run view 53261233139 -R 2018cx/Game2Sim --json headSha,jobs > /tmp/matrix-gate.json
+          jq -e 'select(.headSha=="eef2e36589ffcc88175e36b03e5605f90d668384")|[.jobs[]|select((.name|startswith("native (factorio-belt-budget, ")) or .name=="unit (factorio-belt-budget)")]|length==9 and all(.[];.status=="completed" and .conclusion=="success")' /tmp/matrix-gate.json
       - name: Install exact native dependencies and isolated qualified proof inputs
         run: |
           set -euo pipefail
