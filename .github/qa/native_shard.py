@@ -45,6 +45,6 @@ for seed in seeds:
   if len({r['start'] for r in rows if int(r['seed'])==seed})!=1:fail.append(f'{seed}: start mismatch')
 if folder.joinpath('results').exists():
  import shutil;shutil.copytree(folder/'results',out/'results',dirs_exist_ok=True)
-manifest={'model':model,'span':span,'official_code':code,'original_source_sha256':(root/'.github/qa/original-source.sha256').read_text().strip(),'portable_driver_sha256':hashlib.sha256((folder/'env/mission.py').read_bytes()).hexdigest(),'github_sha':os.getenv('GITHUB_SHA'),'github_run_id':os.getenv('GITHUB_RUN_ID'),'rows':len(rows),'expected_rows':4*len(seeds),'passed':not fail,'failures':fail,'actual_cases':details}
+manifest={'model':model,'span':span,'official_code':code,'original_source_sha256':(folder/'env/original-source.sha256').read_text().strip(),'portable_driver_sha256':hashlib.sha256((folder/'env/mission.py').read_bytes()).hexdigest(),'github_sha':os.getenv('GITHUB_SHA'),'github_run_id':os.getenv('GITHUB_RUN_ID'),'rows':len(rows),'expected_rows':4*len(seeds),'passed':not fail,'failures':fail,'actual_cases':details}
 (out/'receipt.json').write_text(json.dumps(manifest,indent=2)+'\n');print(json.dumps(manifest))
 sys.exit(bool(fail))

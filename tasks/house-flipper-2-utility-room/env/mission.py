@@ -248,7 +248,7 @@ try:
     d.text((15,35),f'Completed objectives {score}/14',fill=(218,236,197))
     d.text((15,53),'Source-derived adaptation | native physics',fill='white')
     im.save(Path(sys.argv[1]).with_name(MODEL+'-'+name+'.jpg'),quality=90)
- goals=set(); covered=set(); arm_steps=0; work_zone=-1; work_yaw=0.; prop_goals=set(); contact_traces={}
+ goals=set(); covered=set(); arm_steps=0; work_zone=-1; work_yaw=0.; recovery_slow=False; prop_goals=set(); contact_traces={}
  if os.getenv('HOUSE_TRACE'):
    import gzip
    tracefile=gzip.open(os.environ['HOUSE_TRACE'],'wt',encoding='utf-8',compresslevel=3)
@@ -294,11 +294,12 @@ try:
    s.video_callback=video_frame;video_frame()
  def arm_move(pt,steps=180,watch=None):
     global arm_steps
+    if recovery_slow:steps*=2
     s.current_action={'tool':'move','tcp_m':pt,'hold_ticks':steps}
     orn=p.getQuaternionFromEuler((math.pi,0,work_yaw))
     q=s.call('calculateInverseKinematics',robot,EE,pt,orn,maxNumIterations=100,residualThreshold=1e-5)
     for j,v in enumerate(q[:NARM]):
-      s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=v,force=min(TORQUE[j],(65. if j<4 else 22.) if MODEL=='iiwa' else (20. if j<4 else 8.)),maxVelocity=.65)
+      s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=v,force=min(TORQUE[j],(65. if j<4 else 22.) if MODEL=='iiwa' else (20. if j<4 else 8.)),maxVelocity=.25 if recovery_slow else .65)
     for i in range(steps):
       s.call('stepSimulation');arm_steps+=1
       if watch is not None:
@@ -322,7 +323,7 @@ try:
     rover.command(s,0.,0.)
     for _ in range(120):s.call('stepSimulation')
  def service(zone):
-    global work_zone,work_yaw
+    global work_zone,work_yaw,recovery_slow
     work_zone=zone
     work_yaw=(math.pi/2 if MODEL=='iiwa' else 0.) if PLAN is None else PLAN.get('dock_yaw_rad',[0.,0.,0.])[zone]
     if abs(work_yaw)>.001:turn_base(work_yaw)
@@ -378,7 +379,11 @@ try:
       op=s.call('getBasePositionAndOrientation',obj)[0]
       if len(contact_traces.get(obj,[]))>2 and op[0]-ox>.025 and abs(op[1]-oy)<.075 and op[2]>.37 and s.call('getContactPoints',bodyA=obj,bodyB=pad):
         prop_goals.add(zone)
-    if PLAN is None and MODEL!='panda':
+    obj,ox,oy,pad=props[zone]
+    op=s.call('getBasePositionAndOrientation',obj)[0]
+    settled_destination=(s.call('getContactPoints',bodyA=obj,bodyB=pad) and op[0]-ox>.025 and abs(op[1]-oy)<.075 and op[2]>.37)
+    if PLAN is None and (MODEL!='panda' or not settled_destination):
+      recovery_slow=MODEL=='panda'
       obj,ox,oy,pad=props[zone]
       gx,gy,_=s.call('getBasePositionAndOrientation',pad)[0]
       for attempt in range(3):
@@ -397,6 +402,7 @@ try:
         pp=s.call('getLinkState',robot,EE,computeForwardKinematics=True)[4]
         n=max(1,math.ceil(math.dist(pp,target)/.03))
         for kk in range(1,n+1):arm_move(tuple(a+(b-a)*kk/n for a,b in zip(pp,target)),85)
+    recovery_slow=False
     for j,a in enumerate(rest):s.call('setJointMotorControl2',robot,j,p.POSITION_CONTROL,targetPosition=a,force=min(TORQUE[j],87. if j<4 else 12.),maxVelocity=.65)
     for _ in range(1200):s.call('stepSimulation')
     s.call('removeConstraint',dock)
