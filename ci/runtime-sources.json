@@ -1,0 +1,53 @@
+{
+  "stretch3": {
+    "env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env/agent.py": "09a5b821d0e63d5dfbf270c271cfed12cf3cc56e78d90eea7f624762d43d781c",
+    "env/detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+    "env/fetch_stretch.py": "6b5bc12c6ad5250fd33e19e4583b6437d789db0910492a9a7ab65bedc23770c7",
+    "env/graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+    "env/journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa",
+    "env/physics.py": "a1d3bf3c5aa1b34e91145f3f1d072c48ee773fb492a7ccd33147f02248c7861f",
+    "env/rules.py": "b343268f664e8bc929c07e89e72fa519b5f5888cb32dc99b0b10aee761435a4d",
+    "env/scene.py": "3c924900dd3f167f2736242c25d56531f7dddaa1ea2c99be03f3f5be5de360e1",
+    "env/stretch.py": "80c5f2715aa82f66d8b3746b871b3fa31ad968ec6c451e26c96d66474063b64c",
+    "env/stretch_model.py": "aa139414270c8aa45258ebb110eef6ee25f7c13b7f60b6c6d85c5e5c561cb7dd",
+    "env/trial.py": "7fd147737ab456977c68592ccc281caa776446b9b2a4c3cac01d6c4d2e11ee85",
+    "policies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "policies/plans.py": "abc6b2aadd7ed7886526bbeadab1258caf80185d7597aa11d2ff16d6200a55af"
+  },
+  "tiago": {
+    "env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env/agent.py": "e99efd7d2b57517d929a772f7d2bedadfc375c71ed9b387908b579535f0a068e",
+    "env/detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+    "env/fetch_tiago.py": "ab9e7e3bf3238493c2d05e011bbeb7af516357e1debeccb1d581d6c545dd1010",
+    "env/graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+    "env/journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa",
+    "env/pal_tiago_adapter.py": "904a8afc5e25135f54cc9c5b0ecc886c406c5765da985c038e69d34da0d01c45",
+    "env/pal_tiago_collision_adapter.py": "9aae6cc72dafebe4500c84d7e54bf07a26beccddb24eba84501d4d48003ad738",
+    "env/physics.py": "860432c027fd0c204f1755572a556a52ae14d8c994661f7d09292beac74cfd83",
+    "env/rules.py": "b343268f664e8bc929c07e89e72fa519b5f5888cb32dc99b0b10aee761435a4d",
+    "env/scene.py": "3c924900dd3f167f2736242c25d56531f7dddaa1ea2c99be03f3f5be5de360e1",
+    "env/tiago_model.py": "133130e1111eff096f927854f65ff3c051d77aa945203b19d3c432e4e75caabc",
+    "env/trial.py": "7fd147737ab456977c68592ccc281caa776446b9b2a4c3cac01d6c4d2e11ee85",
+    "policies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "policies/physical_lookahead.py": "035ce8fc78b7c717251e537e73b9f8c4acc5d49346676414b9f4f1bfec70fedb",
+    "policies/plans.py": "6ebd6880da4389efb0e68704c34ba8a3ac351819858d353605b456d52f3f536a"
+  },
+  "tidybot": {
+    "env/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "env/agent.py": "051d1ec7e574ddba19169d12cd57b85accd6fb8fc613102093bd28215dbd3594",
+    "env/detect.py": "667797d1de129eb6012c80dd245183630a4b99e341247209dc83ad1b67e3757d",
+    "env/fetch_robot.py": "3336b7fddbcbe905706af0fab98c5f9bfa38bdaf31df21066d81b465a7e46436",
+    "env/graphics.py": "3ed1631c4e70817e949a6c72dea860ab0184eb5b712ee49b4f1883189de0f41e",
+    "env/journal.py": "e83b7d446d0678d0240b0251df2aeb031369a690aea6e8dbd3fb4589385626aa",
+    "env/native_control.py": "7c6d78dc6ace7073e9067d206f9ba642822e742065812c9d2c12af74bb62c1e3",
+    "env/physics.py": "44b1dcff26ed5d4207e78d6dba0f6f6fe6d110d2ab2813c5fef12870b8d3a38e",
+    "env/render.py": "599c66064bf6c7279206df1e5a7a11a57edf42222897e6b5e39421b0af969247",
+    "env/rules.py": "b343268f664e8bc929c07e89e72fa519b5f5888cb32dc99b0b10aee761435a4d",
+    "env/scene.py": "3c924900dd3f167f2736242c25d56531f7dddaa1ea2c99be03f3f5be5de360e1",
+    "env/tidybot_model.py": "961fc0b011267df39f8a883b97055588acc8f94fd39ff427271a1f746834972f",
+    "env/trial.py": "b275b0b9c763bd5f8d85a490d2b3d15b6ccb4b332a0c1fe6f1e45fed18de3a2d",
+    "policies/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "policies/plans.py": "4e3cc06772de60cd2dcbc2f4ac5cc3adff6dbc06ec0eedfffac240ebedc5c502"
+  }
+}
