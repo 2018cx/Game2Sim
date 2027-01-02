@@ -26,6 +26,7 @@ for c in args.trial or CONDS:
  with physics.output(str(trace) if c=='win' or (c=='lose' and args.seed==0) else None) as f:
   game=physics.FieldRobot(args.seed,off,recording=f)
   np=game.np
+  start=game.start
   try:
    if args.robot=='tidybot':
     peak_q=np.abs(game.data.qvel[game.native_v]).copy()
@@ -80,7 +81,7 @@ for c in args.trial or CONDS:
    rchecks=[dict(name=n,peak=float(x),cap=k,exceeded=(None if k is None else float(x)>k+1e-5))
            for n,x,k in zip(joint_names,speed,caps)]
    forbidden=[e for e in game.rule.events if e.get('event') in ('uncorroborated_credit','unpressed_credit')]
-   row=dict(robot=args.robot,seed=args.seed,condition=c,steps=game.steps,seconds=game.rule.seconds,
+   row=dict(robot=args.robot,seed=args.seed,condition=c,start=start,steps=game.steps,seconds=game.rule.seconds,
     score=100 if game.rule.complete else 0,expected=100 if want else 0,
     completed=game.rule.complete,timed_out=game.rule.timed_out,prohibited=forbidden,
     hardware=dict(force=fchecks,actual_joint_rates=rchecks,command_slew=slew,journal_travel_m=max_stroke,
