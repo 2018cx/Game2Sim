@@ -1,0 +1,34 @@
+[
+  {
+    "file": "entry-overview.jpg",
+    "simulation_t": 0.0,
+    "sha256": "3ae8bfab23c32b59f78b010659dd9e846fce81723ee498efc5d7383ab976cddf"
+  },
+  {
+    "file": "entry-wrist.jpg",
+    "simulation_t": 0.0,
+    "sha256": "fe9087030234b0ea051c6613bcc553b16db945af397bfbb5e1b8a879fa224375"
+  },
+  {
+    "file": "source-room-shop.jpg",
+    "simulation_t": 0.0,
+    "sha256": "db0839d21d26e0716daec47f0c71487c1ed819bb5d802293b6a904424beb8471",
+    "camera": "native shop view"
+  },
+  {
+    "file": "pregrasp-overview.jpg",
+    "simulation_t": 3.1041666666666665,
+    "sha256": "10b40af1018651c7f645afe15419b2f80543fb95ed510945d1094c618dadcd0f"
+  },
+  {
+    "file": "pregrasp-wrist.jpg",
+    "simulation_t": 3.1041666666666665,
+    "sha256": "8bb8bb0d18be9c2c793f0011ac755337805338019dc173866e7535b23aba7eb9"
+  },
+  {
+    "file": "source-applicator-wrist.jpg",
+    "simulation_t": 7.7749999999999995,
+    "sha256": "4f58838e1a49e0243894fea25aa535a41924392f8771933e8fc3799f141b3ddf",
+    "camera": "native actual wrist view"
+  }
+]

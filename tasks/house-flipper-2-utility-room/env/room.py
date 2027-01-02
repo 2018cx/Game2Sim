@@ -3,12 +3,13 @@ import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
 import pybullet_data
+from env import softface,context_detail
 from env.layout import *
 from env.rules import Game,SIM_LIMIT
 from env.detect import Dwell,Stroke
 HZ=240;DT=1/HZ
 OPEN=.04;CLOSED=.0
-HAND_MAX_MPS=.047
+HAND_MAX_MPS=.043
 ARM_NATIVE_MAX=2.10
 ARM_COMMAND_MAX=1.90
 CONTACT_NATIVE_MAX=.049
@@ -26,15 +27,16 @@ class Room:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.seed=seed;self.layout=layout(seed)
         self.game=Game(self.layout["request"],rules_off);self.steps=0;self.action={"tool":"reset"};self.jaws_commanded_closed=False
-        self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
+        self.record=gzip.open(recording,"wt",encoding="utf-8",compresslevel=3) if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Dwell(8);self.press=Dwell(8);self.stroke=Stroke()
-        self.parts={};self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
+        self.parts={};self.skins={};self.soft_loads=[];self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
         self.speed_ticks=0;self.speed_peaks=[0.]*9;self.speed_raw_excess=[0]*9;self.speed_substantive_excess=[0]*9;self.speed_first=[]
         self.world()
         for _ in range(40):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.layout,"poses":{tag:[round(x,4) for x in self.pos(b)] for b,tag in self.parts.items()}}
         self.frame()
     def call(self,n,*a,**k):
+        if n=="stepSimulation" and hasattr(self,"soft_models"):softface.advance(self)
         result=getattr(p,n)(*a,physicsClientId=self.id,**k)
         if n=="stepSimulation" and hasattr(self,"hand"):
             self.speed_ticks+=1
@@ -68,19 +70,31 @@ class Room:
     def ik(self,q):
         return self.call("calculateInverseKinematics",self.hand,EE,q,ORIENT,lowerLimits=self.lower,upperLimits=self.upper,jointRanges=self.ranges,restPoses=self.joints(),maxNumIterations=100,residualThreshold=3e-5)[:7]
     def drive_arm(self,target):
+        # A loaded gripper reacts to brisk wrist starts and stops. Lower the
+        # wrist/arm motor velocity and stiffness whenever the hand is closed,
+        # without reading any hidden grasp/score state. The physical sliders
+        # and the Bullet contact dynamics still determine the observed speed.
+        vmax=.68 if self.jaws_commanded_closed else ARM_COMMAND_MAX
+        gain=.24 if self.jaws_commanded_closed else .40
         for j,v in enumerate(target):
-            self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=ARM_COMMAND_MAX,positionGain=.40,velocityGain=1)
+            self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=v,force=87 if j<4 else 12,maxVelocity=vmax,positionGain=gain,velocityGain=1)
     def arm(self,q):
         target=self.ik(q);self.drive_arm(target)
         return target
     def jaws(self,q):
         for j in FINGERS:self.call("setJointMotorControl2",self.hand,j,p.POSITION_CONTROL,targetPosition=q,force=20,maxVelocity=HAND_MAX_MPS,positionGain=.35,velocityGain=1)
     def store(self,tag,xyz,half,color,mass=.06):
-        b=self.solid(xyz,half,color,mass)
-        self.call("changeDynamics",b,-1,lateralFriction=1.5,spinningFriction=.03,restitution=0,contactStiffness=8000,contactDamping=80)
+        if tag in PALETTE:
+            # Shorten only the backing; flush cloth itself forms the active face.
+            c,v=self.geom((half[0],.0605,half[2]),color,(0,-.0055,0))
+            b=self.call("createMultiBody",mass-.008,c,v,xyz)
+        else:b=self.solid(xyz,half,color,mass)
+        self.call("changeDynamics",b,-1,lateralFriction=2.2 if tag in PALETTE else 1.5,spinningFriction=.12 if tag in PALETTE else .03,restitution=0,contactStiffness=8000,contactDamping=80)
         tex=self.call("loadTexture",str(Path(__file__).resolve().parent/"materials"/(tag+".png")))
         self.call("changeVisualShape",b,-1,rgbaColor=(1,1,1,1),textureUniqueId=tex)
-        self.parts[b]=tag;return b
+        self.parts[b]=tag
+        if tag in PALETTE:self.skins[softface.mount(self,b,xyz,tag,color)]=b
+        return b
     def world(self):
         self.call("setGravity",0,0,-9.81);self.call("setTimeStep",DT);self.call("setPhysicsEngineParameter",numSolverIterations=65,deterministicOverlappingPairs=1)
         self.floor=self.solid((0,0,-.025),(.75,.49,.025),FLOOR)
@@ -101,9 +115,8 @@ class Room:
         self.solid((0,-.485,-.047),(.75,.017,.023),(.25,.23,.21,1),collide=False)
         for tag,(x,z) in self.layout["patches"].items():
             # Seven real contact surfaces. Each patch is divided visually into three strips.
-            b=self.solid((x,.268,z),(.055,.007,.050),WALL)
+            b=softface.coupon(self,x,z,WALL)
             self.patches[b]=(tag,x,z)
-            self.call("changeDynamics",b,-1,lateralFriction=.08,contactStiffness=2600,contactDamping=35)
             self.pad_cells[tag]=[]
             for strip in (-1,0,1):
                 col=(.79,.75,.66,1) if tag.startswith("stain") else (.65,.66,.61,1)
@@ -132,6 +145,10 @@ class Room:
             # Decorative stripe on actual asset isn't a separate collision body.
         for name,(x,y) in self.layout["tools"].items():
             self.solid((x,y,.026),(.052,.082,.026),(.31,.36,.38,1))
+            # Low physical end lips retain resting tool carriers. They are
+            # part of the tool rack, not attached to or scored as the object.
+            for direction in (-1,1):
+                self.solid((x,y+direction*.078,.061),(.048,.004,.009),(.23,.27,.29,1))
             self.tools[name]=self.store(name,(x,y,.076),(.030,.066,.023),PALETTE[name])
             self.solid((x,y,-.0005),(.052,.062,.001),(.22,.25,.28,1),collide=False)
         # Receptacle has three deliberately separated pockets and a real bottom.
@@ -163,7 +180,7 @@ class Room:
         for j,q in enumerate(REST):self.call("resetJointState",self.hand,j,q)
         for j in FINGERS:
             self.call("resetJointState",self.hand,j,OPEN)
-            self.call("changeDynamics",self.hand,j,lateralFriction=2.0,spinningFriction=.02,contactStiffness=8000,contactDamping=80)
+            self.call("changeDynamics",self.hand,j,lateralFriction=2.0,spinningFriction=.10,jointDamping=20.0,contactStiffness=8000,contactDamping=80)
         for _ in range(3):
             for j,q in enumerate(self.ik(START)):self.call("resetJointState",self.hand,j,q)
         for j in FINGERS:self.call("resetJointState",self.hand,j,OPEN)
@@ -216,6 +233,7 @@ class Room:
         piece("lamp_support",(-.69,-.43,.933),(.153,.020,.021),(.34,.36,.35,1),"metal",False)
         piece("lamp_housing",(-.53,-.43,.910),(.042,.145,.014),(.45,.49,.46,1),"metal",False)
         piece("lamp_diffuser",(-.53,-.43,.895),(.030,.132,.004),(.98,.94,.80,1),None,False)
+        context_detail.finish_utility_room(self,piece)
         # Visible anchored robot base plate; no scoring or contact geometry changed.
         piece("mount_plate",(0,-.400,.001),(.092,.088,.003),(.52,.54,.52,1),"metal",False)
     def scratch(self):
@@ -244,17 +262,11 @@ class Room:
             if b in supports and b not in held and .35<x<.47 and -.21<y<.17 and .04<z<.08 and math.sqrt(sum(v*v for v in self.call("getBaseVelocity",b)[0]))<.05:
                 valid.add(i)
         for i in self.stable.update(valid):self.game.discard(i)
-        for c in raw:
-            a,b,ja,jb,n=c[1],c[2],c[3],c[4],c[9]
-            if n<.10:continue
-            if b in held:a,b=b,a
-            if a not in held or b not in self.patches:continue
+        self.soft_loads=[]
+        for a,b,px,load in softface.loaded_wall_contacts(self,held):
             name=self.parts[a];tag,x,z=self.patches[b]
-            if name not in PALETTE:continue
+            self.soft_loads.append({"tool":name,"surface":tag,"center_x_m":px,"force_N":load})
             if (tag.startswith("stain") and name!="cloth") or (tag.startswith("paint") and name=="cloth"):continue
-            # Only actual tool-normal contacts, with the contact patch in the exposed work area.
-            px,py,pz=self.pos(a)
-            if abs(pz-z)>.039:continue
             done=self.stroke.touch(tag,name,px,x)
             if tag.startswith("paint"):
                 i=int(tag[5:]);bins=self.stroke.cells[tag]
@@ -307,22 +319,25 @@ class Room:
     def waypoint(self,q,normal_ticks):
         slow=self.contact_zone(self.tcp()) or self.contact_zone(q)
         self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
-        if not slow:
+        if not slow and not self.jaws_commanded_closed:
             self.arm(q);self.step(normal_ticks);return
+        # A synchronized low-jerk loaded-arm path avoids impact-driven
+        # finger excursions at lateral carried-payload waypoint changes.
         # When the native solver caps every arm coordinate, independently
         # driving all coordinates to a far target distorts the TCP path.
         # Synchronized joint ramps keep the contact trajectory close to the
         # planned short Cartesian step without overwriting any physical state.
         current=self.joints()[:7];target=self.ik(q)
         span=max(abs(x-y) for x,y in zip(current,target))
-        ticks=max(normal_ticks,math.ceil(span/.043*HZ))
+        ticks=max(normal_ticks,math.ceil(span/(.043 if slow else .36)*HZ))
+        stride=8 if slow else 3
         prior=0
-        for k in range(8,ticks+8,8):
+        for k in range(stride,ticks+stride,stride):
             if self.game.ended:break
             j=min(k,ticks);u=j/ticks
             self.drive_arm([x+(y-x)*u for x,y in zip(current,target)])
             self.step(j-prior);prior=j
-        self.step(16)
+        if slow:self.step(16)
     def move(self,x,y,z):
         if self.game.ended:return
         q=[float(v) for v in (x,y,z)]
@@ -351,9 +366,10 @@ class Room:
             target=p.multiplyTransforms(a,q,(.07,0,.04),(0,0,0,1))[0]
             up=p.rotateVector(q,(0,0,-1))
             return eye,target,76,up
-        if kind=="overview":return (.90,-1.13,1.30),(0,-.03,.25),48,(0,0,1)
+        if kind=="overview":return (1.08,-1.38,1.27),(0,-.04,.31),51,(0,0,1)
         return (-.88,-.95,1.10),(0,-.06,.24),53,(0,0,1)
     def rgb(self,w,h,view="overview",shadow=1):
+        softface.sync_visual(self)
         eye,target,fov,up=self.camera(view);v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.02,5)
         _,_,rgba,_,_=self.call("getCameraImage",w,h,v,proj,renderer=p.ER_TINY_RENDERER,shadow=shadow,**LIGHT,flags=p.ER_NO_SEGMENTATION_MASK);return rgba.tobytes()
     def observe(self):
@@ -365,8 +381,8 @@ class Room:
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
-        def name(b):return "panda" if b==self.hand else self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0])
-        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,list(ARM)+list(FINGERS)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1]==self.hand or c[2]==self.hand],"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
+        def name(b):return "panda" if b==self.hand else self.soft_particle_name.get(b,self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0]))
+        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,list(ARM)+list(FINGERS)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1] in self.soft_particle_name or c[2] in self.soft_particle_name or c[1]==self.hand or c[2]==self.hand],"soft_nodes":softface.read_nodes(self),"soft_velocities":softface.read_velocities(self),"coupon_joint_states":{tag:self.call("getJointState",body,0) for body,(tag,_,_) in self.patches.items()},"soft_load_bearing_contacts":self.soft_loads,"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
         self.last_event=len(self.game.events)
         if self.record:self.record.write(json.dumps(state,separators=(",",":"))+"\n")
-        if self.sink and (final or self.steps%60==0):self.sink(self,state)
+        if self.sink and (final or self.steps%60==0 or state["events"]):self.sink(self,state)

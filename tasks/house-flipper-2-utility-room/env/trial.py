@@ -5,6 +5,12 @@ from policies import plans
 def run(plan,seed,rules_off=(),recording=None,frame_sink=None):
     from env.room import Room
     if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR") and plan=="win" and not rules_off:recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"win-{seed}.jsonl.gz"
+    requested=os.environ.get("GAME2SIM_VIDEO_CAPTURE_DIR")
+    if requested and frame_sink is None and seed==101 and not rules_off and plan in ("win","lose"):
+        from env.native_capture import Capture
+        frame_sink=Capture(requested,plan,seed)
+        if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR"):
+            recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"{plan}-{seed}.jsonl.gz"
     a=Room(seed,rules_off,recording,frame_sink)
     try:
         notes=getattr(plans,plan)(a)

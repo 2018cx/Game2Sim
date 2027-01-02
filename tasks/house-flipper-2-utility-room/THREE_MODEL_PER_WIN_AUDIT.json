@@ -1,0 +1,4278 @@
+{
+  "action_kind_basic_manipulation_exception": true,
+  "exact_native_recording_count": 48,
+  "wins": [
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1280,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542046817133124,
+          "t": 293.6167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40995310582181876,
+            -0.1398865229537665,
+            0.06097214918984742
+          ],
+          "contact_normal_n": 0.15995546025346563,
+          "speed_m_s": 1.6835001602781485e-06,
+          "t": 21.6167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41012801776026875,
+            -0.020533816303832875,
+            0.06097160077657307
+          ],
+          "contact_normal_n": 0.14720556007602906,
+          "speed_m_s": 5.901341682387713e-07,
+          "t": 50.8667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011075344389003,
+            0.09958019669937318,
+            0.06097159087006868
+          ],
+          "contact_normal_n": 0.14723072615208696,
+          "speed_m_s": 2.130435373668765e-06,
+          "t": 76.8833
+        }
+      },
+      "raw_recording_member": "win-101.jsonl.gz",
+      "raw_recording_sha256": "13ffeb11fc3debb3d6a12e37c3a0d1d4dc0c20895a160e6067bd110a86202f30",
+      "seed": 101,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "ed5b30bb4fbf891bf229151526dbad64e7893183fceabf42c639a41e5e916699"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 911,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8534115535863379,
+          "t": 279.0
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099873084515257,
+            -0.13981728926539422,
+            0.060972153080602255
+          ],
+          "contact_normal_n": 0.1599559868998279,
+          "speed_m_s": 1.4126049539485383e-06,
+          "t": 21.5
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101294465493632,
+            -0.020536414753962097,
+            0.0609715734691358
+          ],
+          "contact_normal_n": 0.1472101971020167,
+          "speed_m_s": 4.964109156801395e-06,
+          "t": 50.8333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101122281487208,
+            0.09957031331737014,
+            0.06097159173767421
+          ],
+          "contact_normal_n": 0.14724026778601765,
+          "speed_m_s": 1.9486924184632333e-06,
+          "t": 76.8
+        }
+      },
+      "raw_recording_member": "win-102.jsonl.gz",
+      "raw_recording_sha256": "c22bf6417a5c55d651c1796df4e42e2f22a928774545a5bc4548425cb3ed2ed2",
+      "seed": 102,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "85c918b6f77fe40b49f68b16b760185dd8bd7b76210a16465cd71efb3b6db661"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1070,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8535630789142737,
+          "t": 291.1833
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099505651796781,
+            -0.1398835946497186,
+            0.06097214351222357
+          ],
+          "contact_normal_n": 0.15995467408767855,
+          "speed_m_s": 2.187613499665924e-06,
+          "t": 21.5667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41012925887226415,
+            -0.020537298455530848,
+            0.06097158347455443
+          ],
+          "contact_normal_n": 0.14720890537966783,
+          "speed_m_s": 3.441104638941252e-06,
+          "t": 50.8833
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011082547901456,
+            0.09957327330032609,
+            0.060971592283001246
+          ],
+          "contact_normal_n": 0.14723022392447555,
+          "speed_m_s": 1.8298416537083496e-06,
+          "t": 76.9833
+        }
+      },
+      "raw_recording_member": "win-103.jsonl.gz",
+      "raw_recording_sha256": "b15d92e0553b85c848d0b9eda409dc12df714d28147275e54fbc6abde2dead10",
+      "seed": 103,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "9bc620717e6614fc89ca60c24cc79c1447250f53254165c9edb39c6918dee005"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1178,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542161958913446,
+          "t": 291.4833
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099514387181494,
+            -0.13983899493568508,
+            0.06097213541982648
+          ],
+          "contact_normal_n": 0.159953565941352,
+          "speed_m_s": 2.9674194678496267e-06,
+          "t": 21.3833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41012850113952726,
+            -0.020535284883386698,
+            0.06097160224734471
+          ],
+          "contact_normal_n": 0.14720650493993584,
+          "speed_m_s": 5.907193003953236e-07,
+          "t": 50.8667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011088352511277,
+            0.09957654798956912,
+            0.06097160361336254
+          ],
+          "contact_normal_n": 0.14722972061465256,
+          "speed_m_s": 3.530925470515166e-07,
+          "t": 76.7333
+        }
+      },
+      "raw_recording_member": "win-104.jsonl.gz",
+      "raw_recording_sha256": "cbfbc3e5e020a57d4e007809646ec82c47b55b11440102681159ed2a45b0ca17",
+      "seed": 104,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "a74d78a625077c04c89af265825418eacb4330a763176a0269af2f1b90835332"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1298,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8531106326149995,
+          "t": 293.9
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099488113816636,
+            -0.13986682320598565,
+            0.06097214942159339
+          ],
+          "contact_normal_n": 0.15995554146118443,
+          "speed_m_s": 1.6682963580957443e-06,
+          "t": 21.5833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41012814448087276,
+            -0.020534791835894052,
+            0.060971605324833755
+          ],
+          "contact_normal_n": 0.14720598833153423,
+          "speed_m_s": 1.005519018314755e-07,
+          "t": 50.9
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101108740906865,
+            0.09957583536461705,
+            0.060971604396095065
+          ],
+          "contact_normal_n": 0.14722935218115318,
+          "speed_m_s": 2.401410042168604e-07,
+          "t": 76.8833
+        }
+      },
+      "raw_recording_member": "win-105.jsonl.gz",
+      "raw_recording_sha256": "68c9689fe18a859928bce54658aff30f4570b1312766507af7bff9b0ae0c355d",
+      "seed": 105,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "d84a93386da8c8c913ca3145086ea9d7ab3bee4acc01a47039293248e84ab00e"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1156,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.853106539655587,
+          "t": 289.35
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40994467823287234,
+            -0.13985580052990285,
+            0.06097214371275973
+          ],
+          "contact_normal_n": 0.15995481188576283,
+          "speed_m_s": 2.182867173032706e-06,
+          "t": 21.4167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101294301508689,
+            -0.020536692738879873,
+            0.06097158334131011
+          ],
+          "contact_normal_n": 0.14720889840929702,
+          "speed_m_s": 3.4556779892160107e-06,
+          "t": 50.6667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.410112214881412,
+            0.09957067044248638,
+            0.06097160449100825
+          ],
+          "contact_normal_n": 0.14723947336904766,
+          "speed_m_s": 2.2814901684297295e-07,
+          "t": 76.75
+        }
+      },
+      "raw_recording_member": "win-106.jsonl.gz",
+      "raw_recording_sha256": "a6020ea212bba8a6311164d81dc126eb3d2a743e3b1a695136d6398d93b0a7d3",
+      "seed": 106,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "d4c0859ac21723aa13bc86bee5d1f04722b8cc4c5efde811cc788cee00932d3b"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1028,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.853539265114718,
+          "t": 290.2167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099508713462642,
+            -0.1398771044162542,
+            0.06097214360178739
+          ],
+          "contact_normal_n": 0.15995470998745878,
+          "speed_m_s": 2.1824277481220226e-06,
+          "t": 21.55
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101287443644995,
+            -0.020535715033319885,
+            0.06097160535688477
+          ],
+          "contact_normal_n": 0.1472060002110107,
+          "speed_m_s": 9.879978501091259e-08,
+          "t": 50.85
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011069130582417,
+            0.09958222384933194,
+            0.060971600718531284
+          ],
+          "contact_normal_n": 0.1472298675486659,
+          "speed_m_s": 7.351945824227845e-07,
+          "t": 76.9167
+        }
+      },
+      "raw_recording_member": "win-107.jsonl.gz",
+      "raw_recording_sha256": "a21ee58b8415986bbd0548664e2354fc3f133736891c33d2d70b6096f777f05b",
+      "seed": 107,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "1357d51aa438df06e149ce1476b0fdeb0abb295ac38a39e13a456f493e2ce9ce"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 961,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8527449483422561,
+          "t": 283.1167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099509817566012,
+            -0.13994062748384334,
+            0.060972137445342786
+          ],
+          "contact_normal_n": 0.15995386268819628,
+          "speed_m_s": 2.7710280645574302e-06,
+          "t": 21.4
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101286205249999,
+            -0.02053459182167891,
+            0.06097158287896057
+          ],
+          "contact_normal_n": 0.14720895816571342,
+          "speed_m_s": 3.525467854581371e-06,
+          "t": 50.7333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41010900637129455,
+            0.09958891078489239,
+            0.06097160445839864
+          ],
+          "contact_normal_n": 0.1472296108645382,
+          "speed_m_s": 2.2298101194141732e-07,
+          "t": 76.8667
+        }
+      },
+      "raw_recording_member": "win-108.jsonl.gz",
+      "raw_recording_sha256": "0dab401c40ddb6d6e92b8f35c7667eeeab8833d65f2c9499ce4f32ebc0b61998",
+      "seed": 108,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "74130a7ddc673fa43d1b0253aca26f198f501797454a698fa746f91b527ab6a0"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1102,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8532596082521792,
+          "t": 294.0667
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40994849344335293,
+            -0.1398688717916992,
+            0.06097213575214439
+          ],
+          "contact_normal_n": 0.15995367725052848,
+          "speed_m_s": 2.9437892320845796e-06,
+          "t": 21.55
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101286805796346,
+            -0.020533596427287557,
+            0.06097160225296382
+          ],
+          "contact_normal_n": 0.1472065042442907,
+          "speed_m_s": 5.898516700531871e-07,
+          "t": 51.0333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011073497438366,
+            0.0995750123904991,
+            0.06097160082895189
+          ],
+          "contact_normal_n": 0.1472400275384477,
+          "speed_m_s": 7.333871465426177e-07,
+          "t": 76.9
+        }
+      },
+      "raw_recording_member": "win-109.jsonl.gz",
+      "raw_recording_sha256": "3566d30d407b6c549a5a37b649c38936c46225fe969c9b1fda17fe1d4c1f9c82",
+      "seed": 109,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "bfb37cdedea23a7e43a8228c6edc318d794aff980af43933d3fe7d02a162f2c2"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1145,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533846860434019,
+          "t": 287.5167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099516949831257,
+            -0.13983986640136287,
+            0.060972135354301606
+          ],
+          "contact_normal_n": 0.15995355224857113,
+          "speed_m_s": 2.9732496235629596e-06,
+          "t": 21.5667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101282145655414,
+            -0.02053177494671652,
+            0.060971598759314447
+          ],
+          "contact_normal_n": 0.14720537270282646,
+          "speed_m_s": 8.09441839685929e-07,
+          "t": 51.0
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011093204724375,
+            0.09957640524441219,
+            0.06097160356161907
+          ],
+          "contact_normal_n": 0.14722970796263313,
+          "speed_m_s": 3.5590050125274465e-07,
+          "t": 77.0167
+        }
+      },
+      "raw_recording_member": "win-110.jsonl.gz",
+      "raw_recording_sha256": "ede789246e19d68f7e88468b44ebb03de40b03a580e734535acaa9eb789699fe",
+      "seed": 110,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "896f131fa276a562b62e1a748004e3862b3add000c24914914709e7966c3a4b5"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1068,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8530449574033996,
+          "t": 293.5167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099500381397201,
+            -0.13987705683121204,
+            0.060972153125161854
+          ],
+          "contact_normal_n": 0.15995603131621355,
+          "speed_m_s": 1.378022906146318e-06,
+          "t": 21.6167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101290704592095,
+            -0.02053700865270626,
+            0.060971602319633396
+          ],
+          "contact_normal_n": 0.14720649891763846,
+          "speed_m_s": 5.805227764804097e-07,
+          "t": 50.95
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.410110732917658,
+            0.09957625107730632,
+            0.06097160359778907
+          ],
+          "contact_normal_n": 0.14722941186364102,
+          "speed_m_s": 3.499882092763688e-07,
+          "t": 76.9667
+        }
+      },
+      "raw_recording_member": "win-111.jsonl.gz",
+      "raw_recording_sha256": "4caa0b016c35e84532c452633e539f0c55a621a5b0bfc3a878fef6455295e356",
+      "seed": 111,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "13f9ac607df57a0ad675e9fcf6abfbcbf55645c20ab29308b4c745f6462eb729"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1097,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8517903227906874,
+          "t": 295.0
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40994842062798825,
+            -0.1398778581290184,
+            0.06097214341007221
+          ],
+          "contact_normal_n": 0.15995468536975188,
+          "speed_m_s": 2.200043429309072e-06,
+          "t": 21.5333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101286568105349,
+            -0.020537425905743253,
+            0.06097158314778935
+          ],
+          "contact_normal_n": 0.14720893440616276,
+          "speed_m_s": 3.4873306633264385e-06,
+          "t": 50.7833
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.410110585388527,
+            0.09957788201956223,
+            0.060971604525587524
+          ],
+          "contact_normal_n": 0.14722929189209863,
+          "speed_m_s": 2.1049757305814637e-07,
+          "t": 76.8167
+        }
+      },
+      "raw_recording_member": "win-112.jsonl.gz",
+      "raw_recording_sha256": "e937cb7a1891b22ebf2a6247249b04d46d006d421e71e39c6a88a07fd44cc768",
+      "seed": 112,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "c7e647260caacb2004bdba69ce4176c59bbb627f035eb36fb57a1bba269fbd31"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 952,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533171586628867,
+          "t": 280.8167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40995355365902875,
+            -0.13986635014099247,
+            0.06097213446172256
+          ],
+          "contact_normal_n": 0.1599533679439828,
+          "speed_m_s": 3.0535403952403267e-06,
+          "t": 21.3833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101294698660904,
+            -0.020536793599250935,
+            0.060971602343322495
+          ],
+          "contact_normal_n": 0.14720649700910987,
+          "speed_m_s": 5.772841811410566e-07,
+          "t": 50.8667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101095074563736,
+            0.09957969346191253,
+            0.06097160069568357
+          ],
+          "contact_normal_n": 0.14722996107948932,
+          "speed_m_s": 7.63826152821141e-07,
+          "t": 76.7667
+        }
+      },
+      "raw_recording_member": "win-113.jsonl.gz",
+      "raw_recording_sha256": "4719c9143e4a62d0a42e177e5f2f3be1c1035d7f2bd21782ff2d22d2b72efc51",
+      "seed": 113,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "6c5abcde9e98d7a2e6bfa713160ee1eba1ba82beae22930a442f2b206ba96bf7"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1016,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8539102373415054,
+          "t": 287.3667
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099487104818464,
+            -0.13985163857544003,
+            0.0609721490674579
+          ],
+          "contact_normal_n": 0.15995547901545024,
+          "speed_m_s": 1.6967637333607188e-06,
+          "t": 21.6333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101291135724413,
+            -0.02053457882691717,
+            0.060971603531712354
+          ],
+          "contact_normal_n": 0.1472063521191054,
+          "speed_m_s": 3.9887646910932833e-07,
+          "t": 51.1
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101109658990493,
+            0.09957530913873498,
+            0.0609716036237812
+          ],
+          "contact_normal_n": 0.1472294086434845,
+          "speed_m_s": 3.4600471621255636e-07,
+          "t": 77.1
+        }
+      },
+      "raw_recording_member": "win-114.jsonl.gz",
+      "raw_recording_sha256": "75ffd3bb962371e2e8e8b4b66cc6fd6295a5d7957f783b2cbb1c155c5f3e93b8",
+      "seed": 114,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "46be1cacda3c3c16f9dafc8ea8c948cfb5682d5851f9aacf4e123cbbd1ae48c3"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1024,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8530915141396095,
+          "t": 287.0167
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099441267632415,
+            -0.13981582457834235,
+            0.060972149135364515
+          ],
+          "contact_normal_n": 0.15995552571525554,
+          "speed_m_s": 1.6939766457906012e-06,
+          "t": 21.6167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.410129701814501,
+            -0.020536533221107076,
+            0.06097160349233109
+          ],
+          "contact_normal_n": 0.14720635497879173,
+          "speed_m_s": 4.0422617013088903e-07,
+          "t": 51.1
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41011359423914856,
+            0.09956603092800878,
+            0.06097159238083606
+          ],
+          "contact_normal_n": 0.1472401083268571,
+          "speed_m_s": 1.826525573436514e-06,
+          "t": 76.8667
+        }
+      },
+      "raw_recording_member": "win-115.jsonl.gz",
+      "raw_recording_sha256": "28b8af616ab45ad09064814ec82ea4d01859b9dc60747db5e6de3d8099cc90dc",
+      "seed": 115,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "d57f918045a187600b670982b930be87d6c4e42c88b2d00c71477edf3981cabb"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 997,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533165653218172,
+          "t": 284.4833
+        }
+      ],
+      "model_id": "Franka Emika Panda",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099489874729869,
+            -0.1398594945550311,
+            0.060972153957767394
+          ],
+          "contact_normal_n": 0.15995615679913672,
+          "speed_m_s": 1.3183301573233552e-06,
+          "t": 21.55
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41012831042924913,
+            -0.020533619546635178,
+            0.06097160340018886
+          ],
+          "contact_normal_n": 0.14720636270268822,
+          "speed_m_s": 4.171753177007622e-07,
+          "t": 51.0333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101108465791003,
+            0.099575390197931,
+            0.060971590704987824
+          ],
+          "contact_normal_n": 0.14723064416814938,
+          "speed_m_s": 2.127176027388056e-06,
+          "t": 76.95
+        }
+      },
+      "raw_recording_member": "win-116.jsonl.gz",
+      "raw_recording_sha256": "27c2794568defd00c71d597ca98f82086ddada2d5f6329ceabe5ed5890bdef8e",
+      "seed": 116,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "60c1de44f5daf61fe3a4cc8adf692f3c0de3b72c6b32ed9f69af68470de19abc"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1311,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8529307433983079,
+          "t": 339.3833
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012347672439736,
+            -0.14034384583847653,
+            0.06097160532215988
+          ],
+          "contact_normal_n": 0.14716019408118988,
+          "speed_m_s": 1.0071894472467971e-07,
+          "t": 20.1667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101388041640947,
+            -0.020384810988749516,
+            0.06097160366224452
+          ],
+          "contact_normal_n": 0.147166232079887,
+          "speed_m_s": 2.9275990086023135e-07,
+          "t": 46.9
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41014661840159256,
+            0.09965827720194663,
+            0.06097177807425666
+          ],
+          "contact_normal_n": 0.15136394020968022,
+          "speed_m_s": 1.4144148622065027e-06,
+          "t": 71.7333
+        }
+      },
+      "raw_recording_member": "win-101.jsonl.gz",
+      "raw_recording_sha256": "8064392cee8310a7da3d6b4c16df3afc24078452ce4c8cb1f746208a615499ea",
+      "seed": 101,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "5250f936f8dbe7750182e57b9833112dfc35700e55979a235c723be8f231a97f"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1364,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542561052600434,
+          "t": 335.0167
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101225337241618,
+            -0.14034095481598657,
+            0.06097160346371361
+          ],
+          "contact_normal_n": 0.1471601239502607,
+          "speed_m_s": 3.0781197438687766e-07,
+          "t": 20.0833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013765853136397,
+            -0.020378592316514985,
+            0.060971604753033114
+          ],
+          "contact_normal_n": 0.1471682485821831,
+          "speed_m_s": 1.5658701815386725e-07,
+          "t": 46.8333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41015121865508003,
+            0.09962948944463715,
+            0.0609717426970191
+          ],
+          "contact_normal_n": 0.15030496022468057,
+          "speed_m_s": 1.7088548867677025e-06,
+          "t": 71.5833
+        }
+      },
+      "raw_recording_member": "win-102.jsonl.gz",
+      "raw_recording_sha256": "cd74e42a993ae53d5f2ef3466f028abc8967d51df9e8d52ab03a26e14b3e0df8",
+      "seed": 102,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "557365cf8e1e19c334dbf97134584fd61a3db4dbfde3edeb424718fd218cbd47"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1287,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542617954359734,
+          "t": 328.9
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012330081301024,
+            -0.14034327501143914,
+            0.060971598467348426
+          ],
+          "contact_normal_n": 0.14715988471365277,
+          "speed_m_s": 8.55560788898257e-07,
+          "t": 20.0833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101385664152838,
+            -0.02038359112176417,
+            0.060971605790060994
+          ],
+          "contact_normal_n": 0.147166349635367,
+          "speed_m_s": 5.087559603469948e-08,
+          "t": 46.9167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101426730016993,
+            0.09964029591915377,
+            0.06097176920378875
+          ],
+          "contact_normal_n": 0.15138703593119304,
+          "speed_m_s": 2.567563215310131e-06,
+          "t": 71.8
+        }
+      },
+      "raw_recording_member": "win-103.jsonl.gz",
+      "raw_recording_sha256": "4b35f9a273dfa918128b1ce3de3e9097e746fd7242a67665b19ea48547c9d42d",
+      "seed": 103,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "e9e32990a71294a22198c45b8be41c18242c6d55a5bae7a448ae9c8456487297"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1287,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8535488425630322,
+          "t": 337.5833
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012362472202907,
+            -0.14034621954949647,
+            0.06097160534672781
+          ],
+          "contact_normal_n": 0.14716019057084304,
+          "speed_m_s": 9.735299669870105e-08,
+          "t": 19.9333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013893380316263,
+            -0.020385181894579194,
+            0.060971603686726196
+          ],
+          "contact_normal_n": 0.14716621742376393,
+          "speed_m_s": 2.912404774185643e-07,
+          "t": 46.8667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101453897587535,
+            0.0996586158573838,
+            0.06097177348807659
+          ],
+          "contact_normal_n": 0.1513627315799823,
+          "speed_m_s": 1.7742556833497693e-06,
+          "t": 71.55
+        }
+      },
+      "raw_recording_member": "win-104.jsonl.gz",
+      "raw_recording_sha256": "8d2fe48eed0b11ff2cd3f9be6e131388fae1e2b45addd715b785b84c68570801",
+      "seed": 104,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "7a0dfc78a9a50e3323d34e8f285ce6e348766c382ed61ad8016fec7ea787638b"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1293,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8534079790183201,
+          "t": 338.0167
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101233800612778,
+            -0.14034569392413002,
+            0.06097160093365863
+          ],
+          "contact_normal_n": 0.14715996447585036,
+          "speed_m_s": 5.793090310522819e-07,
+          "t": 20.1167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101385563627636,
+            -0.020383539371803348,
+            0.06097160578945136
+          ],
+          "contact_normal_n": 0.14716634934496933,
+          "speed_m_s": 5.0898572444832416e-08,
+          "t": 46.9
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101426026984158,
+            0.09963968244992084,
+            0.06097176494107994
+          ],
+          "contact_normal_n": 0.1509027041506925,
+          "speed_m_s": 1.8091732046723967e-06,
+          "t": 71.6667
+        }
+      },
+      "raw_recording_member": "win-105.jsonl.gz",
+      "raw_recording_sha256": "3f077ca4310080c4373f2d906f037fa309b348a7fee4c1823e506e02a9521ec3",
+      "seed": 105,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "8ddab306c11807e00cfd42b7116ecd924a520a2d04844343b5490582c019b21b"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1288,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8541544238321822,
+          "t": 337.5333
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101237766533031,
+            -0.1403469697793068,
+            0.060971598836907316
+          ],
+          "contact_normal_n": 0.14715983351787484,
+          "speed_m_s": 8.044336584767242e-07,
+          "t": 19.9167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013750500599694,
+            -0.02037821135669708,
+            0.0609716018978025
+          ],
+          "contact_normal_n": 0.14716790681219638,
+          "speed_m_s": 4.548190492410753e-07,
+          "t": 46.6167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41015262658402973,
+            0.09963117220179141,
+            0.06097172913950766
+          ],
+          "contact_normal_n": 0.15029046485599215,
+          "speed_m_s": 1.7461184451430764e-06,
+          "t": 71.4667
+        }
+      },
+      "raw_recording_member": "win-106.jsonl.gz",
+      "raw_recording_sha256": "92b21fba2a6f02141bfad627507c5260c774c0bfa550433bafb5db1e71dce77c",
+      "seed": 106,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "c0cecac34ab92b5bdb8385f963fdac09fdb9818e36aed3478786d4a3b3039003"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1306,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8532642095967374,
+          "t": 322.1667
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012241756919493,
+            -0.1403402826343381,
+            0.06097160054750049
+          ],
+          "contact_normal_n": 0.14716001727985964,
+          "speed_m_s": 6.33358634690172e-07,
+          "t": 20.0667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101390630763238,
+            -0.020385494373828365,
+            0.06097160263394756
+          ],
+          "contact_normal_n": 0.1471661743438762,
+          "speed_m_s": 4.13881124404311e-07,
+          "t": 46.85
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101456559307254,
+            0.0996498328411632,
+            0.06097177238001919
+          ],
+          "contact_normal_n": 0.1516278018315212,
+          "speed_m_s": 2.9914112377392644e-06,
+          "t": 71.7333
+        }
+      },
+      "raw_recording_member": "win-107.jsonl.gz",
+      "raw_recording_sha256": "db84a33050c9384ef76e602827d3f53b2835ea2c2697f240e29d80ed33639c96",
+      "seed": 107,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "088cc4819701431552760cf899c22605d9fdf23d52da8f4e7f45ccb7d7ac1170"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1343,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8532383072761627,
+          "t": 332.9333
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101225884400348,
+            -0.14034268973224065,
+            0.06097159834451248
+          ],
+          "contact_normal_n": 0.14715989472493732,
+          "speed_m_s": 8.724340280523264e-07,
+          "t": 19.9167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013920680381444,
+            -0.02038591315723479,
+            0.060971602682471863
+          ],
+          "contact_normal_n": 0.14716525851213122,
+          "speed_m_s": 4.1310969425098457e-07,
+          "t": 46.75
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101453132192529,
+            0.099645526462249,
+            0.06097178192777539
+          ],
+          "contact_normal_n": 0.15137662469893548,
+          "speed_m_s": 1.055988067567656e-06,
+          "t": 71.6667
+        }
+      },
+      "raw_recording_member": "win-108.jsonl.gz",
+      "raw_recording_sha256": "51f34a2eb58e25ff9a9583d49ae35db311ae1d41c942ad581233a4e6e61d03bb",
+      "seed": 108,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "6289d9078b474b6022235352523c788829dd38feff4e8af8af970c269491a8aa"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1332,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542300607935468,
+          "t": 332.7333
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101231006148707,
+            -0.14034479113158962,
+            0.06097160532852369
+          ],
+          "contact_normal_n": 0.1471601924059111,
+          "speed_m_s": 9.979882774076246e-08,
+          "t": 20.1167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013845311931435,
+            -0.020382957703865806,
+            0.06097160578013181
+          ],
+          "contact_normal_n": 0.1471663453106779,
+          "speed_m_s": 5.13356535525157e-08,
+          "t": 47.0667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41014858363928236,
+            0.09964086282628709,
+            0.06097175513780976
+          ],
+          "contact_normal_n": 0.15090707923459734,
+          "speed_m_s": 1.511682773763295e-06,
+          "t": 71.75
+        }
+      },
+      "raw_recording_member": "win-109.jsonl.gz",
+      "raw_recording_sha256": "5b63bed8ad377fc4fa5d2df23f7472abb1fbaa35d2052d3977c5d188e0836682",
+      "seed": 109,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "f3b00fc30274a5c70eae210f20bc2173e03ea97f7052185c06f0f075752bdaad"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1292,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8529578492514616,
+          "t": 337.75
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101233751194046,
+            -0.1403435080100791,
+            0.060971605317432044
+          ],
+          "contact_normal_n": 0.14716019460025942,
+          "speed_m_s": 1.0135978394860695e-07,
+          "t": 20.1333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013879171690776,
+            -0.02038420708591756,
+            0.06097160362535451
+          ],
+          "contact_normal_n": 0.14716621449754883,
+          "speed_m_s": 2.942234105429466e-07,
+          "t": 47.05
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101456286004058,
+            0.09963497011043457,
+            0.06097177476664479
+          ],
+          "contact_normal_n": 0.15136329858386038,
+          "speed_m_s": 1.6817753886976881e-06,
+          "t": 71.85
+        }
+      },
+      "raw_recording_member": "win-110.jsonl.gz",
+      "raw_recording_sha256": "816ff517dbc9a6f8f76f05b1f91b7e884f3e50b76353ffa856115dd9a01f30a4",
+      "seed": 110,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "04cecd79ccb4eae1f25661d2ca9ab0f40f21fa29e5883f91744c03ba5166693a"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1301,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8544257982847643,
+          "t": 339.3
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012346550347906,
+            -0.14034599534535103,
+            0.0609715987186879
+          ],
+          "contact_normal_n": 0.14715984645471913,
+          "speed_m_s": 8.204365981090613e-07,
+          "t": 20.1333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013889065133774,
+            -0.020385035182579628,
+            0.06097160498105608
+          ],
+          "contact_normal_n": 0.1471662856995121,
+          "speed_m_s": 1.43471330190203e-07,
+          "t": 46.95
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41014773744226896,
+            0.0996586341792392,
+            0.06097177214302355
+          ],
+          "contact_normal_n": 0.15112363380805746,
+          "speed_m_s": 9.161670728015519e-07,
+          "t": 71.7833
+        }
+      },
+      "raw_recording_member": "win-111.jsonl.gz",
+      "raw_recording_sha256": "2341e570a885b97bcb337526edbcae148086dedf7cb55f759c7db1a8579761dc",
+      "seed": 111,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "2d2b65bbbe2907e4cc2fcc87a825456a8d427c2c14f6768c696336a5fff697ab"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1300,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8549406275241686,
+          "t": 340.0333
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101232804618832,
+            -0.1403453877840214,
+            0.0609716036174594
+          ],
+          "contact_normal_n": 0.14716010310518807,
+          "speed_m_s": 2.864241456431511e-07,
+          "t": 20.0667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101384665638848,
+            -0.020383508631902202,
+            0.06097160578803685
+          ],
+          "contact_normal_n": 0.14716634863058503,
+          "speed_m_s": 5.094370620924459e-08,
+          "t": 46.8
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101463362896014,
+            0.09963558660713492,
+            0.06097175194873715
+          ],
+          "contact_normal_n": 0.1511324000845574,
+          "speed_m_s": 2.8441588565520457e-06,
+          "t": 71.6
+        }
+      },
+      "raw_recording_member": "win-112.jsonl.gz",
+      "raw_recording_sha256": "69665c19e5c8f9081cc4e894836dbb1269060e3d1b7d2f353f13c265ef0b7fa8",
+      "seed": 112,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "55eeae751b4b9792dab368d65e5f6f2c16f175168097140241a5cfeb73e1c987"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1384,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533531418380639,
+          "t": 345.35
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012359528127124,
+            -0.1403439359686988,
+            0.060971600835165424
+          ],
+          "contact_normal_n": 0.14715998350419213,
+          "speed_m_s": 5.933543270302887e-07,
+          "t": 19.9167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013885624835245,
+            -0.020384914601312296,
+            0.06097160367136726
+          ],
+          "contact_normal_n": 0.14716621025194723,
+          "speed_m_s": 2.9174936655738773e-07,
+          "t": 46.8833
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.41014677953436934,
+            0.09963382177351668,
+            0.06097176743178393
+          ],
+          "contact_normal_n": 0.1509004907132673,
+          "speed_m_s": 3.5134020623261295e-06,
+          "t": 71.6
+        }
+      },
+      "raw_recording_member": "win-113.jsonl.gz",
+      "raw_recording_sha256": "5f51053a78bf67f6d1992a634475a460d1e5591f4af918a1dd7159633c8528c9",
+      "seed": 113,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "047ad1f7c649049eeb3a5a19555aa64dd65ae5e7660bfcf802fac7d98609bf1d"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1343,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8545501584297592,
+          "t": 332.8833
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4101231367936401,
+            -0.1403449758097985,
+            0.060971600880448375
+          ],
+          "contact_normal_n": 0.14715997098574898,
+          "speed_m_s": 5.866515891440887e-07,
+          "t": 20.1667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4101384805745257,
+            -0.0203830842431425,
+            0.060971603535073395
+          ],
+          "contact_normal_n": 0.14716617491764103,
+          "speed_m_s": 2.9838637801444806e-07,
+          "t": 47.0833
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101487790107156,
+            0.09964191498904178,
+            0.0609717601239738
+          ],
+          "contact_normal_n": 0.15113151481529583,
+          "speed_m_s": 2.3934557906713053e-06,
+          "t": 71.9
+        }
+      },
+      "raw_recording_member": "win-114.jsonl.gz",
+      "raw_recording_sha256": "7542c96a62057ad1f0d9f8a75a81a81d74d7e1ea2d190f6034866a5946d74c36",
+      "seed": 114,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "c56bea4feb3d0d3fe004dd5e92e2fce69c3f90db36fb5b936239014f06c9196f"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1281,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8535242309853327,
+          "t": 337.05
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012333834056963,
+            -0.1403459322115666,
+            0.06097160363936535
+          ],
+          "contact_normal_n": 0.1471601002524778,
+          "speed_m_s": 2.834283698532638e-07,
+          "t": 20.1667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013748735455285,
+            -0.020378288014141172,
+            0.060971604741156836
+          ],
+          "contact_normal_n": 0.14716824326346215,
+          "speed_m_s": 1.5742335752575747e-07,
+          "t": 47.1
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101548847717643,
+            0.09962921845345891,
+            0.060971723512819404
+          ],
+          "contact_normal_n": 0.15028936061706483,
+          "speed_m_s": 2.1647749124790594e-06,
+          "t": 71.6833
+        }
+      },
+      "raw_recording_member": "win-115.jsonl.gz",
+      "raw_recording_sha256": "e31fb0184d306372f979f79ac21c5e7412e61addbffa470514564908da4cebee",
+      "seed": 115,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "4981700e4ac8d8bbaab09aef9c5ab83c5ba87e6b9f9b3482a4bec9641abf58ce"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1281,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8546781181315988,
+          "t": 338.75
+        }
+      ],
+      "model_id": "KUKA LBR iiwa 14 R820",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.41012339431047046,
+            -0.1403457244237876,
+            0.0609715986833471
+          ],
+          "contact_normal_n": 0.14715985041444188,
+          "speed_m_s": 8.252105641988219e-07,
+          "t": 20.0667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.41013873381014515,
+            -0.020384048437189068,
+            0.060971603610397766
+          ],
+          "contact_normal_n": 0.14716620750229684,
+          "speed_m_s": 2.94835316169026e-07,
+          "t": 47.0167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4101425365743316,
+            0.09964229286416691,
+            0.06097177079185878
+          ],
+          "contact_normal_n": 0.15138814350846633,
+          "speed_m_s": 2.233944272979378e-06,
+          "t": 71.7833
+        }
+      },
+      "raw_recording_member": "win-116.jsonl.gz",
+      "raw_recording_sha256": "0301cbb9a31f4676517db06ee4ad13acf3adbb4c862e7b044d28bca0902dee79",
+      "seed": 116,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "ba285d3d33cd419c33afbae2fc3f2b4a500def84565e565b7a65b8f96d63da31"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1127,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.855535748170248,
+          "t": 315.8833
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099673235600776,
+            -0.14002956482145507,
+            0.06097186891463235
+          ],
+          "contact_normal_n": 0.15350006090651466,
+          "speed_m_s": 1.408763757398009e-06,
+          "t": 23.7667
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995638763061265,
+            -0.019877993707007324,
+            0.06097180931280411
+          ],
+          "contact_normal_n": 0.1524749421090141,
+          "speed_m_s": 2.9481641047048324e-06,
+          "t": 54.1833
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995848216215963,
+            0.10018484595226239,
+            0.060971732920162024
+          ],
+          "contact_normal_n": 0.1502928650854203,
+          "speed_m_s": 1.0507272823262212e-06,
+          "t": 81.8667
+        }
+      },
+      "raw_recording_member": "win-101.jsonl.gz",
+      "raw_recording_sha256": "de4cc5773b80effd18bea79bc6b3b1c884ef71c46323c906787016b08d90609f",
+      "seed": 101,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-101-0.jsonl",
+      "trace_sha256": "1527c5a08616cf6f7906b5224f6a41decba33a552cb09ba285d1ef07166fc4e5"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1105,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8506431516469525,
+          "t": 319.8333
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996635934563985,
+            -0.1399847021042673,
+            0.06097186857285176
+          ],
+          "contact_normal_n": 0.15350002275776634,
+          "speed_m_s": 1.442160993583543e-06,
+          "t": 23.7
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40994634889712905,
+            -0.019918933133018443,
+            0.060971804685876214
+          ],
+          "contact_normal_n": 0.15217264465219613,
+          "speed_m_s": 2.051662096801936e-06,
+          "t": 54.1167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995911804620766,
+            0.10017878911405516,
+            0.060971714088320965
+          ],
+          "contact_normal_n": 0.15029053509155296,
+          "speed_m_s": 3.003355016495729e-06,
+          "t": 81.7167
+        }
+      },
+      "raw_recording_member": "win-102.jsonl.gz",
+      "raw_recording_sha256": "d1a1ec9dcdcdef8c5415d7c61a658d2dc7e19c397c89e929728207019149bfbf",
+      "seed": 102,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-102-0.jsonl",
+      "trace_sha256": "8c216b7604d845fb4ed602d23967d0c20706f174826685aab0666fddab87738c"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1064,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8523004883941594,
+          "t": 312.4167
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996674212130024,
+            -0.1399860271281451,
+            0.06097186861121735
+          ],
+          "contact_normal_n": 0.15350002474660332,
+          "speed_m_s": 1.4384490343108207e-06,
+          "t": 23.7
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099555068251736,
+            -0.019874101093940142,
+            0.06097182784422917
+          ],
+          "contact_normal_n": 0.15247752350056887,
+          "speed_m_s": 1.080644903914885e-06,
+          "t": 54.2
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995913105888065,
+            0.10018134244197956,
+            0.06097173288428219
+          ],
+          "contact_normal_n": 0.150292854433428,
+          "speed_m_s": 1.0536357939836751e-06,
+          "t": 81.9667
+        }
+      },
+      "raw_recording_member": "win-103.jsonl.gz",
+      "raw_recording_sha256": "3d5b6d7ddea33a33eea7139d4d6b8e50cdfbe7b3eac321bf744ca2e0f942ae0a",
+      "seed": 103,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-103-0.jsonl",
+      "trace_sha256": "6e146f46418b9525d49dd0bcb0ae803e094fca1ad527fa09a8a7248b8d351680"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1156,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8542727125571677,
+          "t": 316.5
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.409966343263077,
+            -0.1400192324690551,
+            0.06097187282566723
+          ],
+          "contact_normal_n": 0.15350073925288923,
+          "speed_m_s": 1.0451429809354556e-06,
+          "t": 23.4833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099562347380485,
+            -0.01987536313813717,
+            0.06097182369734905
+          ],
+          "contact_normal_n": 0.15247694472000492,
+          "speed_m_s": 1.4863617375979776e-06,
+          "t": 54.15
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40991247054231117,
+            0.10026302378156332,
+            0.060971723710419604
+          ],
+          "contact_normal_n": 0.15029244224469743,
+          "speed_m_s": 2.1877594410649706e-06,
+          "t": 81.65
+        }
+      },
+      "raw_recording_member": "win-104.jsonl.gz",
+      "raw_recording_sha256": "77275060c719c5d8d4cc9d09c6baba448523a2cc1650cbc65b8467720dc75125",
+      "seed": 104,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-104-0.jsonl",
+      "trace_sha256": "8faa754ef2f2e5c4f0498f9403091101dde0ea999bafb3cc0eb1c48d816857ae"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1124,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8515614031060565,
+          "t": 314.7833
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996707691185164,
+            -0.14003014636197367,
+            0.06097186895278584
+          ],
+          "contact_normal_n": 0.15350006126247656,
+          "speed_m_s": 1.4047584574365754e-06,
+          "t": 23.7333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995654316804314,
+            -0.019878409874064314,
+            0.060971809297059296
+          ],
+          "contact_normal_n": 0.15247493532681372,
+          "speed_m_s": 2.9492989384736825e-06,
+          "t": 54.1667
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995853254815456,
+            0.10018520794939707,
+            0.06097172879118139
+          ],
+          "contact_normal_n": 0.15029235874836466,
+          "speed_m_s": 1.4751581224588062e-06,
+          "t": 81.8
+        }
+      },
+      "raw_recording_member": "win-105.jsonl.gz",
+      "raw_recording_sha256": "421704f12064ef6219619118fec7670827b3d73841ae25b89657dbd6bf3bf5e1",
+      "seed": 105,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-105-0.jsonl",
+      "trace_sha256": "bbd20e98d42796a6610bf2d303f9144b38939c12abb6ac30bb20d0a99d8e0bee"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1169,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533922559423405,
+          "t": 318.4
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996499443624895,
+            -0.1400039458798417,
+            0.060971862177777884
+          ],
+          "contact_normal_n": 0.15349896919992137,
+          "speed_m_s": 2.0678162175557732e-06,
+          "t": 23.5333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995473858683606,
+            -0.01986610046550325,
+            0.060971823739278126
+          ],
+          "contact_normal_n": 0.1524769725462114,
+          "speed_m_s": 1.484257210136375e-06,
+          "t": 53.9
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.409958647726058,
+            0.10018059150627243,
+            0.0609717286624748
+          ],
+          "contact_normal_n": 0.1502923380091883,
+          "speed_m_s": 1.4877427292190028e-06,
+          "t": 81.6333
+        }
+      },
+      "raw_recording_member": "win-106.jsonl.gz",
+      "raw_recording_sha256": "56caa867c43baa844349e07571f70c13e5a7f1f51bc1e7a64815f5b9f1f35cb8",
+      "seed": 106,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-106-0.jsonl",
+      "trace_sha256": "ec7aad6c54f69b9d242877e7d2fb8f201f86843d6b169f9023e8f9c33eba8ab3"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1109,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8526358578754225,
+          "t": 319.15
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099664928773812,
+            -0.1400241818535375,
+            0.06097186282509166
+          ],
+          "contact_normal_n": 0.15349903075361399,
+          "speed_m_s": 2.0023908052826423e-06,
+          "t": 23.65
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099553269150676,
+            -0.019869515143452976,
+            0.06097182791971808
+          ],
+          "contact_normal_n": 0.15247753750194118,
+          "speed_m_s": 1.0736789257236445e-06,
+          "t": 54.1167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995830922219323,
+            0.10017903305484438,
+            0.060971732814146556
+          ],
+          "contact_normal_n": 0.15029285099889364,
+          "speed_m_s": 1.0613507700200692e-06,
+          "t": 81.85
+        }
+      },
+      "raw_recording_member": "win-107.jsonl.gz",
+      "raw_recording_sha256": "49408b8e1fb1044d41e37dd3b2b3c153e1584db17717af5ff7d9b6639541d30d",
+      "seed": 107,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-107-0.jsonl",
+      "trace_sha256": "9b380e20c405bbb0c60fb630aabd35875699d9424f94026135829b88c1fbaca7"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1113,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8515351406411371,
+          "t": 320.25
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996596502655647,
+            -0.1399835760437006,
+            0.06097187165596662
+          ],
+          "contact_normal_n": 0.15388064118675326,
+          "speed_m_s": 2.7842751006542445e-06,
+          "t": 23.5
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995524629736946,
+            -0.019872652224145908,
+            0.060971817715809014
+          ],
+          "contact_normal_n": 0.15247613482086805,
+          "speed_m_s": 2.0911962190186016e-06,
+          "t": 54.05
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995920524190893,
+            0.10019456892536513,
+            0.06097173291659031
+          ],
+          "contact_normal_n": 0.1502928912190823,
+          "speed_m_s": 1.0538016905236823e-06,
+          "t": 81.8167
+        }
+      },
+      "raw_recording_member": "win-108.jsonl.gz",
+      "raw_recording_sha256": "7d83be2e5a35ed859a378c3a588b18a79dd7e4ac3eec3dfd4c50ebcfe623688c",
+      "seed": 108,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-108-0.jsonl",
+      "trace_sha256": "9f27534254d2620f91da6b0936092a52e407b215ef10731b85f4141aadea260d"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1201,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8506003600007301,
+          "t": 329.5833
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099665793282025,
+            -0.14002580518438487,
+            0.060971862963713146
+          ],
+          "contact_normal_n": 0.15349904599597547,
+          "speed_m_s": 1.9883819165253116e-06,
+          "t": 23.7
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099562113514077,
+            -0.019865991302775863,
+            0.060971809918033894
+          ],
+          "contact_normal_n": 0.15247504564935302,
+          "speed_m_s": 2.8885076721403003e-06,
+          "t": 54.35
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4099126387127828,
+            0.10026345967603374,
+            0.06097173341975327
+          ],
+          "contact_normal_n": 0.1502932688148164,
+          "speed_m_s": 1.0789805643505613e-06,
+          "t": 81.8833
+        }
+      },
+      "raw_recording_member": "win-109.jsonl.gz",
+      "raw_recording_sha256": "ed35dac4dbafe82c04b5f1f0ee64cd19ad528eea217ea43401709f69294d8d63",
+      "seed": 109,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-109-0.jsonl",
+      "trace_sha256": "a91d5060a759ad95e8362dfb15cf9b03e61dad0a8753ad0280b757b312333ecc"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1110,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8544638709419684,
+          "t": 314.0167
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099670407222828,
+            -0.1399915037523857,
+            0.06097187273486209
+          ],
+          "contact_normal_n": 0.1535007269578168,
+          "speed_m_s": 1.0539707680115915e-06,
+          "t": 23.7333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099478250775349,
+            -0.019929049605204398,
+            0.06097179612263314
+          ],
+          "contact_normal_n": 0.15217130469532786,
+          "speed_m_s": 2.919080640075275e-06,
+          "t": 54.35
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995855937200754,
+            0.10018343741448162,
+            0.060971714198893044
+          ],
+          "contact_normal_n": 0.15029056506391017,
+          "speed_m_s": 2.9941125860266307e-06,
+          "t": 82.0
+        }
+      },
+      "raw_recording_member": "win-110.jsonl.gz",
+      "raw_recording_sha256": "157b1332893d3e05875ef8f23f843a8484d19037234ad5e13efa32db25938c8d",
+      "seed": 110,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-110-0.jsonl",
+      "trace_sha256": "88ae3ba25617a8cdc477a963efefefb1f71f1cf6b3dffabebfe7f8c198c98b7c"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1073,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8527040058409965,
+          "t": 316.5667
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.409966801038734,
+            -0.13998584581026943,
+            0.060971868623081564
+          ],
+          "contact_normal_n": 0.15350002565208726,
+          "speed_m_s": 1.437285358322472e-06,
+          "t": 23.75
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099563438089269,
+            -0.019873093940526998,
+            0.060971809443786926
+          ],
+          "contact_normal_n": 0.15247496487094309,
+          "speed_m_s": 2.935279338594919e-06,
+          "t": 54.25
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995835939709846,
+            0.1001791753377842,
+            0.06097171401816693
+          ],
+          "contact_normal_n": 0.15029054411910753,
+          "speed_m_s": 3.012892722655126e-06,
+          "t": 81.9333
+        }
+      },
+      "raw_recording_member": "win-111.jsonl.gz",
+      "raw_recording_sha256": "5dd527ecded4a8012dcb40e5561cbd58a6f0eef244fa48d6b9bde59324775361",
+      "seed": 111,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-111-0.jsonl",
+      "trace_sha256": "325fe09d4e0e7c98ad3b70fa601618ebece743bdd7e95ac51a0f30cf1355c3bf"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1059,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8539579980719979,
+          "t": 315.3667
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099661213163219,
+            -0.1399839327007029,
+            0.06097186283432237
+          ],
+          "contact_normal_n": 0.15349903947620436,
+          "speed_m_s": 2.0015273186936544e-06,
+          "t": 23.6333
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099465252159958,
+            -0.0199246408462166,
+            0.06097181469403028
+          ],
+          "contact_normal_n": 0.15217416478887263,
+          "speed_m_s": 1.059186737186118e-06,
+          "t": 54.0
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.409912320781253,
+            0.10025952938981565,
+            0.06097173330500844
+          ],
+          "contact_normal_n": 0.15029325692445294,
+          "speed_m_s": 1.0907571723064538e-06,
+          "t": 81.6667
+        }
+      },
+      "raw_recording_member": "win-112.jsonl.gz",
+      "raw_recording_sha256": "4e4614912b5b94257130bfb87a19b8f8e3e4811af3c33a4834f974faacb0d949",
+      "seed": 112,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-112-0.jsonl",
+      "trace_sha256": "d7b40f1c380c0c0d6311377bf8c2d7f5e7e59fa341134911725705a6e4fe48a4"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1112,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8528560388705629,
+          "t": 320.7333
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099665765511531,
+            -0.14002762239951352,
+            0.060971872887057466
+          ],
+          "contact_normal_n": 0.15350075049708925,
+          "speed_m_s": 1.0396645147175798e-06,
+          "t": 23.4833
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.4099523965228778,
+            -0.01985420110154566,
+            0.06097182381258675
+          ],
+          "contact_normal_n": 0.15247701590769575,
+          "speed_m_s": 1.4802979334156855e-06,
+          "t": 54.15
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4099123265722608,
+            0.10025978283117243,
+            0.06097173613312619
+          ],
+          "contact_normal_n": 0.15029350117066234,
+          "speed_m_s": 7.764045031013377e-07,
+          "t": 81.7333
+        }
+      },
+      "raw_recording_member": "win-113.jsonl.gz",
+      "raw_recording_sha256": "2aba965d57784e50aa0d51faf90bc78bc6d4b9dee26e7a26f3119d38431f416b",
+      "seed": 113,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-113-0.jsonl",
+      "trace_sha256": "36b1e5e156a60db2a390cfb9414e112df5f7ea60d9c699afa089529bd074b05c"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1075,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8554343217081851,
+          "t": 314.85
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996677045483937,
+            -0.14002574833978026,
+            0.06097186879970096
+          ],
+          "contact_normal_n": 0.15350004370682085,
+          "speed_m_s": 1.419722006116594e-06,
+          "t": 23.8167
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995550626519817,
+            -0.019867315832830346,
+            0.06097182794649955
+          ],
+          "contact_normal_n": 0.15247754019933846,
+          "speed_m_s": 1.0710209229463934e-06,
+          "t": 54.4333
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40991231515181165,
+            0.10024823441789903,
+            0.06097173321537391
+          ],
+          "contact_normal_n": 0.1502932031180571,
+          "speed_m_s": 1.0914766484809902e-06,
+          "t": 82.1
+        }
+      },
+      "raw_recording_member": "win-114.jsonl.gz",
+      "raw_recording_sha256": "7cc906418a968c32cd7eb3150158bf2de1337234d2662dbc70a72a8056366467",
+      "seed": 114,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-114-0.jsonl",
+      "trace_sha256": "0c3590725f78ad393559cc50a73807a2faba9f9008c9b1d8376062f0cfb3f1a2"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1087,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8514431497601928,
+          "t": 313.4
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.4099662738400123,
+            -0.14002483201160082,
+            0.06097186314844601
+          ],
+          "contact_normal_n": 0.15349907049593503,
+          "speed_m_s": 1.969667248502927e-06,
+          "t": 23.8
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995466707128425,
+            -0.01986469242816298,
+            0.060971823822492416
+          ],
+          "contact_normal_n": 0.1524769834483756,
+          "speed_m_s": 1.4759261392103077e-06,
+          "t": 54.4167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.4099589303935466,
+            0.10018368781797694,
+            0.060971722787637614
+          ],
+          "contact_normal_n": 0.15029161432385163,
+          "speed_m_s": 2.0974121053387698e-06,
+          "t": 81.85
+        }
+      },
+      "raw_recording_member": "win-115.jsonl.gz",
+      "raw_recording_sha256": "f5b0133cb382e7e26f6fb88b05e09b724896e9b9dfe93ed93f2d51fa7b6d66bf",
+      "seed": 115,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-115-0.jsonl",
+      "trace_sha256": "7853a65297a3f4d9242bc7539731e9b97744cc31feacc3b43d7ebb55a93b887a"
+    },
+    {
+      "action_kinds": [
+        "force-validated compliant surface wiping/application",
+        "physical submit-button press"
+      ],
+      "actual_soft_contacts": 1110,
+      "button_contact_proof": [
+        {
+          "native_finger_button_normal_n": 0.8533055464875103,
+          "t": 319.75
+        }
+      ],
+      "model_id": "UFACTORY xArm 6",
+      "physical_surface_bins": {
+        "paint0": [
+          0,
+          1,
+          2
+        ],
+        "paint1": [
+          0,
+          1,
+          2
+        ],
+        "paint2": [
+          0,
+          1,
+          2
+        ],
+        "paint3": [
+          0,
+          1,
+          2
+        ],
+        "stain0": [
+          0,
+          1,
+          2
+        ],
+        "stain1": [
+          0,
+          1,
+          2
+        ],
+        "stain2": [
+          0,
+          1,
+          2
+        ]
+      },
+      "physical_trash_support": {
+        "trash0": {
+          "actual_pos_m": [
+            0.40996627697099997,
+            -0.14002351459539145,
+            0.060971855127946756
+          ],
+          "contact_normal_n": 0.1534976839958403,
+          "speed_m_s": 2.7689778242230603e-06,
+          "t": 23.65
+        },
+        "trash1": {
+          "actual_pos_m": [
+            0.40995459542457435,
+            -0.019863424326412794,
+            0.060971823830857474
+          ],
+          "contact_normal_n": 0.15247698582752434,
+          "speed_m_s": 1.4752121920787879e-06,
+          "t": 54.3167
+        },
+        "trash2": {
+          "actual_pos_m": [
+            0.40995870945930046,
+            0.10019023177677018,
+            0.06097172309934899
+          ],
+          "contact_normal_n": 0.1502916653178608,
+          "speed_m_s": 2.066940238022035e-06,
+          "t": 81.9
+        }
+      },
+      "raw_recording_member": "win-116.jsonl.gz",
+      "raw_recording_sha256": "1098b7177382ac4eca8745998edf901b4862e0a10166e41d40989b8b6d75429f",
+      "seed": 116,
+      "subgoals": 10,
+      "trace_ref": "results/traces/win-116-0.jsonl",
+      "trace_sha256": "997f7b97b1dd367f728a9997e30fe529ec730086597860bfa8dae291f5b3c6de"
+    }
+  ]
+}

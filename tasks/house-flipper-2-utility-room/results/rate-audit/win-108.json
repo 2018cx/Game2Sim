@@ -1,0 +1,55 @@
+{
+  "solver_ticks_including_settle": 67988,
+  "hardware_rates": [
+    2.175,
+    2.175,
+    2.175,
+    2.175,
+    2.61,
+    2.61,
+    2.61,
+    0.05,
+    0.05
+  ],
+  "actual_native_peak": [
+    1.9845496769565694,
+    1.900197253556419,
+    1.9003194047946825,
+    1.900381015052149,
+    2.1,
+    2.1,
+    2.1,
+    0.044996367103232945,
+    0.044185606363604676
+  ],
+  "raw_joint_tick_excess": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "excess_over_numerical_tolerance": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "first_substantive_excess": [],
+  "plan": "win",
+  "seed": 108,
+  "condition": "win",
+  "rules_off": [],
+  "simulated_seconds": 283.1167,
+  "completed": true,
+  "score": 100
+}

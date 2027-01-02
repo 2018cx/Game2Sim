@@ -1,0 +1,95 @@
+{
+  "KUKA_uniform_game_time_factor": 1.4,
+  "all_64_initial_fingerprint_pairs_identical_between_all_three_models": true,
+  "different_robot_mount_controller_capture_and_clock": true,
+  "real_soft_model": "same 3 physical 25-node spring-mass/bending tools; actual contact detector identical; no rigid backing score",
+  "runtime_digests": [
+    "eac54acba4",
+    "35e77b32d0",
+    "f040ee5615"
+  ],
+  "same_card": {
+    "ability": "Basic manipulation",
+    "game": "House Flipper 2",
+    "part": "Collect rubbish, scrub three stains and repaint four wall patches to the client's requested finish",
+    "plans": {
+      "lose": "lose",
+      "shortcut": "shortcut",
+      "win": "win"
+    },
+    "prohibited_events": [
+      "wrong_finish_submission",
+      "incomplete_submission"
+    ],
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116
+    ],
+    "tested_rule": "requested_finish"
+  },
+  "same_physical_source_files_sha256": {
+    "env/context_detail.py": "2d809a903f80491efdfad5202cd938ba93558f93a24e459118039960ec623a24",
+    "env/detect.py": "67bcd62981db5510a02552d49a45b3d5bc76af03b2f6c27a54544e7cc1745b36",
+    "env/flexible-face.obj": "aeb58bca2b546fe45275bb97a752389277332ca4baa208b8fd8b3437282b2c9c",
+    "env/layout.py": "1a7b8b191f53b3c459aa01ccdefcfb6845fc1f1bbd48fd7a7227ca824d1064e9",
+    "env/materials/cabinet.png": "e3b0f39d67ca9f78c0c64e6c177bd5d3eaf107bd799539902adc3a238fb6cd44",
+    "env/materials/cloth.png": "be86e9219e40794d29b0edbb826f024996e6186088e7bcebf9944dda374a0909",
+    "env/materials/concrete.png": "b4c7d486e7ed7b20bc795aa870675699a33dcd49f862aabfdd86921d20e40b09",
+    "env/materials/metal.png": "6feb145f80e520d984fafb270726f083a131d0b3a6feda19e39c2a8d3ebc3eb3",
+    "env/materials/ochre.png": "8db1aacf75706d9dd07250808f1dc9fa2b5510866d861caa7c485a133fb8ef22",
+    "env/materials/painted_wall.png": "38f533e76333ac06f0bb38deccb4e9b001ba7504396ea863979a2841b63530fe",
+    "env/materials/plaster.png": "a01c8e2dae9f595f19d18d58b9adc7e74e2e74bcb71a85bbfd8ad71383bc4fe7",
+    "env/materials/sage.png": "4d93560223f13d99cc358a305a2558c988fa3376ddf8c0730630bbe84d4fc491",
+    "env/materials/tile.png": "264a17c324748c0058d1b0613108493d0036673b9d7925037087b571d0453d6f",
+    "env/materials/trash0.png": "7ab5478c6dbf55baabee996fee92ea75795af712506c13c554b47dbd7a452ff7",
+    "env/materials/trash1.png": "73a88baffbdccea82f3e881459a1069e39d8c501fb3b50f7b88617108425c608",
+    "env/materials/trash2.png": "c5973f911e44cb9982f39d9a95189b0487c457d750ee82f6b4c10be520f14f42",
+    "env/materials/wood.png": "0ed02d7feaf25683332fc2d71a6d19807ecfc225a67c67fcac402ffadfd40b8e",
+    "env/requirements.txt": "e824419960c708aec76bb60dd42bef287f5b59dd1929b08bfd614e96c22eeadd",
+    "env/softface.py": "2c577f9442bf9aa1e8ecb71ddfc3c94c81c36f55b68715c48b79715be642408f",
+    "env/trial.py": "f67075907bac1865d4808b1ba8c8a599556f03a37b3996c0974d6eea25418295"
+  },
+  "seed_fingerprint": {
+    "101": "7276529b83",
+    "102": "f00a69ddae",
+    "103": "aee53bca29",
+    "104": "5a1f96d92a",
+    "105": "9453dcefe3",
+    "106": "a6cb8e9d20",
+    "107": "f6d86a7d87",
+    "108": "285cc8d427",
+    "109": "471d7fc038",
+    "110": "b55d3e5baa",
+    "111": "5097dcebbd",
+    "112": "5919c68a7b",
+    "113": "7c16a32744",
+    "114": "4bcebf44f7",
+    "115": "abb1d2b84d",
+    "116": "d783ebebdf"
+  },
+  "sole_authored_game_clock_seconds": {
+    "Franka Emika Panda": 360,
+    "KUKA LBR iiwa 14 R820": 504,
+    "UFACTORY xArm 6": 360
+  },
+  "source_and_benchmark_completion": {
+    "lose": 0,
+    "lose_rule_off": 16,
+    "shortcut": 0,
+    "win": 16
+  }
+}
