@@ -1,0 +1,23 @@
+name: House exact xArm existing raw independent aggregate structural rescue
+on:
+  push:
+    branches: ['validation/game2sim-house-xarm-aggregate-rescue-20270102']
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false, fetch-depth: 3}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact pinned native simulator
+        run: python -m pip install -r tasks/house-flipper-2-utility-room-xarm6/env/requirements.txt
+      - name: Revalidate original exact 8 immutable shards and existing actual unit suite; structural check only
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python .github/qa/house_lh_matrix.py aggregate house-flipper-2-utility-room-xarm6 332418de32 101-116 /tmp/house-lh-fast --staging-tag game2sim-ci-native-media-staging-20270102 --prefix house-lh-v1-53257160507-1 --source-run-id 53257160507 --source-commit 78c014e3cec9bd1a2a209a142f3ef9d83bd65f2a
+      - name: Upload actual qualified compact and raw packs
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-house-three-robot-long-horizon-20270102 -R 2018cx/Game2Sim /tmp/house-lh-fast/*
