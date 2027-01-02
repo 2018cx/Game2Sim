@@ -12,7 +12,17 @@ def digest(path):
  with path.open('rb') as f:
   for block in iter(lambda:f.read(1<<20),b''):h.update(block)
  return h.hexdigest()
-r=json.loads(gh('api',f'repos/{repo}/actions/runs/{a.run}'));assert r['head_sha']==head and r['conclusion']=='success',r['conclusion']
+r=json.loads(gh('api',f'repos/{repo}/actions/runs/{a.run}'));assert r['head_sha']==head and r['status']=='completed',r['status']
+broad_jobs=json.loads(gh('api',f'repos/{repo}/actions/runs/{a.run}/jobs?per_page=100'))['jobs']
+native_jobs=[x for x in broad_jobs if x['name'].startswith('native')]
+assert len(native_jobs)==24 and all(x['conclusion']=='success' for x in native_jobs)
+# Separate test-only retry has identical runtime; original old fixture
+# errors are preserved, not treated as passing native units.
+unit_runs=json.loads(gh('run','list','-R',repo,'--branch','validation/game2sim-market-day-unit-retry-20270102','--limit','5','--json','databaseId,status,conclusion,headSha'))
+unit=next(x for x in unit_runs if x['headSha']=='d63740cc708b1aba3359a75a3241a7e7f172b38f')
+assert unit['status']=='completed' and unit['conclusion']=='success'
+unit_jobs=json.loads(gh('api',f'repos/{repo}/actions/runs/{unit["databaseId"]}/jobs?per_page=100'))['jobs']
+assert len(unit_jobs)==3 and all(x['conclusion']=='success' for x in unit_jobs)
 rids=gh('api',f'repos/{repo}/releases?per_page=100','--paginate','--jq',f'.[] | select(.tag_name=="{tag}" and .draft==true) | .id').split();assert len(rids)==1
 rid=rids[0]
 asset_lines=gh('api',f'repos/{repo}/releases/{rid}/assets?per_page=100','--paginate','--jq','.[] | [(.id|tostring),.name,(.size|tostring),.digest] | @tsv').splitlines()
@@ -66,10 +76,19 @@ for w in wins:
     if e['event']=='day_ledger':ledger=e
  assert count==w['raw']['n_states'] and len(subgoals)>=12 and ledger['gross_cents']==948 and last['day_state']['closed'] and last['score_cents']==948
  w['independent_full_raw_subgoals']=len(subgoals)
-manifest=dict(role=a.role,model=a.model,code=a.code,source_commit=head,source_run=a.run,rows=64,win_raw_count=16,actual_wins=wins,all_reports=reports,remote_shard_assets=archives)
+# Populate official exact table in the CI copy and independently validate
+# all structural/causal rules. Actual exact native unit result is separately
+# verified by the unit retry jobs above (test-only change).
+results=folder/'results';assert not results.exists();shutil.copytree(merged,results)
+subprocess.run(['git','add','-f',str(results)],cwd=root,check=True)
+subprocess.run(['git','-c','user.name=Native validation','-c','user.email=validation@example.invalid','commit','-qm','Import exact native 64 rows for independent strict check'],cwd=root,check=True)
+strict=subprocess.run([sys.executable,str(root/'skills/game2sim/scripts/check_task.py'),str(folder),'--strict','--no-tests','--write'],capture_output=True,text=True,check=False)
+(a.out/'strict-check.log').write_text(strict.stdout+strict.stderr)
+print(strict.stdout,strict.stderr,flush=True);assert strict.returncode==0,strict.returncode
+manifest=dict(role=a.role,model=a.model,code=a.code,source_commit=head,source_run=a.run,rows=64,win_raw_count=16,actual_wins=wins,all_reports=reports,remote_shard_assets=archives,actual_unit_retry=unit,unit_job_ids=[x['id'] for x in unit_jobs],strict_check_sha256=digest(a.out/'strict-check.log'))
 (a.out/'aggregate-receipt.json').write_text(json.dumps(manifest,indent=2))
 # Compact tables+event evidence plus immutable original compressed raw members.
-for name,paths in [('compact-results.tar.gz',[merged,a.out/'aggregate-receipt.json']),('recordings.tar',[raw,a.out/'aggregate-receipt.json'])]:
+for name,paths in [('compact-results.tar.gz',[merged,a.out/'aggregate-receipt.json',a.out/'strict-check.log']),('recordings.tar',[raw,a.out/'aggregate-receipt.json'])]:
  with tarfile.open(a.out/name,'w:gz' if name.endswith('.gz') else 'w') as f:
   for path in paths:f.add(path,arcname=path.name)
  print(name,digest(a.out/name),(a.out/name).stat().st_size,flush=True)

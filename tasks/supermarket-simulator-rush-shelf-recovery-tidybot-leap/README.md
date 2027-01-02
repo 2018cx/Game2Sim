@@ -3,7 +3,7 @@
 ## Task
 A source-grounded small-shop business day, from closed 08:00 to physically closed 21:00, not the earlier checkout subepisode. Real physical sign opening, 65kg native force-driven customer arrivals/exits and actual stock support, contact-based held optical scans, same pending carton genuinely supported on its matching tray, passive physical card confirmation, and actual closing daily ledger. At least five correct supported stock placements, two paid tickets, and whole-day physical close are required to complete. The native winning workflow ordinarily performs twelve scored subgoals (six stock, two held scans, two payments, actual open and close), distinct driving, scanning and native pressing; grasp and place not counted. Day length is explicit authors' normalized 650s, urgency155s from real opening, two customers/card-only compressed source adaptation. Source retail economics and fixed scenario cost differences documented in RULES.md.
 
-## Simulator and controls
+## Environment
 Actual named Stanford TidyBot chassis + Kinova Gen3 + LEAP Hand in MuJoCo 3.3.7. Native physical robot camera and review rendering use the same native simulation, original authored shop art and public model assets only. Physical day sign has actual passive spring travel, force contact and mechanical front/back retaining stops. Visible volumetric background fixtures have actual physical colliders. Background shelf display products fixed on supports (official not-decided background case, explicitly documented). Active boxes are closed cardboard, physical loose rigid bodies. Player packet and JSON schema in TOOLS.md. No real payment transaction or commercial game assets.
 
 ## Run it
@@ -19,7 +19,11 @@ python skills/game2sim/scripts/run_trials.py "$T" --replay --endings
 Capture actual complete native trajectory with MARKET_FULL_RECORDINGS set to an output directory. Full-day renderer consumes actual raw day-state data and only finishes on actual day_complete/day_closed_incomplete or watchdog, not intermediate customer-urgent departure. Fresh official full matrix and current exact media required; historical checkout-subepisode rows and videos do not qualify.
 
 ## Results
+
+<!-- results -->
+<!-- /results -->
+
 Exact full-day source under qualification. Do not reuse previous version's results or claim a maintainer decision here.
 
-## Author
+## Work record
 Xiao Cui (@2018cx), AI assisted implementation and verification; author human viewing and official reviewer assessment separate.
