@@ -1,0 +1,104 @@
+name: Ghost TidyBot exact OEM aggregate and native evidence
+on:
+  push:
+    branches: [validation/game2sim-ghost-oem-aggregate-20270102]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  exact-aggregate-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env: {OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MUJOCO_GL: egl, LIBGL_ALWAYS_SOFTWARE: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Verify completed exact native matrix and download qualified artifacts
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          gh run view 53260099186 -R 2018cx/Game2Sim --json conclusion,headSha --jq 'select(.conclusion=="success" and .headSha=="f64b9001898226f4cb5c8efa0b0528737a5e58f2")|.headSha' | grep -Fx f64b9001898226f4cb5c8efa0b0528737a5e58f2
+          gh run download 53260099186 -R 2018cx/Game2Sim -D /tmp/ghost-native-matrix
+      - name: Merge actual source-matched rows and independently verify native evidence
+        run: |
+          T=tasks/phasmophobia-two-room-evidence-audit
+          S=skills/game2sim/scripts
+          python -m pip install -r "$T/env/requirements.txt"
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 libgl1-mesa-dri
+          python -m zipfile -e "$T/tidybot-assets.zip" "$T/downloads/tidybot"
+          python "$T/env/fetch_robot.py"
+          mv "$T/results" /tmp/ghost-old-results; mkdir -p "$T/results"
+          python .github/qa/ghost_oem_aggregate.py /tmp/ghost-native-matrix "$T"
+          git add -f "$T/results/trials.csv" "$T/results/traces"
+          python "$S/check_task.py" "$T" --write --strict | tee /tmp/ghost-oem-strict.log
+          cd "$T"
+          python tools/audit_first_visual.py --recordings downloads/first-recordings >results/first-recording-audit.json
+          python tools/audit_first_native_specs.py downloads/first-recordings results/first-native-specs-audit.json
+          python tools/review_b_progress.py . downloads/first-recordings results/first-review-b-progress.json --left-prefix left_pad --right-prefix right_pad --model-id 'Stanford TidyBot / Kinova Gen3'
+          PYTHONPATH=. python tools/audit_layouts.py results/shared-layout-diversity.json
+          python - <<'PY'
+          import json
+          from env.physics import FieldRobot
+          from pathlib import Path
+          result=[]
+          for s in (0,15):
+              g=FieldRobot(s)
+              try:
+                  for _ in range(3):g.wait(6)
+                  assert not g.rule.complete and not g.rule.evidence and not g.rule.survey
+                  result.append({'seed':s,'elapsed':g.rule.seconds,'completed':g.rule.complete,'evidence':g.rule.evidence,'native_torque_max_Nm':g.arm_force_max.tolist(),'native_ticks':g.arm_force_ticks})
+              finally:g.close()
+          Path('results/gen3-actual-native-no-op.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Render current exact native win/loss and stills from genuine recorded states
+        run: |
+          cd tasks/phasmophobia-two-room-evidence-audit
+          mkdir -p /tmp/ghost-oem-final
+          for c in win loss; do
+            p=colder_room; if [ "$c" = loss ]; then p=warmer_room; fi
+            raw=downloads/first-recordings/$c-00.jsonl.gz
+            python tools/render_first_visual_timeline.py --seed 0 --plan "$p" --record "$raw" --out /tmp/ghost-oem-final/first-$c.mp4
+            python tools/audit_journal_video.py "$raw" /tmp/ghost-oem-final/first-$c.mp4 results/first-$c-timing-audit.json
+            python tools/audit_journal_hud.py "$raw" /tmp/ghost-oem-final/first-$c.mp4 results/first-$c-hud-audit.json
+            cp /tmp/ghost-oem-final/first-$c.frames.json results/first-$c.frames.json
+          done
+          python tools/first_native_stills.py --record downloads/first-recordings/win-00.jsonl.gz
+          python tools/first_journal_q10.py
+          cp media/first-entry-review-overview.png media/first-contact-wrist.png media/first-survey-base.png media/first-journal-press-base.png media/first-native-stills.json /tmp/ghost-oem-final/
+          tar -czf /tmp/ghost-oem-final/first-recordings.tar.gz -C downloads first-recordings
+          cp /tmp/ghost-oem-strict.log /tmp/ghost-oem-final/first-strict.log
+          tar -czf /tmp/ghost-oem-final/first-compact-evidence.tar.gz results README.md media/first-native-stills.json
+          cp results/first-oem-all-tick-receipt.json /tmp/ghost-oem-final/
+          cd /tmp/ghost-oem-final; sha256sum * > first-SHA256SUMS.txt; sha256sum -c first-SHA256SUMS.txt
+      - name: Stage corrected exact first robot assets in existing release draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ghost-three-robot-oem-20270102 -R 2018cx/Game2Sim /tmp/ghost-oem-final/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghost-oem-first-compact-verification
+          path: |
+            /tmp/ghost-oem-final/first-compact-evidence.tar.gz
+            /tmp/ghost-oem-final/first-oem-all-tick-receipt.json
+            /tmp/ghost-oem-final/first-SHA256SUMS.txt
+          retention-days: 14
+  unchanged-robot-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Copy unchanged exact native Stretch and TIAGo assets within authorized fork, verify source digests
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir /tmp/ghost-unchanged; cd /tmp/ghost-unchanged
+          gh api repos/2018cx/Game2Sim/releases/507272150 > historical.json
+          jq -r '.[]' "$GITHUB_WORKSPACE/.github/qa/ghost_oem_unchanged_names.json" | while read -r name; do
+            x=$(jq -c --arg name "$name" '.assets[]|select(.name==$name)' historical.json)
+            test -n "$x"; id=$(jq -r .id <<< "$x"); digest=$(jq -r .digest <<< "$x")
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+            test "$(stat -c %s "$name")" = "$(jq -r .size <<< "$x")"
+            echo "${digest#sha256:}  $name" | sha256sum -c -
+          done
+          mapfile -t files < <(jq -r '.[]' "$GITHUB_WORKSPACE/.github/qa/ghost_oem_unchanged_names.json")
+          gh release upload game2sim-ghost-three-robot-oem-20270102 -R 2018cx/Game2Sim "${files[@]}"

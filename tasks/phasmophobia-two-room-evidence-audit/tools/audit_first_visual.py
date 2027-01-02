@@ -15,7 +15,7 @@ def main():
  out["physical_journal_metrics"]={}
  out["winning_progress"]={}
  for r in rows:
-  metrics=json.loads(r["notes"].split("journal physical metrics ",1)[1]);events=[json.loads(l) for l in (root/r["trace_ref"]).read_text().splitlines()]
+  metrics=json.JSONDecoder().raw_decode(r["notes"].split("journal physical metrics ",1)[1])[0];events=[json.loads(l) for l in (root/r["trace_ref"]).read_text().splitlines()]
   acts={e.get("action") for e in events if e["event"]=="action"}
   if r["condition"]=="shortcut":
    assert not metrics["hand_contacts"] and not any(e["event"]=="journal_selected" for e in events)
