@@ -1,7 +1,7 @@
-name: Market full-day native exact validation
+name: Market corrected visual surface fidelity – all exact native validation
 on:
   push:
-    branches: [validation/game2sim-market-full-day-20270102]
+    branches: [validation/game2sim-market-surface-fidelity-20270102]
 permissions:
   contents: write
 jobs:
@@ -13,30 +13,30 @@ jobs:
       max-parallel: 12
       matrix:
         include: 
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "0-1"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "2-3"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "4-5"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "6-7"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "8-9"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "10-11"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "12-13"}
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch", "span": "14-15"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "0-1"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "2-3"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "4-5"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "6-7"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "8-9"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "10-11"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "12-13"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago", "span": "14-15"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "0-1"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "2-3"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "4-5"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "6-7"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "8-9"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "10-11"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "12-13"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap", "span": "14-15"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "0-1"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "2-3"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "4-5"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "6-7"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "8-9"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "10-11"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "12-13"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch", "span": "14-15"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "0-1"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "2-3"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "4-5"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "6-7"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "8-9"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "10-11"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "12-13"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "span": "14-15"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "0-1"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "2-3"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "4-5"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "6-7"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "8-9"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "10-11"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "12-13"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap", "span": "14-15"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -53,7 +53,7 @@ jobs:
       - name: Preserve nonpublic draft evidence only
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
-          tag=game2sim-market-day-native-staging-20270102
+          tag=game2sim-market-surface-fidelity-validation-20270103
           test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
           fname="/tmp/market-day-${{ matrix.role }}-${{ matrix.span }}-${{ github.run_id }}.tar.gz"
           tar -C /tmp/market-day-native -czf "$fname" .
@@ -67,9 +67,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
