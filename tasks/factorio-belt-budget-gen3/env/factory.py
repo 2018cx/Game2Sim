@@ -303,6 +303,16 @@ class Factory:
                         approach=True
                         break
                 if approach:break
+        # Native open-end conveyor pickup has unobstructed jaw access; a
+        # real nearby frame/roller contact still lowers the native rate ceiling.
+        px,py=self.xy["belt_out1"]
+        # This native mounted-hand geometry can excite coupled finger motion
+        # even before contact during the last low approach. Use the safe
+        # native coupled speed in the entire physical conveyor service volume.
+        if z<.155 and math.hypot(x-px,y-py)<.13:approach=True
+        if z<.12 and math.hypot(x-px,y-py)<.12:
+            if any(self.call("getClosestPoints",self.tool,self.conveyor,.004,linkIndexA=j,linkIndexB=k) for j in FINGERS for k in (-1,0,1)):
+                approach=True
         if approach:
             self.finger_slow_hold=8
         elif self.finger_slow_hold:
@@ -331,6 +341,8 @@ class Factory:
         self._step(16)
 
     def _close_to_mechanism(self, xyz):
+        px,py=self.xy["belt_out1"]
+        if xyz[2]<.155 and math.hypot(xyz[0]-px,xyz[1]-py)<.13:return True
         if xyz[2]<.13 and math.hypot(xyz[0]-SELECTOR[0],xyz[1]-SELECTOR[1])<.06:return True
         for kind,top in (("hatch",.145),("drawer",.115)):
             hx,hy,_=self.mechanism_handle(kind)

@@ -14,6 +14,12 @@ def measured(self,fn,*args,**kw):
  if a is None:
   a={'ticks':0,'motion_ticks':0,'arm_peak_Nm':[0.]*len(ARM),'arm_peak_rad_s':[0.]*len(ARM),'finger_peak_m_s':[0.,0.],'arm_effort_overruns':[0]*len(ARM),'arm_rate_overruns':[0]*len(ARM),'finger_rate_overruns':[0,0],'overshoot_witnesses':[]};self._native_rate=a
  st=self.robot.joints();a['ticks']+=1;a['motion_ticks']+=int(self.steps>0)
+ if hasattr(self,'conveyor'):
+  if 'roller_peak_rad_s' not in a:
+   a['roller_peak_rad_s']=[0.]*5;a['roller_peak_Nm']=[0.]*5;a['roller_rate_overruns']=[0]*5;a['roller_effort_overruns']=[0]*5
+  for i,x in enumerate(orig(self,'getJointStates',self.conveyor,tuple(range(5)))):
+   m,v=abs(float(x[3])),abs(float(x[1]));assert math.isfinite(m) and math.isfinite(v);a['roller_peak_rad_s'][i]=max(a['roller_peak_rad_s'][i],v);a['roller_peak_Nm'][i]=max(a['roller_peak_Nm'][i],m);a['roller_rate_overruns'][i]+=int(v>12.+1e-8);a['roller_effort_overruns'][i]+=int(m>.10+1e-8)
+
  for i,x in enumerate(st[:len(ARM)]):
   m,v=abs(float(x[3])),abs(float(x[1]));assert math.isfinite(m) and math.isfinite(v);a['arm_peak_Nm'][i]=max(m,a['arm_peak_Nm'][i]);a['arm_peak_rad_s'][i]=max(v,a['arm_peak_rad_s'][i]);a['arm_effort_overruns'][i]+=int(m>CAP[i]+1e-8);a['arm_rate_overruns'][i]+=int(v>MAX_NATIVE+1e-8)
  for i,x in enumerate(st[-2:]):

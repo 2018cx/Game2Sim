@@ -1,0 +1,77 @@
+name: Exploratory Factorio Level 8 v8 native open-ended conveyor clearance causal pilots
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-v8-open-conveyor-20270102]
+permissions:
+  contents: read
+jobs:
+  native-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget, factorio-belt-budget-xarm6, factorio-belt-budget-gen3]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - working-directory: tasks/${{ matrix.model }}
+        run: python -m unittest discover -s tests -v
+  actual-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [factorio-belt-budget, factorio-belt-budget-xarm6, factorio-belt-budget-gen3]
+        condition: [win, lose, lose_rule_off, shortcut]
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install actual native deps
+        run: python -m pip install -r tasks/${{ matrix.model }}/env/requirements.txt
+      - name: Actual current canonical complete-level trial and every native motor tick
+        env:
+          MODEL: '${{ matrix.model }}'
+          CONDITION: '${{ matrix.condition }}'
+          PYTHONUNBUFFERED: '1'
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          python - <<'PY'
+          import os,sys,pathlib
+          sys.path.insert(0,'skills/game2sim/scripts');import trials
+          p=pathlib.Path('tasks')/os.environ['MODEL'];print('exact model runtime digest',trials.code_of(p,trials.load_task(p)))
+          PY
+          python .github/qa/level8_control_rate_pilot.py "$root/tasks/$MODEL" 42 "$root/pilot-proof" "$CONDITION" | tee /tmp/level8-v8-pilot.log
+          cp /tmp/level8-v8-pilot.log pilot-proof/native-pilot.log
+      - name: Preserve actual compact native proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: level8-v8-${{ matrix.model }}-${{matrix.condition}}-seed42
+          path: pilot-proof/
+      - name: Require actual terminal, authentic typed shipments, native conveyor arrivals and zero motor overruns
+        env:
+          CONDITION: '${{ matrix.condition }}'
+        run: |
+          python - <<'PY'
+          import json,pathlib,collections,os,math
+          p=pathlib.Path('pilot-proof');a=json.loads((p/'actual-trial.json').read_text());b=json.loads((p/'native-rate-receipt.json').read_text());c=os.environ['CONDITION'];d=collections.Counter(e['material'] for e in a['events'] if e['event']=='delivered');k=[e for e in a['events'] if e['event']=='native_conveyor_arrival']
+          print('source score',a['source_score'],'actual terminal',a['benchmark_score'],a['completed'],'delivered',dict(d),'native conveyor arrivals:',len(k),'actual rates:',{n:v for n,v in b.items() if n!='overshoot_witnesses'})
+          if c in ('win','lose_rule_off'):
+              assert a['completed'] and a['benchmark_score']==100 and d=={'plate':4,'gear':3,'circuit':3,'science':1,'belt':2} and len(k)>=5
+          elif c=='lose':
+              assert not a['completed'] and a['timed_out'] and a['source_score']==0 and math.isclose(a['benchmark_score'],100*11/13) and d=={'plate':4,'gear':3,'circuit':3,'science':1} and a['seconds']==1500 and len(k)>=5
+          else:
+              assert not a['completed'] and not d and a['benchmark_score']==0 and len([e for e in a['events'] if e['event']=='unprocessed_delivery'])>=3
+          assert not any(b['arm_effort_overruns']+b['arm_rate_overruns']+b['finger_rate_overruns']+b['roller_rate_overruns']+b['roller_effort_overruns'])
+          PY

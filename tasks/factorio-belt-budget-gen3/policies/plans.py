@@ -2,6 +2,14 @@
 from env.layout import HOVER, PAD_TOP, TOKEN_Z, SELECTOR
 import math
 
+def delivery_height(sim,port):
+    # Physical chest rim and native transport clearance: release 10mm
+    # above the ordinary open station approach rather than compress the
+    # held material against the chest floor. Gravity/settling still applies.
+    x,y=sim.xy[port]
+    over_chest=any(math.hypot(x-cx,y-cy)<1e-6 for cx,cy in sim.chest_centers)
+    return PAD_TOP+TOKEN_Z+(.032 if over_chest else .022)
+
 def choose_grasp_route(sim,body,port,rejected=()):
     """Native legal-FK preflight; round parts permit alternate yaw.
     Prefer one yaw for both ends. If none, reorient only at a high,
@@ -33,7 +41,7 @@ def choose_grasp_route(sim,body,port,rejected=()):
     if rejected:
         candidates=[a for a in candidates if all(abs(math.atan2(math.sin(a-b),math.cos(a-b)))>.20 for b in rejected)]
     pickup=[];delivery=[]
-    dest_points=((a,b,HOVER),(a,b,PAD_TOP+TOKEN_Z+.022))
+    dest_points=((a,b,HOVER),(a,b,delivery_height(sim,port)))
     offsets=(.025,.020,.030,.015,.010,.005) if x>.55 else (.010,.015,.020,.025,.005)
     for offset in offsets:
         end=max(.045,z+offset)
@@ -98,7 +106,7 @@ def transfer(sim, body, port):
             if body not in sim._contacts()[1]:
                 sim.grip(False);continue
         sim.move(a,b,HOVER)
-        sim.move(a,b,PAD_TOP+TOKEN_Z+.022)
+        sim.move(a,b,delivery_height(sim,port))
         sim.grip(False)
         sim.wait(.20)
         sim.move(a,b,HOVER)

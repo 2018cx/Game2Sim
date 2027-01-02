@@ -3,10 +3,10 @@
 <link name="fixed_frame"><inertial><mass value="0"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
 <visual><origin xyz="0.108 0 0.007"/><geometry><box size="0.104 0.08 0.014"/></geometry><material name="native"><color rgba="0.20 0.21 0.19 1"/></material></visual>
 <collision><origin xyz="0.108 0 0.007"/><geometry><box size="0.104 0.08 0.014"/></geometry></collision>
-<visual><origin xyz="0.108 0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
-<collision><origin xyz="0.108 0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry></collision>
-<visual><origin xyz="0.108 -0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
-<collision><origin xyz="0.108 -0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry></collision>
+<visual><origin xyz="0.133 0.04 0.019"/><geometry><box size="0.054 0.008 0.032"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
+<collision><origin xyz="0.133 0.04 0.019"/><geometry><box size="0.054 0.008 0.032"/></geometry></collision>
+<visual><origin xyz="0.133 -0.04 0.019"/><geometry><box size="0.054 0.008 0.032"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
+<collision><origin xyz="0.133 -0.04 0.019"/><geometry><box size="0.054 0.008 0.032"/></geometry></collision>
 </link>
 <link name="roller0"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
 <visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_0"><color rgba="0.26 0.27 0.23 1"/></material></visual>

@@ -47,3 +47,17 @@ class PhysicalInterfaces(unittest.TestCase):
    self.assertGreaterEqual(w.call("getJointState",w.hatch,0)[0],.112)
    self.assertGreaterEqual(w.call("getJointState",w.drawer,0)[0],.105)
   finally:w.close()
+
+ def test_native_roller_transports_real_carrier_without_awarding_points(self):
+  w=Factory(42)
+  try:
+   import math
+   b=w._spawn("belt","belt_out1")  # isolated diagnostic carrier, not a game trial
+   start=w.pos(b)
+   w.wait(2.)
+   self.assertGreater(math.dist(start,w.pos(b)),.09)
+   self.assertIn(w.items[b]["name"],w.conveyor_arrivals)
+   self.assertEqual(w.game.score,0)
+   self.assertGreaterEqual(sum(e["event"]=="native_conveyor_arrival" for e in w.game.events),1)
+   self.assertEqual(w.call("getNumJoints",w.conveyor),5)
+  finally:w.close()
