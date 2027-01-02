@@ -1,5 +1,5 @@
 # Reads every open pull request and proposal, says what is still missing, and labels it, see .github/gate.py.
-# GitHub skips many of the scheduled times, so issues and comments start a round too.
+# GitHub skips most of the scheduled times, so issues, comments, and every change of a pull request that starts Replay begin a round too.
 # It takes the code of main and never that of a pull request, of which it reads only texts and names of files.
 name: Gate
 on:
@@ -9,6 +9,9 @@ on:
     types: [opened, edited, reopened]
   issue_comment:
     types: [created]
+  workflow_run:  # somebody has pushed to a pull request, or a draft is ready for review
+    workflows: [Replay]
+    types: [requested]
   workflow_dispatch:
 permissions:
   checks: read
@@ -19,7 +22,7 @@ concurrency: gate
 jobs:
   gate:
     if: github.repository == 'primorLee/Game2Sim'
-    continue-on-error: ${{ startsWith(github.event_name, 'issue') }}  # so that nobody who writes here gets a mail when a round fails
+    continue-on-error: ${{ startsWith(github.event_name, 'issue') || github.event_name == 'workflow_run' }}  # so that nobody who writes or pushes here gets a mail when a round fails
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
