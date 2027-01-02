@@ -12,9 +12,12 @@ HZ=240
 STEP=1/HZ
 OPEN=.039
 CLOSED=.0025
-HARDWARE_SPEED=(1.710422666954443, 1.710422666954443, 1.7453292519943295, 2.2689280275926285, 2.443460952792061, 3.141592653589793, 3.141592653589793, 0.05, 0.05)
+# Pinned Bullet iiwa geometry has 360/420/400mm offsets, i.e. KUKA
+# LBR iiwa 14 R820, not the shorter 7 R800. Manufacturer rated-payload
+# axis limits, KUKA sheet 0000-246-833 V1.2:
+HARDWARE_SPEED=tuple(math.radians(v) for v in (85,85,100,75,130,135,135))+(.05,.05)
 ARM_TORQUE=(85, 85, 60, 60, 20, 15, 10)
-ARM_NATIVE_MAX=1.6
+ARM_NATIVE_MAX=1.29
 ARM_COMMAND_MAX=1.328
 CONTACT_NATIVE_MAX=.049
 FINGER_COMMAND_MAX=.047
@@ -83,7 +86,7 @@ class Workshop:
         target=self.ik(xyz)
         for j,q in enumerate(target):
             self.call("setJointMotorControl2",self.tool,j,p.POSITION_CONTROL,targetPosition=q,
-                      force=ARM_TORQUE[j],maxVelocity=ARM_COMMAND_MAX,positionGain=.25,velocityGain=1.)
+                      force=ARM_TORQUE[j],maxVelocity=(1.20 if j==3 else ARM_COMMAND_MAX),positionGain=.25,velocityGain=1.)
         return target
     def set_native_ceiling(self,value):
         if self.native_ceiling!=value:

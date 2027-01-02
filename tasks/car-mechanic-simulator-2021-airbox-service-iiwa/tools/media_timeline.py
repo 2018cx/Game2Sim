@@ -32,7 +32,7 @@ def restore(a,s,goals):
     a.call('performCollisionDetection')
 def render_frame(a,s,mode,parity=False,terminal_reason=None):
     im=Image.new('RGB',(W,H),(19,25,33));d=ImageDraw.Draw(im);fonts={n:ImageFont.load_default(n) for n in (16,20,22,30)}
-    d.text((24,13),'CAR MECHANIC SIMULATOR 2021 / GAME2SIM',font=fonts[16],fill=(112,221,187));d.text((24,39),'KUKA LBR iiwa7 R800 / Airbox service',font=fonts[30],fill=(237,243,246))
+    d.text((24,13),'CAR MECHANIC SIMULATOR 2021 / GAME2SIM',font=fonts[16],fill=(112,221,187));d.text((24,39),'KUKA LBR iiwa 14 R820 / Airbox service',font=fonts[30],fill=(237,243,246))
     d.text((697,50),'QUALIFYING SPARE 92%' if mode=='win' else 'DIRECT TEST / NO SERVICE' if mode=='shortcut' else 'UNDER-CONDITION SPARE 48%',font=fonts[20],fill=(249,190,86))
     # Identical win/loss prefix states are byte-identical in the actual 20Hz
     # record (including cameras, joints, contacts and object poses). Reuse
