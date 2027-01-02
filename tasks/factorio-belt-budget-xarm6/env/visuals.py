@@ -199,7 +199,7 @@ def part_shape(call,kind):
 def decorate_panda(call, xy, concrete, brushed):
     """Compact original processing cell; all service hatches in arm reach."""
     from env.layout import SELECTOR
-    floor=visual(call,[box((0,0,-.071),(3.1,2.6,.030),(.22,.27,.30,1))])
+    floor=visual(call,[box((0,0,-.071),(5.0,4.3,.030),(.22,.27,.30,1))])
     call("changeVisualShape",floor,-1,textureUniqueId=concrete)
     # Rear modular industrial wall and original machine bank behind reach.
     visual(call,[box((-.85,.0,.24),(.045,1.08,.29),SLATE),
@@ -207,7 +207,10 @@ def decorate_panda(call, xy, concrete, brushed):
         box((-.95,0,.90),(.04,1.60,.90),(.30,.35,.37,1)),
         box((.17,1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
         box((.17,1.30,.36),(1.13,.02,.035),BRASS),
-        box((.17,1.30,1.41),(1.13,.025,.02),STEEL)])
+        box((.17,1.30,1.41),(1.13,.025,.02),STEEL),
+        box((.17,-1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
+        box((.17,-1.30,.36),(1.13,.02,.035),BRASS),
+        box((.17,-1.30,1.41),(1.13,.025,.02),STEEL)])
     # Visible diffuse shop fixtures and cable rail: above every supported reach.
     for x,y in ((-.22,-.69),(.42,-.69)):
         visual(call,[box((x,y,1.48),(.31,.078,.020),SLATE),

@@ -195,15 +195,16 @@ def factory(sim, budget):
     return "Released four belts into the delivery sockets."
 
 def reserve_plates(sim):
-    return factory(sim,4)
+    from policies.level8 import factory
+    return factory(sim,True)
 
 def all_gears(sim):
-    return factory(sim,6)
+    from policies.level8 import factory
+    return factory(sim,False)
 
 def raw_delivery(sim):
-    for i in range(4):
-        transfer(sim,find(sim,"ore",f"ore{i}",False),f"ship{i}")
-    return "Tried bypassing the production line by delivering unsmelted ore."
+    from policies.level8 import shortcut
+    return shortcut(sim)
 
 def nothing(sim):
     sim.wait(60)

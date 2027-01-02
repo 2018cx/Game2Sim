@@ -93,11 +93,21 @@ class Factory:
             self.call("changeDynamics",self.pads[tag],-1,lateralFriction=.9)
             self.call("changeVisualShape",self.pads[tag],-1,textureUniqueId=self.brushed)
         # Native open-top supply chests and finite stock bins.
-        self.chest_walls=[]
+        self.chest_walls=[];self.chest_centers=[]
         for name in ("coal","ore0","ore1","ship0","ship1","ship2","ship3","ore5"):
             x,y=self.xy[name];color=(.35,.17,.12,1) if name.startswith("ship") or name=="ore5" else (.27,.37,.43,1)
-            for dx,dy,hx,hy in ((-.065,0,.004,.061),(.065,0,.004,.061),(0,-.065,.061,.004),(0,.065,.061,.004)):
-                self.chest_walls.append(self._box((x+dx,y+dy,.054),(hx,hy,.016),color))
+            yaw=math.atan2(y,x);cs,sn=math.cos(yaw),math.sin(yaw);orientation=p.getQuaternionFromEuler((0,0,yaw))
+            self.chest_centers.append((x,y))
+            # The existing 110mm native scoring pad remains unchanged. A
+            # lower non-scoring base surrounds it; actual open rigid chest
+            # mouth is 146mm and aligns with the physical radial jaw frame.
+            c,v=self._box_shapes((.080,.080,.016),color)
+            self.call("createMultiBody",0,c,v,(x,y,.016),orientation)
+            for dx,dy,hx,hy in ((-.077,0,.004,.073),(.077,0,.004,.073),(0,-.077,.073,.004),(0,.077,.073,.004)):
+                c,v=self._box_shapes((hx,hy,.012),color)
+                b=self.call("createMultiBody",0,c,v,(x+cs*dx-sn*dy,y+sn*dx+cs*dy,.048),orientation)
+                self.call("changeDynamics",b,-1,lateralFriction=.8,restitution=0.,contactStiffness=4000,contactDamping=80)
+                self.chest_walls.append(b)
         decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.concrete,self.brushed)
         self._mechanisms()
         self._selector()
@@ -246,6 +256,17 @@ class Factory:
                 if self.call("getClosestPoints",self.tool,body,.007,linkIndexA=j,linkIndexB=0):
                     approach=True
                     break
+        # Real fixture contact is limited by the native coupled-joint cap;
+        # use geometry only, not game/score state. Broad free-space motion is
+        # unchanged. A genuine nearby chest wall can only lower this cap.
+        if z<.13:
+            for i,(cx,cy) in enumerate(self.chest_centers):
+                if math.hypot(x-cx,y-cy)>.12:continue
+                for wall in self.chest_walls[4*i:4*i+4]:
+                    if any(self.call("getClosestPoints",self.tool,wall,.004,linkIndexA=j,linkIndexB=-1) for j in FINGERS):
+                        approach=True
+                        break
+                if approach:break
         if approach:
             self.finger_slow_hold=8
         elif self.finger_slow_hold:
