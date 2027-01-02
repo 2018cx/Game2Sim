@@ -230,8 +230,10 @@ class FieldRobot:
                 break
 
     def drive(self,x,y,yaw=None):
-        from env.tanglewood_route import path
+        from env.tanglewood_route import floor_supported_polyline, path
         pts=path(tuple(map(float,self.ctrl[:2])),(float(x),float(y)))
+        if not floor_supported_polyline(tuple(map(float,self.base)),pts):
+            raise ValueError("The planar robot cannot drive over the unsupported staircase opening; use the ground-floor landing.")
         for k,(a,b) in enumerate(pts):self._drive(a,b,yaw if k==len(pts)-1 else None)
 
     def _drive(self,x,y,yaw=None):

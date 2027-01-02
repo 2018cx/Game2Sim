@@ -1,7 +1,7 @@
-name: Ghost v5b Tanglewood staged native validation
+name: Ghost v5c Tanglewood staged native validation
 on:
   push:
-    branches: [validation/ghost-v5b-tanglewood-20270102-1514]
+    branches: [validation/ghost-v5c-tanglewood-20270102-1520]
 permissions:
   contents: read
 jobs:
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5b-smoke-${{ matrix.robot }}
+          name: ghost-v5c-smoke-${{ matrix.robot }}
           path: evidence/
           if-no-files-found: ignore
           retention-days: 5
@@ -66,14 +66,14 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5b-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5c-audit-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.json
           if-no-files-found: ignore
           retention-days: 5
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5b-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          name: ghost-v5c-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
           path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5

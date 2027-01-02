@@ -275,8 +275,14 @@ class FieldRobot:
                 break
 
     def drive(self,x,y,yaw=None):
-        from env.tanglewood_route import path
-        pts=path(tuple(map(float,self.ctrl[:2])),(float(x),float(y)))
+        from env.tanglewood_route import floor_supported_polyline, path
+        # When its real two fingers are retaining cargo, keep the occupied
+        # wrist envelope centered in the physical single-width front frame.
+        # This visible clearance policy never changes pose directly.
+        entry_bias=-.22*math.cos(float(self.ctrl[2])) if self.last_hold else 0.
+        pts=path(tuple(map(float,self.ctrl[:2])),(float(x),float(y)),entry_bias)
+        if not floor_supported_polyline(tuple(map(float,self.base)),pts):
+            raise ValueError("The planar robot cannot drive over the unsupported staircase opening; use the ground-floor landing.")
         for k,(a,b) in enumerate(pts):self._drive(a,b,yaw if k==len(pts)-1 else None)
 
     def _drive(self,x,y,yaw=None):

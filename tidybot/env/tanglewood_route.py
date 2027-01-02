@@ -30,3 +30,30 @@ def path(current,target):
   push(.10,min(4.03,max(-2.27,y)))
  push(x,y)
  return tuple(pts)
+
+# Three planar base models have no staircase-descent controller. Use the
+# actual aperture and a conservative footprint radius, not a ghost-state
+# predicate. Invalid unsupported moves are rejected before motors run.
+STAIR_APERTURE=(2.41,3.50,5.90,8.88)
+FOOTPRINT_CLEARANCE=.40
+def crosses_stair(a,b):
+    """Segment vs expanded physical support boundary (Liang–Barsky slabs)."""
+    x0,x1,y0,y1=STAIR_APERTURE
+    r=FOOTPRINT_CLEARANCE
+    lo,hi=0.,1.
+    for p,q,xmin,xmax in ((a[0],b[0],x0-r,x1+r),(a[1],b[1],y0-r,y1+r)):
+        d=q-p
+        if abs(d)<1e-12:
+            if p<xmin or p>xmax:return False
+            continue
+        s,t=sorted(((xmin-p)/d,(xmax-p)/d))
+        lo=max(lo,s);hi=min(hi,t)
+        if lo>hi:return False
+    return True
+def floor_supported_polyline(origin,waypoints):
+    a=tuple(origin)
+    for b in waypoints:
+        if crosses_stair(a,b):
+            return False
+        a=b
+    return True
