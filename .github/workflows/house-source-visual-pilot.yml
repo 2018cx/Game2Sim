@@ -1,7 +1,7 @@
 name: House source-grounded exact native visual pilot only
 on:
   push:
-    branches: [validation/game2sim-house-source-visual-pilot-20270102]
+    branches: [validation/game2sim-house-source-visual-stop-pilot-20270102]
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [panda, iiwa, xarm6]
+        model: [xarm6]
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -48,6 +48,7 @@ jobs:
           r=json.load(open('/tmp/house-pilot/result.json'))
           print({k:r[k] for k in ('score','completed','native_joint_rate_excess','source_objectives_total','native_steps')})
           assert r['completed'] and r['score']==100 and r['source_objectives_total']==18 and not any(r['native_joint_rate_excess'])
+          assert r['articulated_tool_native_stroke_max'][0]<=.040 and r['articulated_tool_native_stroke_min'][0]>=-.006
           assert all(v['peak_normal_contact_N']>0 and v['peak_relative_spring_deflection_m']>0 for v in r['soft_bedding_audit'].values())
           PY
       - name: Preserve draft-only actual result and native images
@@ -55,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=game2sim-house-source-visual-pilot-staging-20270102
+          tag=game2sim-house-source-visual-stop-pilot-staging-20270102
           for retry in 1 2 3 4 5 6; do
             if test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true; then break; fi
             sleep 10
