@@ -1,7 +1,7 @@
-name: Ghost v5e TIAGo physical open wrist clearance
+name: Ghost v5e TIAGo 64 seeded native controls
 on:
   push:
-    branches: [validation/ghost-v5e-tiago-front-wrist-20270102-1600]
+    branches: [validation/ghost-v5e-tiago-matrix-and-paired-models-20270102-1604]
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
       max-parallel: 10
       matrix:
         robot: [tiago]
-        seed: [0]
+        seed: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
@@ -30,7 +30,7 @@ jobs:
           case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
           python "$R/env/$asset.py"
       - name: Exact four native controls and hardware envelope
-        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --trial win --out evidence
+        run: timeout 4170 python -u ci/audit_and_run.py --robot '${{ matrix.robot }}' --seed '${{ matrix.seed }}' --out evidence
       - uses: actions/upload-artifact@v7
         if: always()
         with:

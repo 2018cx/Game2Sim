@@ -1,0 +1,61 @@
+name: Ghost frozen exact native independent model trials
+on:
+  push:
+    branches: [validation/ghost-v5e-tiago-matrix-and-paired-models-20270102-1604]
+permissions:
+  contents: read
+jobs:
+  player:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        robot: [tiago]
+        model: [sol, astra]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      EGL_PLATFORM: surfaceless
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install exact frozen dependencies and software EGL
+        run: |
+          python -m pip install -r "${{ matrix.robot }}/env/requirements.txt"
+          sudo apt-get update -qq
+          sudo apt-get install -qq -y libegl1 libgl1 libgl1-mesa-dri
+      - name: Verify frozen source and manufacturer assets
+        run: |
+          R='${{ matrix.robot }}'
+          python ci/verify.py "$R"
+          case "$R" in tidybot) asset=fetch_robot;; stretch3) asset=fetch_stretch;; tiago) asset=fetch_tiago;; esac
+          python "$R/env/$asset.py"
+      - name: Native independent public player
+        run: timeout 1500 python -u ci/public_play_runner.py --robot '${{ matrix.robot }}' --seed 19 --code 'player/${{ matrix.model }}/${{ matrix.robot }}.py' --out evidence
+      - name: Public model feedback receipt
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5e-frozen-public-${{ matrix.model }}-${{ matrix.robot }}
+          path: |
+            evidence/public-summary.json
+            evidence/public-actions.jsonl
+            evidence/wrist-*.png
+          if-no-files-found: ignore
+          retention-days: 2
+      - name: Verification-only native trajectory
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v5e-frozen-native-${{ matrix.model }}-${{ matrix.robot }}
+          path: |
+            evidence/private-native.jsonl.gz
+            evidence/bridge.err
+          if-no-files-found: ignore
+          retention-days: 2
