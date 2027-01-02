@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-role="$1";model="$2";run="$3";tag=game2sim-market-day-native-staging-20270102
+role="$1";model="$2";run="$3";tag=game2sim-market-surface-fidelity-validation-20270103
 test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
 d=$(mktemp -d)
 name="market-day-$role-0-1-$run.tar.gz"
@@ -29,7 +29,7 @@ cd "tasks/$model"
 export MUJOCO_GL=egl LIBGL_ALWAYS_SOFTWARE=1 OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 if [ "$role" = stretch ]; then condition=both;else condition=win;fi
 python render_review.py --recordings "$raw" --out "$out" --condition "$condition"
-PYTHONPATH=. python ../../.github/qa/day_native_stills.py "$raw/win-00.jsonl.gz" "$out/stills"
+PYTHONPATH=. python ../../.github/qa/day_native_stills_v2.py "$raw/win-00.jsonl.gz" "$out/stills"
 cd ../..
 for f in "$out"/*.mp4; do
  ffprobe -v error -show_entries stream=width,height -show_entries format=duration -of json "$f" > "$f.ffprobe.json"

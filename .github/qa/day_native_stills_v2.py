@@ -6,12 +6,23 @@ from render_review import restore
 raw=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 m=Market(0);proof=[]
 try:
- items=[];first=None;scan=None;paid=None
+ items=[];first=None;scan=None;paid=None;pre=[];first_grip=None
  with gzip.open(raw,'rt') as f:
   for idx,line in enumerate(f):
    r=json.loads(line);h=hashlib.sha256(line.encode()).hexdigest()
    item=(idx,r,h)
    if first is None:first=item
+   if first_grip is None and 0 in r.get('grip_skus',[]):first_grip=idx
+   if first_grip is None and not r.get('grip_skus'):
+    point=np.array(r['body_pos'][m.cartons[0]])
+    for cam in ('head','nav','wrist'):
+     cid=m.cam_ids[cam];cp=np.array(r['camera_pos'][cid]);axes=np.array(r['camera_axes'][cid]).reshape(3,3);local=axes.T@(point-cp);depth=-local[2]
+     if .18<depth<1.2:
+      fovy=np.radians(float(m.model.cam_fovy[cid]));extent=np.tan(fovy/2);u=local[0]/(depth*extent*4/3);v=local[1]/(depth*extent)
+      if abs(u)<.82 and abs(v)<.82:
+       relevance=float(abs(u)+abs(v)+.35*abs(depth-.5))
+       pre.append((cam,relevance,item))
+
    if 0 in r.get('grip_skus',[]):
     coords=np.array(r['body_pos'][m.cartons[0]])
     # Actual carried product in open aisle, clear of receiving shelf/scan beam.
@@ -41,6 +52,16 @@ try:
  for az in (0,90,180,270):shot('handled-object-'+str(az),close,'free',xyz,.78,az,-10)
  xyz=np.array(scan[1]['body_pos'][m.cartons[0]])
  for az in (45,135,225,315):shot('robot-working-'+str(az),scan,'free',[float(xyz[0]),float(xyz[1])-.35,.88],2.0,az,-18)
+ # Exact actual pre-grasp states, camera field coordinate and product-body
+ # geometry, not altered camera or synthetic framing. Select several
+ # temporal and view candidates for independent visual inspection.
+ for cam in ('head','nav','wrist'):
+  opts=sorted((v for v in pre if v[0]==cam),key=lambda v:v[1]);picked=[]
+  for _,_,item in opts:
+   if any(abs(item[1]['t']-x[1]['t'])<.5 for x in picked):continue
+   picked.append(item)
+   if len(picked)==3:break
+  for n,item in enumerate(picked):shot('model-pregrasp-'+cam+'-'+str(n),item,cam)
  for st,item in [('aisle',close),('scan',scan),('pay',paid)]:
   for cam in ('head','nav','wrist'):shot('model-camera-'+st+'-'+cam,item,cam)
 finally:m.close()
