@@ -263,6 +263,11 @@ class Market:
                 break
 
     def drive(self,x,y,yaw=None):
+        # A terminal round is physically stopped by advance; do not attempt
+        # or validate stale follow-up reference commands after that state.
+        # Every active-round target retains the original aisle constraint.
+        if self.rule.over:
+            return
         if not(-1.01<=x<=1.01 and -2.30<=y<=1.98):
             raise ValueError("drive target is outside the shop aisle")
         goal=self.ctrl.copy()

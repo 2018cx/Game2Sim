@@ -1,0 +1,50 @@
+name: TIAGo exact corrected terminal behavior complete native matrices
+on:
+  push:
+    branches: [validation/game2sim-market-tiago-v2-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 38
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {span: '0', media: 'yes'}
+          - {span: '1-2', media: 'no'}
+          - {span: '3-4', media: 'no'}
+          - {span: '5-6', media: 'no'}
+          - {span: '7-8', media: 'no'}
+          - {span: '9-10', media: 'no'}
+          - {span: '11-12', media: 'no'}
+          - {span: '13-15', media: 'no'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install native solver and exact pinned robot
+        working-directory: tasks/supermarket-simulator-rush-shelf-recovery-tiago
+        run: |
+          python -m pip install -r env/requirements.txt
+          python -m env.fetch_tiago
+          (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt)
+      - name: Install native CPU renderer for seed0 media
+        if: matrix.media == 'yes'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Actual corrected native paired controls and verified winning recordings
+        run: |
+          if [ '${{ matrix.media }}' = yes ]; then
+            python .github/qa/run_tiago_ci_full.py --repo "$PWD" --out /tmp/tiago-paired --review-b .github/qa/review_b_winning_audit.py --motor-audit .github/qa/verify_motor_rows.py --seeds '${{ matrix.span }}' --code 7d12d84d2c --media --verify-media .github/qa/verify_ci_native_media.py
+          else
+            python .github/qa/run_tiago_ci_full.py --repo "$PWD" --out /tmp/tiago-paired --review-b .github/qa/review_b_winning_audit.py --motor-audit .github/qa/verify_motor_rows.py --seeds '${{ matrix.span }}' --code 7d12d84d2c
+          fi
+      - name: Stage only fully validated actual new source evidence
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          tar -C /tmp/tiago-paired -czf '/tmp/market-tiago-v2-${{ matrix.span }}.tar.gz' .
+          sha256sum '/tmp/market-tiago-v2-${{ matrix.span }}.tar.gz'
+          gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim '/tmp/market-tiago-v2-${{ matrix.span }}.tar.gz'
