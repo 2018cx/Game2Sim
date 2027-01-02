@@ -1,0 +1,61 @@
+name: Car Normal Order  iiwa exact independent replays and physical controls
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-iiwa-v17-final-20270102]
+permissions:
+  contents: write
+env:
+  DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102
+  DRAFT_RELEASE_ID: '507705783'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seeds: ["81,83,96","81","83"]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install actual pinned native robot
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-iiwa
+        run: python -m pip install -r env/requirements.txt
+      - name: Fresh isolated native replay against exact prior receipt
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci/normal-order/normal-replay-generic.sh iiwa 3c7a4a7c64 53317119801 v17 "${{ matrix.seeds }}"
+  physical-controls:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: terminal
+            probes: "noop hover double-job"
+          - name: incomplete
+            probes: "locked-lid incomplete incomplete-off-minimum"
+          - name: payout
+            probes: "repeat-payout"
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install pinned native simulator
+        working-directory: tasks/car-mechanic-simulator-2021-airbox-service-iiwa
+        run: python -m pip install -r env/requirements.txt
+      - name: Actual native causal probes on separate true resets
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/probe-output
+          for probe in ${{ matrix.probes }}; do
+            PYTHONPATH=tasks/car-mechanic-simulator-2021-airbox-service-iiwa python ci/normal-order/normal-order-causal-probes.py "$probe" 81 | tee /tmp/probe-output/"$probe".log
+          done
+          bash ci/normal-order/upload_verified.sh /tmp/probe-output "car-normal-iiwa-v17-causal-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}"
