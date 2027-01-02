@@ -1,23 +1,10 @@
-name: Exact corrected TIAGo official upstream separate-process replay
+name: TIAGo actual seed0 numerical profile diagnostic
 on:
   push:
-    branches: [validation/game2sim-market-surface-upstream-tiago-20270103]
+    branches: [validation/game2sim-market-surface-tiago-cpu-profile-20270103]
 permissions:
   contents: write
 jobs:
-  upstream-play:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v7
-        with: {persist-credentials: false}
-      - uses: actions/setup-python@v7
-        with: {python-version: '3.12'}
-      - name: Official runner exactly as upstream
-        env: {FOLDER: tasks/supermarket-simulator-rush-shelf-recovery-tiago}
-        run: |
-          grep -m 1 "model name" /proc/cpuinfo
-          python .github/replay.py play
   seed0-native-diagnostics:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
@@ -25,10 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {condition: win, attempt: 1, plan: urgent_first, off: ''}
-          - {condition: win, attempt: 2, plan: urgent_first, off: ''}
-          - {condition: ruleoff, attempt: 1, plan: bulk_first, off: '--off urgent_customer_deadline'}
-          - {condition: ruleoff, attempt: 2, plan: bulk_first, off: '--off urgent_customer_deadline'}
+          - {condition: win, attempt: 1, profile: zen, plan: urgent_first, off: ''}
+          - {condition: win, attempt: 2, profile: haswell, plan: urgent_first, off: ''}
+          - {condition: ruleoff, attempt: 1, profile: zen, plan: bulk_first, off: '--off urgent_customer_deadline'}
+          - {condition: ruleoff, attempt: 2, profile: haswell, plan: bulk_first, off: '--off urgent_customer_deadline'}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -47,6 +34,9 @@ jobs:
         run: |
           mkdir /tmp/market-seed0
           grep -m 1 "model name" /proc/cpuinfo > /tmp/market-seed0/cpu.txt
+          if [ '${{ matrix.profile }}' = zen ]; then export OPENBLAS_CORETYPE=ZEN; else export OPENBLAS_CORETYPE=Haswell; fi
+          export NPY_DISABLE_CPU_FEATURES="AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR,AVX512_KNL,AVX512_KNM"
+          python -c 'import numpy as n;n.show_runtime()' > /tmp/market-seed0/numeric-profile.txt
           python -m env.trial --plan '${{ matrix.plan }}' --seed 0 --events ${{ matrix.off }} --record /tmp/market-seed0/actual-recording.jsonl.gz > /tmp/market-seed0/actual-result.json
           python - <<'PY'
           import json
@@ -61,7 +51,7 @@ jobs:
           tag=game2sim-market-surface-fidelity-validation-20270103
           test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
           test -f /tmp/market-seed0/actual-result.json
-          stem=market-surface-tiago-independent-seed0-${{ matrix.condition }}-${{ matrix.attempt }}-${{ github.run_id }}
+          stem=market-surface-tiago-cpu-profile-seed0-${{ matrix.profile }}-${{ matrix.condition }}-${{ matrix.attempt }}-${{ github.run_id }}
           cp /tmp/market-seed0/actual-result.json /tmp/$stem-result.json
           tar -C /tmp/market-seed0 -czf /tmp/$stem-actual.tar.gz .
           sha256sum /tmp/$stem-{result.json,actual.tar.gz}
