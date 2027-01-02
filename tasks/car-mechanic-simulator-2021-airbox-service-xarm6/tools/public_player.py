@@ -15,6 +15,16 @@ class Player:
         measured=self._native.call('getLinkState',self._native.tool,EE,computeForwardKinematics=True)[5]
         obs['actual_wrist_orientation_xyzw']=list(measured)
         obs['public_cartesian_roll_offset_limits_rad']=[-.35,.35]
+        # Player-visible named physical controls and supports, measured from
+        # their native link/AABB geometry. Never read seeded target variables,
+        # score predicates, inventory hidden state, or reference policy.
+        obs['visible_control_cap_xyz_m']={name:[round(q,5) for q in self._native.call('getLinkState',body,0,computeForwardKinematics=True)[4]] for name,body in self._native.buttons.items()}
+        supports={}
+        for name,body in self._native.pads.items():
+            lo,hi=self._native.call('getAABB',body,-1)
+            supports[name]={'top_center_xyz_m':[round((lo[0]+hi[0])/2,5),round((lo[1]+hi[1])/2,5),round(hi[2],5)],'surface_xy_size_m':[round(hi[j]-lo[j],5) for j in (0,1)]}
+        obs['visible_support_surfaces']=supports
+        obs['public_interface_version']='v17-visible-native-geometry-v2'
         return obs
     def move(self,x,y,z,roll_offset_rad=0.):
         import pybullet as p
