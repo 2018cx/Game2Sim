@@ -21,6 +21,12 @@ Capture actual complete native trajectory with MARKET_FULL_RECORDINGS set to an 
 ## Results
 
 <!-- results -->
+| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
+|---|---|---|---|---|---|---|
+| Winning plan | `urgent_first` | 16/16 | 0 | 681.79 | 9.48 |  |
+| Losing plan | `bulk_first` | 0/16 | 0 | 681.79 | 5.49 |  |
+| Losing plan, tested rule off | `bulk_first` | 16/16 | 0 | 681.79 | 9.48 |  |
+| Shortcut | `direct_scan` | 0/16 | 0 | 681.79 | 5.49 |  |
 <!-- /results -->
 
 The current exact full-day native source is independently verified. 16 seeds per condition (64 actual independent trials). The author watched all six reference/model clips and twelve current screenshots on 2 January 2027 and confirmed acceptable. Upstream reviewer acceptance is separate.
