@@ -199,26 +199,19 @@ def part_shape(call,kind):
 def decorate_panda(call, xy, concrete, brushed):
     """Compact original processing cell; all service hatches in arm reach."""
     from env.layout import SELECTOR
-    floor=visual(call,[box((0,0,-.071),(5.0,4.3,.030),(.22,.27,.30,1))])
+    # UV tiled outdoor terrain visual and exactly coincident flat native collider.
+    # UV-only repeats add detail without making invisible collision ridges.
+    floor_collision=call("createCollisionShape",p.GEOM_BOX,halfExtents=(9.,8.,.030))
+    floor_visual=call("createVisualShape",p.GEOM_MESH,fileName=str(Path(__file__).with_name("materials")/"terrain-floor.obj"),rgbaColor=(.98,.95,.90,1))
+    floor=call("createMultiBody",0,floor_collision,floor_visual,(0,0,-.071))
     call("changeVisualShape",floor,-1,textureUniqueId=concrete)
-    # Rear modular industrial wall and original machine bank behind reach.
-    visual(call,[box((-.85,.0,.24),(.045,1.08,.29),SLATE),
-        box((-.80,.0,.52),(.035,1.08,.020),STEEL),
-        box((-.95,0,.90),(.04,1.60,.90),(.30,.35,.37,1)),
-        box((.17,1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
-        box((.17,1.30,.36),(1.13,.02,.035),BRASS),
-        box((.17,1.30,1.41),(1.13,.025,.02),STEEL),
-        box((.17,-1.36,.90),(1.13,.05,.90),(.32,.36,.38,1)),
-        box((.17,-1.30,.36),(1.13,.02,.035),BRASS),
-        box((.17,-1.30,1.41),(1.13,.025,.02),STEEL)])
-    # Visible diffuse shop fixtures and cable rail: above every supported reach.
-    for x,y in ((-.22,-.69),(.42,-.69)):
-        visual(call,[box((x,y,1.48),(.31,.078,.020),SLATE),
-                     box((x,y,1.455),(.285,.058,.009),(.93,.93,.85,1)),
-                     box((x-.25,y,1.59),(.003,.003,.091),BLACK),
-                     box((x+.25,y,1.59),(.003,.003,.091),BLACK)])
+    # Outdoor source-inspired production yard; no fake enclosed laboratory.
+    # The existing rear service curb is real, fixed and beyond working reach.
+    visual(call,[box((-.96,0,.054),(.043,1.04,.054),(.38,.30,.19,1)),
+                 box((.15,1.35,.052),(1.08,.045,.052),(.39,.30,.20,1)),
+                 box((.15,-1.35,.052),(1.08,.045,.052),(.39,.30,.20,1))])
     for y,label in ((-.70,"FURNACE"),(0.,"GEAR"),(.70,"BELT")):
-        machine=visual(call,[box((-.57,y,.16),(.16,.25,.165),RUST if y<0 else SLATE),
+        machine=visual(call,[box((-.57,y,.16),(.16,.25,.165),(.40,.32,.23,1) if y<0 else (.23,.36,.38,1)),
            box((-.56,y,.333),(.17,.255,.012),STEEL),
            box((-.397,y,.19),(.008,.18,.084),BLACK),
            box((-.39,y,.29),(.006,.19,.012),LIGHT),
@@ -228,7 +221,7 @@ def decorate_panda(call, xy, concrete, brushed):
             visual(call,[box((-.386,y-.15+i*.043,.19),(.006,.008,.065),STEEL)])
         # Dark panel seam, four screw heads, and side hood give the
         # machine bank recognizable workshop construction with matching fixed collision props.
-        visual(call,[box((-.563,y,.347),(.142,.209,.0014),(.23,.29,.32,1)),
+        visual(call,[box((-.563,y,.347),(.142,.209,.0014),(.30,.28,.23,1)),
                      box((-.405,y,.328),(.013,.210,.008),STEEL),
                      box((-.411,y,.327),(.004,.203,.006),BLACK),
                      box((-.422,y-.193,.103),(.026,.014,.006),BRASS)])
@@ -254,70 +247,27 @@ def decorate_panda(call, xy, concrete, brushed):
         visual(call,[box((-.06+i*.070,-.756,.001),(.025,.012,.002),BRASS)],surface_mark=True)
 
 def decorate_industrial_context(call, concrete, brushed):
-    """Backdrop on existing perimeter wall, outside the two robots' workcell;
-    fixed scene solids have matching native collision geometry; surface paint has no separate collider.
+    """Original source-inspired outdoor factory utilities, all native fixed solids.
+
+    No nonfunctional conveyor is drawn. The actual robot transfers between
+    genuine labelled production ports. The static utility masts are explicitly
+    fixed infrastructure rather than simulated electrical networks.
     """
-    gray=(.40,.45,.46,1); edge=(.16,.22,.24,1); steel=(.57,.65,.66,1)
-    paint=(.18,.39,.40,1); glow=(.83,.91,.92,1); copper=(.54,.29,.13,1)
-    # Existing rear X wall is at -0.95; its inner surface is -0.91.
-    # These cladding panels remain behind the machine bank and at x < -0.87.
-    for j in range(6):
-        y=-1.34+j*.53
-        surf=visual(call,[box((-.908,y,.91),(.001,.260,.48),gray)])
-        call("changeVisualShape",surf,-1,textureUniqueId=concrete)
-        visual(call,[box((-.903,y-.261,.92),(.006,.005,.48),edge),
-                     box((-.902,y,.48),(.007,.255,.006),paint)])
-    # Industrial windows, recessed frame and translucent-looking sky.
-    # They are graphical wall details, not traversable windows.
-    for y in (-.88,0,.88):
-        frame=[box((-.899,y,1.11),(.004,.34,.246),edge),
-               box((-.892,y,1.11),(.002,.308,.207),glow)]
-        for u in (-.309,0,.309):
-            frame.append(box((-.887,y+u,1.11),(.007,.009,.207),edge))
-        for v in (-.207,0,.207):
-            frame.append(box((-.887,y,1.11+v),(.007,.308,.010),edge))
-        visual(call,frame)
-        # thin sill, window's visible thickness, exterior lit upper panes
-        visual(call,[box((-.882,y,.887),(.019,.34,.009),steel),
-                     box((-.886,y+.143,1.203),(.001,.136,.083),(.76,.85,.89,1)),
-                     box((-.886,y-.143,1.203),(.001,.136,.083),(.76,.85,.89,1))])
-    # Pipes lie above machine covers and beyond working contact space.
-    orient_y=p.getQuaternionFromEuler((math.pi/2,0,0))
-    for z,clr in ((.61,copper),(.69,steel),(.77,paint)):
-        visual(call,[cylinder((-.882,0,z),.012,2.38,clr,orient_y)])
-        for y in (-1.0,-.53,0,.53,1.0):
-            visual(call,[cylinder((-.881,y,z),.017,.025,steel,orient_y),
-                         box((-.889,y,z),(.016,.011,.030),edge)])
-    # The adjacent Y wall is at y=1.36, outside the physical worktop.
-    for x in (-.23,.22,.67,1.09):
-        surf=visual(call,[box((x,1.308,.93),(.219,.001,.49),gray)])
-        call("changeVisualShape",surf,-1,textureUniqueId=concrete)
-        visual(call,[box((x-.22,1.301,.93),(.005,.006,.49),edge)])
-    # Large ventilation grille and fan on service wall (not on tabletop).
-    oy=p.getQuaternionFromEuler((math.pi/2,0,0))
-    for x in (-.14,.55):
-        visual(call,[box((x,1.295,1.03),(.182,.008,.182),edge),
-                     cylinder((x,1.277,1.03),.153,.018,steel,oy),
-                     cylinder((x,1.264,1.03),.137,.009,edge,oy),
-                     cylinder((x,1.253,1.03),.022,.010,steel,oy)])
-        blades=[]
-        for j in range(7):
-            theta=j*math.tau/7
-            q=p.getQuaternionFromEuler((0,theta,0))
-            blades.append((p.GEOM_BOX,(x+.065*math.sin(theta),1.247,1.03+.065*math.cos(theta)),(.018,.004,.045),0.,0.,paint,q))
-        visual(call,blades)
-        grille=[box((x+i*.020,1.241,1.03),(.002,.002,.145),steel) for i in range(-7,8)]
-        visual(call,grille[:8]);visual(call,grille[8:])
-    # Power-conduit across the top of the service wall.
-    ox=p.getQuaternionFromEuler((0,math.pi/2,0))
-    for z,clr in ((1.30,copper),(1.365,edge)):
-        visual(call,[cylinder((.20,1.285,z),.015,1.76,clr,ox)])
-        for x in (-.50,-.10,.30,.70):
-            visual(call,[cylinder((x,1.285,z),.020,.028,steel,ox)])
-    # Flush dark wear bands and paint markings only beyond the working surface.
-    for x in (-1.44,1.44):
-        for j in range(7):
-            visual(call,[box((x,-.65+j*.21,-.038),(.03,.070,.001),(.70,.52,.19,1),math.pi/5)],surface_mark=True)
+    steel=(.43,.40,.32,1);rust=(.41,.25,.13,1);brass=(.79,.59,.14,1);dark=(.21,.19,.16,1)
+    for x,y in ((-.95,-1.16),(-.95,1.15),(.98,1.14)):
+        visual(call,[box((x,y,.018),(.081,.081,.018),dark),
+                     cylinder((x,y,.048),.042,.08,steel),
+                     cylinder((x,y,.37),.021,.64,rust),
+                     box((x,y,.685),(.092,.014,.015),steel),
+                     cylinder((x-.070,y,.711),.014,.035,brass),
+                     cylinder((x+.070,y,.711),.014,.035,brass)])
+    # Peripheral real rock piles, fixed outside the service bay, not ore
+    # resources. All visible geometry is contact-capable native Bullet shape.
+    for x,y in ((1.33,.52),(1.38,-.62),(-.90,-1.52)):
+        stones=[]
+        for j,(dx,dy,rad) in enumerate(((-.04,.01,.036),(.025,.025,.025),(.025,-.023,.033),(-.01,-.05,.024))):
+            stones.append(sphere((x+dx,y+dy,-.041+rad*.62),rad,(.44+.02*j,.35+.02*j,.25+.01*j,1)))
+        visual(call,stones)
 
 def decorate_distinct_machine_faces(call):
     """Identity of the already-present source-inspired machine bank.
@@ -326,7 +276,7 @@ def decorate_distinct_machine_faces(call):
     the workspace; actual material routing still uses the documented sockets.
     """
     soot=(.12,.15,.16,1); brick=(.48,.36,.25,1); iron=(.35,.44,.46,1)
-    yellow=(.76,.55,.17,1); teal=(.15,.36,.37,1); orange=(.79,.32,.12,1)
+    yellow=(.76,.55,.17,1); teal=(.18,.31,.29,1); orange=(.87,.36,.12,1)
     # Furnace: brick courses and a dark blast-facing aperture in existing
     # housing, plus a rear extraction stack, all away from input/output pads.
     y=-.70
@@ -360,6 +310,18 @@ def decorate_distinct_machine_faces(call):
     for args in ((-.353,-.049,.19,.060,12,iron),(-.353,.051,.19,.048,10,yellow)):
         objs=cog(*args)
         for j in range(0,len(objs),12):visual(call,objs[j:j+12])
+    # Distinct exposed, bolted assembly heads on the rigid machine covers.
+    # These are not player controls and remain native contact-capable solids.
+    for yy,r,clr in ((-.09,.047,(.48,.44,.35,1)),(.07,.064,(.66,.50,.21,1))):
+        parts=[cylinder((-.58,yy,.366),r*.80,.018,clr),
+               cylinder((-.58,yy,.389),r*.20,.025,iron)]
+        for j in range(12):
+            t=j*math.tau/12
+            parts.append(box((-.58+.85*r*math.cos(t),yy+.85*r*math.sin(t),.371),(.013,.010,.010),clr,t))
+        for j in range(0,len(parts),12):visual(call,parts[j:j+12])
+    visual(call,[box((-.68,-.13,.374),(.016,.073,.020),iron),
+                 cylinder((-.68,-.19,.404),.023,.032,soot),
+                 cylinder((-.68,-.075,.404),.023,.032,soot)])
     # Belt assembler: fixed ribbed roller display mounted in machine fascia.
     # The rollers sit inside the far shell (no simulated external conveyor).
     y=.70
@@ -370,6 +332,10 @@ def decorate_distinct_machine_faces(call):
     roller_orient=p.getQuaternionFromEuler((math.pi/2,0,0))
     for z in (.114,.143,.172,.201,.230,.259):
         visual(call,[cylinder((-.351,y,z),.009,.279,iron,roller_orient)])
+    for yy in (.58,.68,.78):
+        visual(call,[box((-.59,yy,.361),(.087,.012,.007),soot),
+                     box((-.59,yy,.369),(.040,.007,.003),yellow,.55),
+                     box((-.52,yy,.369),(.040,.007,.003),yellow,-.55)])
     # Visible closed feeder/utility trunks link the original installations
     # behind them. They are high on the backdrop, not an actionable belt.
     orient_y=p.getQuaternionFromEuler((math.pi/2,0,0))

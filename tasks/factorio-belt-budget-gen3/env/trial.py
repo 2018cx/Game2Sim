@@ -35,6 +35,7 @@ def serve(seed):
     from env.factory import Factory
     sim=Factory(seed)
     try:
+        print(flush=True)  # terminate any startup native URDF console diagnostic
         print(json.dumps(sim.observe()),flush=True)
         for line in sys.stdin:
             try:

@@ -49,6 +49,9 @@ class Factory:
             self.call("stepSimulation")
         self.start = {
             "seed": seed,
+            "level": 8, "source_seconds": 300, "native_seconds_per_source_second": TIME_FACTOR,
+            "initial_visible_stock": {"coal": 1, "ore": 1, "copper_ore": 1},
+            "additional_stock": dict(self.stock_remaining), "shipment_targets": dict(DEMAND),
             "pads_m": self.xy,
             "selector_xyz_m": [*SELECTOR,.072],
             "products": {a["name"]: [round(x, 3) for x in self.pos(b)]
@@ -85,7 +88,8 @@ class Factory:
         matpath=Path(__file__).resolve().parent/"materials"
         self.concrete=self.call("loadTexture",str(matpath/"concrete.png"))
         self.brushed=self.call("loadTexture",str(matpath/"brushed-steel.png"))
-        self.call("changeVisualShape",floor,-1,textureUniqueId=self.concrete)
+        self.terrain=self.call("loadTexture",str(matpath/"terrain.png"))
+        self.call("changeVisualShape",floor,-1,textureUniqueId=self.brushed)
         for tag,(x,y) in self.xy.items():
             if tag=="plate_out":continue
             rgb = PORT_COLORS.get(tag, (.31,.66,.46,1) if tag.startswith("ship") else (.49,.51,.56,1))
@@ -108,7 +112,7 @@ class Factory:
                 b=self.call("createMultiBody",0,c,v,(x+cs*dx-sn*dy,y+sn*dx+cs*dy,.048),orientation)
                 self.call("changeDynamics",b,-1,lateralFriction=.8,restitution=0.,contactStiffness=4000,contactDamping=80)
                 self.chest_walls.append(b)
-        decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.concrete,self.brushed)
+        decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.terrain,self.brushed)
         self._mechanisms()
         self._selector()
         self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
@@ -494,6 +498,6 @@ class Factory:
                 "arm_joint_rad_or_m":[round(s[0],4) for s in self.robot.joints()],
                 "elapsed_s":round(self.game.t,2),"clock_limit_s":DEADLINE,"source_elapsed_s":round(self.game.t/TIME_FACTOR,2),"source_clock_limit_s":DEADLINE/TIME_FACTOR,"game_clock_factor":TIME_FACTOR,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
-                "quota":sum(DEMAND.values()), "belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
+                "quota":sum(DEMAND.values()), "source_score":self.game.source_score,"benchmark_score":self.game.score,"belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
                 "furnace_access_open": self.hatch_open, "output_drawer_open":self.tray_pulled,
                 "done":self.game.completed or self.game.timed_out}

@@ -1,7 +1,7 @@
 {
   "id": "factorio-belt-budget-xarm6",
   "game": "Factorio",
-  "part": "Turn six iron ore into four yellow transport belts without spending all the plates on gears",
+  "part": "Supply Challenge level 8 (1:10 quotas): produce and ship iron plates, gears, circuits, science packs and yellow transport belts before the source deadline",
   "ability": "Long-horizon planning",
   "robot": {
     "base": "fixed UFACTORY xArm6 with mechanically mounted Franka Hand",

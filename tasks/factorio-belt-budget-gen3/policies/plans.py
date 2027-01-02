@@ -33,7 +33,7 @@ def choose_grasp_route(sim,body,port,rejected=()):
     if rejected:
         candidates=[a for a in candidates if all(abs(math.atan2(math.sin(a-b),math.cos(a-b)))>.20 for b in rejected)]
     pickup=[];delivery=[]
-    dest_points=((a,b,HOVER),(a,b,PAD_TOP+TOKEN_Z+.015))
+    dest_points=((a,b,HOVER),(a,b,PAD_TOP+TOKEN_Z+.022))
     offsets=(.025,.020,.030,.015,.010,.005) if x>.55 else (.010,.015,.020,.025,.005)
     for offset in offsets:
         end=max(.045,z+offset)
@@ -98,7 +98,7 @@ def transfer(sim, body, port):
             if body not in sim._contacts()[1]:
                 sim.grip(False);continue
         sim.move(a,b,HOVER)
-        sim.move(a,b,PAD_TOP+TOKEN_Z+.015)
+        sim.move(a,b,PAD_TOP+TOKEN_Z+.022)
         sim.grip(False)
         sim.wait(.20)
         sim.move(a,b,HOVER)

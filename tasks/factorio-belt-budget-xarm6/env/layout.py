@@ -37,4 +37,4 @@ def describe(seed):
     for i,n in enumerate(names):
         for m in names[:i]:
             if math.dist(loc[n],loc[m])<.16: problems.append(f"{n}/{m} clearance")
-    return {"objects":7,"way_m":1.2,"problems":problems,"layout":loc}
+    return {"objects":3,"way_m":1.2,"problems":problems,"layout":loc}
