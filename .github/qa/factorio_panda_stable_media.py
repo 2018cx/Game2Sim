@@ -67,7 +67,7 @@ def show(state,line):
  views={}
  for x,y,w,h,view,label in ((16,102,928,580,'shop','NATIVE SCOPED PLAYER CAMERA'),(960,116,304,190,'overview','NATIVE OVERVIEW INSET'),(960,354,304,190,'wrist','NATIVE WRIST INSET')):
   draw.text((x,y-23),label,font=fonts[15],fill=(108,229,202))
-  c=state['camera'][view];iw,ih=(w,h) if view=='shop' else (512,320)
+  c=state['camera'][view];iw,ih=(640,400) if view=='shop' else (512,320)
   native=Image.frombytes('RGBA',(iw,ih),sim.render_rgb(iw,ih,c['eye_m'],c['look_at_m'],c['fov_deg'])).convert('RGB')
   if view!='shop':
    buf=io.BytesIO();native.save(buf,'JPEG',quality=83);source_jpeg=buf.getvalue();native=Image.open(io.BytesIO(source_jpeg)).convert('RGB')
@@ -78,7 +78,7 @@ def show(state,line):
  draw.text((960,594),f"BELTS {produced['belt']}  DELIVERED {delivered}/4",font=fonts[18],fill=(217,227,237))
  act=state['action'];act=act.get('tool','') if isinstance(act,dict) else act
  draw.text((960,620),f"ACTION: {str(act).upper()}",font=fonts[16] if 16 in fonts else fonts[15],fill=(217,227,237))
- draw.text((16,690),'Read-only native playback of recorded poses and camera parameters; physics not re-run for this video.',font=fonts[15],fill=(158,177,196))
+ draw.text((16,690),'Event-complete compact native replay; measured quiet intervals accelerated ×8, all scored events retained.',font=fonts[15],fill=(158,177,196))
  # Optional actual product still from state containing output product, exact native pose.
  for name,d in wanted.items():
   if a.condition!='win':break
@@ -96,13 +96,13 @@ try:
     if e['event']=='delivered':delivered+=1
    important=any(e['event'] in keyevents for e in events)
    terminal=any(e['event']=='trial_end' for e in events)
-   near=any(abs(t-et)<=1.5 for et in event_t)
-   cadence=.10 if near else .35
+   near=any(abs(t-et)<=.8 for et in event_t)
+   cadence=.16 if near else 1.25
    if not (important or terminal or last_paint<0 or t-last_paint>=cadence-1e-5):continue
    if pending is not None and t>pending[0]:flush(pending,t);pending=None
    elif pending is not None and t==pending[0]:events=pending[3]+events
    pixels,views=show(state,ix);last_paint=t
-   pending=(t,pixels,1 if near or terminal else 3,events,{'line':ix,'state_sha256':sha(json.dumps(state,sort_keys=True,separators=(',',':')).encode()),'views':views})
+   pending=(t,pixels,1 if near or terminal else 8,events,{'line':ix,'state_sha256':sha(json.dumps(state,sort_keys=True,separators=(',',':')).encode()),'views':views})
   assert pending and pending[0]==states[-1]['t'];flush(pending,pending[0],True)
 finally:
  ff.stdin.close();ret=ff.wait();sim.close()
