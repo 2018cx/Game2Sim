@@ -1,7 +1,7 @@
 name: Ghost frozen exact native independent model trials
 on:
   push:
-    branches: [validation/ghost-v5g-seatback-six-players-three-smokes-20270102-1631]
+    branches: [validation/ghost-v5g-seatback-six-native-player-replay-20270102-1633]
 permissions:
   contents: read
 jobs:
@@ -42,7 +42,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5g-frozen-public-${{ matrix.model }}-${{ matrix.robot }}
+          name: ghost-v5g-current-public-${{ matrix.model }}-${{ matrix.robot }}
           path: |
             evidence/public-summary.json
             evidence/public-actions.jsonl
@@ -53,7 +53,7 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v5g-frozen-native-${{ matrix.model }}-${{ matrix.robot }}
+          name: ghost-v5g-current-native-${{ matrix.model }}-${{ matrix.robot }}
           path: |
             evidence/private-native.jsonl.gz
             evidence/bridge.err

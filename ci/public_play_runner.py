@@ -52,3 +52,4 @@ with (a.out/'bridge.err').open('x') as ef:
      journal=latest.get('journal') if latest else None)
  (a.out/'public-summary.json').write_text(json.dumps(public_result,indent=2,allow_nan=False)+'\n')
  print(json.dumps(public_result,allow_nan=False),flush=True)
+ if code != 0 or sent < 1 or latest is None:raise SystemExit('Native player did not obtain valid observations')
