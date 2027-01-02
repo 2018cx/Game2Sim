@@ -1,0 +1,36 @@
+name: House actual native winning shards
+on:
+  push:
+    branches: [validation/game2sim-house-wins-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {model: house-flipper-2-utility-room, label: first, code: eac54acba4, span: '111-112'}
+          - {model: house-flipper-2-utility-room, label: first, code: eac54acba4, span: '113-114'}
+          - {model: house-flipper-2-utility-room, label: first, code: eac54acba4, span: '115-116'}
+          - {model: house-flipper-2-utility-room-iiwa, label: iiwa, code: 35e77b32d0, span: '111-112'}
+          - {model: house-flipper-2-utility-room-iiwa, label: iiwa, code: 35e77b32d0, span: '113-114'}
+          - {model: house-flipper-2-utility-room-iiwa, label: iiwa, code: 35e77b32d0, span: '115-116'}
+          - {model: house-flipper-2-utility-room-xarm6, label: xarm6, code: f040ee5615, span: '111-112'}
+          - {model: house-flipper-2-utility-room-xarm6, label: xarm6, code: f040ee5615, span: '113-114'}
+          - {model: house-flipper-2-utility-room-xarm6, label: xarm6, code: f040ee5615, span: '115-116'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Install exact pinned physics
+        run: python -m pip install -r 'tasks/${{ matrix.model }}/env/requirements.txt'
+      - name: Actual native winning trials, raw and physical validation
+        run: python .github/qa/house_ci_wins.py 'tasks/${{ matrix.model }}' skills/game2sim/scripts '${{ matrix.code }}' '${{ matrix.span }}' /tmp/house-wins --expected-starts '.github/qa/house-starts-${{ matrix.label }}.json'
+      - name: Stage only verified genuine raw and receipts privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/house-wins/*
