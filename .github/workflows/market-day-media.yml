@@ -1,7 +1,7 @@
 name: Corrected surface native player packet and task contact proof
 on:
   push:
-    branches: [validation/game2sim-market-surface-player-packet-20270103]
+    branches: [validation/game2sim-market-surface-player-stretch-retry-20270103]
 permissions:
   contents: write
 jobs:
@@ -13,8 +13,6 @@ jobs:
       matrix:
         include:
           - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "abf4348c59", "fetch": "env.fetch_stretch"}
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "a7b3c0b5dd", "fetch": "env.fetch_tiago"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "d0c29b4f00", "fetch": "env.fetch_leap"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}

@@ -51,7 +51,7 @@ try:
   eu=[(float(mesh_dist(i,surface)*1000),geomname(i)) for i in vis if M.geom_type[i]==mj.mjtGeom.mjGEOM_MESH]
   eu=min(eu) if eu else None
   bx=None
-  if visible(g) and M.geom_type[g]==mj.mjtGeom.mjGEOM_BOX:
+  if visual(g) and M.geom_type[g]==mj.mjtGeom.mjGEOM_BOX:
    loc=d.geom_xmat[g].reshape(3,3).T@(surface-d.geom_xpos[g]);q=np.abs(loc)-M.geom_size[g]
    bx=float((np.linalg.norm(np.maximum(q,0)) if np.any(q>0) else -np.max(q))*1000)
   force=np.zeros(6);idx=next(i for i,cc in enumerate(d.contact) if np.array_equal(cc.pos,c.pos) and cc.geom1==c.geom1 and cc.geom2==c.geom2)
