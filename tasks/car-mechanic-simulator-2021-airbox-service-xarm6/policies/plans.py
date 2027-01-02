@@ -92,9 +92,20 @@ def reseat_by_native_push(a,tag):
             # offset gradually reduces if compliant hand remains clear.
             off=max(.006,.022-.003*_)
             a.move(x,y+off,z);a.wait(.12)
-        x,y,z=a.ee()
-        a.move(x,y+.050,z+.006);a.wait(.2)
-        a.grip(False);a.wait(.25)
+        # The closed fingertips press the real +Y face. Release the load
+        # in two stages: first a very short horizontal outward jog, then
+        # open the fingers across X to clear the top before longer +Y
+        # travel. The V11 +50 mm/+6 mm diagonal let the fingertips snag
+        # under the cap and physically unlock the slide during retreat.
+        from env.workshop import FINGERS
+        face=[c for c in a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag])
+              if c[3] in FINGERS and c[4]==0 and c[9]>.05]
+        f=sum(c[9] for c in face)
+        ny=sum(c[9]*c[7][1] for c in face)/max(f,1e-9)
+        if ny>.55:
+            x,y,z=a.ee();a.move(x,y+.006,z);a.wait(.08)
+        a.grip(False);a.wait(.18)
+        x,y,z=a.ee();a.move(x,y+.025,z);a.wait(.12)
         x,y,z=a.ee();a.move(x,y,HOVER)
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
     raise RuntimeError("native direct physical retainer reseat failed: "+tag)
