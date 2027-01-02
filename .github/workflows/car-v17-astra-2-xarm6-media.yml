@@ -1,0 +1,22 @@
+name: Car exact native winning Astra revision2 xArm model footage
+on:
+  push:
+    branches: [validation/game2sim-car-v17-astra-2-xarm6-media-20270102]
+permissions: {contents: write}
+jobs:
+  native-model-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Pinned native scene and actual media dependencies
+        run: |
+          python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service-xarm6/env/requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Render actual exact independent model full trajectory, verify native camera parity and upload privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: bash ci/normal-order/render-model-actual-media.sh astra 2 xarm6 34246d3c48 53318572274

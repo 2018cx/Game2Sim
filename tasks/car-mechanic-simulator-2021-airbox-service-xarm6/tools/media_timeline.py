@@ -38,7 +38,8 @@ def restore(a,s,goals):
 def render_frame(a,s,mode,parity=False,terminal_reason=None):
     im=Image.new('RGB',(W,H),(19,25,33));d=ImageDraw.Draw(im);fonts={n:ImageFont.load_default(n) for n in (16,20,22,30)}
     d.text((24,13),'CAR MECHANIC SIMULATOR 2021 / GAME2SIM',font=fonts[16],fill=(112,221,187));d.text((24,39),'UFACTORY xArm6 / Normal order',font=fonts[30],fill=(237,243,246))
-    d.text((697,50),'QUALIFYING SPARE 92%' if mode=='win' else 'DIRECT TEST / NO SERVICE' if mode=='shortcut' else 'UNDER-CONDITION SPARE 48%',font=fonts[20],fill=(249,190,86))
+    d.text((697,50),'QUALIFYING SPARE 92%' if mode=='win' else 'DIRECT TEST / NO SERVICE' if mode=='shortcut' else 'INDEPENDENT MODEL PLAY' if mode=='model' else 'UNDER-CONDITION SPARE 48%',font=fonts[20],fill=(249,190,86))
+    d.text((1040,50),f'SOURCE {int(s["source_score"])}/1',font=fonts[20],fill=(112,221,187))
     # Identical win/loss prefix states are byte-identical in the actual 20Hz
     # record (including cameras, joints, contacts and object poses). Reuse
     # their native rendered pixels only on an exact full-state hash match.
@@ -108,27 +109,32 @@ def video(record,mode,out,seed=81):
             s=json.loads(line);offsets.append(s['t']);events.extend(s['events'])
             if held_i is None and s['held']==['lid']:held_i=i
     end=offsets[-1];assert offsets[0]==0
-    final_event=next(e["event"] for e in reversed(events) if e["event"] in ("order_complete","under_condition_submission","incomplete_assembly_submission","benchmark_timeout"))
-    reason={"order_complete":"Physical service and condition accepted","under_condition_submission":"Installed condition below order minimum","incomplete_assembly_submission":"Assembly or bonnet/retainers incomplete","benchmark_timeout":"Service time expired"}[final_event]
+    final_event=next((e["event"] for e in reversed(events) if e["event"] in ("order_complete","under_condition_submission","incomplete_assembly_submission","benchmark_timeout")),None)
+    reason={"order_complete":"Physical service and condition accepted","under_condition_submission":"Installed condition below order minimum","incomplete_assembly_submission":"Assembly or bonnet/retainers incomplete","benchmark_timeout":"Service time expired",None:"Independent model stopped without finishing"}[final_event]
     critical=[e['t'] for e in events if e['event']!='command' or e.get('tool') in ('grasp','release')]
-    press_t=next(e['t'] for e in events if e['event']=='control_pressed')
-    if mode=='shortcut':
-        assert held_i is None
+    press_t=next((e['t'] for e in events if e['event']=='control_pressed'),None)
+    if mode=='model' and held_i is None:
+        # Model trials may end before any press/grasp. Use two actual native
+        # camera ticks, never synthesize a successful contact or source event.
+        i=max(1,min(len(offsets)-2,next((j for j,t in enumerate(offsets) if press_t is not None and t>=press_t),len(offsets)//2)))
+        before_i=max((j for j,t in enumerate(offsets[:i]) if t<=offsets[i]-.45),default=0)
+        anchors={before_i,i};dense_events=[offsets[i]]
+    elif mode=='shortcut':
+        assert held_i is None and press_t is not None
         press_i=next(i for i,t in enumerate(offsets) if t>=press_t)
         before_i=max(i for i,t in enumerate(offsets[:press_i]) if t<=offsets[press_i]-.45)
-        anchors={before_i,press_i}
-        dense_events=[press_t]
+        anchors={before_i,press_i};dense_events=[press_t]
     else:
         assert held_i is not None
         before_i=max(i for i,t in enumerate(offsets[:held_i]) if t<=offsets[held_i]-.45)
         anchors={before_i,held_i}
-        dense_events=[press_t,offsets[held_i],next(e['t'] for e in reversed(events) if e['event']=='control_pressed')]
+        dense_events=[offsets[held_i]]+[e['t'] for e in events if e['event']=='control_pressed']
     def dense(t):return any(v-.35<=t<=v+.35 for v in dense_events)
     selected={0,len(offsets)-1};last=0.;critical_times=set(critical)
     for i,t in enumerate(offsets[1:-1],1):
         previous=offsets[i-1]
         cross=any(previous<b<=t for b in critical_times)
-        if i in anchors or cross or (dense(t) and t-last>=.1-1e-6) or t-last>=3.0-1e-6:
+        if i in anchors or cross or (dense(t) and t-last>=.1-1e-6) or t-last>=.5-1e-6:
             selected.add(i);last=t
     ff=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','1280x720','-framerate',str(FPS),'-i','-','-an','-c:v','libx264','-threads','1','-pix_fmt','yuv420p','-preset','fast','-crf','23','-movflags','+faststart',str(out)],stdin=subprocess.PIPE)
     a=Workshop(seed);goals=set();idx=0;lastimage=None;laststate=None;intervals=[];proofs=[];canvases=[];outcount=0;ideal_output=0.
@@ -151,8 +157,8 @@ def video(record,mode,out,seed=81):
         for _ in range(hold):ff.stdin.write(buf)
         outcount+=hold
     finally:a.close();ff.stdin.close();assert ff.wait()==0
-    assert len(proofs)==2 and canvases[0].tobytes()!=canvases[1].tobytes();assert intervals[0]['sim_from']==0 and intervals[-1]['sim_to']==end and all(x['sim_to']==y['sim_from'] for x,y in zip(intervals,intervals[1:]));
-    for p in proofs:p['swapped_actual_tick_rejected']=True
-    result={'record_sha256':hashb(record.read_bytes()),'record_uncompressed_sha256':raw_digest(record),'mode':mode,'seed':seed,'actual_recorded_state_frames':len(selected),'native_render_cache_counts':dict(CACHE_COUNTS),'sampling_cadence_policy':{'dense_key_contact':.1,'other':'all actual event timestamps and <=3 s gap fill'},'dense_events':dense_events,'normal_speed_window_seconds':[-2,.5],'sim_seconds':end,'output_fps':FPS,'output_frames':outcount,'expected_video_duration':outcount/FPS,'terminal_hold_frames':hold,'all_sim_intervals_accounted_for':True,'intervals':intervals,'parity':proofs,'native_video_sha256':hashb(out.read_bytes())};out.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n');print(mode,len(selected),end,outcount/FPS)
+    assert len(proofs)==2; distinct=canvases[0].tobytes()!=canvases[1].tobytes();assert distinct or mode=='model';assert intervals[0]['sim_from']==0 and intervals[-1]['sim_to']==end and all(x['sim_to']==y['sim_from'] for x,y in zip(intervals,intervals[1:]));
+    for p in proofs:p['swapped_actual_tick_rejected']=distinct
+    result={'record_sha256':hashb(record.read_bytes()),'record_uncompressed_sha256':raw_digest(record),'mode':mode,'seed':seed,'actual_recorded_state_frames':len(selected),'native_render_cache_counts':dict(CACHE_COUNTS),'sampling_cadence_policy':{'dense_key_contact':.1,'other':'all actual event timestamps and <=0.5 s gap fill'},'dense_events':dense_events,'normal_speed_window_seconds':[-2,.5],'sim_seconds':end,'output_fps':FPS,'output_frames':outcount,'expected_video_duration':outcount/FPS,'terminal_hold_frames':hold,'all_sim_intervals_accounted_for':True,'intervals':intervals,'parity':proofs,'native_video_sha256':hashb(out.read_bytes())};out.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n');print(mode,len(selected),end,outcount/FPS)
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('record',type=Path);p.add_argument('mode',choices=('win','lose','shortcut'));p.add_argument('out',type=Path);p.add_argument('--seed',type=int,default=81);a=p.parse_args();video(a.record,a.mode,a.out,a.seed)
+ p=argparse.ArgumentParser();p.add_argument('record',type=Path);p.add_argument('mode',choices=('win','lose','shortcut','model'));p.add_argument('out',type=Path);p.add_argument('--seed',type=int,default=81);a=p.parse_args();video(a.record,a.mode,a.out,a.seed)
