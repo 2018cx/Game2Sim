@@ -3,7 +3,7 @@ import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
 from env.layout import *
-from env.rules import Game
+from env.rules import Game,OFFER_DEADLINE
 from env.detect import Stable
 from env import compliance
 from env.visuals import *
@@ -97,7 +97,12 @@ class Workshop:
         x,y,z=xyz
         if hasattr(self,"mech") and math.dist(xyz,hood_handle_xyz(self.xy,self.mech.q("hood")))<=.057:
             return True
-        return z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
+        controls = z<=.125 and any(math.hypot(x-a,y-b)<=.060 for a,b in (self.xy[k] for k in ("left","right","submit","prop_release")))
+        # Native compliant paper frame/part contacts can persist during low lifts
+        # and final insertions. A shared fixed service-station clearance envelope
+        # holds the actual solver rate cap through every approach/withdrawal.
+        low_part = z<=.235 and any(math.hypot(x-a,y-b)<=.085 for a,b in (self.xy[k] for k in ("box","spare0","spare1","scrap","park")))
+        return controls or low_part
     def motion_waypoint(self,xyz,settle=30):
         slow=self.button_contact_zone(self.ee()) or self.button_contact_zone(xyz)
         self.set_native_ceiling(CONTACT_NATIVE_MAX if slow else ARM_NATIVE_MAX)
@@ -260,7 +265,7 @@ class Workshop:
             self.press_held.add(tag)
             q=self.call("getJointState",self.buttons[tag],0)[0]
             self.game.emit("control_pressed",control=tag,deflection_m=round(-q,5),contact_s=round(16*STEP,4))
-            if tag=="prop_release":self.mech.release_from_pin(q)
+            if tag=="prop_release" and self.game.order_accepted:self.mech.release_from_pin(q)
             if tag=="submit":
                 if not self.game.order_accepted:
                     self.game.accept()
@@ -272,6 +277,7 @@ class Workshop:
                         and all(self.mech.q(k)<=SLIDE_CLOSED for k in ("left","right"))
                         and self.old_removed and self.reinstalled and self.fitted is not None and self.hood_closed_after_service)
                 self.game.submit(cond,closed)
+        if not self.game.order_accepted:return raw,held
         # Real inspection requires the physically exposed, unheld old element and
         # a current camera line of sight into it. This exposes the actual record;
         # it does not set a part pose, condition, fixture or score externally.
@@ -395,7 +401,7 @@ class Workshop:
             images[view]=base64.b64encode(f.getvalue()).decode()
         return {"images_jpeg_base64":images,"end_effector_xyz_m":[round(x,3) for x in self.ee()],"panda_joint_positions":[round(x,4) for x in self.joints()],
                 "inventory_condition_pct":{"left_spare":self.conditions[0],"right_spare":self.conditions[1]},
-                "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","customer_request":"Check poor intake airflow and replace the required filter","old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
+                "normal_order":{"status":"closed" if self.game.completed else "accepted" if self.game.order_accepted else "offered","category":"Engine repair","parts_to_replace":["Air Filter"] if self.game.filter_examined else ["Part not discovered"],"offer_time_left_s":max(0.,round(OFFER_DEADLINE-self.game.t,2)) if not self.game.order_accepted else None,"old_filter_condition_pct":self.parts[self.old]["condition"] if self.game.filter_examined else None,"credits":self.game.credits,"labor_reward":self.game.labor_reward},"minimum_pct":80,"hood_angle_rad":round(self.mech.q("hood"),4),"retainer_travel_m":{k:round(self.mech.q(k),4) for k in ("left","right")},"clips_locked":self.game.locked,
                 "hardware":{"joint_speed_limits":list(HARDWARE_SPEED),"hood_mechanical_range_rad":[0,2.02],"retainer_mechanical_range_m":[0,.038],"hood_prop_engaged":self.mech.prop_constraint is not None,"contacted_mechanisms":self.public_mechanism_contacts()},"elapsed_s":round(self.game.t,2),"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return

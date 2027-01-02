@@ -294,7 +294,7 @@ def shop(call,xy,conditions,concrete,brushed):
         x,y=xy[tag]
         off=-.12 if tag=="box" else .10
         label=visual(call,[box((x,y+off,.026),(.08,.026,.013),BLACK)])
-        polish_label(call,label,lab)
+        polish_label(call,label,"JOB" if tag=="submit" else lab)
         stencil(call,lab,(x,y+off,.039),.008,hidden=True)
 def part_shape(call,kind,condition):
     # Preserve the tested collision geometry. Only visible surfaces change.

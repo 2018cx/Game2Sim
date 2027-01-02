@@ -1,6 +1,7 @@
 """Game-derived dependency and order-condition checks; score separate."""
 MINIMUM=80
-DEADLINE=300
+DEADLINE=420
+OFFER_DEADLINE=30
 GOALS={"unlock_left","unlock_right","lid_parked","old_removed","spare_installed",
        "lid_installed","lock_left","lock_right","order_complete","order_accepted","filter_examined","hood_opened","hood_closed_after_service"}
 
@@ -39,10 +40,11 @@ class Game:
             self.order_accepted=True
             self.emit("order_accepted")
     def examine(self,condition,ray_hit):
-        if self.order_accepted and not self.filter_examined:
+        if ray_hit and self.order_accepted and not self.filter_examined:
             self.filter_examined=True
             self.emit("filter_examined",condition=condition,physical_camera_ray_hit=ray_hit)
     def submit(self,condition,closed):
+        if self.completed or self.timed_out:return
         if not(self.order_accepted and self.filter_examined):
             self.emit("incomplete_assembly_submission")
             return
@@ -61,6 +63,9 @@ class Game:
 
     def tick(self,t):
         self.t=t
-        if t>=DEADLINE and not self.completed:
+        if not self.order_accepted and t>=OFFER_DEADLINE:
             self.timed_out=True
-            self.emit("benchmark_timeout",seconds=DEADLINE)
+            self.emit("benchmark_timeout",seconds=OFFER_DEADLINE,clock="normal_order_offer")
+        elif t>=DEADLINE and not self.completed:
+            self.timed_out=True
+            self.emit("benchmark_timeout",seconds=DEADLINE,clock="benchmark_service_clock")

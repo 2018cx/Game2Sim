@@ -188,6 +188,9 @@ def transfer(a,b,tag,z):
 
 def repair(a,condition_ok):
     press(a,"submit") # physical offer acceptance at order terminal
+    # Return to the native home approach in Cartesian motion, keeping a
+    # consistent safe starting posture after the new physical terminal action.
+    a.move(0.,-.16,.35)
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
     x,y,_=a.pos(a.old)
@@ -206,6 +209,8 @@ def nothing(a):a.wait(60);return "Idle."
 
 def premature_assembly(a):
     """Supplemental causal control: install good spare, omit lid and locks."""
+    press(a,"submit")
+    a.move(0.,-.16,.35)
     bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
     transfer(a,a.lid,"park",PAD_TOP+.017)
     transfer(a,a.old,"scrap",PAD_TOP+.024)
