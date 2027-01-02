@@ -4,7 +4,7 @@ from env.layout import describe
 from policies import plans
 def run(plan,seed,rules_off=(),recording=None,frame_sink=None):
     from env.room import Room
-    if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR") and plan=="win" and not rules_off:recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"win-{seed}.jsonl.gz"
+    if recording is None and os.environ.get("GAME2SIM_CAPTURE_DIR") and (plan=="win" or plan=="lose" and os.environ.get("GAME2SIM_CAPTURE_LOSS")=="1") and not rules_off:recording=Path(os.environ["GAME2SIM_CAPTURE_DIR"])/f"{plan}-{seed}.jsonl.gz"
     requested=os.environ.get("GAME2SIM_VIDEO_CAPTURE_DIR")
     if requested and frame_sink is None and seed==101 and not rules_off and plan in ("win","lose"):
         from env.native_capture import Capture
@@ -41,6 +41,7 @@ def serve(seed):
                 elif t=="grasp":a.grip(True)
                 elif t=="release":a.grip(False)
                 elif t=="wait":a.wait(d.get("seconds",1))
+                elif t=="vacuum":a.vacuum(d["on"])
                 elif t!="observe":raise ValueError("unknown tool")
                 print(json.dumps(a.observe()),flush=True)
             except (ValueError,TypeError,KeyError) as e:print(json.dumps({"error":str(e)}),flush=True)

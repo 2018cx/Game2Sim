@@ -2,7 +2,7 @@
 
 ## Task
 
-Collect three rubbish pieces, clean three stains and paint four wall sections to the requested client color. Press the physical submit switch after completion. The intentional losing plan paints the other client color, and the shortcut moves near the wall without acquiring the appropriate tool.
+Collect three rubbish pieces, clean three stains, physically vacuum the loose dust zone into its receptacle, and paint four wall sections to the requested client color. Press the physical submit switch after completion. The intentional losing plan paints the other client color, and the shortcut moves near the wall without acquiring the appropriate tool.
 
 The simulation uses an authored utility-room work order, not copied game geometry. Source rules and scope are explained in [RULES.md](RULES.md). Task progress depends on measured physical manipulation and deformable surface contact, not action names or simulated labels. See [catalog comparison](CATALOG-COMPARISON.md) and [source-match visual comparison](SOURCE-VISUAL-COMPARISON.md) for the actual source-game part, directly observed player stills and explicit adaptations.
 
@@ -26,23 +26,26 @@ python -m env.trial --serve --seed 101
 python ../../skills/game2sim/scripts/run_trials.py .
 python ../../skills/game2sim/scripts/check_task.py . --strict
 python -m tools.isolated_lattice
-``` The agent API is available with python -m env.trial --serve --seed 101. Arm move takes x_m,y_m,z_m; grasp, release, wait, observe, quit are supported. The native live video capture hook can save model camera samples during a reproducible seed-101 win (and primary loss).
+``` The agent API is available with python -m env.trial --serve --seed 101. Arm move takes x_m,y_m,z_m; grasp, release, wait, observe, and quit are supported. The vacuum is operated through a Boolean on/off command; actual suction requires bilateral native physical vacuum contact. The native live video capture hook can save model camera samples during a reproducible seed-101 win (and primary loss).
 
 ## Action and sub-goal inventory
 
-10 scored sub-goals (three rubbish items, three stains, four paint patches). Distinct non-grasp/non-placement actions: physical rubbing/wiping, paint application, and pressing the submission switch. The two surface operations share a deformation/contact mechanism, so we do not inflate their count into independent control primitives; this is a catalog Basic Manipulation task.
+11 scored sub-goals (three supported rubbish pieces, three stains, four correctly painted sections, one actually suction-cleaned dust zone). Three genuinely distinct non-grasp/place action kinds: (1) physically compliant wiping and application of paint, (2) native suction-powered removal of loose dust with a physically gripped powered vacuum and actual deposition, and (3) physical submission-button press. Grasping, placing, lowering and lifting are not counted. This augmented variant is long-horizon planning.
 
-## Results
+## Results (new long-horizon revision)
 
-Complete authoritative rows will be at results/trials.csv. All 16 exact-runtime winning states and native videos are packed in the immutable release. Prior rigid-face task measurements are **superseded** by this revision and are not evidence for deformable physics.
+The previous basic-manipulation revision and physical evidence remain in history. This candidate adds a new real scored goal and must be validated on its own exact runtime. The official runner generates the new trial table and this section after complete fresh trials.
 
 <!-- results -->
+Pending fresh result matrix.
 <!-- /results -->
-
-- Videos: [native winning trial](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-three-robots-20270102/house-soft-xarm6-win-101.mp4).
-- Full state archive: [16 native recordings](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-three-robots-20270102/house-soft-xarm6-recordings.tar).
-- [Per-file SHA-256 manifest](https://github.com/2018cx/Game2Sim/releases/download/game2sim-house-three-robots-20270102/house-soft-SHA256SUMS.txt).
 
 ## Work record
 
-The independent cloth-contact fixture and integrated smoke tests informed the native soft implementation. Complete final-run proof and reviewer evidence are provided for this exact release only. See [NOTES.md](NOTES.md) and [ASSETS.md](ASSETS.md).
+The independent cloth-contact and physical suction fixtures, and all three named-arm held vacuum pilots, informed the native implementation. Complete final-run proof and reviewer evidence are provided for this exact release only. See [NOTES.md](NOTES.md) and [ASSETS.md](ASSETS.md).
+
+## Authors
+
+- Xiao Cui (@2018cx): scoped task design, source-game comparison, simulation and rule design, AI-assisted implementation and validation; the contribution is published under Apache-2.0, with upstream assets retaining their stated licenses.
+
+The logical 520-second benchmark watchdog is authored, not an original game timer. Panda and xArm use factor 1.0; KUKA uses its documented uniform 1.4 physical/model clock factor (728 simulator seconds). The same normalized logical clock and scoring rules are shared. Native motion/contact/force constraints remain physical.

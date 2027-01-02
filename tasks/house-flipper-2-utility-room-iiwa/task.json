@@ -1,8 +1,8 @@
 {
   "id": "house-flipper-2-utility-room-iiwa",
   "game": "House Flipper 2",
-  "part": "Collect rubbish, scrub three stains and repaint four wall patches to the client's requested finish",
-  "ability": "Basic manipulation",
+  "part": "Clear rubbish, scrub stains, physically vacuum loose floor dust and repaint the requested room finish",
+  "ability": "Long-horizon planning",
   "robot": {
     "base": "KUKA LBR iiwa 14 R820 fixed-base 7-DoF arm",
     "hand": "Commercial Franka Hand parallel jaws, physically bolted via model-specific adapter",

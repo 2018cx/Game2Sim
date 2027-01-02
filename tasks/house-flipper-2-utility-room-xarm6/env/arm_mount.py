@@ -9,6 +9,8 @@ def assembly(model):
     panda_path=data/'franka_panda/panda.urdf'
     parse=lambda src: ET.parse(src,parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True))).getroot()
     arm=parse(arm_path); hand=parse(panda_path)
+    from env import visual_upgrade
+    visual_upgrade.recolor_xarm_urdf(arm)
     def absolute(root,src):
         for e in root.iter('mesh'):
             s=e.attrib['filename'].removeprefix('package://')

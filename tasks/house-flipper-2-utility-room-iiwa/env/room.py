@@ -3,7 +3,7 @@ import base64,gzip,io,json,math
 from pathlib import Path
 import pybullet as p
 import pybullet_data
-from env import softface,context_detail
+from env import softface,context_detail,vacuum
 from env.arm_mount import assembly
 from env.layout import *
 from env.rules import Game,SIM_LIMIT,TIME_FACTOR
@@ -26,7 +26,7 @@ ORIENT=p.getQuaternionFromEuler((math.pi,0,math.pi/2))
 SAGE=(.37,.58,.43,1);OCHRE=(.82,.60,.29,1);CLOTH=(.28,.65,.77,1);WALL=(.83,.80,.72,1);FLOOR=(.48,.41,.35,1);DARK=(.15,.20,.22,1)
 PALETTE={"sage":SAGE,"ochre":OCHRE,"cloth":CLOTH}
 # TinyRenderer directional approximation of the visible overhead utility fixture.
-LIGHT={"lightDirection":(-1,-1.5,3),"lightAmbientCoeff":.43,"lightDiffuseCoeff":.77,"lightSpecularCoeff":.14}
+LIGHT={"lightDirection":(-1,-1.5,3),"lightAmbientCoeff":.52,"lightDiffuseCoeff":.72,"lightSpecularCoeff":.14}
 class Room:
     def __init__(self,seed,rules_off=(),recording=None,frame_sink=None):
         self.id=p.connect(p.DIRECT);self.seed=seed;self.layout=layout(seed)
@@ -36,12 +36,15 @@ class Room:
         self.parts={};self.skins={};self.soft_loads=[];self.patches={};self.pad_cells={};self.stain_marks={};self.trash={};self.tools={};self.furniture={};self.context={}
         self.speed_ticks=0;self.speed_peaks=[0.]*(len(ARM)+2);self.speed_raw_excess=[0]*(len(ARM)+2);self.speed_substantive_excess=[0]*(len(ARM)+2);self.speed_first=[]
         self.world()
+        vacuum.install(self)
         for _ in range(40):self.call("stepSimulation")
         self.start={"seed":seed,"layout":self.layout,"poses":{tag:[round(x,4) for x in self.pos(b)] for b,tag in self.parts.items()}}
         self.frame()
     def call(self,n,*a,**k):
         if n=="stepSimulation" and hasattr(self,"soft_models"):softface.advance(self)
+        if n=="stepSimulation" and hasattr(self,"vacuum_body"):vacuum.advance(self)
         result=getattr(p,n)(*a,physicsClientId=self.id,**k)
+        if n=="stepSimulation" and hasattr(self,"vacuum_body"):vacuum.post_step(self)
         if n=="stepSimulation" and hasattr(self,"hand"):
             self.speed_ticks+=1
             states=p.getJointStates(self.hand,(*ARM,*FINGERS),physicsClientId=self.id)
@@ -290,6 +293,7 @@ class Room:
             self.call("resetBasePositionAndOrientation",bmark,(xx,.306,zz),(0,0,0,1))
     def process(self):
         raw,held,supports,pressed=self.scratch()
+        vacuum.process(self,raw)
         valid=set()
         for i,b in self.trash.items():
             x,y,z=self.pos(b)
@@ -322,6 +326,7 @@ class Room:
             # Rubbish remains physically in the receptacle in this adaptation.
             # Removing it before the work order is submitted invalidates that goal.
             self.game.trash.intersection_update(valid)
+            if len(self.vacuum_valid)!=len(self.dust_bodies):self.game.dust_cleaned=False
             self.game.emit("submit_button");self.game.submit()
         return raw,held
     def step(self,n):
@@ -337,6 +342,8 @@ class Room:
             self.call("changeDynamics",self.hand,-1,maxJointVelocity=value)
             self.native_ceiling=value
     def contact_zone(self,xyz):
+        x,y,z=xyz
+        if (z<=.19 and -.105<=x<=.12 and .055<=y<=.205) or (z<=.13 and -.49<=x<=-.37 and -.185<=y<=-.055):return True
         # Closed, authored envelopes around the actual contact wall and
         # submit station. They depend only on robot pose and fixed physical geometry,
         # never object positions, held state, correct color or score.
@@ -409,6 +416,8 @@ class Room:
         if self.game.ended:return
         self.jaws_commanded_closed=bool(closed)
         self.action={"tool":"grasp" if closed else "release"};self.game.emit("command",**self.action);self.set_native_ceiling(CONTACT_NATIVE_MAX);self.jaws(CLOSED if closed else OPEN);self.step(math.ceil((OPEN-CLOSED)/HAND_MAX_MPS*HZ)+28)
+    def vacuum(self,on):
+        vacuum.command(self,on)
     def wait(self,s):
         if self.game.ended:return
         if not math.isfinite(s) or not 0<=s<=SIM_LIMIT:raise ValueError("wait")
@@ -422,8 +431,8 @@ class Room:
             target=p.multiplyTransforms(a,q,(.07,0,.04),(0,0,0,1))[0]
             up=p.rotateVector(q,(0,0,-1))
             return eye,target,76,up
-        if kind=="overview":return (1.08,-1.38,1.27),(0,-.04,.31),51,(0,0,1)
-        return (-.88,-.95,1.10),(0,-.06,.24),53,(0,0,1)
+        if kind=="overview":return (-.90,-1.23,1.05),(0,.035,.28),57,(0,0,1)
+        return (-.78,-1.10,.86),(0,.045,.27),58,(0,0,1)
     def rgb(self,w,h,view="overview",shadow=1):
         softface.sync_visual(self)
         eye,target,fov,up=self.camera(view);v=p.computeViewMatrix(eye,target,up);proj=p.computeProjectionMatrixFOV(fov,w/h,.02,5)
@@ -433,12 +442,12 @@ class Room:
         images={}
         for view in ("overview","wrist"):
             f=io.BytesIO();Image.frombytes("RGBA",(512,320),self.rgb(512,320,view)).convert("RGB").save(f,"JPEG",quality=85);images[view]=base64.b64encode(f.getvalue()).decode()
-        return {"images_jpeg_base64":images,"robot_tcp_xyz_m":[round(x,3) for x in self.tcp()],"robot_joint_rad":self.joints()[:len(ARM)],"work_order":{"finish":self.game.request,"trash_remaining":3-len(self.game.trash),"stains_remaining":3-len(self.game.stains),"paint_matching":sum(c==self.game.request for c in self.game.paint.values())},"elapsed_s":round(self.game.t,2),"game_clock_equivalent_s":round(self.game.t/TIME_FACTOR,2),"deadline_s":SIM_LIMIT,"time_factor":TIME_FACTOR,"job_complete":self.game.completed,"score":self.game.score}
+        return {"images_jpeg_base64":images,"robot_tcp_xyz_m":[round(x,3) for x in self.tcp()],"robot_joint_rad":self.joints()[:len(ARM)],"work_order":{"finish":self.game.request,"trash_remaining":3-len(self.game.trash),"stains_remaining":3-len(self.game.stains),"paint_matching":sum(c==self.game.request for c in self.game.paint.values())},"vacuum":{"motor_on":self.vacuum_motor,"dust_zone_cleaned":self.game.dust_cleaned},"elapsed_s":round(self.game.t,2),"game_clock_equivalent_s":round(self.game.t/TIME_FACTOR,2),"deadline_s":SIM_LIMIT,"time_factor":TIME_FACTOR,"job_complete":self.game.completed,"score":self.game.score}
     def frame(self,raw=None,held=None,final=False):
         if self.record is None and self.sink is None:return
         if raw is None:raw,held,_,_=self.scratch()
-        def name(b):return ROBOT_NAME if b==self.hand else self.soft_particle_name.get(b,self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0]))
-        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,list(ARM)+list(FINGERS)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1] in self.soft_particle_name or c[2] in self.soft_particle_name or c[1]==self.hand or c[2]==self.hand],"soft_nodes":softface.read_nodes(self),"soft_velocities":softface.read_velocities(self),"coupon_joint_states":{tag:self.call("getJointState",body,0) for body,(tag,_,_) in self.patches.items()},"soft_load_bearing_contacts":self.soft_loads,"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
+        def name(b):return "dust_cup" if b==self.dust_cup else ROBOT_NAME if b==self.hand else self.soft_particle_name.get(b,self.parts.get(b,self.patches.get(b,(f"static:{b}",))[0]))
+        state={"t":round(self.steps*DT,4),"action":self.action,"joints":self.call("getJointStates",self.hand,list(ARM)+list(FINGERS)),"poses":{tag:self.call("getBasePositionAndOrientation",b) for b,tag in self.parts.items()},"velocities":{tag:self.call("getBaseVelocity",b) for b,tag in self.parts.items()},"held":[name(b) for b in sorted(held)],"contacts":[[name(c[1]),name(c[2]),c[3],c[4],c[5],c[7],c[9]] for c in raw if c[1] in self.parts or c[2] in self.parts or c[1] in self.soft_particle_name or c[2] in self.soft_particle_name or c[1]==self.hand or c[2]==self.hand],"soft_nodes":softface.read_nodes(self),"soft_velocities":softface.read_velocities(self),"coupon_joint_states":{tag:self.call("getJointState",body,0) for body,(tag,_,_) in self.patches.items()},"soft_load_bearing_contacts":self.soft_loads,"button_joint_state":self.call("getJointState",self.button,0),"paint_cell_colors":{tag:{str(cell):color for cell,color in cells.items()} for tag,cells in self.stroke.cells.items()},"vacuum_physical":vacuum.proof(self),"coverage":{str(k):sorted(v) for k,v in self.stroke.coverage.items()},"trash":sorted(self.game.trash),"stains":sorted(self.game.stains),"paint":self.game.paint,"camera":{k:self.camera(k) for k in ("overview","wrist","shop")},"source_score":int(self.game.completed),"benchmark_score":self.game.score,"events":self.game.events[self.last_event:]}
         self.last_event=len(self.game.events)
         if self.record:self.record.write(json.dumps(state,separators=(",",":"))+"\n")
         if self.sink and (final or self.steps%60==0 or state["events"]):self.sink(self,state)
