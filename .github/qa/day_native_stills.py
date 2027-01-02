@@ -6,13 +6,15 @@ raw=pathlib.Path(sys.argv[1]);out=pathlib.Path(sys.argv[2]);out.mkdir(parents=Tr
 m=Market(0);frames=[]
 try:
  with gzip.open(raw,'rt') as f:
-  first=None;held=None;checkout=None;pre=None
+  first=None;held=None;checkout=None;pre=None;previous=None
   for index,line in enumerate(f):
    r=json.loads(line);h=hashlib.sha256(line.encode()).hexdigest()
    if first is None:first=(index,r,h)
-   if held is None and r.get('grip_skus'):held=(index,r,h)
+   if held is None and r.get('grip_skus'):
+    held=(index,r,h)
+    pre=previous or held
    if checkout is None and any(e['event']=='checkout_paid' for e in r['events']):checkout=(index,r,h)
-   if pre is None and r.get('act')=='reach' and 15<r['t']<55:pre=(index,r,h)
+   previous=(index,r,h)
    if all(x is not None for x in (first,held,checkout,pre)):break
  for label,item,camera,width,height in [('whole-scene',first,'overview',1280,720),('handled-object',held,'wrist',640,480),('robot-working',checkout,'overview',1280,720),('model-camera',pre,'head',640,480)]:
   idx,row,h=item;restore(m,row)

@@ -1,0 +1,34 @@
+name: Market exact full-day aggregate evidence
+on:
+  push:
+    branches: [validation/game2sim-market-day-aggregate-20270102]
+permissions:
+  contents: write
+jobs:
+  aggregate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch"}
+          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago"}
+          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap"}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Independently verify 64 current trials and 16 native winners
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: python .github/qa/aggregate_day.py '${{ matrix.role }}' '${{ matrix.model }}' '${{ matrix.digest }}' /tmp/market-day-aggregate
+      - name: Draft only, compact results and immutable raw members
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          tag=game2sim-market-day-native-staging-20270102
+          test "$(gh release view "$tag" -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          for f in compact-results.tar.gz recordings.tar aggregate-receipt.json; do
+            mv "/tmp/market-day-aggregate/$f" "/tmp/market-day-${{ matrix.role }}-53309586623-$f"
+            gh release upload "$tag" -R 2018cx/Game2Sim "/tmp/market-day-${{ matrix.role }}-53309586623-$f"
+          done

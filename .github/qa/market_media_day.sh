@@ -17,6 +17,12 @@ for n in ('win-00.jsonl.gz','lose-00.jsonl.gz'):
   if n.startswith('win'):
    meta=next(x['raw'] for x in r['records'] if x['condition']=='win' and x['seed']==0)
    assert hashlib.sha256(data).hexdigest()==meta['sha256'] and len(data)==meta['bytes']
+  else:
+   import gzip
+   with gzip.open(dest,'rt') as f:
+    last=None
+    for line in f:last=json.loads(line)
+   assert last['day_state']['closed'] and last['score_cents']==549 and last['day_state']['ledger']['gross_cents']==549
 PY
 out="$d/out";mkdir "$out"
 cd "tasks/$model"
@@ -25,7 +31,14 @@ if [ "$role" = stretch ]; then condition=both;else condition=win;fi
 python render_review.py --recordings "$raw" --out "$out" --condition "$condition"
 PYTHONPATH=. python ../../.github/qa/day_native_stills.py "$raw/win-00.jsonl.gz" "$out/stills"
 cd ../..
-for f in "$out"/*.mp4; do ffprobe -v error -show_entries stream=width,height -show_entries format=duration -of json "$f"; done
+for f in "$out"/*.mp4; do
+ ffprobe -v error -show_entries stream=width,height -show_entries format=duration -of json "$f" > "$f.ffprobe.json"
+ python - "$f.ffprobe.json" <<'PY_MEDIA'
+import json,sys
+r=json.load(open(sys.argv[1]));assert float(r['format']['duration'])<=300 and r['streams'][0]['width']>=1280 and r['streams'][0]['height']>=720
+print(r)
+PY_MEDIA
+done
 pkg="$d/market-day-$role-native-media-$run.tar.gz"
 tar -C "$out" -czf "$pkg" .
 sha256sum "$pkg"
