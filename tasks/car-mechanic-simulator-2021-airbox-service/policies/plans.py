@@ -23,7 +23,7 @@ def engage(a,tag,position):
 def bonnet(a,opening):
     # Move from live hinge measurements, not an open-loop assumed angle.
     # Stop at a safe interior goal as soon as actual event conditions hold.
-    reached=lambda q:q>=1.87 if opening else q<HOOD_BREAKAWAY-.025
+    reached=lambda q:q>=1.85 if opening else q<HOOD_BREAKAWAY-.025
     goal=1.88 if opening else HOOD_BREAKAWAY-.055
     for attempt in range(3):
         q=a.mech.q("hood")
