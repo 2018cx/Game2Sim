@@ -1,29 +1,35 @@
-# Native Kinova Gen3 embodiment of the first-belt Factorio workcell
-This task tests the exact same shared 76mm production workcell, recipe, rule controls, seeded layouts, physical hatch/drawer/selector and scoring as the Panda and xArm6 tasks. The 7-axis Kinova Gen3 model is translated from the pinned MIT MuJoCo Menagerie Stanford TidyBot arm source at 75baad4273c9baa79bbafd158a96098831a96b3a; every native link transform, mass, inertia orientation and collision/visual mesh is preserved. The source body-chain FK is independently checked against actual Bullet poses in 12 configurations. A real Franka Hand and fixed 30mm metal adapter attach at its original flange, preserving physical jaw contacts. The native arm motor and generated URDF both use OEM Vision V12 ROS effort caps (39 Nm on J1–4, 9 Nm on J5–7), with 1.10 rad/s commanded velocity, a 1.20 rad/s native speed cap and a 16 N mounted-hand jaw command. A native 0.049 mixed-unit articulation ceiling applies around actual hatch/drawer contact, beneath the Franka Hand per-finger 0.050 m/s travel specification. Synchronized low-jerk joint interpolation keeps the physical trajectory near its intended path. These are simulation envelopes, not hard fault thresholds or hardware certification.
-The declared uniform 1.85 physical/source clock factor scales all source game durations/fuel/deadline; source seconds equal physical seconds /1.85, quantities, rules, scoring, shared scene and actual motor/solver physics are unchanged. This revision additionally stabilizes actual physical drawer travel after jaw release and selector motion with native measured re-pull; earlier 236.7s winning pilot refers only to the preceding runtime. The preceding physical runtime b2aa9cae67 was independently exercised on all 64 official cases and validated against all 16 native win recordings.
+# Factorio: complete Supply Challenge level 8 — Kinova Gen3 native seven-joint arm with mechanically mounted named Franka Hand
 
 ## Task
-One complete catalog-scoped finite ore-to-first-belt production work order; supply fuel and ore, retrieve actual iron plates, craft gears, reserve direct plates for the belt recipes and deliver four belts. A losing strategy spends all plates on gears. Raw ore shipment is the shortcut control and scores zero.
+
+This is an embodied, single-player version of the original finite [Supply Challenge level 8](https://wiki.factorio.com/Supply_challenge). The 1:10 quantities are four iron plates, three iron gears, three electronic circuits, one science pack and two yellow belts. It retains the source 300-second clock at a shared 5:1 physical simulation clock and the original completion/time-bonus points. This is a rules-faithful production round adaptation, not the original full map or game assets. See [RULES.md](RULES.md), [source-round evidence](SOURCE-ROUND-INVENTORY.md) and [ASSETS.md](ASSETS.md).
+
+The arena uses physical real stock and typed supply chests, native articulated hatch/drawer and spring selector, physically powered seven-roller output conveyor and friction-only native hand. Recipe transformations occur only after actual eligible native contacts, then physically emitted carriers; all score comes from accepted typed shipments. Scored quota groups: five; scored individually accepted shipments: thirteen. Three distinct non-grasp/place kinds are slide-opening machine hatch, pulling output drawer, pressing spring recipe selector (counted independently from movements, grasp and release). The loss strands the final direct plate in the gear station and actually expires; the causal rule-off modifies only the final belt's plate requirement. The shortcut attempts real raw shipments and receives no points.
 
 ## Environment
-Exact PyBullet3.2.7 CPU DIRECT physical native Kinova Gen3 seven-axis model with physical 30mm adapter and native Franka Hand. The inherited source XML and native collision/visual meshes are hash-pinned MIT assets, and native FK is independently checked. Grounded workcell layout, friction-only physical jaws, no item welds/pose reset during trial. Actual limits, native overview/wrist observation and move/grasp/release/wait controls in env/. The physical gameplay clock is 1.85× source time (all durations, coal energy accounting and deadline scaled uniformly; source quantities and score unchanged). Original finite workcell abstraction and scope source evidence in RULES.md and ASSETS.md.
+
+Kinova Gen3 native seven-joint arm with mechanically mounted named Franka Hand. Actual arm limits: 39/39/39/39/9/9/9 Nm; 1.20 rad/s; 0.05 m/s individual finger limit. The attached Franka Hand where applicable is physically mounted, not a gantry/floating gripper. Actual native roller model: seven 120g tubular-steel rolling elements, 16cm-scale transfer frame, command 5 rad/s and motor torque .08 Nm under the URDF 12 rad/s/.10 Nm limits. Original outdoor scene, contact shapes for physical surroundings, rigid standardized handled material carriers and native-only cameras. No real robot hardware certification claim.
 
 ## Run it
-From repo root with Python3.11: install tasks/factorio-belt-budget-gen3/env/requirements.txt, then python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget-gen3 --again --only win,lose,lose_rule_off,shortcut --seeds 41-56 --repeats 1. For actual replay of one trial use --replay --only win --seeds 41; no GPU/network once dependencies installed. The native raw recordings and source commit are the exact reported revision.
+
+From this folder (Python 3.11):
+
+```bash
+python -m pip install -r env/requirements.txt
+python -m unittest discover -s tests -v
+python -m env.trial --seed 42 --plan reserve_plates
+python -m env.trial --seed 42 --plan all_gears
+python -m env.trial --seed 42 --plan all_gears --off belt_needs_plate
+python -m env.trial --seed 42 --plan raw_delivery
+python -m env.trial --seed 42 --serve
+```
+
+From repository root use `python skills/game2sim/scripts/run_trials.py tasks/factorio-belt-budget-gen3 --replay` or `--again`. `python skills/game2sim/scripts/check_task.py tasks/factorio-belt-budget-gen3 --strict` verifies complete evidence. Renderer and controls are native PyBullet; externally shared records must identify this exact runtime.
 
 ## Results
-<!-- results -->
-| Condition | Plan | Completed | Timeouts | Mean time (s) | Mean score of the game | Mean benchmark score |
-|---|---|---|---|---|---|---|
-| Winning plan | `reserve_plates` | 16/16 | 0 | 329.86 | 4 | 100 |
-| Losing plan | `all_gears` | 0/16 | 0 | 283.71 | 0 | 0 |
-| Losing plan, tested rule off | `all_gears` | 16/16 | 0 | 327.83 | 4 | 100 |
-| Shortcut | `raw_delivery` | 0/16 | 0 | 65.77 | 0 | 0 |
-<!-- /results -->
+
+Fresh exact complete-level evidence pending; previous first-belt results are not current.
 
 ## Work record
-Xiao Cui directed the scoped task and evidence verification; OpenAI assistants assisted native Gen3 model adaptation, control improvements and physical comparison. The exact isolated reference task official 64 rows and16 native wins were produced by real simulator execution and independently validated. Earlier failed variants and CI runs are historical only; no original game executable or real hardware test is claimed.
 
-## Official replay compatibility (console output only)
-
-Current runtime digest `f18650a509`; native evidence media were produced on the previous digest `b2aa9cae67` and remain untouched. The compatibility change adds an output line boundary after `sim.close()` because Bullet leaves a warning mid-line; it also makes physical unit test discovery conditional on installed native dependencies. There is no simulator, robot, policy, scene, scoring, or rule change. [Independent validation run](https://github.com/2018cx/Game2Sim/actions/runs/53271634029) regenerated all 64 official rows, verified *every* non-source-metadata field and every event trace byte against the preceding run, independently replayed all 64 again through the upstream runner, and measured 3,869,831 real solver ticks with zero rate or effort overruns. All 16 genuine winning raw recordings and the recorded losing trajectory were regenerated and their entire decompressed bytes are SHA-256 identical to the prior immutable recordings. Consequently the original direct footage remains native source-state evidence for the physically identical current runtime; its original recording SHA and source digest are explicitly retained. [Complete current compatibility audit](results/native-stdout-compatibility-audit.json).
+Contributor Xiao Cui (@2018cx), task scope, project direction and reviewer-driven requirements; AI-assisted implementation, source documentation and simulation validation. Actual external model-player sessions, native replays and human review are separate.
