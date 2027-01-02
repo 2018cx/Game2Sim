@@ -1,7 +1,7 @@
 name: Ghost frozen exact native independent model trials
 on:
   push:
-    branches: [validation/ghost-v5c-player-run-TIMESTAMP]
+    branches: [validation/ghost-v5c-astra-native-20270102-1547]
 permissions:
   contents: read
 jobs:
@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        robot: [tidybot, stretch3]
-        model: [sol, astra]
+        robot: [stretch3, tiago]
+        model: [astra]
     env:
       OPENBLAS_NUM_THREADS: '1'
       PYTHONDONTWRITEBYTECODE: '1'
