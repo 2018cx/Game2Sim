@@ -3,7 +3,7 @@ on:
   push:
     branches: [validation/game2sim-car-v9-matrix-20270102]
 permissions:
-  contents: read
+  contents: write
 jobs:
   panda-matrix:
     strategy:
@@ -27,14 +27,13 @@ jobs:
       - run: python -m pip install -r tasks/car-mechanic-simulator-2021-airbox-service/env/requirements.txt
       - name: Official four-condition two-seed matrix and actual native verification
         run: bash ci/native-matrix.sh tasks/car-mechanic-simulator-2021-airbox-service "${{ matrix.seeds }}" /tmp/car-native-output
-      - name: Preserve actual raw recordings, traces and receipts
+      - name: Stage actual native recordings, official traces and receipts in draft release
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: car-panda-${{ strategy.job-index }}
-          path: /tmp/car-native-output/
-          retention-days: 3
-          if-no-files-found: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          span="${{ matrix.seeds }}"; span="${span/,/-}"
+          bash ci/upload_verified.sh /tmp/car-native-output "car-v9-panda-${span}-8be217dc3b-${{ github.run_id }}-${{ github.run_attempt }}"
   new-model-pilot:
     strategy:
       fail-fast: false
@@ -67,11 +66,8 @@ jobs:
           task="tasks/car-mechanic-simulator-2021-airbox-service-${{ matrix.suffix }}"
           PYTHONPATH="$task" timeout 12m python ci/physical_risk_probe.py --seed 81 --output /tmp/car-native-pilot
           python ci/verify_native.py pilot "$task" /tmp/car-native-pilot 81 "${{ matrix.code }}"
-      - name: Preserve exact actual native probe and trace
+      - name: Stage actual native pilot and raw trace in draft release
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: car-pilot-${{ matrix.suffix }}
-          path: /tmp/car-native-pilot/
-          retention-days: 3
-          if-no-files-found: error
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ci/upload_verified.sh /tmp/car-native-pilot "car-v9-pilot-${{ matrix.suffix }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
