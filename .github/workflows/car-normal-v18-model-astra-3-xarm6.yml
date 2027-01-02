@@ -1,0 +1,35 @@
+name: Car Normal Order v18 actual independent astra round 3 xArm6 rerun
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-v18-model-astra-3-xarm6-20270102]
+permissions: {contents: write}
+jobs:
+  exact-xarm6-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102
+      DRAFT_RELEASE_ID: '507705783'
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Independently generated public player on exact native xArm6
+        run: |
+          set -euo pipefail
+          repo="$PWD"
+          cd tasks/car-mechanic-simulator-2021-airbox-service-xarm6
+          python -m pip install -r env/requirements.txt
+          script="$repo/ci/normal-order/model-scripts/astra-3-v18-xarm6/xarm6.py"
+          printf '%s  %s\n' '717d0d07381596e71a63bd879dd34b429a8da5fe50a025291d73c27eb6ffc95d' "$script" | sha256sum -c
+          PYTHONPATH="$PWD:$repo/skills/game2sim/scripts" python "$repo/ci/normal-order/evaluate_blind_public_player.py" "$script" /tmp/native-model-output '4a1f6b91fc' 'astra' xarm6
+      - name: Upload actual complete model recording privately
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f /tmp/native-model-output/model-receipt.json && bash ci/normal-order/upload_verified.sh /tmp/native-model-output "car-normal-v18-model-astra-3-xarm6-4a1f6b91fc-${{ github.run_id }}-${{ github.run_attempt }}"
