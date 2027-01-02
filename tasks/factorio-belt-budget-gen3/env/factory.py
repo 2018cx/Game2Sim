@@ -44,6 +44,7 @@ class Factory:
         self.steps = 0
         self.action = "reset"
         self.finger_slow_hold=0
+        self.assembly_release_guard_z=None
         self._world()
         for _ in range(36):
             self.call("stepSimulation")
@@ -297,6 +298,19 @@ class Factory:
         # mechanism handles. No score state, object-class labels, or outcomes.
         x,y,z=self.robot.position()
         approach=False
+        # Actual mounted-finger servo coupling can transiently excite one
+        # slide during a low assembly release without any external contact.
+        # Guard is a physical low service zone plus actual opening command;
+        # it persists through release/settling and the initial 8mm lift,
+        # then returns to the normal rate using real TCP/jaw measurements.
+        near_assembly=any(math.hypot(x-self.xy[tag][0],y-self.xy[tag][1])<.065 for tag in ("belt_plate","belt_gear"))
+        if self.action.get("tool")=="release" and near_assembly and z<.125:
+            if self.assembly_release_guard_z is None:self.assembly_release_guard_z=z
+        if self.assembly_release_guard_z is not None:
+            jaw_speed=max(abs(v[1]) for v in self.robot.joints()[-2:])
+            if (not near_assembly) or (self.action.get("tool")=="move" and z>=self.assembly_release_guard_z+.008 and jaw_speed<=.045):
+                self.assembly_release_guard_z=None
+            else:approach=True
         for kind,body,top in (("hatch",self.hatch,.145),("drawer",self.drawer,.115)):
             hx,hy,_=self.mechanism_handle(kind)
             if z>top or math.hypot(x-hx,y-hy)>.100:
@@ -360,6 +374,7 @@ class Factory:
         self._step(16)
 
     def _close_to_mechanism(self, xyz):
+        if self.assembly_release_guard_z is not None:return True
         px,py=self.xy["belt_out1"]
         if xyz[2]<.155 and math.hypot(xyz[0]-px,xyz[1]-py)<.13:return True
         if xyz[2]<.13 and math.hypot(xyz[0]-SELECTOR[0],xyz[1]-SELECTOR[1])<.06:return True
