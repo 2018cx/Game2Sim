@@ -37,7 +37,14 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: ghost-v4-${{ matrix.robot }}-${{ matrix.seed }}
-          path: evidence/
+          name: ghost-v4-audit-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.json
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ghost-v4-native-trace-${{ matrix.robot }}-${{ matrix.seed }}
+          path: evidence/*.jsonl.gz
           if-no-files-found: ignore
           retention-days: 5
