@@ -1,0 +1,49 @@
+name: Factorio V14 independently authored Sol Panda best genuine native model video
+on:
+  push:
+    branches: [validation/game2sim-factorio-level8-v14-sol-panda-media-20270102]
+permissions:
+  contents: read
+jobs:
+  native-panda-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Actual native simulator and media dependencies
+        run: |
+          python -m pip install -r tasks/factorio-belt-budget/env/requirements.txt
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Replay unchanged independent restricted Sol actor in actual native engine and capture live
+        env:
+          OMP_NUM_THREADS: '1'
+          OPENBLAS_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          set -euo pipefail
+          python .github/qa/level8_native_live_model_media.py "$PWD" factorio-belt-budget model-sol 41 "$PWD/native-film" "$PWD/.github/qa/level8_sol_panda_frozen_actor.py"
+          python - <<'PY'
+          import hashlib,gzip,json,pathlib
+          p=pathlib.Path('native-film');d=json.loads((p/'native-media-manifest.json').read_text());a=d['actual_terminal'];assert d['exact_runtime_digest']=='6057baf495' and d['model_player_script_sha256']=='065fc5c8cc0261c91cf4f490c4a19876fd8f4e9b859ea4b92a124d4e7826c61d'
+          assert not a['completed'] and abs(a['benchmark_score']-100*8/13)<1e-8 and a['seconds']==519.15 and a['source_score']==0
+          events=[]
+          with gzip.open(next(p.glob('*.jsonl.gz')),'rt') as f:
+              for line in f:events+=json.loads(line)['events']
+          h=hashlib.sha256(('\n'.join(json.dumps(x,sort_keys=True,separators=(',',':')) for x in events[:-1])+'\n').encode()).hexdigest()
+          assert h=='bd61cddfb4736e769610e061e543f7aec25d0cfc8f1e58714285003e821b662d',h
+          print('Actual independent native model replay: all physical event sequence matches original observed trial, source/score/time exact.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factorio-level8-v14-sol-panda-actual-best-native-video
+          path: native-film/
+          compression-level: 0
+          retention-days: 14
