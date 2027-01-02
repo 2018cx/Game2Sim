@@ -1,7 +1,7 @@
-name: House native non-winning validation shards
+name: House native non-winning validation second wave
 on:
   push:
-    branches: [validation/game2sim-house-20270102]
+    branches: [validation/game2sim-house-mid-20270102]
 permissions:
   contents: read
 jobs:
@@ -10,19 +10,11 @@ jobs:
     timeout-minutes: 38
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 2
       matrix:
         include:
-          - {model: house-flipper-2-utility-room, span: '105-107', code: eac54acba4}
-          - {model: house-flipper-2-utility-room, span: '108-110', code: eac54acba4}
-          - {model: house-flipper-2-utility-room, span: '111-113', code: eac54acba4}
-          - {model: house-flipper-2-utility-room, span: '114-116', code: eac54acba4}
-          - {model: house-flipper-2-utility-room-iiwa, span: '109-111', code: 35e77b32d0}
-          - {model: house-flipper-2-utility-room-iiwa, span: '112-114', code: 35e77b32d0}
-          - {model: house-flipper-2-utility-room-iiwa, span: '115-116', code: 35e77b32d0}
-          - {model: house-flipper-2-utility-room-xarm6, span: '109-111', code: f040ee5615}
-          - {model: house-flipper-2-utility-room-xarm6, span: '112-114', code: f040ee5615}
-          - {model: house-flipper-2-utility-room-xarm6, span: '115-116', code: f040ee5615}
+          - {model: house-flipper-2-utility-room-iiwa, span: '106-108', code: 35e77b32d0}
+          - {model: house-flipper-2-utility-room-xarm6, span: '106-108', code: f040ee5615}
     steps:
       - uses: actions/checkout@v7
         with:
