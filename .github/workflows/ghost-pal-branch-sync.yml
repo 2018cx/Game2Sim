@@ -1,0 +1,70 @@
+name: Ghost PAL corrected branch-sync native qualification
+on:
+  push:
+    branches: [validation/game2sim-pal-branch-sync-20270102]
+permissions:
+  contents: write
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include:
+          - {first: 0, last: 1}
+          - {first: 2, last: 3}
+          - {first: 4, last: 5}
+          - {first: 6, last: 7}
+          - {first: 8, last: 9}
+          - {first: 10, last: 11}
+          - {first: 12, last: 13}
+          - {first: 14, last: 15}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Download exact corrected source and official runner from draft
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-sync-matrix && cd /tmp/pal-sync-matrix
+          for name in tiago-branch-sync-source.tar.gz tiago-native-model.zip tiago-branch-sync-runner.tar.gz; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '30f15a4cead7cd06dbff89fb859592cec06d56a2ded404ef90fd100b62bf2fc0  tiago-branch-sync-runner.tar.gz' | sha256sum -c -
+      - name: Run actual exact native paired controls and independent physical audits
+        working-directory: /tmp/pal-sync-matrix
+        run: |
+          mkdir runner && tar -xzf tiago-branch-sync-runner.tar.gz -C runner
+          bash runner/tiago-branch-sync-matrix-ci.sh '${{ matrix.first }}' '${{ matrix.last }}'
+      - name: Stage actual verified full native recordings privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim '/tmp/pal-sync-matrix/out/tiago-branch-sync-native-seeds-${{ matrix.first }}-${{ matrix.last }}.tar'
+  media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Install CPU native renderer support
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg libegl1 libgl1 libgl1-mesa-dri libglx-mesa0
+      - name: Download exact corrected source and actual safe native seed9 raw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p /tmp/pal-sync-media && cd /tmp/pal-sync-media
+          for name in tiago-branch-sync-source.tar.gz tiago-native-model.zip tiago-branch-sync-win-09.jsonl.gz tiago-branch-sync-media-ci.sh; do
+            id=$(gh api repos/2018cx/Game2Sim/releases/507258479 | jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id')
+            gh api -H 'Accept: application/octet-stream' "repos/2018cx/Game2Sim/releases/assets/$id" > "$name"
+          done
+          echo '26b1db5688e1db982bfd0b50d7ab6e12d96f1fa22cd0efdbf3f3d0637fb5b5e6  tiago-branch-sync-media-ci.sh' | sha256sum -c -
+      - name: Render actual frozen native state and verify media
+        working-directory: /tmp/pal-sync-media
+        run: bash tiago-branch-sync-media-ci.sh
+      - name: Stage verified actual native media privately
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh release upload game2sim-ci-native-media-staging-20270102 -R 2018cx/Game2Sim /tmp/pal-sync-media/out/tiago-branch-sync-win.mp4 /tmp/pal-sync-media/out/tiago-branch-sync-win.frames.json /tmp/pal-sync-media/out/tiago-branch-sync-media-manifest.json /tmp/pal-sync-media/out/tiago-branch-sync-camera-evidence.zip
