@@ -177,7 +177,13 @@ def retainer(a,tag,pull):
 def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
-    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
+    a.move(x,y,HOVER);a.grip(True)
+    # Read actual captive spring travel after each small descent. Stop once
+    # physically actuated; do not force the cap against its lower stop.
+    for depth in (.088,.085,.083,.081):
+        a.move(x,y,depth);a.wait(.2)
+        if a.call("getJointState",a.buttons[tag],0)[0]<=-.009:break
+    a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
 def transfer(a,b,tag,z):
     u,v=a.xy[tag]
     clear=.460

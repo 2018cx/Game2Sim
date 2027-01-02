@@ -1,0 +1,40 @@
+name: Car exact current native shape and public observation audit
+on:
+  push:
+    branches: [validation/game2sim-car-normal-order-current-native-shapes-20270102]
+permissions: {contents: write}
+jobs:
+  native-shape-observation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {robot: panda, task: car-mechanic-simulator-2021-airbox-service, code: '62a50ed2db'}
+          - {robot: xarm6, task: car-mechanic-simulator-2021-airbox-service-xarm6, code: '4a1f6b91fc'}
+    env: {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', DRAFT_TAG: game2sim-car-normal-order-v10-native-staging-20270102, DRAFT_RELEASE_ID: '507705783'}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.11'}
+      - name: Actual native object inventory and start-only public packet
+        run: |
+          set -euo pipefail
+          repo="$PWD"; mkdir -p /tmp/current-native-shapes/public
+          cd "tasks/${{ matrix.task }}"
+          python -m pip install -r env/requirements.txt
+          export PYTHONPATH="$PWD:$repo/skills/game2sim/scripts"
+          python "$repo/ci/normal-order/scene_shape_inventory.py" /tmp/current-native-shapes/native-shapes.json | tee /tmp/current-native-shapes/native-shapes.log
+          python "$repo/ci/normal-order/create-public-orientation-packet.py" /tmp/current-native-shapes/public "$repo/skills/game2sim/scripts" "$repo/ci/normal-order/player-public-${{ matrix.robot }}.md" '${{ matrix.code }}' '${{ matrix.robot }}'
+          python - <<'PY'
+          import json
+          p=json.load(open('/tmp/current-native-shapes/native-shapes.json'))
+          assert p['counts']['bodies']==186 and p['counts']['visual_shapes']==629 and p['counts']['collision_shapes']==335
+          assert p['counts']['visible_without_collision_links']==4 and p['counts']['transparent_marks_without_collision_links']==28
+          print('Actual current native shape inventory matches shared authored scene')
+          PY
+      - name: Upload exact current shape and start-only packet proof
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: bash ci/normal-order/upload_verified.sh /tmp/current-native-shapes "car-normal-native-shape-public-${{ matrix.robot }}-${{ matrix.code }}-${{ github.run_id }}-${{ github.run_attempt }}"
