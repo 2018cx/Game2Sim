@@ -1,7 +1,7 @@
 name: Market corrected physical surface independent exact replay
 on:
   push:
-    branches: [validation/game2sim-market-surface-repeats-20270103]
+    branches: [validation/game2sim-market-surface-repeat-timing-20270103]
 permissions:
   contents: write
 jobs:
@@ -12,11 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {"role": "stretch", "task": "supermarket-simulator-rush-shelf-recovery", "code": "abf4348c59", "fetch": "env.fetch_stretch", "seed": 0}
-          - {"role": "stretch", "task": "supermarket-simulator-rush-shelf-recovery", "code": "abf4348c59", "fetch": "env.fetch_stretch", "seed": 9}
-          - {"role": "tiago", "task": "supermarket-simulator-rush-shelf-recovery-tiago", "code": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "seed": 0}
           - {"role": "tiago", "task": "supermarket-simulator-rush-shelf-recovery-tiago", "code": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "seed": 9}
-          - {"role": "leap", "task": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "code": "d0c29b4f00", "fetch": "env.fetch_leap", "seed": 0}
           - {"role": "leap", "task": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "code": "d0c29b4f00", "fetch": "env.fetch_leap", "seed": 9}
     steps:
       - uses: actions/checkout@v7
