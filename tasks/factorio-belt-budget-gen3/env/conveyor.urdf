@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<robot name="native_assembly_output_roller_conveyor">
+<link name="fixed_frame"><inertial><mass value="0"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+<visual><origin xyz="0.108 0 0.007"/><geometry><box size="0.104 0.08 0.014"/></geometry><material name="native"><color rgba="0.20 0.21 0.19 1"/></material></visual>
+<collision><origin xyz="0.108 0 0.007"/><geometry><box size="0.104 0.08 0.014"/></geometry></collision>
+<visual><origin xyz="0.108 0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
+<collision><origin xyz="0.108 0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry></collision>
+<visual><origin xyz="0.108 -0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry><material name="native"><color rgba="0.76 0.52 0.14 1"/></material></visual>
+<collision><origin xyz="0.108 -0.04 0.024"/><geometry><box size="0.104 0.008 0.042"/></geometry></collision>
+</link>
+<link name="roller0"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
+<visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_0"><color rgba="0.26 0.27 0.23 1"/></material></visual>
+<collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry></collision>
+</link>
+<joint name="powered_0" type="continuous"><parent link="fixed_frame"/><child link="roller0"/><origin xyz="0.067 0 .027"/><axis xyz="0 1 0"/><limit effort=".10" velocity="12"/><dynamics damping=".0001" friction=".0001"/></joint>
+<link name="roller1"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
+<visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_1"><color rgba="0.26 0.27 0.23 1"/></material></visual>
+<collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry></collision>
+</link>
+<joint name="powered_1" type="continuous"><parent link="fixed_frame"/><child link="roller1"/><origin xyz="0.089 0 .027"/><axis xyz="0 1 0"/><limit effort=".10" velocity="12"/><dynamics damping=".0001" friction=".0001"/></joint>
+<link name="roller2"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
+<visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_2"><color rgba="0.26 0.27 0.23 1"/></material></visual>
+<collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry></collision>
+</link>
+<joint name="powered_2" type="continuous"><parent link="fixed_frame"/><child link="roller2"/><origin xyz="0.111 0 .027"/><axis xyz="0 1 0"/><limit effort=".10" velocity="12"/><dynamics damping=".0001" friction=".0001"/></joint>
+<link name="roller3"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
+<visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_3"><color rgba="0.26 0.27 0.23 1"/></material></visual>
+<collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry></collision>
+</link>
+<joint name="powered_3" type="continuous"><parent link="fixed_frame"/><child link="roller3"/><origin xyz="0.133 0 .027"/><axis xyz="0 1 0"/><limit effort=".10" velocity="12"/><dynamics damping=".0001" friction=".0001"/></joint>
+<link name="roller4"><inertial><mass value=".025"/><inertia ixx=".000009" ixy="0" ixz="0" iyy=".000002" iyz="0" izz=".000009"/></inertial>
+<visual><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry><material name="metal_4"><color rgba="0.26 0.27 0.23 1"/></material></visual>
+<collision><origin rpy="1.57079632679 0 0"/><geometry><cylinder radius=".011" length=".070"/></geometry></collision>
+</link>
+<joint name="powered_4" type="continuous"><parent link="fixed_frame"/><child link="roller4"/><origin xyz="0.155 0 .027"/><axis xyz="0 1 0"/><limit effort=".10" velocity="12"/><dynamics damping=".0001" friction=".0001"/></joint>
+</robot>

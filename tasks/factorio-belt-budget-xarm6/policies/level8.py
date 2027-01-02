@@ -8,7 +8,9 @@ def locate(sim,kind,origins,when=45):
  if isinstance(origins,str):origins={origins}
  for step in range(1+int(when/.5)):
   for b,p in sim.items.items():
-   if p['kind']==kind and p['origin'] in origins:return b
+   if p['kind']==kind and p['origin'] in origins:
+    if p['origin']=='belt_out1' and p['name'] not in sim.conveyor_arrivals:continue
+    return b
   if not any((sim.game.completed,sim.game.timed_out)):sim.wait(.5)
   else:break
  raise RuntimeError(f'no actual {kind} at {list(origins)}')

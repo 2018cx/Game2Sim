@@ -115,6 +115,7 @@ class Factory:
         decorate_panda(self.call,{k:v for k,v in self.xy.items() if k!="plate_out"},self.terrain,self.brushed)
         self._mechanisms()
         self._selector()
+        self._conveyor()
         self.mineral_palette=self.call("loadTexture",str(Path(__file__).with_name("models")/"minerals-palette.png"))
         self.part_looks = {kind:part_shape(self.call,kind) for kind in ("coal","ore","copper_ore","plate","copper_plate","gear","belt","cable","circuit","science")}
         self.part_collision = self.call("createCollisionShape",p.GEOM_CYLINDER,radius=.023,height=2*TOKEN_Z)
@@ -189,9 +190,32 @@ class Factory:
                 colors={"cable":(.77,.42,.18,1),"circuit":(.18,.65,.24,1),"science":(.72,.14,.14,1),"belt":(.90,.70,.21,1)}
                 self.call("changeVisualShape",self.selector,0,rgbaColor=colors[self.game.current_recipe])
 
+    def _conveyor(self):
+        # Actual motorized rollers carry alternate assembly output to the pickup.
+        # Native rigid bodies/joints, no pose reset or direct material force.
+        px,py=self.xy["belt_out1"];self.conveyor_direction=(-px/math.hypot(px,py),-py/math.hypot(px,py))
+        angle=math.atan2(*self.conveyor_direction[::-1]);self.conveyor=self.call("loadURDF",str(Path(__file__).with_name("conveyor.urdf")),basePosition=(px,py,0),baseOrientation=p.getQuaternionFromEuler((0,0,angle)),useFixedBase=True,flags=p.URDF_USE_INERTIA_FROM_FILE)
+        self.conveyor_seen=set();self.conveyor_arrivals=set()
+        for j in range(self.call("getNumJoints",self.conveyor)):
+            self.call("changeDynamics",self.conveyor,j,lateralFriction=1.2,frictionAnchor=0,restitution=0.,contactStiffness=5000,contactDamping=70)
+            self.call("setJointMotorControl2",self.conveyor,j,p.VELOCITY_CONTROL,targetVelocity=-5.,force=.08)
+
+    def _conveyor_sample(self,raw):
+        # Independent native evidence of transport: rollers must actually touch
+        # and the same physical body must reach its pickup pad under contact.
+        for b,a in self.items.items():
+            if a["origin"]!="belt_out1" or a["name"] in self.conveyor_arrivals:continue
+            contact=lambda target:any(c[9]>.02 and {c[1],c[2]}=={b,target} for c in raw)
+            if contact(self.conveyor):self.conveyor_seen.add(a["name"])
+            if a["name"] in self.conveyor_seen and contact(self.pads["belt_out1"]):
+                px,py=self.xy["belt_out1"];q=self.pos(b);velocity=self.call("getBaseVelocity",b)[0]
+                if math.dist(q[:2],(px,py))<.065 and math.sqrt(sum(v*v for v in velocity))<.03:
+                    self.conveyor_arrivals.add(a["name"]);self.game.emit("native_conveyor_arrival",item=a["name"],material=a["kind"],physical_contact=True,pickup_center_m=list(q))
+
     def _spawn(self, kind, pad):
         self.counter += 1
         x,y = self.xy[pad]
+        if pad=="belt_out1":x+=.150*self.conveyor_direction[0];y+=.150*self.conveyor_direction[1]
         b = self.call("createMultiBody", .06,self.part_collision,self.part_looks[kind],
                       (x,y,PAD_TOP+TOKEN_Z+.0008),p.getQuaternionFromEuler((0,0,math.atan2(y,x))))
         if kind in ("ore","coal"):
@@ -243,6 +267,8 @@ class Factory:
                 x,y = self.xy[port]
                 any_item = any(abs(self.pos(b)[0]-x)<.074 and abs(self.pos(b)[1]-y)<.070
                                and self.pos(b)[2]<PAD_TOP+TOKEN_Z+.070 for b in self.items)
+                if port=="belt_out1":
+                    any_item=any_item or any(a["origin"]==port and a["name"] not in self.conveyor_arrivals for a in self.items.values())
                 if not any_item:
                     self._spawn(mat,port)
                     self.game.outputs[mat] -= 1
@@ -325,6 +351,7 @@ class Factory:
                 raw,held,reading = self._contacts()
                 self._press_sample(raw)
                 self._mechanism_sample(raw)
+                self._conveyor_sample(raw)
                 for b,port in list(self.detector.see(reading)):
                     obj = self.items.get(b)
                     if port=="fuel" and (not self.hatch_open or self.call("getJointState",self.hatch,0)[0]<.112):continue
@@ -443,6 +470,7 @@ class Factory:
                  "hatch_joint_m":round(self.call("getJointState",self.hatch,0)[0],5),
                  "drawer_joint_m":round(self.call("getJointState",self.drawer,0)[0],5),
                  "selector_joint_m":round(self.call("getJointState",self.selector,0)[0],5),
+                 "conveyor_roller_rad_s":[self.call("getJointState",self.conveyor,j)[1] for j in range(self.call("getNumJoints",self.conveyor))],
                  "belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
                  "source_score":self.game.source_score,
                  "benchmark_score":self.game.score,
@@ -498,6 +526,6 @@ class Factory:
                 "arm_joint_rad_or_m":[round(s[0],4) for s in self.robot.joints()],
                 "elapsed_s":round(self.game.t,2),"clock_limit_s":DEADLINE,"source_elapsed_s":round(self.game.t/TIME_FACTOR,2),"source_clock_limit_s":DEADLINE/TIME_FACTOR,"game_clock_factor":TIME_FACTOR,
                 "produced":dict(self.game.produced), "delivered":self.game.delivered,
-                "quota":sum(DEMAND.values()), "source_score":self.game.source_score,"benchmark_score":self.game.score,"belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
+                "quota":sum(DEMAND.values()), "source_score":self.game.source_score,"benchmark_score":self.game.score,"conveyor_arrived":len(self.conveyor_arrivals),"belt_recipe_configured":self.game.belt_configured,"selected_recipe":self.game.current_recipe,"shipment_counts":dict(self.game.shipped),"shipment_quota":DEMAND,"stock_remaining_after_visible_units":dict(self.stock_remaining),
                 "furnace_access_open": self.hatch_open, "output_drawer_open":self.tray_pulled,
                 "done":self.game.completed or self.game.timed_out}

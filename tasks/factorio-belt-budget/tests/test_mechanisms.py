@@ -7,7 +7,8 @@ import unittest
 HAS_SIMULATOR = all(importlib.util.find_spec(name) is not None for name in ("pybullet", "PIL", "numpy"))
 if HAS_SIMULATOR:
  from env.factory import Factory
- from policies.plans import open_furnace,pull_output_drawer,configure
+ from policies.plans import open_furnace,pull_output_drawer
+ from policies.level8 import select
 
 @unittest.skipUnless(HAS_SIMULATOR,"install the declared simulator dependencies for physical tests")
 class PhysicalInterfaces(unittest.TestCase):
@@ -15,7 +16,7 @@ class PhysicalInterfaces(unittest.TestCase):
   w=Factory(41)
   try:
    self.assertFalse(w.hatch_open);self.assertFalse(w.tray_pulled)
-   open_furnace(w);pull_output_drawer(w);configure(w)
+   open_furnace(w);pull_output_drawer(w);select(w,"cable")
    events={e['event']:e for e in w.game.events}
    self.assertGreaterEqual(events['furnace_access_opened']['travel_m'],.112)
    self.assertTrue(events['furnace_access_opened']['physical_contact'])
@@ -41,8 +42,8 @@ class PhysicalInterfaces(unittest.TestCase):
  def test_worst_margin_seed_actual_interfaces(self):
   w=Factory(123)
   try:
-   open_furnace(w);pull_output_drawer(w);configure(w)
-   self.assertTrue(w.hatch_open);self.assertTrue(w.tray_pulled);self.assertTrue(w.game.belt_configured)
+   open_furnace(w);pull_output_drawer(w);select(w,"cable")
+   self.assertTrue(w.hatch_open);self.assertTrue(w.tray_pulled);self.assertEqual(w.game.current_recipe,"cable")
    self.assertGreaterEqual(w.call("getJointState",w.hatch,0)[0],.112)
    self.assertGreaterEqual(w.call("getJointState",w.drawer,0)[0],.105)
   finally:w.close()

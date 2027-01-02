@@ -47,8 +47,8 @@ class PhysicalTest(unittest.TestCase):
             a.grip(True)
             a.grip(False)
             a.wait(1)
-            self.assertEqual(a.game.store["ore"],0)
-            self.assertEqual(len(a.items),7)
+            self.assertFalse(a.game.furnace_input)
+            self.assertEqual(len(a.items),3)
         finally:
             a.close()
 
@@ -60,6 +60,9 @@ class PhysicalTest(unittest.TestCase):
             self.assertEqual(set(before["images_jpeg_base64"]),{"overview","wrist"})
             self.assertNotIn("items",before)
             self.assertNotIn("seed",before)
+            self.assertEqual(before["source_score"],0)
+            self.assertEqual(before["benchmark_score"],0)
+            self.assertEqual(before["quota"],13)
             b=next(x for x,y in a.items.items() if y["origin"]=="ore0")
             x,y,z=a.pos(b)
             a.move(x,y,HOVER)
@@ -76,7 +79,7 @@ class PhysicalTest(unittest.TestCase):
 
     def test_recipe_selector_requires_measured_press(self):
         from env.factory import Factory
-        from policies.plans import configure
+        from policies.level8 import select
         a=Factory(41)
         try:
             x,y=SELECTOR
@@ -84,8 +87,8 @@ class PhysicalTest(unittest.TestCase):
             a.grip(True)
             a.wait(.2)
             self.assertFalse(a.game.belt_configured)
-            configure(a)
-            self.assertTrue(a.game.belt_configured)
+            select(a,"cable")
+            self.assertEqual(a.game.current_recipe,"cable")
             hits=[e for e in a.game.events if e["event"]=="selector_pressed"]
             self.assertEqual(len(hits),1)
             self.assertGreater(hits[0]["deflection_m"],.009)
