@@ -1,0 +1,118 @@
+from env.layout import HOVER,PAD_TOP
+from env.mechanisms import hood_handle_xyz,retainer_handle_xyz,HOOD_MAX,SLIDE_TRAVEL
+
+def real_grip(a,tag):
+    # Genuine current native contact, not a synthetic attachment.
+    from env.workshop import FINGERS
+    raw=a.call("getContactPoints",bodyA=a.tool,bodyB=a.mech.ids[tag])
+    normals={}
+    for c in raw:
+        if c[3] in FINGERS and c[4]==0 and c[9]>.05:
+            normals.setdefault(c[3],[]).append(c[7])
+    return a.opposed(normals) if hasattr(a,"opposed") else set(normals)==set(FINGERS)
+
+def engage(a,tag,position):
+    a.grip(False)
+    x,y,z=position
+    a.move(x,y,min(.475,max(.32,z+.048)))
+    a.move(x,y,z)
+    a.grip(True)
+    a.wait(.12)
+    return real_grip(a,tag)
+
+def bonnet(a,opening):
+    # Move from live hinge measurements, not an open-loop assumed angle.
+    # Stop at a safe interior goal as soon as actual event conditions hold.
+    reached=lambda q:q>=1.89 if opening else q<=.068
+    goal=1.92 if opening else .060
+    for attempt in range(3):
+        q=a.mech.q("hood")
+        engage(a,"hood",hood_handle_xyz(a.xy,q))
+        stall=0
+        for _ in range(42):
+            q=a.mech.q("hood")
+            if reached(q):
+                a.wait(.12)
+                if reached(a.mech.q("hood")) and real_grip(a,"hood"):break
+            if not real_grip(a,"hood"):
+                stall+=1
+                if stall>=2:break
+                engage(a,"hood",hood_handle_xyz(a.xy,q))
+            else:stall=0
+            new=q+max(-.075,min(.075,goal-q))
+            a.move(*hood_handle_xyz(a.xy,new))
+        if reached(a.mech.q("hood")):
+            # Contact event uses native actual state and consecutive samples.
+            a.wait(.16)
+            a.grip(False)
+            x,y,z=hood_handle_xyz(a.xy,a.mech.q("hood"));a.move(x,y,min(.475,z+.055))
+            if reached(a.mech.q("hood")) and (a.hood_opened if opening else a.hood_closed_after_service):return
+        else:
+            a.grip(False)
+    raise RuntimeError("native bonnet grip/angle not achieved")
+
+def retainer(a,tag,pull):
+    # Read true guided travel, stop early within hard travel limits, and
+    # confirm actual state after release/retraction. Detent equilibrium
+    # remains physical, not a task command setting q.
+    reached=lambda q:q>=.0305 if pull else q<=.0065
+    goal=.0315 if pull else .0055
+    for attempt in range(3):
+        q=a.mech.q(tag)
+        engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+        stall=0
+        for _ in range(24):
+            q=a.mech.q(tag)
+            if reached(q):
+                a.wait(.12)
+                if reached(a.mech.q(tag)) and real_grip(a,tag):break
+            if not real_grip(a,tag):
+                stall+=1
+                if stall>=2:break
+                engage(a,tag,retainer_handle_xyz(a.xy,tag,q))
+            else:stall=0
+            new=q+max(-.003,min(.003,goal-q))
+            a.move(*retainer_handle_xyz(a.xy,tag,new))
+        if reached(a.mech.q(tag)):
+            a.wait(.16);a.grip(False)
+            x,y,z=retainer_handle_xyz(a.xy,tag,a.mech.q(tag));a.move(x,y,HOVER)
+            if reached(a.mech.q(tag)) and a.game.locked[tag] is (not pull):return
+        else:
+            a.grip(False)
+    raise RuntimeError("native clip grip/travel not achieved: "+tag)
+
+def press(a,tag):
+    if tag!="submit":raise ValueError("side retainers now require a native pull/reseat")
+    x,y=a.xy[tag]
+    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.102);a.wait(.2);a.move(x,y,HOVER);a.grip(False)
+def transfer(a,b,tag,z):
+    x,y,h=a.pos(b);u,v=a.xy[tag]
+    # Carry at real clearance above the opened physical hood (~0.407m).
+    # Avoid the unsafe diagonal through the raised bodywork from box to scrap.
+    clear=.460
+    a.move(x,y,clear);a.move(x,y,h+.034 if b==a.lid else h);a.grip(True);a.move(x,y,clear)
+    a.move(u,v,clear);a.move(u,v,z+.034 if b==a.lid else z);a.grip(False);a.wait(.12);a.move(u,v,clear)
+
+def repair(a,condition_ok):
+    bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
+    transfer(a,a.lid,"park",PAD_TOP+.017)
+    transfer(a,a.old,"scrap",PAD_TOP+.024)
+    i=next(i for i,v in enumerate(a.conditions) if (v>=80)==condition_ok)
+    transfer(a,a.stock[i],"box",PAD_TOP+.024)
+    transfer(a,a.lid,"box",.121)
+    retainer(a,"left",False);retainer(a,"right",False);bonnet(a,False);press(a,"submit")
+    return "Service sequence completed; work-order threshold checked."
+def qualifying_spare(a):return repair(a,True)
+def under_condition_spare(a):return repair(a,False)
+def submit_untouched(a):press(a,"submit");return "Tried to submit without servicing."
+def nothing(a):a.wait(60);return "Idle."
+
+def premature_assembly(a):
+    """Supplemental causal control: install good spare, omit lid and locks."""
+    bonnet(a,True);retainer(a,"left",True);retainer(a,"right",True)
+    transfer(a,a.lid,"park",PAD_TOP+.017)
+    transfer(a,a.old,"scrap",PAD_TOP+.024)
+    i=next(i for i,v in enumerate(a.conditions) if v>=80)
+    transfer(a,a.stock[i],"box",PAD_TOP+.024)
+    press(a,"submit")
+    return "Supplemental probe: qualifying spare fitted, open housing submitted."
