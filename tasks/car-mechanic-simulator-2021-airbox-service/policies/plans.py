@@ -97,10 +97,15 @@ def reseat_by_native_push(a,tag):
         a.grip(False);a.move(x,y+.055,HOVER);a.grip(True)
         a.move(x,y+.055,z+dz)
         for off in (.045,.038,.033,.029,.025,.022,.019,.016,.013,.010):
+            # Actual native contact safety reflex can open the pusher jaws
+            # and retreat before returning from a move. Do not keep pushing
+            # an articulated clip with the OPEN jaws; retract safely, then
+            # make a fresh physical closed-jaw approach on the next attempt.
+            if max(a.joints()[-2:])>.025:break
             q=a.mech.q(tag);x,y,z=retainer_handle_xyz(a.xy,tag,q)
             if q<=.0065 and a.game.locked[tag]:break
             a.move(x,y+off,z+dz)
-            if a.mech.q(tag)>.0365:break
+            if max(a.joints()[-2:])>.025 or a.mech.q(tag)>.0365:break
             a.wait(.10)
         retract()
         if a.mech.q(tag)<=.0065 and a.game.locked[tag]:return
@@ -140,7 +145,14 @@ def retainer(a,tag,pull):
 def press(a,tag):
     if tag not in ("submit","prop_release"):raise ValueError("side retainers now require native pull/reseat")
     x,y=a.xy[tag]
-    a.move(x,y,HOVER);a.grip(True);a.move(x,y,.081);a.wait(.2);a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
+    a.move(x,y,HOVER);a.grip(True)
+    # Use the actual captive spring cap travel, in short physical descent
+    # strokes; a sufficiently actuated switch needs no additional pressure
+    # against its lower mechanical hard stop. No reward or order flag read.
+    for depth in (.088,.085,.083,.081):
+        a.move(x,y,depth);a.wait(.2)
+        if a.call("getJointState",a.buttons[tag],0)[0]<=-.009:break
+    a.move(x,y,.116);a.grip(False);a.move(x,y,HOVER)
 def transfer(a,b,tag,z):
     u,v=a.xy[tag]
     clear=.460
