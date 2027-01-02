@@ -4,7 +4,7 @@
   "part": "Open the service bonnet, physically pull both air-filter snap retainers, exchange the worn filter for a qualifying spare, re-engage retainers, close the bonnet and submit the work order",
   "ability": "Understanding mechanisms",
   "robot": {
-    "base": "Fixed-base KUKA LBR iiwa7 R800 (7 articulated revolute joints)",
+    "base": "Fixed-base KUKA LBR iiwa 14 R820 (7 articulated revolute joints)",
     "hand": "Franka Hand (native 2 force-limited prismatic fingers; mechanical 30mm adapter)",
     "robots": 1
   },
