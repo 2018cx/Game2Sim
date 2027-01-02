@@ -1,7 +1,7 @@
-name: Market exact full-day native media
+name: Current Market improved native screenshot evidence
 on:
   push:
-    branches: [validation/game2sim-market-day-media-20270102]
+    branches: [validation/game2sim-market-day-stills-v2-20270102]
 permissions:
   contents: write
 jobs:
@@ -30,6 +30,6 @@ jobs:
           python -m pip install -r env/requirements.txt
           python -m '${{ matrix.fetch }}'
           if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
-      - name: Native actual recorder replay on pinned source
+      - name: Actual immutable winner recording, read-only camera alternatives
         env: {GH_TOKEN: '${{ github.token }}'}
-        run: bash .github/qa/market_media_day.sh '${{ matrix.role }}' '${{ matrix.model }}' 53309586623
+        run: bash .github/qa/market_stills_v2.sh '${{ matrix.role }}' '${{ matrix.model }}' 53309586623
