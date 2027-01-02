@@ -1,7 +1,7 @@
-name: Fresh blind Sol native whole-day model trials
+name: Fresh GPT-6.2 Sol actual Stretch feedback revision 2
 on:
   push:
-    branches: [validation/game2sim-market-day-sol-model-egl-20270102]
+    branches: [validation/game2sim-market-day-sol-revision2-20270102]
 permissions:
   contents: write
 jobs:
@@ -12,8 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {"role": "tiago", "model": "supermarket-simulator-rush-shelf-recovery-tiago", "digest": "6180a36ac3", "fetch": "env.fetch_tiago"}
-          - {"role": "leap", "model": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "digest": "b233ade1c0", "fetch": "env.fetch_leap"}
+          - {"role": "stretch", "model": "supermarket-simulator-rush-shelf-recovery", "digest": "0c0ef0517d", "fetch": "env.fetch_stretch"}
     steps:
       - uses: actions/checkout@v7
         with: {persist-credentials: false}
@@ -31,7 +30,7 @@ jobs:
           if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
       - name: Actual independent model plan via public tool dispatcher
         env: {MUJOCO_GL: egl, LIBGL_ALWAYS_SOFTWARE: '1', OPENBLAS_NUM_THREADS: '1', PYTHONDONTWRITEBYTECODE: '1'}
-        run: python .github/qa/play_day_public.py --robot '${{ matrix.role }}' --task 'tasks/${{ matrix.model }}' --expected '${{ matrix.digest }}' --model-label 'GPT-6.2 Sol' --actions './.github/qa/model-inputs/sol/${{ matrix.role }}.json' --out /tmp/model-run
+        run: python .github/qa/play_day_public.py --robot '${{ matrix.role }}' --task 'tasks/${{ matrix.model }}' --expected '${{ matrix.digest }}' --model-label 'GPT-6.2 Sol' --actions './.github/qa/model-inputs/sol/stretch-revision2.json' --out /tmp/model-run
       - name: Draft only, preserve actual trial and public feedback
         env: {GH_TOKEN: '${{ github.token }}'}
         if: always()
