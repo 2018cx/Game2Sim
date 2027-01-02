@@ -1,0 +1,36 @@
+name: Market corrected physical surface independent exact replay
+on:
+  push:
+    branches: [validation/game2sim-market-surface-repeats-20270103]
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"role": "stretch", "task": "supermarket-simulator-rush-shelf-recovery", "code": "abf4348c59", "fetch": "env.fetch_stretch", "seed": 0}
+          - {"role": "stretch", "task": "supermarket-simulator-rush-shelf-recovery", "code": "abf4348c59", "fetch": "env.fetch_stretch", "seed": 9}
+          - {"role": "tiago", "task": "supermarket-simulator-rush-shelf-recovery-tiago", "code": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "seed": 0}
+          - {"role": "tiago", "task": "supermarket-simulator-rush-shelf-recovery-tiago", "code": "a7b3c0b5dd", "fetch": "env.fetch_tiago", "seed": 9}
+          - {"role": "leap", "task": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "code": "d0c29b4f00", "fetch": "env.fetch_leap", "seed": 0}
+          - {"role": "leap", "task": "supermarket-simulator-rush-shelf-recovery-tidybot-leap", "code": "d0c29b4f00", "fetch": "env.fetch_leap", "seed": 9}
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.12'}
+      - name: Actual native runtime
+        working-directory: tasks/${{ matrix.task }}
+        run: |
+          python -m pip install -r env/requirements.txt
+          python -m '${{ matrix.fetch }}'
+          if [ '${{ matrix.role }}' = stretch ]; then (cd downloads/stretch3 && sha256sum -c ../../STRETCH3-SHA256SUMS.txt); elif [ '${{ matrix.role }}' = tiago ]; then (cd downloads/tiago && sha256sum -c ../../ROBOT-ASSETS-SHA256SUMS.txt); else sha256sum -c ROBOT-ASSETS-SHA256SUMS.txt; fi
+      - name: Independent actual replay against exact current source shard
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          test "$(gh release view game2sim-market-surface-fidelity-validation-20270103 -R 2018cx/Game2Sim --json isDraft --jq .isDraft)" = true
+          python .github/qa/market_day_repeats.py '${{ matrix.role }}' '${{ matrix.task }}' '${{ matrix.code }}' '${{ matrix.seed }}'
