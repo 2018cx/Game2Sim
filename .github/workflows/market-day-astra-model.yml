@@ -1,7 +1,7 @@
 name: Fresh blind Astra native whole-day model trials
 on:
   push:
-    branches: [validation/game2sim-market-day-astra-model-20270102]
+    branches: [validation/game2sim-market-day-astra-model-egl-20270102]
 permissions:
   contents: write
 jobs:
@@ -20,6 +20,10 @@ jobs:
         with: {persist-credentials: false}
       - uses: actions/setup-python@v7
         with: {python-version: '3.12'}
+      - name: Install native headless EGL software renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libegl-mesa0 libgl1-mesa-dri libglvnd0 libgles2 libgbm1 libgl1
       - name: Native exact simulation and assets
         working-directory: tasks/${{ matrix.model }}
         run: |
