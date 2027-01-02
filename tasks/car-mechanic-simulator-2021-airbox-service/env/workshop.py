@@ -33,7 +33,7 @@ class Workshop:
         self.steps=0;self.speed_ticks=0;self.speed_peak=[0.]*9;self.speed_when=[0]*9;self.speed_beyond=[0]*9;self.speed_outliers=[];self.motor_peak=[0.]*9;self.motor_beyond=[0]*9;self.action="reset";self.record=gzip.open(recording,"wt",encoding="utf-8") if recording else None
         self.sink=frame_sink;self.last_event=0;self.stable=Stable();self.press=Stable();self.press_held=set();self.inspection=Stable(4)
         self.parts={};self.buttons={};self.pads={};self.lid_constraint=None;self.compliant={};self.contact_slow_until=0
-        self.stock={};self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
+        self.stock={};self.lid_departed_native=False;self.parked=False;self.old_removed=False;self.fitted=None;self.reinstalled=False
         self.hood_opened=False;self.hood_closed_after_service=False
         self.world()
         for _ in range(36):self.call("stepSimulation")
@@ -126,11 +126,16 @@ class Workshop:
         # Real geometric safety reflex for the two physical slide guides.
         # No score, condition or reference state is consulted. Read actual
         # travel every tick during low near-slider motion; an outward
-        # excursion beyond the interior safety margin during a commanded
-        # real closing motion unloads the native
+        # excursion beyond the interior safety margin during physical
+        # enclosure reassembly unloads the native
         # contact in its measured normal direction before the hard stop.
-        closing_direction=xyz[1]<self.ee()[1]-.0005
-        sliders=[k for k in ("left","right") if closing_direction and xyz[2]<.145
+        # Physical assembly-state interlock: only activate the closure
+        # guard after the observed enclosure has actually left its
+        # installed position and returned to its supporting seat.
+        # This is inferred from current and prior native geometry,
+        # not a task success flag or the identity of the chosen spare.
+        closing_contact=self.lid_departed_native and self.lid_seated()
+        sliders=[k for k in ("left","right") if closing_contact and xyz[2]<.145
                  and abs(xyz[0]-self.xy[k][0])<.070 and abs(xyz[1]-self.xy[k][1])<.100]
         if not sliders:
             self.step(n);return True
@@ -374,6 +379,9 @@ class Workshop:
             if self.game.completed or self.game.timed_out:break
             self.steps+=1;self.call("stepSimulation");self.game.tick(self.steps*STEP)
             if self.steps%4==0:
+                if not self.lid_departed_native and not self.lid_seated():
+                    bx,by=self.xy["box"];lx,ly,lz=self.pos(self.lid)
+                    if lz>.150 or math.hypot(lx-bx,ly-by)>.045:self.lid_departed_native=True
                 raw,held=self.process()
                 if self.steps%12==0 or len(self.game.events)!=before:self.frame(raw,held);before=len(self.game.events)
     def move(self,x,y,z):
