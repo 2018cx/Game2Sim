@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-task="$1"; seeds="$2"; out="$3"
+task="$1"; seeds="$2"; out="$3"; code="$4"
 mkdir -p "$out/raw" "$out/rate"
 trap 'if [ -d "$task/results" ]; then mkdir -p "$out/results"; cp -a "$task/results/." "$out/results/"; fi' EXIT
 export GAME2SIM_RATE_AUDIT_DIR="$out/rate"
@@ -15,4 +15,4 @@ else
   python ci/run_trials.py "$task" --only lose,lose_rule_off,shortcut --seeds "$seeds" --repeats 1
 fi
 mkdir -p "$out/results"; cp -a "$task/results/." "$out/results/"
-python ci/verify_native.py matrix "$task" "$out" "$seeds" 8be217dc3b
+python ci/verify_native.py matrix "$task" "$out" "$seeds" "$code"
